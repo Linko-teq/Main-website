@@ -272,3 +272,39 @@
 .structural-labeling-shell .studio-owner-counts strong {font-size:1.2rem;font-variant-numeric:tabular-nums}
 .structural-labeling-shell .studio-work-attribution {margin-top:6px;padding-top:6px;border-top:1px solid #cbd5e1;overflow-wrap:anywhere}
 .structural-labeling-shell .studio-work-attribution p {margin-block:4px}
+
+
+/* Mouse-first annotation controls */
+.structural-labeling-shell .structural-annotation-viewport {
+  scrollbar-gutter: stable both-edges;
+}
+.structural-labeling-shell .structural-context-menu {
+  display: grid;
+  min-width: 190px;
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #94a3b8;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, .22);
+}
+.structural-labeling-shell .structural-context-menu button {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+}
+.structural-labeling-shell .structural-context-menu button:hover,
+.structural-labeling-shell .structural-context-menu button:focus-visible {
+  background: #e0ecff;
+  outline: none;
+}
+@media (max-width: 640px) {
+  .structural-labeling-shell .structural-context-menu {
+    min-width: min(240px, calc(100vw - 24px));
+  }
+}
