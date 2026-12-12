@@ -47,7 +47,7 @@ export default function RotatedAnnotationOverlay({
   selected: boolean;
   interactive: boolean;
   rotationEnabled: boolean;
-  onSelect: () => void;
+  onSelect: (additive: boolean) => void;
   onBeginRotate: (event: PE<SVGCircleElement>) => void;
 }) {
   const mapped = corners(annotation).map((point) => {
@@ -84,12 +84,12 @@ export default function RotatedAnnotationOverlay({
         onPointerDown={(event) => {
           if (!interactive) return;
           event.stopPropagation();
-          onSelect();
+          onSelect(event.shiftKey || event.ctrlKey || event.metaKey);
         }}
         onKeyDown={(event) => {
           if (interactive && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();
-            onSelect();
+            onSelect(false);
           }
         }}
         style={{
