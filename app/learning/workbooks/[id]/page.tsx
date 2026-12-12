@@ -6,6 +6,7 @@ import { learningRobots } from '@/lib/learning/seo';
 import { learningResources } from '@/lib/learning/catalog';
 import { getWorkbook, workbookCategories, workbookPath } from '@/lib/workbooks/catalog';
 import { privateWorkbookPreview, workbookAsset } from '@/lib/workbooks/assets';
+import { localWorkbookPreview } from '@/lib/workbooks/previews';
 import {publishedTutorials} from '@/lib/workbooks/tutorials';
 import WorkbookPreview from '../workbook-preview';
 import SeoSocialLinks from '@/app/components/SeoSocialLinks';
