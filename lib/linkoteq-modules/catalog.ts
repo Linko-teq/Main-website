@@ -699,6 +699,47 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "wood-nailed-connection-nds-2024",
+  "title": "Nailed / Screw Wood Connection — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore single-shear smooth nail and conventional screw lateral, withdrawal and combined resistance with user-entered product data.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/nail_connection.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 Chapter 12 (limited small-diameter single shear)",
+    "clauses": "Source cites 12.1.6, 12.2-2/3, Table 12.3.1A/B, 12.3.3, 12.4-1/2, 12.5.2; applicability unreviewed.",
+    "units": "SI mm, MPa, kN; empirical inch/psi coefficients converted.",
+    "assumptions": [
+      "Smooth nail or conventional wood screw in two wood members; user supplies effective diameter, penetration, yield strength and factors."
+    ],
+    "limitations": [
+      "No toe-nail, diaphragm factors, proprietary or ring-shank fasteners, splitting, head pull-through, spacing, steel sides, tensile failure or complete design.",
+      "No independently verified product data or engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_nail_connection.py and independent interaction checks",
+      "expected": "16d mode IV ≈141 lb; withdrawal ≈39.5 lb/in; #10 screw withdrawal expression.",
+      "actual": "8/8 passed source values, independent interaction, invalid and boundary cases.",
+      "tolerance": "1e-9 scaled except rounded references as documented.",
+      "engineBlobSha": "ebe105d11ef036e3bc38348e2b0e1e2e0d9e9055",
+      "status": "8/8 Node v22.16.0; strict engine TypeScript 5.8.3 passed; exact blobs matched.",
+      "untested": "Full repo build, browser, toe-nail, connection detailing and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-nailed-connection-nds-2024.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

@@ -716,11 +716,13 @@
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Connection",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/wood-nailed-connection-nds-2024",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/wood-nailed-connection-nds-2024",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; limited small-diameter single shear; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "ebe105d11ef036e3bc38348e2b0e1e2e0d9e9055"
     },
     {
       "module": "General Beam Analysis",
