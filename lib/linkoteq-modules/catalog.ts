@@ -479,16 +479,16 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "No professional design verdict; CSA edition and local adoption not verified."
     ],
     "validation": "Proposal",
-    "lastValidation": "Not yet validated",
+    "lastValidation": "2026-12-13 (numerical tests only)",
     "evidence": {
-      "testCount": 0,
+      "testCount": 8,
       "source": "Eight candidate regression cases; independent hand-calculation expectations",
       "expected": "Default Pr0=3808.81 kN, provisional cap=3047.048 kN.",
-      "actual": "Tests written, not executed.",
+      "actual": "8/8 local Node tests passed, including independent hand calculations and regression guards.",
       "tolerance": "Test-specific relative tolerances; independent benchmark pending.",
       "engineBlobSha": "c33b46b4886e20331a8581f697ae13e65048cf24",
-      "status": "Canadian profile implemented; tests and engineering verification pending.",
-      "untested": "Licensed CSA clauses, independent benchmark, strict engine typecheck, build and browser.",
+      "status": "8/8 local Node tests passed; strict engine TypeScript passed; exact Git blobs matched; CSA licensed text, independent Canadian benchmark and browser review pending",
+      "untested": "Licensed CSA clauses, independent Canadian design benchmark, final build and browser.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-column-csa-a23-3-19.md"
     }
   }
