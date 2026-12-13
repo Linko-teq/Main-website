@@ -10,3 +10,43 @@ test('Mento conditional spacing limits',()=>{const r=run({...d,lw:1000,t:100,Vu:
 test('maximum shear cap independent of extra steel',()=>{const r=run({...d,dh:20,sh:100,Vu:3000});near(r.phiV,2475);assert.ok(r.shearRatio>1);});
 test('independent geometry scaling and zero demand',()=>{const a=run(d),b=run({...d,lw:8000,hw:7000,Vu:2400});near(b.phiV,2*a.phiV);near(b.shearRatio,a.shearRatio);near(run({...d,Vu:0}).shearRatio,0);near(run({...d,Vu:0}).rhoReq,.0025);});
 test('invalid inputs',()=>{for(const p of [{lw:0},{fc:NaN},{fy:500},{Vu:-1},{Nu:Infinity},{sh:12},{t:40},{dv:0}])assert.throws(()=>run({...d,...p}));});
+
+import {wallDesign31819 as design,wallDesignDefault as wd} from '../lib/linkoteq-modules/concrete-shear-wall-31819.ts';
+test('extended in-plane section: symmetric mesh and independent geometry',()=>{
+ const r=design(d,wd),edge=40+12+6,n=Math.ceil((4000-2*edge)/150)+1;
+ near(r.meshBarsPerFace,n);near(r.actualSpacing,(4000-2*edge)/(n-1));
+ near(r.flex.Ast,2*n*Math.PI*12**2/4+4000);assert.ok(r.flex.capacity!==null&&r.flex.capacity>0);
+ const M=r.flex.state(2000),a=r.flex.beta1*2000;
+ assert.ok(a>0);assert.ok(M.Mn>0);assert.ok(M.phi>=.65&&M.phi<=.9);
+});
+test('in-plane moment demand changes ratio but not resistance at fixed N and reinforcement',()=>{
+ const a=design(d,wd),b=design(d,{...wd,Mu:2*wd.Mu});near(a.flex.capacity!,b.flex.capacity!);near(b.flex.ratio!,2*a.flex.ratio!);
+});
+test('added boundary steel increases section capacity and trial sizing meets demand',()=>{
+ const a=design(d,{...wd,endArea:0,Mu:0}),b=design(d,{...wd,endArea:6000,Mu:0});assert.ok(b.flex.capacity!>a.flex.capacity!);
+ const target=(a.flex.capacity!+b.flex.capacity!)/2,r=design(d,{...wd,Mu:target,endArea:0,maxEndArea:6000});
+ assert.ok(r.requiredEndArea!==null&&r.requiredEndArea>0&&r.requiredEndArea<6000);
+ const final=design(d,{...wd,Mu:target,endArea:r.requiredEndArea!,maxEndArea:6000});assert.ok(final.flex.capacity!>=target-1e-5);
+});
+test('seismic elastic boundary screen and dimensional references',()=>{
+ const r=design(d,{...wd,seismic:true,Mu:5000});near(r.boundary.stress,5000e6/(250*4000**2/6));near(r.boundary.stressLimit,5);
+ assert.equal(r.boundary.trigger,true);assert.ok(r.boundary.boundaryLength!==null);assert.ok(r.boundary.minThickness!==null);
+ const s=design(d,{...wd,seismic:false,Mu:5000});assert.equal(s.boundary.trigger,null);assert.equal(s.boundary.seismicResistance,null);
+});
+test('displacement screening blocks squat geometry and returns a depth threshold',()=>{
+ const r=design(d,{...wd,seismic:true,boundaryMethod:"displacement",drift:.001});assert.equal(r.boundary.trigger,null);near(r.boundary.driftUsed,.005);near(r.boundary.cLimit,4000/(600*1.5*.005));
+ const s=design({...d,hw:10000},{...wd,seismic:true,boundaryMethod:"displacement",drift:.04});assert.equal(s.boundary.displacementEligible,true);assert.equal(s.boundary.displacementTrigger,s.boundary.c!>=s.boundary.cLimit);
+});
+test('one metre strip and independent Euler/magnification calculation',()=>{
+ const r=design(d,{...wd,outExternal:false}),Ig=1000*250**3/12,EI=.4*4700*Math.sqrt(25)*Ig/1.5,Pc=Math.PI**2*EI/3500**2/1000;
+ near(r.out.stripArea,Math.PI*12**2/4*1000/150);near(r.out.radius,250/Math.sqrt(12));near(r.out.Pc,Pc);near(r.out.delta!,1/(1-100/(.75*Pc)));near(r.out.moment!,30*r.out.delta!);assert.ok(r.out.ratio!==null);
+});
+test('out-of-plane unresolved sway and large magnification do not yield a ratio',()=>{
+ const a=design(d,{...wd,outExternal:false,outBraced:false});assert.equal(a.out.status,"second-order-unresolved");assert.equal(a.out.ratio,null);
+ const b=design(d,{...wd,outExternal:false,outLength:50000});assert.equal(b.out.ratio,null);assert.equal(b.out.moment,null);
+ const c=design(d,{...wd,outExternal:true,outBraced:false});near(c.out.moment!,wd.outMu);assert.ok(c.out.ratio!==null);
+});
+test('axial outside section scope and invalid geometry fail closed',()=>{
+ const r=design({...d,Nu:100000},wd);assert.equal(r.flex.status,"axial-outside-preview");assert.equal(r.flex.ratio,null);assert.equal(r.requiredEndArea,null);
+ assert.throws(()=>design(d,{...wd,cover:130}));assert.throws(()=>design(d,{...wd,maxEndArea:100}));assert.throws(()=>design(d,{...wd,outK:0}));
+});
