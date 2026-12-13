@@ -1125,6 +1125,29 @@
       "engineBlobSha": "4efe5be55f9daba32e75885d7b92a02a74fa9a6f"
     },
     {
+      "module": "Concrete Shear Wall — Canada",
+      "slug": "concrete-shear-wall-csa-a23-3-19",
+      "sourceType": "Independent",
+      "sources": [
+        "Linkoteq independent candidate"
+      ],
+      "sourceRefs": [
+        "https://github.com/dehghoon/Main-website/blob/4d332ed7746d89517cd1b03f27a901e2c2bfc359/lib/linkoteq-modules/concrete-shear-wall-csa-2019.ts"
+      ],
+      "license": [
+        "Linkoteq project code; no GPL imported"
+      ],
+      "standard": "CSA A23.3:19 candidate — edition/adoption unverified",
+      "closestEnercalc": "Concrete Shear Wall",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-shear-wall-csa-a23-3-19",
+      "risk": "Licensed CSA wall provisions and independent benchmark required",
+      "route": "/knowledge/linkoteq-modules/concrete-shear-wall-csa-a23-3-19",
+      "stage": 1,
+      "status": "Canadian candidate built; 8/8 cases passed in JS harness after type-only syntax stripping; native Node/TypeScript, licensed CSA, independent benchmark and browser pending",
+      "validation": "Proposal",
+      "engineBlobSha": "472e09699cddce17e6ab09de50d05733f4dcfc67"
+    },
+    {
       "module": "Concrete EC2 material and section checks",
       "slug": "concrete-ec2-material-checks",
       "sourceType": "GitHub",
