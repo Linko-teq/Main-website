@@ -1243,6 +1243,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "masonry-pier-checks",
+  "title": "Masonry Pier Checks — Mechanics Preview",
+  "category": "Masonry",
+  "sourceWorkbook": "Masonry Pier Checks (related workbook; equivalence unverified)",
+  "summary": "Explore entered-stress masonry shear, friction-only sliding and compression-only base contact equilibrium for a rectangular pier.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Independent equilibrium and compression-only contact mechanics",
+    "sourceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md",
+    "version": "Independent mechanics preview, 2026-12-13",
+    "sourceCommit": "Independent implementation; no upstream code used",
+    "license": "Linkoteq independent engine; workbook redistribution unverified",
+    "licenseUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md",
+    "standard": "No verified masonry code edition; externally verified design resistance inputs",
+    "clauses": "No TMS 402 or CSA S304 normative resistance equations implemented.",
+    "units": "SI mm, mm², MPa, kN, kN·m",
+    "assumptions": [
+      "Rectangular effective solid base contact, simultaneous net compression and shear, linear no-tension bearing; no anchors or cohesion.",
+      "Externally verified effective masonry section area, design shear and contact stress and friction coefficient."
+    ],
+    "limitations": [
+      "No masonry axial/flexural strength, slenderness, second-order effects, reinforcement/grout, out-of-plane action, anchorage or complete stability/design checks.",
+      "No verified masonry code, external published benchmark or original workbook parity."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent statics and integration of triangular contact pressure",
+      "expected": "L1200 mm, N180 kN, V45 kN, M72 kN·m: contact length 600 mm, peak 3 MPa; M108 kN·m reaches overturning boundary.",
+      "actual": "8/8 native Node tests passed including integrated pressure resultant and moment, kern continuity, sign reversal and invalid conditions.",
+      "tolerance": "1e-9 scaled; kern continuity 1e-7.",
+      "engineBlobSha": "7dec6a12339ede4eefa2bbbb8f2ffa00726f611f",
+      "status": "Node 22.16.0: 8/8; strict TypeScript 5.8.3 exit 0; exact local/remote hashes matched.",
+      "untested": "Masonry normative verification, external benchmark, engineering review, original workbook parity, full UI/browser/build.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

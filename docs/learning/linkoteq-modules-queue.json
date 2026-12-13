@@ -1989,12 +1989,16 @@
       ],
       "standard": "Not stated by source / pending source audit",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/masonry-pier-checks",
       "risk": "Unverified: source formulas and examples required",
       "route": "/knowledge/linkoteq-modules/masonry-pier-checks",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Independent mechanics preview implemented; 8/8 native Node tests and strict engine TypeScript passed; externally supplied design stresses; masonry code, published benchmark, workbook parity and engineering/browser review pending; build deferred; unmerged.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "7dec6a12339ede4eefa2bbbb8f2ffa00726f611f",
+      "implementationSource": "Independent equilibrium mechanics; external design stresses; no normative masonry formula",
+      "workbookParity": "Unverified"
     },
     {
       "module": "Slab Punching Shear and Reinforcement",
