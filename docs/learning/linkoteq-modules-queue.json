@@ -1,0 +1,4720 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-13",
+  "baseline": "6f6b127615c7cbb19310624756a397083ff7bc3a",
+  "notes": [
+    "Source inventory, not implementation authorization. Test counts are matching test-file paths, not executed cases. Versions are manifest versions at pinned SHA, not verified release tags; dynamic versions unresolved.",
+    "Multiple sources of a function share one queue entry; standards/editions remain distinct profiles. Excel rows retain all 139 records and share routes only where previous coverage explicitly proposes it. Cross-source equivalences are candidates, not proof.",
+    "Closest ENERCALC labels are conceptual; current commercial catalog not verified. No private workbook asset paths included.",
+    "Source license does not establish rights to code standards, tables, data or illustrations."
+  ],
+  "sources": [
+    {
+      "name": "andrewcoul/structural-calculations",
+      "url": "https://github.com/andrewcoul/structural-calculations",
+      "sha": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+      "lastCommitDate": "2026-11-23",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+      "version": "Notebook suite; no package release pinned",
+      "testFileCount": 13,
+      "scope": "15 notebooks; README and seismic source/test reviewed",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "JesseBonanno/IndeterminateBeam",
+      "url": "https://github.com/JesseBonanno/IndeterminateBeam",
+      "sha": "4d504dff96b3855ef2bf37412de7dab3b37f69f9",
+      "lastCommitDate": "2026-05-22",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/JesseBonanno/IndeterminateBeam/blob/4d504dff96b3855ef2bf37412de7dab3b37f69f9/LICENSE.txt",
+      "version": "Dynamic; not resolved",
+      "testFileCount": 2,
+      "scope": "1D solver; examples and distributed load tests",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "ccaprani/pycba",
+      "url": "https://github.com/ccaprani/pycba",
+      "sha": "329aa6e8ce3474eae812501c31520025e9afdaa4",
+      "lastCommitDate": "2026-09-15",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/ccaprani/pycba/blob/329aa6e8ce3474eae812501c31520025e9afdaa4/LICENSE",
+      "version": "Dynamic; not resolved",
+      "testFileCount": 27,
+      "scope": "Continuous beam, foundation, moving loads tests",
+      "policy": "No direct integration without approval"
+    },
+    {
+      "name": "anastruct/anaStruct",
+      "url": "https://github.com/anastruct/anaStruct",
+      "sha": "31ec4ce8ee262f57466682eca298e3b0b8cc0e88",
+      "lastCommitDate": "2026-11-23",
+      "license": "LGPL-3.0",
+      "licenseUrl": "https://github.com/anastruct/anaStruct/blob/31ec4ce8ee262f57466682eca298e3b0b8cc0e88/LICENSE.txt",
+      "version": "1.7.1",
+      "testFileCount": 10,
+      "scope": "2D frames, beams; relocated from ritchie46",
+      "policy": "No direct integration without approval"
+    },
+    {
+      "name": "JWock82/Pynite",
+      "url": "https://github.com/JWock82/Pynite",
+      "sha": "7f39245c76b72dc89a1833df1a0fcb1509772e12",
+      "lastCommitDate": "2026-12-12",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/JWock82/Pynite/blob/7f39245c76b72dc89a1833df1a0fcb1509772e12/LICENSE",
+      "version": "3.3.0",
+      "testFileCount": 38,
+      "scope": "Frame, beam, mesh and member tests; specific footing/slab benchmarks pending",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "robbievanleeuwen/section-properties",
+      "url": "https://github.com/robbievanleeuwen/section-properties",
+      "sha": "1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf",
+      "lastCommitDate": "2026-04-16",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/robbievanleeuwen/section-properties/blob/1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf/LICENSE",
+      "version": "3.10.2",
+      "testFileCount": 20,
+      "scope": "Geometry, plastic, warping, torsion and validation examples",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "robbievanleeuwen/concrete-properties",
+      "url": "https://github.com/robbievanleeuwen/concrete-properties",
+      "sha": "13bfb7bfd75b265bcd418e2f8ed72106a0362678",
+      "lastCommitDate": "2026-09-17",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/robbievanleeuwen/concrete-properties/blob/13bfb7bfd75b265bcd418e2f8ed72106a0362678/LICENSE",
+      "version": "0.8.0",
+      "testFileCount": 12,
+      "scope": "Cracking, curvature, interaction, gross properties; AS3600/NZS examples",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "mento-calc/mento",
+      "url": "https://github.com/mento-calc/mento",
+      "sha": "4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+      "lastCommitDate": "2026-12-02",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/LICENSE",
+      "version": "1.8.0",
+      "testFileCount": 86,
+      "scope": "Beam, one-way slab and wall examples; footing scope to verify",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "waynemaranga/steelsnakes",
+      "url": "https://github.com/waynemaranga/steelsnakes",
+      "sha": "78744cd52948c6ed0aedb6b434ec287c439e78bd",
+      "lastCommitDate": "2026-09-27",
+      "license": "GPL-2.0",
+      "licenseUrl": "https://github.com/waynemaranga/steelsnakes/blob/78744cd52948c6ed0aedb6b434ec287c439e78bd/LICENSE.md",
+      "version": "0.0.1-alpha-11",
+      "testFileCount": 29,
+      "scope": "Steel classification and ULS/SLS tests; alpha",
+      "policy": "No direct integration without approval"
+    },
+    {
+      "name": "fib-international/structuralcodes",
+      "url": "https://github.com/fib-international/structuralcodes",
+      "sha": "3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+      "lastCommitDate": "2026-10-29",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/fib-international/structuralcodes/blob/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6/LICENSE",
+      "version": "Dynamic; not resolved",
+      "testFileCount": 50,
+      "scope": "EC2 2004/2023 material, shear, SLS and geometry tests; steel member scope to verify",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "pcachim/eurocodepy",
+      "url": "https://github.com/pcachim/eurocodepy",
+      "sha": "32442909a49cbe558719743a15c251a0b5dbed14",
+      "lastCommitDate": "2026-12-12",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/pcachim/eurocodepy/blob/32442909a49cbe558719743a15c251a0b5dbed14/COPYING",
+      "version": "2027.1.2 (manifest)",
+      "testFileCount": 35,
+      "scope": "Action factors, snow, seismic, EC2 materials; other module coverage pending",
+      "policy": "No direct integration without approval"
+    },
+    {
+      "name": "geoeq/geoeq",
+      "url": "https://github.com/geoeq/geoeq",
+      "sha": "8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+      "lastCommitDate": "2026-07-30",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/geoeq/geoeq/blob/8a8e840a21e18ef66d5e248fa89e82260b1b041e/LICENSE",
+      "version": "0.1.3",
+      "testFileCount": 28,
+      "scope": "Bearing, walls, piles, settlement, SPT/soil tests; NOTICE exists",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "patrickboateng/geolysis",
+      "url": "https://github.com/patrickboateng/geolysis",
+      "sha": "2c9cd56eac0c045a9927d193d3350e26aefaa182",
+      "lastCommitDate": "2026-01-31",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/patrickboateng/geolysis/blob/2c9cd56eac0c045a9927d193d3350e26aefaa182/LICENSE.txt",
+      "version": "Dynamic; not resolved",
+      "testFileCount": 12,
+      "scope": "SPT, soil classification and bearing tests",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "agheysari/geotechnical-toolbox",
+      "url": "https://github.com/agheysari/geotechnical-toolbox",
+      "sha": "c52180eb9c6dc313557be171a73eb92c1396d970",
+      "lastCommitDate": "2026-12-06",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/agheysari/geotechnical-toolbox/blob/c52180eb9c6dc313557be171a73eb92c1396d970/LICENSE",
+      "version": "Standalone HTML; no package version verified",
+      "testFileCount": 0,
+      "scope": "Standalone geotechnical calculators; no matching automated tests found",
+      "policy": "No direct integration without approval"
+    },
+    {
+      "name": "jmurgass99/steeljoints",
+      "url": "https://github.com/jmurgass99/steeljoints",
+      "sha": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+      "lastCommitDate": "2026-11-07",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+      "version": "1.2.0",
+      "testFileCount": 42,
+      "scope": "Base plate, bolt, weld and connection tests; editions per function pending",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "Amin-Moghaddasi/Timber_Design_Package",
+      "url": "https://github.com/Amin-Moghaddasi/Timber_Design_Package",
+      "sha": "771dbdc68a9e50457f9dbf4992c72a41a5278b9d",
+      "lastCommitDate": "2024-05-04",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Amin-Moghaddasi/Timber_Design_Package/blob/771dbdc68a9e50457f9dbf4992c72a41a5278b9d/LICENSE",
+      "version": "Not stated in inspected tree",
+      "testFileCount": 1,
+      "scope": "Design_Check and bolt/nail scripts; verify beam/column capability",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "ingahnavarro/timber_nds",
+      "url": "https://github.com/ingahnavarro/timber_nds",
+      "sha": "6e6a8f264d0e432c7289afeb04e86bd338d8c782",
+      "lastCommitDate": "2025-01-21",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/ingahnavarro/timber_nds/blob/6e6a8f264d0e432c7289afeb04e86bd338d8c782/LICENSE",
+      "version": "0.1.2",
+      "testFileCount": 3,
+      "scope": "Calculation and design tests; NDS edition to verify",
+      "policy": "Candidate; verify rights, dependency licenses and module benchmark"
+    },
+    {
+      "name": "jchkoch/limitstates",
+      "url": "https://github.com/jchkoch/limitstates",
+      "sha": "08f466e8a337441d76f14c114e18efc59c6aa79e",
+      "lastCommitDate": "2025-06-18",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/jchkoch/limitstates/blob/08f466e8a337441d76f14c114e18efc59c6aa79e/LICENSE",
+      "version": "0.2.2",
+      "testFileCount": 43,
+      "scope": "CSA O86 c19, S16 c24, A23 tests; incomplete",
+      "policy": "No direct integration without approval"
+    },
+    {
+      "name": "samrich98/CSA_S16_python",
+      "url": "https://github.com/samrich98/CSA_S16_python",
+      "sha": "b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799",
+      "lastCommitDate": "2025-06-11",
+      "license": "No license verified",
+      "licenseUrl": null,
+      "version": "Not resolved",
+      "testFileCount": 0,
+      "scope": "Package tree present; no license file or matching tests; do not copy",
+      "policy": "No direct integration without approval"
+    }
+  ],
+  "queue": [
+    {
+      "module": "Seismic ELF",
+      "slug": "seismic-elf-asce-7-22",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899"
+      ],
+      "license": [
+        "2026-11-23"
+      ],
+      "standard": "ASCE 7-22",
+      "closestEnercalc": "Seismic ELF",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/seismic-elf-asce-7-22",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Wind Loads (modern profile)",
+      "slug": "wind-asce-7-22",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-12"
+      ],
+      "standard": "ASCE 7-22",
+      "closestEnercalc": "Wind",
+      "existingPage": "wind-asce-7-10 (older edition; separate)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wind-asce-7-22",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Snow Loads (modern profile)",
+      "slug": "snow-asce-7-22",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-12"
+      ],
+      "standard": "ASCE 7-22",
+      "closestEnercalc": "Snow",
+      "existingPage": "roof-snow-and-drift (separate edition)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/snow-asce-7-22",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Steel Beam",
+      "slug": "steel-beam-aisc-360-22",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "waynemaranga/steelsnakes",
+        "fib-international/structuralcodes",
+        "pcachim/eurocodepy",
+        "jchkoch/limitstates",
+        "samrich98/CSA_S16_python"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/waynemaranga/steelsnakes/tree/78744cd52948c6ed0aedb6b434ec287c439e78bd",
+        "https://github.com/fib-international/structuralcodes/tree/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e",
+        "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-09-27",
+        "2026-10-29",
+        "2026-12-12",
+        "2025-06-18",
+        "2025-06-11"
+      ],
+      "standard": "AISC 360-22",
+      "closestEnercalc": "Steel Beam",
+      "existingPage": "steel-beam-selection (generic preview)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-beam-aisc-360-22",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Steel Column",
+      "slug": "steel-column-aisc-360-22",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "waynemaranga/steelsnakes",
+        "fib-international/structuralcodes",
+        "pcachim/eurocodepy",
+        "jchkoch/limitstates",
+        "samrich98/CSA_S16_python"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/waynemaranga/steelsnakes/tree/78744cd52948c6ed0aedb6b434ec287c439e78bd",
+        "https://github.com/fib-international/structuralcodes/tree/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e",
+        "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-09-27",
+        "2026-10-29",
+        "2026-12-12",
+        "2025-06-18",
+        "2025-06-11"
+      ],
+      "standard": "AISC 360-22",
+      "closestEnercalc": "Steel Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-column-aisc-360-22",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Wood Beam",
+      "slug": "wood-beam-nds-2024",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "pcachim/eurocodepy",
+        "Amin-Moghaddasi/Timber_Design_Package",
+        "ingahnavarro/timber_nds",
+        "jchkoch/limitstates"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/Amin-Moghaddasi/Timber_Design_Package/tree/771dbdc68a9e50457f9dbf4992c72a41a5278b9d",
+        "https://github.com/ingahnavarro/timber_nds/tree/6e6a8f264d0e432c7289afeb04e86bd338d8c782",
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-12",
+        "2024-05-04",
+        "2025-01-21",
+        "2025-06-18"
+      ],
+      "standard": "NDS 2024",
+      "closestEnercalc": "Wood Beam",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wood-beam-nds-2024",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Wood Column",
+      "slug": "wood-column-nds-2024",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "pcachim/eurocodepy",
+        "Amin-Moghaddasi/Timber_Design_Package",
+        "ingahnavarro/timber_nds",
+        "jchkoch/limitstates"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/Amin-Moghaddasi/Timber_Design_Package/tree/771dbdc68a9e50457f9dbf4992c72a41a5278b9d",
+        "https://github.com/ingahnavarro/timber_nds/tree/6e6a8f264d0e432c7289afeb04e86bd338d8c782",
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-12",
+        "2024-05-04",
+        "2025-01-21",
+        "2025-06-18"
+      ],
+      "standard": "NDS 2024",
+      "closestEnercalc": "Wood Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wood-column-nds-2024",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Concrete Beam",
+      "slug": "concrete-beam-aci-318-19",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "mento-calc/mento",
+        "robbievanleeuwen/concrete-properties",
+        "fib-international/structuralcodes",
+        "pcachim/eurocodepy",
+        "jchkoch/limitstates"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+        "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678",
+        "https://github.com/fib-international/structuralcodes/tree/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-02",
+        "2026-09-17",
+        "2026-10-29",
+        "2026-12-12",
+        "2025-06-18"
+      ],
+      "standard": "ACI 318-19",
+      "closestEnercalc": "Concrete Beam",
+      "existingPage": "rc-flexure-and-shear (generic preview)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-beam-aci-318-19",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Concrete Column",
+      "slug": "concrete-column-aci-318-19",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "robbievanleeuwen/concrete-properties",
+        "fib-international/structuralcodes",
+        "pcachim/eurocodepy",
+        "jchkoch/limitstates"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678",
+        "https://github.com/fib-international/structuralcodes/tree/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-09-17",
+        "2026-10-29",
+        "2026-12-12",
+        "2025-06-18"
+      ],
+      "standard": "ACI 318-19",
+      "closestEnercalc": "Concrete Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-column-aci-318-19",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "General Footing",
+      "slug": "general-footing",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "JWock82/Pynite",
+        "mento-calc/mento",
+        "geoeq/geoeq",
+        "agheysari/geotechnical-toolbox",
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12",
+        "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-12",
+        "2026-12-02",
+        "2026-07-30",
+        "2026-12-06",
+        "2026-12-12"
+      ],
+      "standard": "ACI 318-19 (structural-calculations only)",
+      "closestEnercalc": "General Footing",
+      "existingPage": "footing-with-pier (queued Excel)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/general-footing",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Combined Footing",
+      "slug": "combined-footing",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899"
+      ],
+      "license": [
+        "2026-11-23"
+      ],
+      "standard": "ACI 318-19",
+      "closestEnercalc": "Combined Footing",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/combined-footing",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Cantilever Retaining Wall",
+      "slug": "cantilever-retaining-wall",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "geoeq/geoeq",
+        "agheysari/geotechnical-toolbox",
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-07-30",
+        "2026-12-06",
+        "2026-12-12"
+      ],
+      "standard": "ACI 318-19 / IBC 2024 (source 0 only)",
+      "closestEnercalc": "Cantilever Retaining Wall",
+      "existingPage": "retaining-wall-checks (queued Excel)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/cantilever-retaining-wall",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Wood Shear Wall",
+      "slug": "wood-shear-wall-sdpws-2021",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899"
+      ],
+      "license": [
+        "2026-11-23"
+      ],
+      "standard": "SDPWS 2021 / NDS 2024",
+      "closestEnercalc": "Wood Shear Wall",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wood-shear-wall-sdpws-2021",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Bolted Wood Connection",
+      "slug": "wood-bolted-connection-nds-2024",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "Amin-Moghaddasi/Timber_Design_Package"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/Amin-Moghaddasi/Timber_Design_Package/tree/771dbdc68a9e50457f9dbf4992c72a41a5278b9d"
+      ],
+      "license": [
+        "2026-11-23",
+        "2024-05-04"
+      ],
+      "standard": "NDS 2024",
+      "closestEnercalc": "Wood Connection",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wood-bolted-connection-nds-2024",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Nailed / Screw Wood Connection",
+      "slug": "wood-nailed-connection-nds-2024",
+      "sourceType": "GitHub",
+      "sources": [
+        "andrewcoul/structural-calculations",
+        "Amin-Moghaddasi/Timber_Design_Package"
+      ],
+      "sourceRefs": [
+        "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "https://github.com/Amin-Moghaddasi/Timber_Design_Package/tree/771dbdc68a9e50457f9dbf4992c72a41a5278b9d"
+      ],
+      "license": [
+        "2026-11-23",
+        "2024-05-04"
+      ],
+      "standard": "NDS 2024",
+      "closestEnercalc": "Wood Connection",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wood-nailed-connection-nds-2024",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "General Beam Analysis",
+      "slug": "general-beam-analysis",
+      "sourceType": "GitHub",
+      "sources": [
+        "JesseBonanno/IndeterminateBeam",
+        "ccaprani/pycba",
+        "anastruct/anaStruct",
+        "JWock82/Pynite"
+      ],
+      "sourceRefs": [
+        "https://github.com/JesseBonanno/IndeterminateBeam/tree/4d504dff96b3855ef2bf37412de7dab3b37f69f9",
+        "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4",
+        "https://github.com/anastruct/anaStruct/tree/31ec4ce8ee262f57466682eca298e3b0b8cc0e88",
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
+      ],
+      "license": [
+        "2026-05-22",
+        "2026-09-15",
+        "2026-11-23",
+        "2026-12-12"
+      ],
+      "standard": "Mechanics; no code edition",
+      "closestEnercalc": "General Beam",
+      "existingPage": "multi-span-beam-analysis (queued Excel)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/general-beam-analysis",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Multiple Simple Beam",
+      "slug": "multiple-simple-beams",
+      "sourceType": "GitHub",
+      "sources": [
+        "JesseBonanno/IndeterminateBeam",
+        "ccaprani/pycba"
+      ],
+      "sourceRefs": [
+        "https://github.com/JesseBonanno/IndeterminateBeam/tree/4d504dff96b3855ef2bf37412de7dab3b37f69f9",
+        "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4"
+      ],
+      "license": [
+        "2026-05-22",
+        "2026-09-15"
+      ],
+      "standard": "Mechanics; no code edition",
+      "closestEnercalc": "Multiple Simple Beam",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/multiple-simple-beams",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Beam on Elastic Foundation",
+      "slug": "beam-on-elastic-foundation",
+      "sourceType": "GitHub",
+      "sources": [
+        "ccaprani/pycba"
+      ],
+      "sourceRefs": [
+        "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4"
+      ],
+      "license": [
+        "2026-09-15"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Beam on Elastic Foundation",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/beam-on-elastic-foundation",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Moving Load",
+      "slug": "moving-load-analysis",
+      "sourceType": "GitHub",
+      "sources": [
+        "ccaprani/pycba"
+      ],
+      "sourceRefs": [
+        "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4"
+      ],
+      "license": [
+        "2026-09-15"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Moving Load",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/moving-load-analysis",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "2D Frame",
+      "slug": "frame-2d",
+      "sourceType": "GitHub",
+      "sources": [
+        "anastruct/anaStruct",
+        "JWock82/Pynite"
+      ],
+      "sourceRefs": [
+        "https://github.com/anastruct/anaStruct/tree/31ec4ce8ee262f57466682eca298e3b0b8cc0e88",
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
+      ],
+      "license": [
+        "2026-11-23",
+        "2026-12-12"
+      ],
+      "standard": "Mechanics; no code edition",
+      "closestEnercalc": "2D Frame",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/frame-2d",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "3D Frame",
+      "slug": "frame-3d",
+      "sourceType": "GitHub",
+      "sources": [
+        "JWock82/Pynite"
+      ],
+      "sourceRefs": [
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Mechanics; no code edition",
+      "closestEnercalc": "3D Frame",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/frame-3d",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Footing FEM",
+      "slug": "footing-fem",
+      "sourceType": "GitHub",
+      "sources": [
+        "JWock82/Pynite"
+      ],
+      "sourceRefs": [
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "General Footing",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/footing-fem",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Point Load on Slab",
+      "slug": "point-load-on-slab",
+      "sourceType": "GitHub",
+      "sources": [
+        "JWock82/Pynite"
+      ],
+      "sourceRefs": [
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Point Load on Slab",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/point-load-on-slab",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Wall / Plate Analysis",
+      "slug": "wall-plate-analysis",
+      "sourceType": "GitHub",
+      "sources": [
+        "JWock82/Pynite"
+      ],
+      "sourceRefs": [
+        "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Wall / Plate",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wall-plate-analysis",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "General Section Properties",
+      "slug": "section-properties",
+      "sourceType": "GitHub",
+      "sources": [
+        "robbievanleeuwen/section-properties",
+        "waynemaranga/steelsnakes"
+      ],
+      "sourceRefs": [
+        "https://github.com/robbievanleeuwen/section-properties/tree/1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf",
+        "https://github.com/waynemaranga/steelsnakes/tree/78744cd52948c6ed0aedb6b434ec287c439e78bd"
+      ],
+      "license": [
+        "2026-04-16",
+        "2026-09-27"
+      ],
+      "standard": "Geometry; no code edition",
+      "closestEnercalc": "General Section Property Calculator",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/section-properties",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Built-up Section Properties",
+      "slug": "built-up-section-properties",
+      "sourceType": "GitHub",
+      "sources": [
+        "robbievanleeuwen/section-properties"
+      ],
+      "sourceRefs": [
+        "https://github.com/robbievanleeuwen/section-properties/tree/1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf"
+      ],
+      "license": [
+        "2026-04-16"
+      ],
+      "standard": "Geometry; no code edition",
+      "closestEnercalc": "General Section Property Calculator",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/built-up-section-properties",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Torsion and Warping",
+      "slug": "section-torsion-warping",
+      "sourceType": "GitHub",
+      "sources": [
+        "robbievanleeuwen/section-properties"
+      ],
+      "sourceRefs": [
+        "https://github.com/robbievanleeuwen/section-properties/tree/1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf"
+      ],
+      "license": [
+        "2026-04-16"
+      ],
+      "standard": "Mechanics; no code edition",
+      "closestEnercalc": "General Section Property Calculator",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/section-torsion-warping",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Cracked Concrete Section",
+      "slug": "concrete-cracked-section",
+      "sourceType": "GitHub",
+      "sources": [
+        "robbievanleeuwen/concrete-properties"
+      ],
+      "sourceRefs": [
+        "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678"
+      ],
+      "license": [
+        "2026-09-17"
+      ],
+      "standard": "Material model; edition per profile TBD",
+      "closestEnercalc": "Concrete Section",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-cracked-section",
+      "stage": 4,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Concrete Moment-Curvature",
+      "slug": "concrete-moment-curvature",
+      "sourceType": "GitHub",
+      "sources": [
+        "robbievanleeuwen/concrete-properties"
+      ],
+      "sourceRefs": [
+        "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678"
+      ],
+      "license": [
+        "2026-09-17"
+      ],
+      "standard": "Material model; edition per profile TBD",
+      "closestEnercalc": "Concrete Section",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-moment-curvature",
+      "stage": 4,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Concrete P-M Interaction",
+      "slug": "concrete-pm-interaction",
+      "sourceType": "GitHub",
+      "sources": [
+        "robbievanleeuwen/concrete-properties"
+      ],
+      "sourceRefs": [
+        "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678"
+      ],
+      "license": [
+        "2026-09-17"
+      ],
+      "standard": "Material model; edition per profile TBD",
+      "closestEnercalc": "Concrete Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-pm-interaction",
+      "stage": 4,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "One-Way Slab",
+      "slug": "one-way-slab-aci-318-19",
+      "sourceType": "GitHub",
+      "sources": [
+        "mento-calc/mento"
+      ],
+      "sourceRefs": [
+        "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763"
+      ],
+      "license": [
+        "2026-12-02"
+      ],
+      "standard": "ACI 318-19",
+      "closestEnercalc": "One-Way Slab",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/one-way-slab-aci-318-19",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Footing Section",
+      "slug": "footing-section",
+      "sourceType": "GitHub",
+      "sources": [
+        "mento-calc/mento"
+      ],
+      "sourceRefs": [
+        "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763"
+      ],
+      "license": [
+        "2026-12-02"
+      ],
+      "standard": "Not stated by source for this capability",
+      "closestEnercalc": "General Footing",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/footing-section",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Concrete Shear Wall",
+      "slug": "concrete-shear-wall-aci-318-19",
+      "sourceType": "GitHub",
+      "sources": [
+        "mento-calc/mento"
+      ],
+      "sourceRefs": [
+        "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763"
+      ],
+      "license": [
+        "2026-12-02"
+      ],
+      "standard": "ACI 318-19",
+      "closestEnercalc": "Concrete Shear Wall",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-shear-wall-aci-318-19",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Concrete EC2 material and section checks",
+      "slug": "concrete-ec2-material-checks",
+      "sourceType": "GitHub",
+      "sources": [
+        "fib-international/structuralcodes",
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/fib-international/structuralcodes/tree/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-10-29",
+        "2026-12-12"
+      ],
+      "standard": "EC2 2004 / 2023; separate profiles",
+      "closestEnercalc": "Concrete Section",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-ec2-material-checks",
+      "stage": 4,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Steel EC3 Member Checks",
+      "slug": "steel-ec3-member-checks",
+      "sourceType": "GitHub",
+      "sources": [
+        "fib-international/structuralcodes",
+        "pcachim/eurocodepy",
+        "waynemaranga/steelsnakes"
+      ],
+      "sourceRefs": [
+        "https://github.com/fib-international/structuralcodes/tree/3a1c45868d6e7268a89fa24fcb1a3a93a7860cf6",
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14",
+        "https://github.com/waynemaranga/steelsnakes/tree/78744cd52948c6ed0aedb6b434ec287c439e78bd"
+      ],
+      "license": [
+        "2026-10-29",
+        "2026-12-12",
+        "2026-09-27"
+      ],
+      "standard": "Not stated by source for exact edition",
+      "closestEnercalc": "Steel Beam / Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-ec3-member-checks",
+      "stage": 4,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Wind Eurocode",
+      "slug": "wind-eurocode",
+      "sourceType": "GitHub",
+      "sources": [
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source for exact edition",
+      "closestEnercalc": "Wind",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wind-eurocode",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Timber Eurocode",
+      "slug": "timber-eurocode",
+      "sourceType": "GitHub",
+      "sources": [
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source for exact edition",
+      "closestEnercalc": "Wood Beam / Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/timber-eurocode",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Foundation Eurocode",
+      "slug": "foundation-eurocode",
+      "sourceType": "GitHub",
+      "sources": [
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source for exact edition",
+      "closestEnercalc": "General Footing",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/foundation-eurocode",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Seismic Eurocode",
+      "slug": "seismic-eurocode",
+      "sourceType": "GitHub",
+      "sources": [
+        "pcachim/eurocodepy"
+      ],
+      "sourceRefs": [
+        "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
+      ],
+      "license": [
+        "2026-12-12"
+      ],
+      "standard": "Not stated by source for exact edition",
+      "closestEnercalc": "Seismic ELF",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/seismic-eurocode",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Wall Footing",
+      "slug": "wall-footing",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e"
+      ],
+      "license": [
+        "2026-07-30"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Wall Footing",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wall-footing",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Soil Bearing Capacity",
+      "slug": "soil-bearing-capacity",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq",
+        "patrickboateng/geolysis",
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/patrickboateng/geolysis/tree/2c9cd56eac0c045a9927d193d3350e26aefaa182",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-07-30",
+        "2026-01-31",
+        "2026-12-06"
+      ],
+      "standard": "Method/edition to verify",
+      "closestEnercalc": "Bearing Capacity",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/soil-bearing-capacity",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Settlement",
+      "slug": "soil-settlement",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq",
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-07-30",
+        "2026-12-06"
+      ],
+      "standard": "Method/edition to verify",
+      "closestEnercalc": "Settlement",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/soil-settlement",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Pile Capacity",
+      "slug": "pile-capacity",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq",
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-07-30",
+        "2026-12-06"
+      ],
+      "standard": "Method/edition to verify",
+      "closestEnercalc": "Pile",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/pile-capacity",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Pile Group",
+      "slug": "pile-group",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq",
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-07-30",
+        "2026-12-06"
+      ],
+      "standard": "Method/edition to verify",
+      "closestEnercalc": "Pile Group",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/pile-group",
+      "stage": 5,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Soil Classification",
+      "slug": "soil-classification",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq",
+        "patrickboateng/geolysis",
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/patrickboateng/geolysis/tree/2c9cd56eac0c045a9927d193d3350e26aefaa182",
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-07-30",
+        "2026-01-31",
+        "2026-12-06"
+      ],
+      "standard": "Method/edition to verify",
+      "closestEnercalc": "Soil Classification",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/soil-classification",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "SPT Corrections",
+      "slug": "spt-corrections",
+      "sourceType": "GitHub",
+      "sources": [
+        "geoeq/geoeq",
+        "patrickboateng/geolysis"
+      ],
+      "sourceRefs": [
+        "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e",
+        "https://github.com/patrickboateng/geolysis/tree/2c9cd56eac0c045a9927d193d3350e26aefaa182"
+      ],
+      "license": [
+        "2026-07-30",
+        "2026-01-31"
+      ],
+      "standard": "Method/edition to verify",
+      "closestEnercalc": "SPT",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/spt-corrections",
+      "stage": 3,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Gravity Retaining Wall",
+      "slug": "gravity-retaining-wall",
+      "sourceType": "GitHub",
+      "sources": [
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-12-06"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Gravity Retaining Wall",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/gravity-retaining-wall",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Sheet-Pile Wall",
+      "slug": "sheet-pile-wall",
+      "sourceType": "GitHub",
+      "sources": [
+        "agheysari/geotechnical-toolbox"
+      ],
+      "sourceRefs": [
+        "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
+      ],
+      "license": [
+        "2026-12-06"
+      ],
+      "standard": "Not stated by source",
+      "closestEnercalc": "Sheet Pile",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/sheet-pile-wall",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Steel Base Plate",
+      "slug": "steel-base-plate",
+      "sourceType": "GitHub",
+      "sources": [
+        "jmurgass99/steeljoints"
+      ],
+      "sourceRefs": [
+        "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d"
+      ],
+      "license": [
+        "2026-11-07"
+      ],
+      "standard": "AISC/EC3; exact edition pending",
+      "closestEnercalc": "Steel Base Plate",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-base-plate",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Steel Bolt Group",
+      "slug": "steel-bolt-group",
+      "sourceType": "GitHub",
+      "sources": [
+        "jmurgass99/steeljoints",
+        "samrich98/CSA_S16_python"
+      ],
+      "sourceRefs": [
+        "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+        "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
+      ],
+      "license": [
+        "2026-11-07",
+        "2025-06-11"
+      ],
+      "standard": "AISC/EC3; exact edition pending",
+      "closestEnercalc": "Steel Bolt Group",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-bolt-group",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Steel Weld Group",
+      "slug": "steel-weld-group",
+      "sourceType": "GitHub",
+      "sources": [
+        "jmurgass99/steeljoints"
+      ],
+      "sourceRefs": [
+        "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d"
+      ],
+      "license": [
+        "2026-11-07"
+      ],
+      "standard": "AISC/EC3; exact edition pending",
+      "closestEnercalc": "Weld Group",
+      "existingPage": "fillet-weld-strength (limited historical profile)",
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-weld-group",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "Steel Connection Checks",
+      "slug": "steel-connection-checks",
+      "sourceType": "GitHub",
+      "sources": [
+        "jmurgass99/steeljoints"
+      ],
+      "sourceRefs": [
+        "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d"
+      ],
+      "license": [
+        "2026-11-07"
+      ],
+      "standard": "AISC/EC3; exact edition pending",
+      "closestEnercalc": "Steel Connection",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-connection-checks",
+      "stage": 1,
+      "status": "Queued; audit capability and benchmark before coding"
+    },
+    {
+      "module": "CSA Steel Beam",
+      "slug": "steel-beam-csa-s16",
+      "sourceType": "GitHub",
+      "sources": [
+        "jchkoch/limitstates",
+        "samrich98/CSA_S16_python"
+      ],
+      "sourceRefs": [
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e",
+        "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
+      ],
+      "license": [
+        "2025-06-18",
+        "2025-06-11"
+      ],
+      "standard": "CSA S16:24 candidate; verify specific code",
+      "closestEnercalc": "Steel Beam",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-beam-csa-s16",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "CSA Steel Column",
+      "slug": "steel-column-csa-s16",
+      "sourceType": "GitHub",
+      "sources": [
+        "jchkoch/limitstates",
+        "samrich98/CSA_S16_python"
+      ],
+      "sourceRefs": [
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e",
+        "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
+      ],
+      "license": [
+        "2025-06-18",
+        "2025-06-11"
+      ],
+      "standard": "CSA S16 edition not established",
+      "closestEnercalc": "Steel Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-column-csa-s16",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "CSA Steel Bolt Group",
+      "slug": "steel-bolt-group-csa-s16",
+      "sourceType": "GitHub",
+      "sources": [
+        "samrich98/CSA_S16_python"
+      ],
+      "sourceRefs": [
+        "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
+      ],
+      "license": [
+        "2025-06-11"
+      ],
+      "standard": "CSA S16 edition not established",
+      "closestEnercalc": "Steel Bolt Group",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/steel-bolt-group-csa-s16",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "CSA Wood Member Checks",
+      "slug": "wood-member-csa-o86",
+      "sourceType": "GitHub",
+      "sources": [
+        "jchkoch/limitstates"
+      ],
+      "sourceRefs": [
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
+      ],
+      "license": [
+        "2025-06-18"
+      ],
+      "standard": "CSA O86:19 candidate; verify specific code",
+      "closestEnercalc": "Wood Beam / Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/wood-member-csa-o86",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "CSA Concrete Member Checks",
+      "slug": "concrete-member-csa-a23",
+      "sourceType": "GitHub",
+      "sources": [
+        "jchkoch/limitstates"
+      ],
+      "sourceRefs": [
+        "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
+      ],
+      "license": [
+        "2025-06-18"
+      ],
+      "standard": "CSA A23.3 edition not established",
+      "closestEnercalc": "Concrete Beam / Column",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/concrete-member-csa-a23",
+      "stage": 6,
+      "status": "License hold / independent implementation only until approved"
+    },
+    {
+      "module": "Masonry Member Checks",
+      "slug": "masonry-member-checks",
+      "sourceType": "Linkoteq independent",
+      "sources": [],
+      "sourceRefs": [],
+      "license": [],
+      "standard": "Not established",
+      "closestEnercalc": "Masonry",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/masonry-member-checks",
+      "stage": 7,
+      "status": "Independent source and benchmark required"
+    },
+    {
+      "module": "Composite Beam",
+      "slug": "composite-beam",
+      "sourceType": "Linkoteq independent",
+      "sources": [],
+      "sourceRefs": [],
+      "license": [],
+      "standard": "Not established",
+      "closestEnercalc": "Composite Beam",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/composite-beam",
+      "stage": 7,
+      "status": "Independent source and benchmark required"
+    },
+    {
+      "module": "Flitch Beam",
+      "slug": "flitch-beam",
+      "sourceType": "Linkoteq independent",
+      "sources": [],
+      "sourceRefs": [],
+      "license": [],
+      "standard": "Not established",
+      "closestEnercalc": "Flitch Beam",
+      "existingPage": null,
+      "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
+      "route": "/knowledge/linkoteq-modules/flitch-beam",
+      "stage": 7,
+      "status": "Independent source and benchmark required"
+    },
+    {
+      "module": "ASCE 7-10 Wind Loads",
+      "slug": "wind-asce-7-10",
+      "sourceType": "Excel",
+      "sources": [
+        "wind-asce-7-10"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/wind-asce-7-10"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "ASCE 7-10",
+      "closestEnercalc": "Loading",
+      "existingPage": "/knowledge/linkoteq-modules/wind-asce-7-10",
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/wind-asce-7-10",
+      "stage": 2,
+      "status": "Existing formula preview",
+      "priority": null
+    },
+    {
+      "module": "Roof Snow and Drift Worksheets",
+      "slug": "roof-snow-and-drift",
+      "sourceType": "Excel",
+      "sources": [
+        "roof-snow-distributions"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/roof-snow-distributions"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": "/knowledge/linkoteq-modules/roof-snow-and-drift",
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/roof-snow-and-drift",
+      "stage": 2,
+      "status": "Existing formula preview",
+      "priority": null
+    },
+    {
+      "module": "Multi-Span Beam Analysis",
+      "slug": "multi-span-beam-analysis",
+      "sourceType": "Excel",
+      "sources": [
+        "multi-span-beam-analysis"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/multi-span-beam-analysis"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/multi-span-beam-analysis",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Single-Plate Shear Connection",
+      "slug": "single-plate-shear-connection",
+      "sourceType": "Excel",
+      "sources": [
+        "single-plate-shear-connection"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/single-plate-shear-connection"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "AISC 360-16",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/single-plate-shear-connection",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Fillet Weld Strength",
+      "slug": "fillet-weld-strength",
+      "sourceType": "Excel",
+      "sources": [
+        "fillet-weld-strength"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/fillet-weld-strength"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "S16-09 (source label)",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": "/knowledge/linkoteq-modules/fillet-weld-strength",
+      "risk": "Unverified: current code and independent engineering review",
+      "route": "/knowledge/linkoteq-modules/fillet-weld-strength",
+      "stage": 2,
+      "status": "Existing formula preview; cached source example mapped",
+      "priority": 1
+    },
+    {
+      "module": "Concrete Beam Reinforcement",
+      "slug": "concrete-beam-reinforcement",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-beam-reinforcement"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-beam-reinforcement"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-beam-reinforcement",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "RC Flexure and Shear Capacity",
+      "slug": "rc-flexure-and-shear",
+      "sourceType": "Excel",
+      "sources": [
+        "rc-flexure-shear-capacity"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rc-flexure-shear-capacity"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": "/knowledge/linkoteq-modules/rc-flexure-and-shear",
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rc-flexure-and-shear",
+      "stage": 2,
+      "status": "Existing formula preview",
+      "priority": null
+    },
+    {
+      "module": "Concrete Interface Shear",
+      "slug": "concrete-interface-shear",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-interface-shear"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-interface-shear"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-interface-shear",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Masonry Pier Checks",
+      "slug": "masonry-pier-checks",
+      "sourceType": "Excel",
+      "sources": [
+        "masonry-pier-checks"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/masonry-pier-checks"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/masonry-pier-checks",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Slab Punching Shear and Reinforcement",
+      "slug": "slab-punching-shear",
+      "sourceType": "Excel",
+      "sources": [
+        "slab-punching-shear"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/slab-punching-shear"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "ACI 318M-11",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/slab-punching-shear",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Reinforced Concrete Beam Ledge",
+      "slug": "beam-ledge",
+      "sourceType": "Excel",
+      "sources": [
+        "beam-ledge"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/beam-ledge"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "ACI 318M-11",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/beam-ledge",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Reinforced Concrete Bracket and Corbel",
+      "slug": "bracket-corbel",
+      "sourceType": "Excel",
+      "sources": [
+        "bracket-corbel"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/bracket-corbel"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "ACI 318M-11",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/bracket-corbel",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Footing with Pier",
+      "slug": "footing-with-pier",
+      "sourceType": "Excel",
+      "sources": [
+        "footing-with-pier"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/footing-with-pier"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/footing-with-pier",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Retaining Wall Stability Checks",
+      "slug": "retaining-wall-checks",
+      "sourceType": "Excel",
+      "sources": [
+        "retaining-wall-checks"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/retaining-wall-checks"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/retaining-wall-checks",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Cold-Formed Girt Design (Archive 1)",
+      "slug": "cold-formed-girt-design-archive-1",
+      "sourceType": "Excel",
+      "sources": [
+        "cold-formed-girt-design-archive-1"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/cold-formed-girt-design-archive-1"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/cold-formed-girt-design-archive-1",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "Slab-on-Grade Analysis (Archive 1)",
+      "slug": "slab-on-grade-analysis-archive-1",
+      "sourceType": "Excel",
+      "sources": [
+        "slab-on-grade-analysis-archive-1"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/slab-on-grade-analysis-archive-1"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/slab-on-grade-analysis-archive-1",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Effective Concrete Stiffness for SAP",
+      "slug": "effective-concrete-stiffness-for-sap",
+      "sourceType": "Excel",
+      "sources": [
+        "effective-concrete-stiffness-for-sap"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/effective-concrete-stiffness-for-sap"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/effective-concrete-stiffness-for-sap",
+      "stage": 2,
+      "status": "Not built",
+      "priority": 4
+    },
+    {
+      "module": "AutoCAD Title Block Tags",
+      "slug": "autocad-title-block-tags",
+      "sourceType": "Excel",
+      "sources": [
+        "autocad-title-block-tags"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/autocad-title-block-tags"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Reference / utility (not necessarily a calculator)",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/autocad-title-block-tags",
+      "stage": 2,
+      "status": "Scope review: utility/reference",
+      "priority": null
+    },
+    {
+      "module": "Steel Beam Selection Table (Archive 1)",
+      "slug": "steel-beam-selection",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-beam-selection-table-archive-1"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-beam-selection-table-archive-1"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": "/knowledge/linkoteq-modules/steel-beam-selection",
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-beam-selection",
+      "stage": 2,
+      "status": "Related preview; exact archive match unverified",
+      "priority": null
+    },
+    {
+      "module": "Concrete Beam Selection Table",
+      "slug": "concrete-beam-selection-table",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-beam-selection-table"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-beam-selection-table"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-beam-selection-table",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Live Loads on Buried Structures",
+      "slug": "live-loads-on-buried-structures",
+      "sourceType": "Excel",
+      "sources": [
+        "live-loads-on-buried-structures"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/live-loads-on-buried-structures"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/live-loads-on-buried-structures",
+      "stage": 2,
+      "status": "Not built",
+      "priority": 5
+    },
+    {
+      "module": "Composite Section Moment–Curvature",
+      "slug": "composite-section-moment-curvature",
+      "sourceType": "Excel",
+      "sources": [
+        "composite-section-moment-curvature"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/composite-section-moment-curvature"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/composite-section-moment-curvature",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Footing Soil Stress, Sliding and Uplift",
+      "slug": "footing-soil-stress-sliding-and-uplift",
+      "sourceType": "Excel",
+      "sources": [
+        "footing-soil-stress-sliding-and-uplift"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/footing-soil-stress-sliding-and-uplift"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/footing-soil-stress-sliding-and-uplift",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel and Aluminum Member Capacity (Archive 1)",
+      "slug": "steel-and-aluminum-member-capacity-archive-1",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-and-aluminum-member-capacity-archive-1"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-and-aluminum-member-capacity-archive-1"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Rotation Workbook",
+      "slug": "rotation-workbook",
+      "sourceType": "Excel",
+      "sources": [
+        "rotation-workbook"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rotation-workbook"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Reference / utility (not necessarily a calculator)",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/rotation-workbook",
+      "stage": 2,
+      "status": "Scope review: utility/reference",
+      "priority": null
+    },
+    {
+      "module": "SAP Finite Element Model Template",
+      "slug": "sap-finite-element-model-template",
+      "sourceType": "Excel",
+      "sources": [
+        "sap-finite-element-model-template"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/sap-finite-element-model-template"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/sap-finite-element-model-template",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Unreinforced Concrete Slab on Ground",
+      "slug": "unreinforced-concrete-slab-on-ground",
+      "sourceType": "Excel",
+      "sources": [
+        "unreinforced-concrete-slab-on-ground"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/unreinforced-concrete-slab-on-ground"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/unreinforced-concrete-slab-on-ground",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Section and Material Variables",
+      "slug": "concrete-section-and-material-variables",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-section-and-material-variables"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-section-and-material-variables"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-section-and-material-variables",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Corbel Design and Detailing",
+      "slug": "concrete-corbel-design-and-detailing",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-corbel-design-and-detailing"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-corbel-design-and-detailing"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-corbel-design-and-detailing",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Straight Bar Development Length",
+      "slug": "straight-bar-development-length",
+      "sourceType": "Excel",
+      "sources": [
+        "straight-bar-development-length"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/straight-bar-development-length"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/straight-bar-development-length",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Historical Adhesive Rebar Embedment Tables",
+      "slug": "historical-adhesive-rebar-embedment-tables",
+      "sourceType": "Excel",
+      "sources": [
+        "historical-adhesive-rebar-embedment-tables"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/historical-adhesive-rebar-embedment-tables"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/historical-adhesive-rebar-embedment-tables",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel Plate Compression",
+      "slug": "steel-plate-compression",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-plate-compression"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-plate-compression"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-plate-compression",
+      "stage": 2,
+      "status": "Not built",
+      "priority": 3
+    },
+    {
+      "module": "Anchor Rod Plate Washer Dimensions",
+      "slug": "anchor-rod-plate-washer-dimensions",
+      "sourceType": "Excel",
+      "sources": [
+        "anchor-rod-plate-washer-dimensions"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/anchor-rod-plate-washer-dimensions"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Unverified (source does not state edition)",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": "/knowledge/linkoteq-modules/anchor-rod-plate-washer-dimensions",
+      "risk": "Unverified: design basis and engineering review",
+      "route": "/knowledge/linkoteq-modules/anchor-rod-plate-washer-dimensions",
+      "stage": 2,
+      "status": "Existing formula preview; cached source example mapped",
+      "priority": 2
+    },
+    {
+      "module": "Shelf Angle Support Checks",
+      "slug": "shelf-angle-support-checks",
+      "sourceType": "Excel",
+      "sources": [
+        "shelf-angle-support-checks"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/shelf-angle-support-checks"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/shelf-angle-support-checks",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Equal-Leg Angle Bending",
+      "slug": "equal-leg-angle-bending",
+      "sourceType": "Excel",
+      "sources": [
+        "equal-leg-angle-bending"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/equal-leg-angle-bending"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/equal-leg-angle-bending",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "NBCC 2005 Basic Snow and Drift",
+      "slug": "nbcc-2005-basic-snow-and-drift",
+      "sourceType": "Excel",
+      "sources": [
+        "nbcc-2005-basic-snow-and-drift"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/nbcc-2005-basic-snow-and-drift"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "NBCC 2005",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/nbcc-2005-basic-snow-and-drift",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel Beam Web Stiffeners (Archive 1)",
+      "slug": "steel-beam-web-stiffeners-archive-1",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-beam-web-stiffeners-archive-1"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-beam-web-stiffeners-archive-1"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-beam-web-stiffeners-archive-1",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "CID Pile Caps",
+      "slug": "cid-pile-caps",
+      "sourceType": "Excel",
+      "sources": [
+        "cid-pile-caps"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/cid-pile-caps"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/cid-pile-caps",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "Canadian National Building Code Workbook (2005)",
+      "slug": "canadian-national-building-code-workbook-2005",
+      "sourceType": "Excel",
+      "sources": [
+        "canadian-national-building-code-workbook-2005"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/canadian-national-building-code-workbook-2005"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/canadian-national-building-code-workbook-2005",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "Canadian National Building Code Workbook (2010)",
+      "slug": "canadian-national-building-code-workbook-2010",
+      "sourceType": "Excel",
+      "sources": [
+        "canadian-national-building-code-workbook-2010"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/canadian-national-building-code-workbook-2010"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/canadian-national-building-code-workbook-2010",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "Cold-Formed Girt Design (Archive 2)",
+      "slug": "cold-formed-girt-design-archive-2",
+      "sourceType": "Excel",
+      "sources": [
+        "cold-formed-girt-design-archive-2"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/cold-formed-girt-design-archive-2"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/cold-formed-girt-design-archive-2",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "Archived Concrete Corbel Workbook",
+      "slug": "archived-concrete-corbel-workbook",
+      "sourceType": "Excel",
+      "sources": [
+        "archived-concrete-corbel-workbook"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/archived-concrete-corbel-workbook"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/archived-concrete-corbel-workbook",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "General Reinforced Concrete Design",
+      "slug": "general-reinforced-concrete-design",
+      "sourceType": "Excel",
+      "sources": [
+        "general-reinforced-concrete-design"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/general-reinforced-concrete-design"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/general-reinforced-concrete-design",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "SAP Shell Forces and Contour Plot Workbook",
+      "slug": "sap-shell-forces-and-contour-plot-workbook",
+      "sourceType": "Excel",
+      "sources": [
+        "sap-shell-forces-and-contour-plot-workbook"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/sap-shell-forces-and-contour-plot-workbook"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/sap-shell-forces-and-contour-plot-workbook",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Structural Design Review Checklist",
+      "slug": "structural-design-review-checklist",
+      "sourceType": "Excel",
+      "sources": [
+        "structural-design-review-checklist"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/structural-design-review-checklist"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Reference / utility (not necessarily a calculator)",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/structural-design-review-checklist",
+      "stage": 2,
+      "status": "Scope review: utility/reference",
+      "priority": null
+    },
+    {
+      "module": "Steel Beam Web Stiffeners (Archive 2)",
+      "slug": "steel-beam-web-stiffeners-archive-2",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-beam-web-stiffeners-archive-2"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-beam-web-stiffeners-archive-2"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-beam-web-stiffeners-archive-2",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Spread Footing Design Template",
+      "slug": "spread-footing-design-template",
+      "sourceType": "Excel",
+      "sources": [
+        "spread-footing-design-template"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/spread-footing-design-template"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/spread-footing-design-template",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Asymmetric Steel I-Section Properties",
+      "slug": "asymmetric-steel-i-section-properties",
+      "sourceType": "Excel",
+      "sources": [
+        "asymmetric-steel-i-section-properties"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/asymmetric-steel-i-section-properties"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/asymmetric-steel-i-section-properties",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "NBCC 2005 Roof Snow Accumulation",
+      "slug": "nbcc-2005-roof-snow-accumulation",
+      "sourceType": "Excel",
+      "sources": [
+        "nbcc-2005-roof-snow-accumulation"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/nbcc-2005-roof-snow-accumulation"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "NBCC 2005",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/nbcc-2005-roof-snow-accumulation",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Canadian Column Base Plate Design",
+      "slug": "canadian-column-base-plate-design",
+      "sourceType": "Excel",
+      "sources": [
+        "canadian-column-base-plate-design"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/canadian-column-base-plate-design"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/canadian-column-base-plate-design",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column and Element Design Workbook",
+      "slug": "concrete-column-and-element-design-workbook",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-and-element-design-workbook"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-and-element-design-workbook"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-column-and-element-design-workbook",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Wall Pier Cracking Example",
+      "slug": "concrete-wall-pier-cracking-example",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-wall-pier-cracking-example"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-wall-pier-cracking-example"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-wall-pier-cracking-example",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Hollow Steel Section Properties and Capacities",
+      "slug": "hollow-steel-section-properties-and-capacities",
+      "sourceType": "Excel",
+      "sources": [
+        "hollow-steel-section-properties-and-capacities"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/hollow-steel-section-properties-and-capacities"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/hollow-steel-section-properties-and-capacities",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "I-Section with Inverted Tee Properties",
+      "slug": "i-section-with-inverted-tee-properties",
+      "sourceType": "Excel",
+      "sources": [
+        "i-section-with-inverted-tee-properties"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/i-section-with-inverted-tee-properties"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/i-section-with-inverted-tee-properties",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel I-Section Properties and Capacities",
+      "slug": "steel-i-section-properties-and-capacities",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-i-section-properties-and-capacities"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-i-section-properties-and-capacities"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/steel-i-section-properties-and-capacities",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Centre Workbook Menu",
+      "slug": "concrete-centre-workbook-menu",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-centre-workbook-menu"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-centre-workbook-menu"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Reference / utility (not necessarily a calculator)",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-centre-workbook-menu",
+      "stage": 2,
+      "status": "Scope review: utility/reference",
+      "priority": null
+    },
+    {
+      "module": "NBCC Wind Acceleration Archive",
+      "slug": "nbcc-wind-acceleration-archive",
+      "sourceType": "Excel",
+      "sources": [
+        "nbcc-wind-acceleration-archive"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/nbcc-wind-acceleration-archive"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/nbcc-wind-acceleration-archive",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "I-Section with Top and Bottom Cover Plates",
+      "slug": "i-section-with-top-and-bottom-cover-plates",
+      "sourceType": "Excel",
+      "sources": [
+        "i-section-with-top-and-bottom-cover-plates"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/i-section-with-top-and-bottom-cover-plates"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/i-section-with-top-and-bottom-cover-plates",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Plated I-Section Properties and Flexural Capacity",
+      "slug": "plated-i-section-properties-and-flexural-capacity",
+      "sourceType": "Excel",
+      "sources": [
+        "plated-i-section-properties-and-flexural-capacity"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/plated-i-section-properties-and-flexural-capacity"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/plated-i-section-properties-and-flexural-capacity",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "CISC Steel Section Properties (2005 Archive)",
+      "slug": "cisc-steel-section-properties-2005-archive",
+      "sourceType": "Excel",
+      "sources": [
+        "cisc-steel-section-properties-2005-archive"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/cisc-steel-section-properties-2005-archive"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Blocked",
+      "route": "/knowledge/linkoteq-modules/cisc-steel-section-properties-2005-archive",
+      "stage": 2,
+      "status": "Blocked: source unreadable per catalog",
+      "priority": null
+    },
+    {
+      "module": "Wind Acceleration by Simiu–Miyata",
+      "slug": "wind-acceleration-by-simiu-miyata",
+      "sourceType": "Excel",
+      "sources": [
+        "wind-acceleration-by-simiu-miyata"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/wind-acceleration-by-simiu-miyata"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/wind-acceleration-by-simiu-miyata",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "NBC 2005 Wind Uplift (June Archive)",
+      "slug": "nbc-2005-wind-uplift-june-archive",
+      "sourceType": "Excel",
+      "sources": [
+        "nbc-2005-wind-uplift-june-archive"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/nbc-2005-wind-uplift-june-archive"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "NBC 2005",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/nbc-2005-wind-uplift-june-archive",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel Tee Section Properties",
+      "slug": "steel-tee-section-properties",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-tee-section-properties"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-tee-section-properties"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/steel-tee-section-properties",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Roof Snow Drifts at Canopies and Equipment",
+      "slug": "roof-snow-drifts-at-canopies-and-equipment",
+      "sourceType": "Excel",
+      "sources": [
+        "roof-snow-drifts-at-canopies-and-equipment"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/roof-snow-drifts-at-canopies-and-equipment"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "NBCC 2005",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "NBC 2005 Wind Uplift (November Archive)",
+      "slug": "nbc-2005-wind-uplift-november-archive",
+      "sourceType": "Excel",
+      "sources": [
+        "nbc-2005-wind-uplift-november-archive"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/nbc-2005-wind-uplift-november-archive"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "NBC 2005",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/nbc-2005-wind-uplift-november-archive",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Effective Concrete Stiffness for SAP (Duplicate)",
+      "slug": "effective-concrete-stiffness-for-sap-duplicate",
+      "sourceType": "Excel",
+      "sources": [
+        "effective-concrete-stiffness-for-sap-duplicate"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/effective-concrete-stiffness-for-sap-duplicate"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/effective-concrete-stiffness-for-sap-duplicate",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Typical Structural Design Loads Reference",
+      "slug": "typical-structural-design-loads-reference",
+      "sourceType": "Excel",
+      "sources": [
+        "typical-structural-design-loads-reference"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/typical-structural-design-loads-reference"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/typical-structural-design-loads-reference",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Seismic Retaining Wall Design",
+      "slug": "seismic-retaining-wall-design",
+      "sourceType": "Excel",
+      "sources": [
+        "seismic-retaining-wall-design"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/seismic-retaining-wall-design"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/seismic-retaining-wall-design",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Pile in Cohesive Soil",
+      "slug": "concrete-pile-in-cohesive-soil",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-pile-in-cohesive-soil"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-pile-in-cohesive-soil"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-pile-in-cohesive-soil",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "RC Flexure and Shear Capacity (Duplicate)",
+      "slug": "rc-flexure-and-shear",
+      "sourceType": "Excel",
+      "sources": [
+        "rc-flexure-and-shear-capacity-duplicate"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rc-flexure-and-shear-capacity-duplicate"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rc-flexure-and-shear",
+      "stage": 2,
+      "status": "Possible shared route; equivalence unverified",
+      "priority": null
+    },
+    {
+      "module": "CSA S16-01 Steel Beam-Column Design",
+      "slug": "csa-s16-01-steel-beam-column-design",
+      "sourceType": "Excel",
+      "sources": [
+        "csa-s16-01-steel-beam-column-design"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/csa-s16-01-steel-beam-column-design"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "CSA S16-01",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/csa-s16-01-steel-beam-column-design",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Slab-on-Grade Analysis (Archive 2)",
+      "slug": "slab-on-grade-analysis-archive-2",
+      "sourceType": "Excel",
+      "sources": [
+        "slab-on-grade-analysis-archive-2"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/slab-on-grade-analysis-archive-2"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/slab-on-grade-analysis-archive-2",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Building Gravity Loads by Zone",
+      "slug": "building-gravity-loads-by-zone",
+      "sourceType": "Excel",
+      "sources": [
+        "building-gravity-loads-by-zone"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/building-gravity-loads-by-zone"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/building-gravity-loads-by-zone",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Primary Building Wind Loads",
+      "slug": "primary-building-wind-loads",
+      "sourceType": "Excel",
+      "sources": [
+        "primary-building-wind-loads"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/primary-building-wind-loads"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/primary-building-wind-loads",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel Beam Selection Table (Archive 2)",
+      "slug": "steel-beam-selection",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-beam-selection-table-archive-2"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-beam-selection-table-archive-2"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-beam-selection",
+      "stage": 2,
+      "status": "Possible shared route; equivalence unverified",
+      "priority": null
+    },
+    {
+      "module": "Base Plate Anchor Bolts (Two Cases)",
+      "slug": "base-plate-anchor-bolts-two-cases",
+      "sourceType": "Excel",
+      "sources": [
+        "base-plate-anchor-bolts-two-cases"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/base-plate-anchor-bolts-two-cases"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/base-plate-anchor-bolts-two-cases",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Anchor Bolt Tension and Shear",
+      "slug": "anchor-bolt-tension-and-shear",
+      "sourceType": "Excel",
+      "sources": [
+        "anchor-bolt-tension-and-shear"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/anchor-bolt-tension-and-shear"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/anchor-bolt-tension-and-shear",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "CISC and AISC Steel Section Lookup Template",
+      "slug": "cisc-and-aisc-steel-section-lookup-template",
+      "sourceType": "Excel",
+      "sources": [
+        "cisc-and-aisc-steel-section-lookup-template"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/cisc-and-aisc-steel-section-lookup-template"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/cisc-and-aisc-steel-section-lookup-template",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Lateral Deflection Envelope Example",
+      "slug": "lateral-deflection-envelope-example",
+      "sourceType": "Excel",
+      "sources": [
+        "lateral-deflection-envelope-example"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/lateral-deflection-envelope-example"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/lateral-deflection-envelope-example",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Digital Drawing Index Template",
+      "slug": "digital-drawing-index-template",
+      "sourceType": "Excel",
+      "sources": [
+        "digital-drawing-index-template"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/digital-drawing-index-template"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Reference / utility (not necessarily a calculator)",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/digital-drawing-index-template",
+      "stage": 2,
+      "status": "Scope review: utility/reference",
+      "priority": null
+    },
+    {
+      "module": "Vulcraft Joist Load Table",
+      "slug": "vulcraft-joist-load-table",
+      "sourceType": "Excel",
+      "sources": [
+        "vulcraft-joist-load-table"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/vulcraft-joist-load-table"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/vulcraft-joist-load-table",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Canam Joist Load Table (2005)",
+      "slug": "canam-joist-load-table-2005",
+      "sourceType": "Excel",
+      "sources": [
+        "canam-joist-load-table-2005"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/canam-joist-load-table-2005"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/canam-joist-load-table-2005",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Multi-Span Beam Analysis (Archive 2)",
+      "slug": "multi-span-beam-analysis-archive-2",
+      "sourceType": "Excel",
+      "sources": [
+        "multi-span-beam-analysis-archive-2"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/multi-span-beam-analysis-archive-2"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/multi-span-beam-analysis-archive-2",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Steel and Aluminum Member Capacity (Archive 2)",
+      "slug": "steel-and-aluminum-member-capacity-archive-2",
+      "sourceType": "Excel",
+      "sources": [
+        "steel-and-aluminum-member-capacity-archive-2"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/steel-and-aluminum-member-capacity-archive-2"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Steel member / connection",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/steel-and-aluminum-member-capacity-archive-2",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Integral Abutment and Pile Cap",
+      "slug": "integral-abutment-and-pile-cap",
+      "sourceType": "Excel",
+      "sources": [
+        "integral-abutment-and-pile-cap"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/integral-abutment-and-pile-cap"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/integral-abutment-and-pile-cap",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Uniform Roof Snow and Drift (Alternate File)",
+      "slug": "roof-snow-and-drift",
+      "sourceType": "Excel",
+      "sources": [
+        "uniform-roof-snow-and-drift-alternate-file"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/uniform-roof-snow-and-drift-alternate-file"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/roof-snow-and-drift",
+      "stage": 2,
+      "status": "Possible shared route; equivalence unverified",
+      "priority": null
+    },
+    {
+      "module": "Structural Unit Conversion Worksheet",
+      "slug": "structural-unit-conversion-worksheet",
+      "sourceType": "Excel",
+      "sources": [
+        "structural-unit-conversion-worksheet"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/structural-unit-conversion-worksheet"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Reference / utility (not necessarily a calculator)",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/structural-unit-conversion-worksheet",
+      "stage": 2,
+      "status": "Scope review: utility/reference",
+      "priority": null
+    },
+    {
+      "module": "Wind Pressures on Components and Cladding",
+      "slug": "wind-pressures-on-components-and-cladding",
+      "sourceType": "Excel",
+      "sources": [
+        "wind-pressures-on-components-and-cladding"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/wind-pressures-on-components-and-cladding"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Not stated by source / pending source audit",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/wind-pressures-on-components-and-cladding",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "NBC 2010 / OBC 2012 Low-Rise Wind Loading",
+      "slug": "nbc-2010-obc-2012-low-rise-wind-loading",
+      "sourceType": "Excel",
+      "sources": [
+        "nbc-2010-obc-2012-low-rise-wind-loading"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/nbc-2010-obc-2012-low-rise-wind-loading"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "NBC 2010",
+      "closestEnercalc": "Loading",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/nbc-2010-obc-2012-low-rise-wind-loading",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Element Design (BS 8110 RCC11)",
+      "slug": "concrete-element-design-bs-8110-rcc11",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-element-design-bs-8110-rcc11"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-element-design-bs-8110-rcc11"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-element-design-bs-8110-rcc11",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Bending and Axial Force (BS 8110 RCC12) (NEW archive)",
+      "slug": "concrete-bending-and-axial-force-bs-8110-rcc12-new-archive",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-bending-and-axial-force-bs-8110-rcc12-new-archive"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-bending-and-axial-force-bs-8110-rcc12-new-archive"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-bending-and-axial-force-bs-8110-rcc12-new-archive",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Bending and Axial Force (BS 8110 RCC12)",
+      "slug": "concrete-bending-and-axial-force-bs-8110-rcc12",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-bending-and-axial-force-bs-8110-rcc12"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-bending-and-axial-force-bs-8110-rcc12"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-bending-and-axial-force-bs-8110-rcc12",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Slab Punching Shear (BS 8110 RCC13)",
+      "slug": "slab-punching-shear-bs-8110-rcc13",
+      "sourceType": "Excel",
+      "sources": [
+        "slab-punching-shear-bs-8110-rcc13"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/slab-punching-shear-bs-8110-rcc13"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/slab-punching-shear-bs-8110-rcc13",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Crack Width (BS 8110 RCC14)",
+      "slug": "concrete-crack-width-bs-8110-rcc14",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-crack-width-bs-8110-rcc14"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-crack-width-bs-8110-rcc14"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-crack-width-bs-8110-rcc14",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Subframe Analysis (BS 8110 RCC21)",
+      "slug": "concrete-subframe-analysis-bs-8110-rcc21",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-subframe-analysis-bs-8110-rcc21"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-subframe-analysis-bs-8110-rcc21"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-subframe-analysis-bs-8110-rcc21",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "One-Way Slab Analysis and Design (BS 8110 RCC31)",
+      "slug": "one-way-slab-analysis-and-design-bs-8110-rcc31",
+      "sourceType": "Excel",
+      "sources": [
+        "one-way-slab-analysis-and-design-bs-8110-rcc31"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/one-way-slab-analysis-and-design-bs-8110-rcc31"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/one-way-slab-analysis-and-design-bs-8110-rcc31",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Rigorous One-Way Slab Analysis (BS 8110 RCC31R)",
+      "slug": "rigorous-one-way-slab-analysis-bs-8110-rcc31r",
+      "sourceType": "Excel",
+      "sources": [
+        "rigorous-one-way-slab-analysis-bs-8110-rcc31r"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rigorous-one-way-slab-analysis-bs-8110-rcc31r"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rigorous-one-way-slab-analysis-bs-8110-rcc31r",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Ribbed Slab Analysis and Design (BS 8110 RCC32)",
+      "slug": "ribbed-slab-analysis-and-design-bs-8110-rcc32",
+      "sourceType": "Excel",
+      "sources": [
+        "ribbed-slab-analysis-and-design-bs-8110-rcc32"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/ribbed-slab-analysis-and-design-bs-8110-rcc32"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/ribbed-slab-analysis-and-design-bs-8110-rcc32",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Rigorous Ribbed Slab Analysis (BS 8110 RCC32R)",
+      "slug": "rigorous-ribbed-slab-analysis-bs-8110-rcc32r",
+      "sourceType": "Excel",
+      "sources": [
+        "rigorous-ribbed-slab-analysis-bs-8110-rcc32r"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rigorous-ribbed-slab-analysis-bs-8110-rcc32r"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rigorous-ribbed-slab-analysis-bs-8110-rcc32r",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Flat Slab Analysis and Design (BS 8110 RCC33)",
+      "slug": "flat-slab-analysis-and-design-bs-8110-rcc33",
+      "sourceType": "Excel",
+      "sources": [
+        "flat-slab-analysis-and-design-bs-8110-rcc33"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/flat-slab-analysis-and-design-bs-8110-rcc33"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/flat-slab-analysis-and-design-bs-8110-rcc33",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Continuous Concrete Beam Analysis and Design (BS 8110 RCC41)",
+      "slug": "continuous-concrete-beam-analysis-and-design-bs-8110-rcc41",
+      "sourceType": "Excel",
+      "sources": [
+        "continuous-concrete-beam-analysis-and-design-bs-8110-rcc41"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/continuous-concrete-beam-analysis-and-design-bs-8110-rcc41"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/continuous-concrete-beam-analysis-and-design-bs-8110-rcc41",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Rigorous Continuous Concrete Beam Analysis (BS 8110 RCC41R)",
+      "slug": "rigorous-continuous-concrete-beam-analysis-bs-8110-rcc41r",
+      "sourceType": "Excel",
+      "sources": [
+        "rigorous-continuous-concrete-beam-analysis-bs-8110-rcc41r"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rigorous-continuous-concrete-beam-analysis-bs-8110-rcc41r"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rigorous-continuous-concrete-beam-analysis-bs-8110-rcc41r",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Post-Tensioned Concrete Analysis and Design (BS 8110 RCC42)",
+      "slug": "post-tensioned-concrete-analysis-and-design-bs-8110-rcc42",
+      "sourceType": "Excel",
+      "sources": [
+        "post-tensioned-concrete-analysis-and-design-bs-8110-rcc42"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/post-tensioned-concrete-analysis-and-design-bs-8110-rcc42"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/post-tensioned-concrete-analysis-and-design-bs-8110-rcc42",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Wide Concrete Beam Analysis and Design (BS 8110 RCC43)",
+      "slug": "wide-concrete-beam-analysis-and-design-bs-8110-rcc43",
+      "sourceType": "Excel",
+      "sources": [
+        "wide-concrete-beam-analysis-and-design-bs-8110-rcc43"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/wide-concrete-beam-analysis-and-design-bs-8110-rcc43"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/wide-concrete-beam-analysis-and-design-bs-8110-rcc43",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Load Take-Down (BS 8110 RCC51)",
+      "slug": "concrete-column-load-take-down-bs-8110-rcc51",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-load-take-down-bs-8110-rcc51"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-load-take-down-bs-8110-rcc51"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-column-load-take-down-bs-8110-rcc51",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Interaction Chart Generation (BS 8110 RCC52)",
+      "slug": "concrete-column-interaction-chart-generation-bs-8110-rcc52",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-interaction-chart-generation-bs-8110-rcc52"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-interaction-chart-generation-bs-8110-rcc52"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/concrete-column-interaction-chart-generation-bs-8110-rcc52",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Design with Charts (BS 8110 RCC53)",
+      "slug": "concrete-column-design-with-charts-bs-8110-rcc53",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-design-with-charts-bs-8110-rcc53"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-design-with-charts-bs-8110-rcc53"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/concrete-column-design-with-charts-bs-8110-rcc53",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Circular Concrete Column Design Charts (BS 8110 RCC54)",
+      "slug": "circular-concrete-column-design-charts-bs-8110-rcc54",
+      "sourceType": "Excel",
+      "sources": [
+        "circular-concrete-column-design-charts-bs-8110-rcc54"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/circular-concrete-column-design-charts-bs-8110-rcc54"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/circular-concrete-column-design-charts-bs-8110-rcc54",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Basement Wall (BS 8110 RCC61)",
+      "slug": "concrete-basement-wall-bs-8110-rcc61",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-basement-wall-bs-8110-rcc61"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-basement-wall-bs-8110-rcc61"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-basement-wall-bs-8110-rcc61",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Retaining Wall (BS 8110 RCC62)",
+      "slug": "concrete-retaining-wall-bs-8110-rcc62",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-retaining-wall-bs-8110-rcc62"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-retaining-wall-bs-8110-rcc62"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/concrete-retaining-wall-bs-8110-rcc62",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Single Concrete Stair Flight and Landing (BS 8110 RCC71)",
+      "slug": "single-concrete-stair-flight-and-landing-bs-8110-rcc71",
+      "sourceType": "Excel",
+      "sources": [
+        "single-concrete-stair-flight-and-landing-bs-8110-rcc71"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/single-concrete-stair-flight-and-landing-bs-8110-rcc71"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/single-concrete-stair-flight-and-landing-bs-8110-rcc71",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Multiple Concrete Stair Flights and Landings (BS 8110 RCC72)",
+      "slug": "multiple-concrete-stair-flights-and-landings-bs-8110-rcc72",
+      "sourceType": "Excel",
+      "sources": [
+        "multiple-concrete-stair-flights-and-landings-bs-8110-rcc72"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/multiple-concrete-stair-flights-and-landings-bs-8110-rcc72"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/multiple-concrete-stair-flights-and-landings-bs-8110-rcc72",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Pad Foundations (BS 8110 RCC81)",
+      "slug": "concrete-pad-foundations-bs-8110-rcc81",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-pad-foundations-bs-8110-rcc81"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-pad-foundations-bs-8110-rcc81"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-pad-foundations-bs-8110-rcc81",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Pile Cap Design (BS 8110 RCC82)",
+      "slug": "concrete-pile-cap-design-bs-8110-rcc82",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-pile-cap-design-bs-8110-rcc82"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-pile-cap-design-bs-8110-rcc82"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/concrete-pile-cap-design-bs-8110-rcc82",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "One-Way Solid Slabs by Design Tables (BS 8110 RCC91)",
+      "slug": "one-way-solid-slabs-by-design-tables-bs-8110-rcc91",
+      "sourceType": "Excel",
+      "sources": [
+        "one-way-solid-slabs-by-design-tables-bs-8110-rcc91"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/one-way-solid-slabs-by-design-tables-bs-8110-rcc91"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/one-way-solid-slabs-by-design-tables-bs-8110-rcc91",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Ribbed Slabs by Design Tables (BS 8110 RCC92)",
+      "slug": "ribbed-slabs-by-design-tables-bs-8110-rcc92",
+      "sourceType": "Excel",
+      "sources": [
+        "ribbed-slabs-by-design-tables-bs-8110-rcc92"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/ribbed-slabs-by-design-tables-bs-8110-rcc92"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/ribbed-slabs-by-design-tables-bs-8110-rcc92",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Flat Slabs by Design Tables (BS 8110 RCC93)",
+      "slug": "flat-slabs-by-design-tables-bs-8110-rcc93",
+      "sourceType": "Excel",
+      "sources": [
+        "flat-slabs-by-design-tables-bs-8110-rcc93"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/flat-slabs-by-design-tables-bs-8110-rcc93"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/flat-slabs-by-design-tables-bs-8110-rcc93",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Two-Way Slabs by Design Tables (BS 8110 RCC94)",
+      "slug": "two-way-slabs-by-design-tables-bs-8110-rcc94",
+      "sourceType": "Excel",
+      "sources": [
+        "two-way-slabs-by-design-tables-bs-8110-rcc94"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/two-way-slabs-by-design-tables-bs-8110-rcc94"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/two-way-slabs-by-design-tables-bs-8110-rcc94",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Continuous Beams by Design Tables (BS 8110 RCC95)",
+      "slug": "continuous-beams-by-design-tables-bs-8110-rcc95",
+      "sourceType": "Excel",
+      "sources": [
+        "continuous-beams-by-design-tables-bs-8110-rcc95"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/continuous-beams-by-design-tables-bs-8110-rcc95"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "BS 8110",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/continuous-beams-by-design-tables-bs-8110-rcc95",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Element Design (Eurocode 2 RCCen11)",
+      "slug": "concrete-element-design-eurocode-2-rccen11",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-element-design-eurocode-2-rccen11"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-element-design-eurocode-2-rccen11"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-element-design-eurocode-2-rccen11",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Bending and Axial Force (Eurocode 2 RCCen12)",
+      "slug": "concrete-bending-and-axial-force-eurocode-2-rccen12",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-bending-and-axial-force-eurocode-2-rccen12"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-bending-and-axial-force-eurocode-2-rccen12"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-bending-and-axial-force-eurocode-2-rccen12",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Slab Punching Shear (Eurocode 2 RCCen13)",
+      "slug": "slab-punching-shear-eurocode-2-rccen13",
+      "sourceType": "Excel",
+      "sources": [
+        "slab-punching-shear-eurocode-2-rccen13"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/slab-punching-shear-eurocode-2-rccen13"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/slab-punching-shear-eurocode-2-rccen13",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Crack Width (Eurocode 2 RCCen14)",
+      "slug": "concrete-crack-width-eurocode-2-rccen14",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-crack-width-eurocode-2-rccen14"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-crack-width-eurocode-2-rccen14"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-crack-width-eurocode-2-rccen14",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Subframe Analysis (Eurocode 2 RCCen21)",
+      "slug": "concrete-subframe-analysis-eurocode-2-rccen21",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-subframe-analysis-eurocode-2-rccen21"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-subframe-analysis-eurocode-2-rccen21"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Beam/frame analysis",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-subframe-analysis-eurocode-2-rccen21",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "One-Way Slab Analysis and Design (Eurocode 2 RCCen31)",
+      "slug": "one-way-slab-analysis-and-design-eurocode-2-rccen31",
+      "sourceType": "Excel",
+      "sources": [
+        "one-way-slab-analysis-and-design-eurocode-2-rccen31"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/one-way-slab-analysis-and-design-eurocode-2-rccen31"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/one-way-slab-analysis-and-design-eurocode-2-rccen31",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Rigorous One-Way Slab Analysis (Eurocode 2 RCCen31R)",
+      "slug": "rigorous-one-way-slab-analysis-eurocode-2-rccen31r",
+      "sourceType": "Excel",
+      "sources": [
+        "rigorous-one-way-slab-analysis-eurocode-2-rccen31r"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rigorous-one-way-slab-analysis-eurocode-2-rccen31r"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rigorous-one-way-slab-analysis-eurocode-2-rccen31r",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Ribbed Slab Analysis and Design (Eurocode 2 RCCen32)",
+      "slug": "ribbed-slab-analysis-and-design-eurocode-2-rccen32",
+      "sourceType": "Excel",
+      "sources": [
+        "ribbed-slab-analysis-and-design-eurocode-2-rccen32"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/ribbed-slab-analysis-and-design-eurocode-2-rccen32"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/ribbed-slab-analysis-and-design-eurocode-2-rccen32",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Flat Slab Analysis and Design (Eurocode 2 RCCen33)",
+      "slug": "flat-slab-analysis-and-design-eurocode-2-rccen33",
+      "sourceType": "Excel",
+      "sources": [
+        "flat-slab-analysis-and-design-eurocode-2-rccen33"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/flat-slab-analysis-and-design-eurocode-2-rccen33"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/flat-slab-analysis-and-design-eurocode-2-rccen33",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Extended Flat Slab Analysis and Punching (Eurocode 2 RCCen33X)",
+      "slug": "extended-flat-slab-analysis-and-punching-eurocode-2-rccen33x",
+      "sourceType": "Excel",
+      "sources": [
+        "extended-flat-slab-analysis-and-punching-eurocode-2-rccen33x"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/extended-flat-slab-analysis-and-punching-eurocode-2-rccen33x"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/extended-flat-slab-analysis-and-punching-eurocode-2-rccen33x",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Continuous Concrete Beam Analysis and Design (Eurocode 2 RCCen41)",
+      "slug": "continuous-concrete-beam-analysis-and-design-eurocode-2-rccen41",
+      "sourceType": "Excel",
+      "sources": [
+        "continuous-concrete-beam-analysis-and-design-eurocode-2-rccen41"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/continuous-concrete-beam-analysis-and-design-eurocode-2-rccen41"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/continuous-concrete-beam-analysis-and-design-eurocode-2-rccen41",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Rigorous Continuous Concrete Beam Analysis (Eurocode 2 RCCen41R)",
+      "slug": "rigorous-continuous-concrete-beam-analysis-eurocode-2-rccen41r",
+      "sourceType": "Excel",
+      "sources": [
+        "rigorous-continuous-concrete-beam-analysis-eurocode-2-rccen41r"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/rigorous-continuous-concrete-beam-analysis-eurocode-2-rccen41r"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/rigorous-continuous-concrete-beam-analysis-eurocode-2-rccen41r",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Wide Concrete Beam Analysis and Design (Eurocode 2 RCCen43)",
+      "slug": "wide-concrete-beam-analysis-and-design-eurocode-2-rccen43",
+      "sourceType": "Excel",
+      "sources": [
+        "wide-concrete-beam-analysis-and-design-eurocode-2-rccen43"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/wide-concrete-beam-analysis-and-design-eurocode-2-rccen43"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/wide-concrete-beam-analysis-and-design-eurocode-2-rccen43",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Load Take-Down (Eurocode 2 RCCen51)",
+      "slug": "concrete-column-load-take-down-eurocode-2-rccen51",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-load-take-down-eurocode-2-rccen51"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-load-take-down-eurocode-2-rccen51"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-column-load-take-down-eurocode-2-rccen51",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Interaction Chart Generation (Eurocode 2 RCCen52)",
+      "slug": "concrete-column-interaction-chart-generation-eurocode-2-rccen52",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-interaction-chart-generation-eurocode-2-rccen52"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-interaction-chart-generation-eurocode-2-rccen52"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/concrete-column-interaction-chart-generation-eurocode-2-rccen52",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Design with Charts (Eurocode 2 RCCen53)",
+      "slug": "concrete-column-design-with-charts-eurocode-2-rccen53",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-design-with-charts-eurocode-2-rccen53"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-design-with-charts-eurocode-2-rccen53"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/concrete-column-design-with-charts-eurocode-2-rccen53",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Circular Concrete Column Design Charts (Eurocode 2 RCCen54)",
+      "slug": "circular-concrete-column-design-charts-eurocode-2-rccen54",
+      "sourceType": "Excel",
+      "sources": [
+        "circular-concrete-column-design-charts-eurocode-2-rccen54"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/circular-concrete-column-design-charts-eurocode-2-rccen54"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "High: table rights / verification",
+      "route": "/knowledge/linkoteq-modules/circular-concrete-column-design-charts-eurocode-2-rccen54",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Column Axial Shortening (Eurocode 2 RCCen55)",
+      "slug": "concrete-column-axial-shortening-eurocode-2-rccen55",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-column-axial-shortening-eurocode-2-rccen55"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-column-axial-shortening-eurocode-2-rccen55"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Concrete / masonry member",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-column-axial-shortening-eurocode-2-rccen55",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Pad Foundations (Eurocode 2 RCCen81)",
+      "slug": "concrete-pad-foundations-eurocode-2-rccen81",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-pad-foundations-eurocode-2-rccen81"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-pad-foundations-eurocode-2-rccen81"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "Unverified: source formulas and examples required",
+      "route": "/knowledge/linkoteq-modules/concrete-pad-foundations-eurocode-2-rccen81",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    },
+    {
+      "module": "Concrete Pile Cap Design (Eurocode 2 RCCen82)",
+      "slug": "concrete-pile-cap-design-eurocode-2-rccen82",
+      "sourceType": "Excel",
+      "sources": [
+        "concrete-pile-cap-design-eurocode-2-rccen82"
+      ],
+      "sourceRefs": [
+        "/learning/workbooks/concrete-pile-cap-design-eurocode-2-rccen82"
+      ],
+      "license": [
+        "Private workbook; rights and redistribution unverified"
+      ],
+      "standard": "Eurocode 2",
+      "closestEnercalc": "Foundation / retaining wall",
+      "existingPage": null,
+      "risk": "High: engineering / workflow validation",
+      "route": "/knowledge/linkoteq-modules/concrete-pile-cap-design-eurocode-2-rccen82",
+      "stage": 2,
+      "status": "Not built",
+      "priority": null
+    }
+  ]
+}
