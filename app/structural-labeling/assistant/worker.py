@@ -18,10 +18,11 @@ from PIL import Image
 
 from linkoteq.analyze import analyze
 from linkoteq.geometry import Box, Proposal, suppress_duplicates
+from phase2_adapter import evaluate_phase2
 
 
 LOG = logging.getLogger("structural-labeling-assistant")
-VERSION = "linkoteq-auto-assistant-v3-tiled-vision"
+VERSION = "linkoteq-auto-assistant-v4-phase2"
 VISION_VERSION = "moondream3.1-cloudflare-tiles-v2"
 VISION_MODEL = "@cf/moondream/moondream3.1-9B-A2B"
 BUCKET = "structural-labeling-sources"
@@ -55,6 +56,23 @@ def rpc(client: httpx.Client, name: str, payload: dict) -> object:
     return response.json()
 
 
+def candidate_scope(client: httpx.Client, candidate_id: str) -> dict[str, str]:
+    response = client.get(
+        f"{SUPABASE_URL}/rest/v1/structural_labeling_candidates",
+        headers=headers(),
+        params={"id": f"eq.{candidate_id}", "select": "project_group_id,source_id"},
+    )
+    response.raise_for_status()
+    rows = response.json()
+    if not isinstance(rows, list) or len(rows) != 1:
+        raise ValueError("assistant_candidate_scope_unavailable")
+    project_group_id = str(rows[0].get("project_group_id") or "").strip()
+    source_id = str(rows[0].get("source_id") or "").strip()
+    if not project_group_id or not source_id:
+        raise ValueError("assistant_candidate_scope_invalid")
+    return {"project_group_id": project_group_id, "source_id": source_id}
+
+
 def download_source(
     client: httpx.Client, storage_path: str, expected_sha256: str, destination: Path
 ) -> None:
@@ -75,7 +93,7 @@ def download_source(
         raise ValueError("source_sha256_mismatch")
 
 
-def convert_proposals(page, transform: dict) -> list[dict]:
+def convert_proposals(page, transform: dict, phase2: dict[str, object]) -> list[dict]:
     width = float(transform["effective_page_width_pt"])
     height = float(transform["effective_page_height_pt"])
     tolerance = 0.75
@@ -106,6 +124,11 @@ def convert_proposals(page, transform: dict) -> list[dict]:
                 "evidence": str(proposal.evidence)[:240],
                 "member": str(proposal.member)[:120],
                 "review_required": True,
+                "phase2_status": str(phase2["status"]),
+                "phase2_ocr_route": str(phase2["ocr_route"]),
+                "phase2_ocr_coverage": str(phase2["ocr_coverage"]),
+                "phase2_evidence_count": int(phase2["evidence_count"]),
+                "phase2_engine_commit": str(phase2["engine_commit"]),
             },
         })
     return annotations
@@ -211,6 +234,7 @@ def process_job(client: httpx.Client, job: dict) -> None:
         transform = job["transform_metadata"]
         if page_index < 0 or page_index > 199:
             raise ValueError("page_index_out_of_supported_range")
+        scope = candidate_scope(client, candidate_id)
         with tempfile.TemporaryDirectory(prefix="linkoteq-label-") as temp:
             source = Path(temp) / "source.pdf"
             download_source(client, job["storage_path"], job["source_sha256"], source)
@@ -220,7 +244,14 @@ def process_job(client: httpx.Client, job: dict) -> None:
             visual = cloud_vision_proposals(client, result)
             if visual:
                 result.proposals = suppress_duplicates([*result.proposals, *visual])
-            annotations = convert_proposals(result, transform)
+            phase2 = evaluate_phase2(
+                result,
+                transform=transform,
+                project_group_id=scope["project_group_id"],
+                source_id=scope["source_id"],
+                page_index=page_index,
+            )
+            annotations = convert_proposals(result, transform, phase2)
         rpc(client, "labeling_finish_auto_label_job", {
             "p_job_id": job_id,
             "p_annotations": annotations,

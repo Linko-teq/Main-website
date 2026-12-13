@@ -24,6 +24,8 @@ export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:al
  const [saving,setSaving]=useState(false);
  const canEdit=allowedToEdit&&!saving;
  const dirty=JSON.stringify(a)!==JSON.stringify(clone(latest?.annotations??[]));
+ const phase2=a.map(item=>item.flags).find(flags=>typeof flags?.phase2_status==="string");
+ const phase2Ready=phase2?.phase2_status==="evidence-ready";
  useEffect(()=>{onDirtyChange?.(dirty)},[dirty,onDirtyChange]);
  const host=useRef<HTMLDivElement>(null);
  const drawPointer = useRef<{id: number; start: Point2D} | null>(null);
@@ -124,6 +126,10 @@ export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:al
     : tool === "select"
      ? "Tap or click a label box to select it."
      : "Choose a label and drag a box. Choose Pan to move around the drawing."}</p>
+  {phase2&&<aside className="phase2-evidence-status" role="status" style={{margin:"8px 0",padding:"10px 12px",borderRadius:8,border:`1px solid ${phase2Ready?"#15803d":"#b45309"}`,background:phase2Ready?"#f0fdf4":"#fffbeb"}}>
+   <strong>Phase 2 · {phase2Ready?"Evidence ready":"Review required"}</strong>
+   <span style={{display:"block",fontSize:13}}>OCR: {String(phase2.phase2_ocr_route)} · coverage {String(phase2.phase2_ocr_coverage)} · evidence {String(phase2.phase2_evidence_count)}</span>
+  </aside>}
   <div ref={host} className="structural-annotation-viewport" style={{width:"100%",height:"72vh",minHeight:520,overflow:"auto",border:"1px solid #94a3b8",background:"#e2e8f0"}}>
    <div
     className="structural-annotation-surface"

@@ -34,6 +34,7 @@ class DrawingPage:
     baseline: Path | None = None
     existing: list[tuple[str, Box]] = field(default_factory=list)
     text_bounds: list[Box] = field(default_factory=list)
+    ocr_groups: list[tuple[str, Box]] = field(default_factory=list)
     restricted_pdf: bool = False
     reference_anchors: dict = field(default_factory=dict)
 
@@ -673,6 +674,7 @@ def image_drawing(page):
 def detect_vector(result, page, origin):
     width, height = result.width, result.height
     groups = read_text(page, origin)
+    result.ocr_groups = list(groups)
     result.text_bounds = [box for _, box in groups if box.inside(width, height)]
     headings = [box.y for value, box in groups if
                 re.search(r"\bLEGEND\b|\b(?:PLAN|FOUNDATION|FRAMING)\s+(?:NOTES|SCHEDULE)\b", value, re.I)
