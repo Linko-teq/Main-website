@@ -1,1 +1,7 @@
-{}
+{
+  "git": {
+    "deploymentEnabled": {
+      "feature/linkoteq-modules-prototypes": false
+    }
+  }
+}
