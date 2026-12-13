@@ -494,9 +494,11 @@
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/concrete-beam-aci-318-19",
       "stage": 1,
-      "status": "9/9 engine tests passed; strict engine TypeScript check; Preview build and engineering/browser review pending",
+      "status": "Unified Check / Design / Detailing; original 9/9 Check tests historical (engine unchanged); 8/8 native reinforcement tests and strict reinforcement engine TypeScript passed; engineering, integrated UI/build and workbook parity pending; build deferred.",
       "validation": "Cross-Checked",
-      "engineBlobSha": "73e22f182558a945e831b91eb5338f6aed0ea877"
+      "engineBlobSha": "73e22f182558a945e831b91eb5338f6aed0ea877",
+      "reinforcementEngineBlobSha": "de9678058ce37221636b1dd8fde40947206a4fc8",
+      "reinforcementTestBlobSha": "b7a077d7e7325e4662d143ebe8a4450d9e638d62"
     },
     {
       "module": "Concrete Column",
@@ -1910,12 +1912,17 @@
       ],
       "standard": "Not stated by source / pending source audit",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/concrete-beam-aci-318-19",
       "risk": "Unverified: source formulas and examples required",
       "route": "/knowledge/linkoteq-modules/concrete-beam-reinforcement",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Related existing Concrete Beam Design/Detailing modes; independent 8/8 native tests and strict engine TypeScript; partial scope only; workbook parity unverified (bundled, skin, hanger pending); build deferred.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "de9678058ce37221636b1dd8fde40947206a4fc8",
+      "workbookParity": "Unverified",
+      "implementationSource": "Independent reinforcement extension to existing ACI 318-19 module",
+      "integration": "Shared existing route; no duplicate module"
     },
     {
       "module": "RC Flexure and Shear Capacity",
