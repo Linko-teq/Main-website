@@ -1290,7 +1290,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Slab Punching Shear — ACI 318-19 Candidate",
   "category": "Concrete",
   "sourceWorkbook": "Slab Punching Shear and Reinforcement (ACI 318M-11 workbook; equivalence unverified)",
-  "summary": "Direct punching, advanced moment/opening screens, external CSA and reinforcement checks, and product-aware bounded automatic interior stud layout search using entered design limits.",
+  "summary": "Direct punching, advanced moment/opening screens, external CSA/steel checks, US interior product-aware stud search, and extended edge/corner/opening/biaxial layout screening using independent entered ACI or CSA evidence.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "Independent",
@@ -1311,7 +1311,8 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "limitations": [
       "Original direct check unchanged; advanced thin-line stress model is not code-specific Jc; opening proximity and shear fractions externally verified.",
       "Stud/stirrup arithmetic and CSA external design stress only; no complete code-specific reinforcement or CSA resistance design, product qualification, workbook parity or engineering approval.",
-      "Product-aware search limited to interior direct shear; external design values and lower-bound hull screen only. No automatic CSA search, code-specific outer section or construction layout approval."
+      "Product-aware search limited to interior direct shear; external design values and lower-bound hull screen only. No automatic CSA search, code-specific outer section or construction layout approval.",
+      "Extended mode adds edge/corner and opening-aware layout search, thin-line moment demand and entered component anchorage resistance screening. CSA edition input wrappers share geometry only; no verified CSA resistance formula or full anchorage derivation."
     ],
     "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
@@ -1319,11 +1320,11 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "testCount": 8,
       "source": "Independent geometry/capacity arithmetic; pinned general footing stress benchmark (geometry/stress only)",
       "expected": "400x400 mm, d200: interior bo2400, edge1600, corner1000 mm; interior demand 1.0416667 MPa at Vu500 kN.",
-      "actual": "8 original and 11 advanced historical native tests; 10/10 new native stud layout search tests passed.",
+      "actual": "Historical 8 direct, 11 advanced, 10 interior stud tests; 11/11 new extended layout tests passed.",
       "tolerance": "1e-9 scaled; US conversion 1e-8.",
       "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
-      "status": "New engine Node 22.16.0 10/10 and strict TS 5.8.3 passed; previous engines unchanged.",
-      "untested": "Licensed ACI/CSA, current product scope, complete detailing, published slab benchmarks, full UI/browser/build and engineering approval.",
+      "status": "New extended engine and ACI/CSA wrappers: Node 22.16.0 11/11 and strict TS 5.8.3 exit 0; old workflows retained.",
+      "untested": "Official ACI/CSA, full anchorage derivation, actual outer section and code-specific stress model, current product scope, published slab examples, complete UI/browser/build and engineering approval.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/slab-punching-shear.md"
     }
   }
