@@ -325,6 +325,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "wood-column-nds-2024",
+  "title": "Wood Column — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore concentric compression, two-axis column stability and plate bearing for rectangular timber and engineered wood members.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_column.py",
+    "version": "Pinned source dated 2026-11-23; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 (limited ASD concentric rectangular wood column)",
+    "clauses": "Source cites 3.7.1 and 3.10.2/3.10.4; applicability not independently verified.",
+    "units": "SI: m, mm, MPa, kN; manually entered ASD load.",
+    "assumptions": [
+      "Single rectangular sawn lumber, glulam, LVL or PSL column; concentric axial compression; b ≤ d.",
+      "User enters reference values, applicable factors, effective lengths and adjusted plate bearing strength. No property database."
+    ],
+    "limitations": [
+      "No combined bending, built-up members, tension, fire, connections, load combinations or automatic property/factor selection.",
+      "Product evidence user asserted only; no PASS/FAIL or engineering approval."
+    ],
+    "validation": "Formula Reproduced",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 0,
+      "source": "Pinned upstream test_CP_hand; independent rectangular example and four material cases",
+      "expected": "Source CP≈0.5561; independent example A=20000 mm², FcEy=4.5666667 MPa, fc=2 MPa, bearing ratio=0.5.",
+      "actual": "Execution pending.",
+      "tolerance": "1e-9 relative-scaled; source CP absolute 1e-4; SI conversion 1e-8 scaled.",
+      "engineBlobSha": "7c4e94417e14e42e9f2480a0856dca8b78114533",
+      "status": "11 tests authored; not yet executed.",
+      "untested": "Engine tests, build, hosted browser, engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-column-nds-2024.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
