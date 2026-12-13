@@ -1038,7 +1038,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Steel Connection Checks — AISC 360-22",
   "category": "Steel",
   "sourceWorkbook": "steeljoints (MIT)",
-  "summary": "Evaluate selected shear, bearing, tearout, and block shear limit states of a single-row bolted plate under direct shear.",
+  "summary": "Selected shear connection checks plus candidate bolted end-plate and welded moment connection force-transfer review.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "GitHub",
@@ -1049,27 +1049,27 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
     "license": "MIT",
     "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
-    "standard": "AISC 360-22 limited LRFD single-row bolted plate checks",
+    "standard": "AISC 360-22 selected shear and candidate moment connection checks",
     "clauses": "Source cites J3.6, J3.10, J4.2, J4.3; official text not independently accessed.",
-    "units": "SI mm, MPa, kN",
+    "units": "SI mm, MPa, kN, kN·m",
     "assumptions": [
       "Single row, single shear plane, equal direct shear, symmetric ends, standard round holes; one selected block path.",
-      "User-supplied effective hole deduction, Fnv, Ubs and material properties."
+      "User-supplied material and fastener properties; moment model assumes fixed compression resultant and externally verified prying and load paths."
     ],
     "limitations": [
-      "No eccentricity, other block paths, full connection or connected member checks, weld, plate bending, slip, tension, fatigue or complete detailing.",
+      "No complete connection design, automatic end-plate yield lines or prying, column local strength, panel zone, weld design, slip, stiffness, fatigue or seismic qualification.",
       "Normative and engineering review pending; Preview only."
     ],
-    "validation": "Cross-Checked",
+    "validation": "Proposal",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 8,
+      "testCount": 17,
       "source": "Pinned block-shear example and independent analytic shear/bearing calculations",
       "expected": "Source example Agv=1800, Anv=1250, Ant=290 mm²; block resistance=316.275 kN.",
-      "actual": "8/8 native Node tests passed; independent checks and source geometry matched.",
+      "actual": "Original 8/8 native shear tests; new 9/9 native moment tests; engineering validation pending.",
       "tolerance": "1e-9 scaled.",
       "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4",
-      "status": "Node 22.16.0; 8/8 passed; strict engine TypeScript 5.8.3 exit 0; engine/test blobs matched.",
+      "status": "Original shear 8/8 historical native tests; new moment engine 9/9 native Node tests and strict TS passed; candidate end-plate equilibrium and welded force transfer; external design resistances and engineering review required; full UI/build deferred",
       "untested": "Official AISC text, engineering approval, full repository typecheck/integration, browser and hosted build (deferred).",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-connection-checks.md"
     }
