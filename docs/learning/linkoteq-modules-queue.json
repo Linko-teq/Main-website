@@ -250,7 +250,7 @@
         "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899"
       ],
       "license": [
-        "2026-11-23"
+        "MIT"
       ],
       "standard": "ASCE 7-22",
       "closestEnercalc": "Seismic ELF",
@@ -275,8 +275,8 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-12"
+        "MIT",
+        "GPL-3.0"
       ],
       "standard": "ASCE 7-22",
       "closestEnercalc": "Wind",
@@ -301,8 +301,8 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-12"
+        "MIT",
+        "GPL-3.0"
       ],
       "standard": "ASCE 7-22",
       "closestEnercalc": "Snow",
@@ -335,12 +335,12 @@
         "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
       ],
       "license": [
-        "2026-11-23",
-        "2026-09-27",
-        "2026-10-29",
-        "2026-12-12",
-        "2025-06-18",
-        "2025-06-11"
+        "MIT",
+        "GPL-2.0",
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-3.0",
+        "No license verified"
       ],
       "standard": "AISC 360-22",
       "closestEnercalc": "Steel Beam",
@@ -371,12 +371,12 @@
         "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
       ],
       "license": [
-        "2026-11-23",
-        "2026-09-27",
-        "2026-10-29",
-        "2026-12-12",
-        "2025-06-18",
-        "2025-06-11"
+        "MIT",
+        "GPL-2.0",
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-3.0",
+        "No license verified"
       ],
       "standard": "AISC 360-22",
       "closestEnercalc": "Steel Column",
@@ -405,11 +405,11 @@
         "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-12",
-        "2024-05-04",
-        "2025-01-21",
-        "2025-06-18"
+        "MIT",
+        "GPL-3.0",
+        "MIT",
+        "MIT",
+        "GPL-3.0"
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Beam",
@@ -438,11 +438,11 @@
         "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-12",
-        "2024-05-04",
-        "2025-01-21",
-        "2025-06-18"
+        "MIT",
+        "GPL-3.0",
+        "MIT",
+        "MIT",
+        "GPL-3.0"
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Column",
@@ -473,12 +473,12 @@
         "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-02",
-        "2026-09-17",
-        "2026-10-29",
-        "2026-12-12",
-        "2025-06-18"
+        "MIT",
+        "MIT",
+        "MIT",
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-3.0"
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Concrete Beam",
@@ -507,11 +507,11 @@
         "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
       ],
       "license": [
-        "2026-11-23",
-        "2026-09-17",
-        "2026-10-29",
-        "2026-12-12",
-        "2025-06-18"
+        "MIT",
+        "MIT",
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-3.0"
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Concrete Column",
@@ -542,12 +542,12 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-12",
-        "2026-12-02",
-        "2026-07-30",
-        "2026-12-06",
-        "2026-12-12"
+        "MIT",
+        "MIT",
+        "MIT",
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-3.0"
       ],
       "standard": "ACI 318-19 (structural-calculations only)",
       "closestEnercalc": "General Footing",
@@ -568,7 +568,7 @@
         "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899"
       ],
       "license": [
-        "2026-11-23"
+        "MIT"
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Combined Footing",
@@ -595,10 +595,10 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-11-23",
-        "2026-07-30",
-        "2026-12-06",
-        "2026-12-12"
+        "MIT",
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-3.0"
       ],
       "standard": "ACI 318-19 / IBC 2024 (source 0 only)",
       "closestEnercalc": "Cantilever Retaining Wall",
@@ -619,7 +619,7 @@
         "https://github.com/andrewcoul/structural-calculations/tree/199eb4ee9d41f4cfe804a9f973d06ede95829899"
       ],
       "license": [
-        "2026-11-23"
+        "MIT"
       ],
       "standard": "SDPWS 2021 / NDS 2024",
       "closestEnercalc": "Wood Shear Wall",
@@ -642,8 +642,8 @@
         "https://github.com/Amin-Moghaddasi/Timber_Design_Package/tree/771dbdc68a9e50457f9dbf4992c72a41a5278b9d"
       ],
       "license": [
-        "2026-11-23",
-        "2024-05-04"
+        "MIT",
+        "MIT"
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Connection",
@@ -666,8 +666,8 @@
         "https://github.com/Amin-Moghaddasi/Timber_Design_Package/tree/771dbdc68a9e50457f9dbf4992c72a41a5278b9d"
       ],
       "license": [
-        "2026-11-23",
-        "2024-05-04"
+        "MIT",
+        "MIT"
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Connection",
@@ -694,10 +694,10 @@
         "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
       ],
       "license": [
-        "2026-05-22",
-        "2026-09-15",
-        "2026-11-23",
-        "2026-12-12"
+        "MIT",
+        "AGPL-3.0",
+        "LGPL-3.0",
+        "MIT"
       ],
       "standard": "Mechanics; no code edition",
       "closestEnercalc": "General Beam",
@@ -720,8 +720,8 @@
         "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4"
       ],
       "license": [
-        "2026-05-22",
-        "2026-09-15"
+        "MIT",
+        "AGPL-3.0"
       ],
       "standard": "Mechanics; no code edition",
       "closestEnercalc": "Multiple Simple Beam",
@@ -742,7 +742,7 @@
         "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4"
       ],
       "license": [
-        "2026-09-15"
+        "AGPL-3.0"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Beam on Elastic Foundation",
@@ -763,7 +763,7 @@
         "https://github.com/ccaprani/pycba/tree/329aa6e8ce3474eae812501c31520025e9afdaa4"
       ],
       "license": [
-        "2026-09-15"
+        "AGPL-3.0"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Moving Load",
@@ -786,8 +786,8 @@
         "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
       ],
       "license": [
-        "2026-11-23",
-        "2026-12-12"
+        "LGPL-3.0",
+        "MIT"
       ],
       "standard": "Mechanics; no code edition",
       "closestEnercalc": "2D Frame",
@@ -808,7 +808,7 @@
         "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
       ],
       "license": [
-        "2026-12-12"
+        "MIT"
       ],
       "standard": "Mechanics; no code edition",
       "closestEnercalc": "3D Frame",
@@ -829,7 +829,7 @@
         "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
       ],
       "license": [
-        "2026-12-12"
+        "MIT"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "General Footing",
@@ -850,7 +850,7 @@
         "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
       ],
       "license": [
-        "2026-12-12"
+        "MIT"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Point Load on Slab",
@@ -871,7 +871,7 @@
         "https://github.com/JWock82/Pynite/tree/7f39245c76b72dc89a1833df1a0fcb1509772e12"
       ],
       "license": [
-        "2026-12-12"
+        "MIT"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Wall / Plate",
@@ -894,8 +894,8 @@
         "https://github.com/waynemaranga/steelsnakes/tree/78744cd52948c6ed0aedb6b434ec287c439e78bd"
       ],
       "license": [
-        "2026-04-16",
-        "2026-09-27"
+        "MIT",
+        "GPL-2.0"
       ],
       "standard": "Geometry; no code edition",
       "closestEnercalc": "General Section Property Calculator",
@@ -916,7 +916,7 @@
         "https://github.com/robbievanleeuwen/section-properties/tree/1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf"
       ],
       "license": [
-        "2026-04-16"
+        "MIT"
       ],
       "standard": "Geometry; no code edition",
       "closestEnercalc": "General Section Property Calculator",
@@ -937,7 +937,7 @@
         "https://github.com/robbievanleeuwen/section-properties/tree/1e12d48b3ccb9ee1b7df8e2ac357c633cc004bdf"
       ],
       "license": [
-        "2026-04-16"
+        "MIT"
       ],
       "standard": "Mechanics; no code edition",
       "closestEnercalc": "General Section Property Calculator",
@@ -958,7 +958,7 @@
         "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678"
       ],
       "license": [
-        "2026-09-17"
+        "MIT"
       ],
       "standard": "Material model; edition per profile TBD",
       "closestEnercalc": "Concrete Section",
@@ -979,7 +979,7 @@
         "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678"
       ],
       "license": [
-        "2026-09-17"
+        "MIT"
       ],
       "standard": "Material model; edition per profile TBD",
       "closestEnercalc": "Concrete Section",
@@ -1000,7 +1000,7 @@
         "https://github.com/robbievanleeuwen/concrete-properties/tree/13bfb7bfd75b265bcd418e2f8ed72106a0362678"
       ],
       "license": [
-        "2026-09-17"
+        "MIT"
       ],
       "standard": "Material model; edition per profile TBD",
       "closestEnercalc": "Concrete Column",
@@ -1021,7 +1021,7 @@
         "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763"
       ],
       "license": [
-        "2026-12-02"
+        "MIT"
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "One-Way Slab",
@@ -1042,7 +1042,7 @@
         "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763"
       ],
       "license": [
-        "2026-12-02"
+        "MIT"
       ],
       "standard": "Not stated by source for this capability",
       "closestEnercalc": "General Footing",
@@ -1063,7 +1063,7 @@
         "https://github.com/mento-calc/mento/tree/4d33f7dba6108dac8d6c9562172e8f1e9697b763"
       ],
       "license": [
-        "2026-12-02"
+        "MIT"
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Concrete Shear Wall",
@@ -1086,8 +1086,8 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-10-29",
-        "2026-12-12"
+        "Apache-2.0",
+        "GPL-3.0"
       ],
       "standard": "EC2 2004 / 2023; separate profiles",
       "closestEnercalc": "Concrete Section",
@@ -1112,9 +1112,9 @@
         "https://github.com/waynemaranga/steelsnakes/tree/78744cd52948c6ed0aedb6b434ec287c439e78bd"
       ],
       "license": [
-        "2026-10-29",
-        "2026-12-12",
-        "2026-09-27"
+        "Apache-2.0",
+        "GPL-3.0",
+        "GPL-2.0"
       ],
       "standard": "Not stated by source for exact edition",
       "closestEnercalc": "Steel Beam / Column",
@@ -1135,7 +1135,7 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-12-12"
+        "GPL-3.0"
       ],
       "standard": "Not stated by source for exact edition",
       "closestEnercalc": "Wind",
@@ -1156,7 +1156,7 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-12-12"
+        "GPL-3.0"
       ],
       "standard": "Not stated by source for exact edition",
       "closestEnercalc": "Wood Beam / Column",
@@ -1177,7 +1177,7 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-12-12"
+        "GPL-3.0"
       ],
       "standard": "Not stated by source for exact edition",
       "closestEnercalc": "General Footing",
@@ -1198,7 +1198,7 @@
         "https://github.com/pcachim/eurocodepy/tree/32442909a49cbe558719743a15c251a0b5dbed14"
       ],
       "license": [
-        "2026-12-12"
+        "GPL-3.0"
       ],
       "standard": "Not stated by source for exact edition",
       "closestEnercalc": "Seismic ELF",
@@ -1219,7 +1219,7 @@
         "https://github.com/geoeq/geoeq/tree/8a8e840a21e18ef66d5e248fa89e82260b1b041e"
       ],
       "license": [
-        "2026-07-30"
+        "Apache-2.0"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Wall Footing",
@@ -1244,9 +1244,9 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-07-30",
-        "2026-01-31",
-        "2026-12-06"
+        "Apache-2.0",
+        "MIT",
+        "GPL-3.0"
       ],
       "standard": "Method/edition to verify",
       "closestEnercalc": "Bearing Capacity",
@@ -1269,8 +1269,8 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-07-30",
-        "2026-12-06"
+        "Apache-2.0",
+        "GPL-3.0"
       ],
       "standard": "Method/edition to verify",
       "closestEnercalc": "Settlement",
@@ -1293,8 +1293,8 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-07-30",
-        "2026-12-06"
+        "Apache-2.0",
+        "GPL-3.0"
       ],
       "standard": "Method/edition to verify",
       "closestEnercalc": "Pile",
@@ -1317,8 +1317,8 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-07-30",
-        "2026-12-06"
+        "Apache-2.0",
+        "GPL-3.0"
       ],
       "standard": "Method/edition to verify",
       "closestEnercalc": "Pile Group",
@@ -1343,9 +1343,9 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-07-30",
-        "2026-01-31",
-        "2026-12-06"
+        "Apache-2.0",
+        "MIT",
+        "GPL-3.0"
       ],
       "standard": "Method/edition to verify",
       "closestEnercalc": "Soil Classification",
@@ -1368,8 +1368,8 @@
         "https://github.com/patrickboateng/geolysis/tree/2c9cd56eac0c045a9927d193d3350e26aefaa182"
       ],
       "license": [
-        "2026-07-30",
-        "2026-01-31"
+        "Apache-2.0",
+        "MIT"
       ],
       "standard": "Method/edition to verify",
       "closestEnercalc": "SPT",
@@ -1390,7 +1390,7 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-12-06"
+        "GPL-3.0"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Gravity Retaining Wall",
@@ -1411,7 +1411,7 @@
         "https://github.com/agheysari/geotechnical-toolbox/tree/c52180eb9c6dc313557be171a73eb92c1396d970"
       ],
       "license": [
-        "2026-12-06"
+        "GPL-3.0"
       ],
       "standard": "Not stated by source",
       "closestEnercalc": "Sheet Pile",
@@ -1432,7 +1432,7 @@
         "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d"
       ],
       "license": [
-        "2026-11-07"
+        "MIT"
       ],
       "standard": "AISC/EC3; exact edition pending",
       "closestEnercalc": "Steel Base Plate",
@@ -1455,8 +1455,8 @@
         "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
       ],
       "license": [
-        "2026-11-07",
-        "2025-06-11"
+        "MIT",
+        "No license verified"
       ],
       "standard": "AISC/EC3; exact edition pending",
       "closestEnercalc": "Steel Bolt Group",
@@ -1477,7 +1477,7 @@
         "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d"
       ],
       "license": [
-        "2026-11-07"
+        "MIT"
       ],
       "standard": "AISC/EC3; exact edition pending",
       "closestEnercalc": "Weld Group",
@@ -1498,7 +1498,7 @@
         "https://github.com/jmurgass99/steeljoints/tree/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d"
       ],
       "license": [
-        "2026-11-07"
+        "MIT"
       ],
       "standard": "AISC/EC3; exact edition pending",
       "closestEnercalc": "Steel Connection",
@@ -1521,8 +1521,8 @@
         "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
       ],
       "license": [
-        "2025-06-18",
-        "2025-06-11"
+        "GPL-3.0",
+        "No license verified"
       ],
       "standard": "CSA S16:24 candidate; verify specific code",
       "closestEnercalc": "Steel Beam",
@@ -1545,8 +1545,8 @@
         "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
       ],
       "license": [
-        "2025-06-18",
-        "2025-06-11"
+        "GPL-3.0",
+        "No license verified"
       ],
       "standard": "CSA S16 edition not established",
       "closestEnercalc": "Steel Column",
@@ -1567,7 +1567,7 @@
         "https://github.com/samrich98/CSA_S16_python/tree/b5de3c5e42f7419ae07501dd5f3cc5b2c9c61799"
       ],
       "license": [
-        "2025-06-11"
+        "No license verified"
       ],
       "standard": "CSA S16 edition not established",
       "closestEnercalc": "Steel Bolt Group",
@@ -1588,7 +1588,7 @@
         "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
       ],
       "license": [
-        "2025-06-18"
+        "GPL-3.0"
       ],
       "standard": "CSA O86:19 candidate; verify specific code",
       "closestEnercalc": "Wood Beam / Column",
@@ -1609,7 +1609,7 @@
         "https://github.com/jchkoch/limitstates/tree/08f466e8a337441d76f14c114e18efc59c6aa79e"
       ],
       "license": [
-        "2025-06-18"
+        "GPL-3.0"
       ],
       "standard": "CSA A23.3 edition not established",
       "closestEnercalc": "Concrete Beam / Column",
