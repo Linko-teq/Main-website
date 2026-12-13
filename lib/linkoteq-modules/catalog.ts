@@ -1290,7 +1290,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Slab Punching Shear — ACI 318-19 Candidate",
   "category": "Concrete",
   "sourceWorkbook": "Slab Punching Shear and Reinforcement (ACI 318M-11 workbook; equivalence unverified)",
-  "summary": "Concrete-only direct punching resistance and critical perimeter for interior, flush edge and flush corner columns; reinforcement design pending.",
+  "summary": "Original direct punching check plus advanced thin-line biaxial moment and opening shadows, external-resistance CSA and stud/stirrup layout screens. Normative and product validation pending.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "Independent",
@@ -1309,8 +1309,8 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "Net direct shear supplied, no unbalanced moment transfer; user independently verifies applicability."
     ],
     "limitations": [
-      "No studs/stirrups or reinforced punching design, unbalanced moment, openings, drop panels, prestress or full code verification.",
-      "Concrete-only shortfall is not required stud resistance; workbook parity unverified."
+      "Original direct check unchanged; advanced thin-line stress model is not code-specific Jc; opening proximity and shear fractions externally verified.",
+      "Stud/stirrup arithmetic and CSA external design stress only; no complete code-specific reinforcement or CSA resistance design, product qualification, workbook parity or engineering approval."
     ],
     "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
@@ -1318,11 +1318,11 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "testCount": 8,
       "source": "Independent geometry/capacity arithmetic; pinned general footing stress benchmark (geometry/stress only)",
       "expected": "400x400 mm, d200: interior bo2400, edge1600, corner1000 mm; interior demand 1.0416667 MPa at Vu500 kN.",
-      "actual": "8/8 native Node tests matched; all three stress branches, size effect, US conversion, boundaries and invalid inputs.",
+      "actual": "Original 8 historical tests; 11/11 new native tests pass including equilibrium quadrature and external-resistance screens.",
       "tolerance": "1e-9 scaled; US conversion 1e-8.",
       "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
-      "status": "Node 22.16.0; strict engine TypeScript 5.8.3 exit 0; exact engine/test blobs matched.",
-      "untested": "Licensed ACI, published slab capacity benchmark, moment transfer and shear reinforcement, workbook parity, full UI/browser/build and engineering approval.",
+      "status": "11/11 native Node v22.16.0 and strict TS 5.8.3 passed for advanced engines; original engine unchanged.",
+      "untested": "Licensed ACI/CSA, product qualification, full normative calculations, published slab examples, full UI/build/browser and engineering approval.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/slab-punching-shear.md"
     }
   }

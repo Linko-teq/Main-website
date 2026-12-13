@@ -2019,12 +2019,18 @@
       "risk": "High: engineering / workflow validation",
       "route": "/knowledge/linkoteq-modules/slab-punching-shear",
       "stage": 2,
-      "status": "Concrete-only direct shear candidate implemented; 8/8 native Node tests and strict engine TypeScript passed; reinforced punching, moment transfer, official ACI, slab benchmark, workbook parity and engineering/browser review pending; build deferred; unmerged.",
+      "status": "Advanced thin-line biaxial moment and opening shadow geometry; generic externally supplied stud/stirrup inner/outer screen and separate CSA external-resistance workflow. 11/11 new native tests and strict engine TS passed; original 8 historical tests, unchanged engine. Official ACI/CSA, product qualification, code-specific reinforcement and CSA strength formulas, slab benchmark, UI/build and engineering review pending.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
       "implementationSource": "Independent slab geometry; MIT helper and footing stress reference",
-      "workbookParity": "Unverified"
+      "workbookParity": "Unverified",
+      "advancedEngineBlobSha": "11fb95401ecbcda1c5c7aabdb45768c3ed92bf8d",
+      "geometryEngineBlobSha": "5e3bdac5ee85f4cecab05a7eb85c761530b2211c",
+      "csaScreenEngineBlobSha": "0a69204499ef8ca9b79e1a6f17d9117cdc8f9e12",
+      "reinforcementScreenEngineBlobSha": "4bb2b6ffbcf7cef77a0345db87f50817d32845c8",
+      "advancedTestBlobSha": "77d4fab280b847368e5ad5ed609539011d668a90",
+      "normativeVerification": "Pending licensed ACI/CSA and manufacturer evidence"
     },
     {
       "module": "Reinforced Concrete Beam Ledge",
