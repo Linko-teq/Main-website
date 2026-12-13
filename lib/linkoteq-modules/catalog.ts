@@ -907,6 +907,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "concrete-shear-wall-csa-a23-3-19",
+  "title": "Concrete Shear Wall — CSA A23.3:19",
+  "category": "Concrete",
+  "sourceWorkbook": "Independent Linkoteq candidate",
+  "summary": "Canadian candidate wall flexure, sectional shear, seismic boundary review and out-of-plane strip calculations.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq independent candidate",
+    "sourceUrl": "https://github.com/dehghoon/Main-website",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/4d332ed7746d89517cd1b03f27a901e2c2bfc359/lib/linkoteq-modules/concrete-shear-wall-csa-2019.ts",
+    "version": "2019 target; edition and adoption unverified",
+    "sourceCommit": "4d332ed7746d89517cd1b03f27a901e2c2bfc359",
+    "license": "Linkoteq project code; no GPL imported",
+    "licenseUrl": "https://github.com/dehghoon/Main-website",
+    "standard": "CSA A23.3:19 candidate",
+    "clauses": "Licensed text unavailable; wall-specific shear, stability and seismic provisions require independent review.",
+    "units": "SI mm, MPa, kN, kN·m; strip forces per metre.",
+    "assumptions": [
+      "Normal-weight rectangular wall, Grade 400 steel, symmetric two-face mesh and additive end groups.",
+      "External beta/theta and seismic strain, confinement and dimensional criteria required."
+    ],
+    "limitations": [
+      "No automatic CSA seismic boundary or confinement design, wall-specific shear rules, MCFT or minimum mesh/spacing.",
+      "No combined bending, slender-wall deflection, anchorage or code verdict."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13 (JS arithmetic harness only)",
+    "evidence": {
+      "testCount": 8,
+      "source": "Eight candidate tests executed in a JS harness after removing type-only syntax; native runner pending",
+      "expected": "Hand-calculated factored section equilibrium, shear, strain and Euler relationships.",
+      "actual": "8/8 JS harness cases passed; default flexural resistance 7467.890934 kN·m.",
+      "tolerance": "1e-8 scaled unless explicitly stated in tests.",
+      "engineBlobSha": "472e09699cddce17e6ab09de50d05733f4dcfc67",
+      "status": "Canadian candidate built; 8/8 cases passed in JS harness after type-only syntax stripping; native Node/TypeScript, licensed CSA, independent benchmark and browser pending",
+      "untested": "Native Node/TypeScript, licensed code and independent Canadian benchmark, final build/browser, complete detailing.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-shear-wall-csa-a23-3-19.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
