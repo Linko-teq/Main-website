@@ -492,6 +492,47 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "combined-footing",
+  "title": "Combined Footing — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore two-column longitudinal soil bearing, shear and moment diagrams and limited longitudinal reinforced concrete arithmetic.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/combined_footing.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited longitudinal combined footing)",
+    "clauses": "Source cites 22.2, 22.5.5.1, 21.2.2; IBC 1806 / ASCE 7-22 2.4 for service bearing; applicability unreviewed.",
+    "units": "SI: m, mm, kPa, MPa, kN, kN·m; source psi coefficients converted.",
+    "assumptions": [
+      "Two centered columns along rectangular footing length. Service full or uniaxial partial contact, gross bearing.",
+      "Separate full-contact factored net compression case with no applied moments, lateral loads or uncanceled uniform weight; tension-controlled flexure."
+    ],
+    "limitations": [
+      "Longitudinal analysis only; no punching, transverse strip design, local bearing, minimum steel, detailing, settlement, factored moments or partial contact. No PASS/FAIL."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_combined_footing.py service bearing, negative moment and closure; independent symmetric and pressure benchmarks",
+      "expected": "Independent q=100 kPa service, 150 kPa factored, Mnegative=450 kN·m, Mpositive=96 kN·m.",
+      "actual": "8/8 tests passed including source unit conversions and boundary/invalid inputs.",
+      "tolerance": "1e-9 relative-scaled; source moment 1e-8.",
+      "engineBlobSha": "8b6dcf09879d189f1917c47ac189cffa78760f17",
+      "status": "8/8 Node v22.16.0 tests and strict engine TypeScript 5.8.3 check passed; exact local blob verified.",
+      "untested": "Full repository typecheck, Build, hosted browser, full source solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/combined-footing.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

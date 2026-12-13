@@ -586,11 +586,13 @@
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Combined Footing",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/combined-footing",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/combined-footing",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; longitudinal scope only; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "8b6dcf09879d189f1917c47ac189cffa78760f17"
     },
     {
       "module": "Cantilever Retaining Wall",
