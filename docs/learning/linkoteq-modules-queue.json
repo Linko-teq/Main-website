@@ -552,7 +552,7 @@
       "risk": "Licensed code and Canadian independent benchmarks required",
       "route": "/knowledge/linkoteq-modules/concrete-column-csa-a23-3-19",
       "stage": 1,
-      "status": "Independent Canadian candidate built; 8 regression cases added, not yet executed; licensed CSA text, benchmark and browser review pending",
+      "status": "8/8 local Node tests passed; strict engine TypeScript passed; exact Git blobs matched; CSA licensed text, independent Canadian benchmark and browser review pending",
       "validation": "Proposal",
       "engineBlobSha": "c33b46b4886e20331a8581f697ae13e65048cf24"
     },
