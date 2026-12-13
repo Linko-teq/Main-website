@@ -1120,9 +1120,9 @@
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/concrete-shear-wall-aci-318-19",
       "stage": 1,
-      "status": "In-plane flexure and trial end steel sizing, special seismic boundary screening and out-of-plane P-M/stability/one-way shear candidate implemented; 10 added tests not yet executed; independent ACI and engineering review pending",
-      "validation": "Proposal",
-      "engineBlobSha": "821a371f89bbfa8ee7f35612e9b96e9883f7ba4b"
+      "status": "20/20 current Node tests passed; strict engine TypeScript passed; 252 combinations / 504 flexural reference comparisons; numeric Cross-Checked only; licensed ACI, detailing and browser review pending",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "4efe5be55f9daba32e75885d7b92a02a74fa9a6f"
     },
     {
       "module": "Concrete EC2 material and section checks",
