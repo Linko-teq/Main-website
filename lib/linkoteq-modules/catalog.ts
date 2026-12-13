@@ -574,6 +574,47 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "wood-shear-wall-sdpws-2021",
+  "title": "Wood Shear Wall — SDPWS 2021",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore segmented blocked panel shear capacity, chord couple and three-term seismic drift with user-supplied properties.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_shear_wall.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "SDPWS 2021 / ASCE 7-22; NDS 2024 context only",
+    "clauses": "Source cites 4.1.4, 4.3.3.2, 4.3.5.5.1, 4.3.5.4.1, Table 4.3A note 3, Eq. 4.3-1, ASCE 7-22 12.8.6/12.12; applicability unreviewed.",
+    "units": "SI: m, mm, kN, kN/m, kN/mm, MPa",
+    "assumptions": [
+      "Blocked segmented WSP, user-entered nominal panel capacity and stiffness; no table copied. Identical eligible sides, capacity-proportional distribution and user-selected aspect reduction.",
+      "Manual strength-level wind/seismic load. Seismic drift optionally uses user-entered E, A, anchorage elongation and drift factors."
+    ],
+    "limitations": [
+      "No NDS chord sizing/bearing, hold-down verification, gravity effects on chord forces, detailing, perforated wall, collector or load combination checks. Product metadata unverified; no code verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned tests/test_wood.py shear capacity and published drift example; independent LRFD benchmark",
+      "expected": "Drift terms .021/.137/.168 in; independent capacity 38.4 kN and chord 27 kN.",
+      "actual": "8/8 passed after correcting bending unit conversion; all reference and independent checks matched.",
+      "tolerance": "1e-9 scaled, drift terms ±.001 in",
+      "engineBlobSha": "f66643415f5356e17c8acf6f1bc403bc9b9408dc",
+      "status": "Node v22.16.0 8/8 passed; strict engine TypeScript 5.8.3 passed",
+      "untested": "Full repository build/typecheck, browser, product data and engineering review",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-shear-wall-sdpws-2021.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

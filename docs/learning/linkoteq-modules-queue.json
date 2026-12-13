@@ -641,11 +641,13 @@
       ],
       "standard": "SDPWS 2021 / NDS 2024",
       "closestEnercalc": "Wood Shear Wall",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/wood-shear-wall-sdpws-2021",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/wood-shear-wall-sdpws-2021",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; limited segmented scope; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "f66643415f5356e17c8acf6f1bc403bc9b9408dc"
     },
     {
       "module": "Bolted Wood Connection",
