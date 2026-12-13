@@ -25,7 +25,10 @@ function flexSection(B:number,H:number,fc:number,fy:number,layers:Layer[],N:numb
   const phi=.65+.25*Math.max(0,Math.min(1,(et-fy/Es)/.003));return {c,phi,Pn:P/1000,Mn:Mn/1e6,P:phi*P/1000,M:phi*Mn/1e6};
  };
  type S=ReturnType<typeof state>;
- const samples=Array.from({length:601},(_,k)=>state(H*10**(-5+10*k/600)));
+ // Include both sides of material transition depths to avoid missing nearby equilibrium roots.
+ const events=[H/beta1,...layers.flatMap(b=>[b.z/beta1,b.z/(1+fy/(Es*.003)),b.z/(1-fy/(Es*.003))]),Math.max(...layers.map(b=>b.z))/(2+fy/(Es*.003))];
+ const depths=[...Array.from({length:601},(_,k)=>H*10**(-5+10*k/600)),...events.flatMap(c=>[c*(1-1e-11),c,c*(1+1e-11)])].sort((a,b)=>a-b);
+ const samples=depths.map(state);
  const at=(nominal:boolean)=>{
   let best:S|null=null;
   const key=nominal?"Pn":"P",moment=nominal?"Mn":"M";
@@ -49,7 +52,7 @@ export function wallDesign31819(i:WallInput,d:WallDesignInput){
  const {lw,hw,t,fc,fy,dv,sv,dh,Nu}=i,edge=d.cover+dh+dv/2,barArea=Math.PI*dv**2/4;
  if(2*edge>=Math.min(t,lw)||d.endCentroid<edge||d.endCentroid>=lw/2||d.providedBoundaryLength>lw/2)throw Error("Vertical mesh or end reinforcement centroid does not fit.");
  const n=Math.ceil((lw-2*edge)/sv)+1;
- if(n<2||n>300)throw Error("In-plane layout requires 2–300 vertical bars per curtain.");
+ if(n<2||n>300||(lw-2*edge)/(n-1)<=dv)throw Error("In-plane layout requires 2–300 non-overlapping vertical bars per curtain.");
  const mesh=Array.from({length:n},(_,k)=>({z:edge+k*(lw-2*edge)/(n-1),area:2*barArea}));
  if((2*n*barArea+2*d.maxEndArea)>=.08*lw*t)throw Error("Maximum trial end reinforcement exceeds numerical section steel limit (8%, not detailing approval).");
  const solve=(A:number)=>flexSection(t,lw,fc,fy,A===0?mesh:[...mesh,{z:d.endCentroid,area:A},{z:lw-d.endCentroid,area:A}],Nu,d.Mu);
