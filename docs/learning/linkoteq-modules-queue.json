@@ -2015,12 +2015,16 @@
       ],
       "standard": "ACI 318M-11",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/slab-punching-shear",
       "risk": "High: engineering / workflow validation",
       "route": "/knowledge/linkoteq-modules/slab-punching-shear",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Concrete-only direct shear candidate implemented; 8/8 native Node tests and strict engine TypeScript passed; reinforced punching, moment transfer, official ACI, slab benchmark, workbook parity and engineering/browser review pending; build deferred; unmerged.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
+      "implementationSource": "Independent slab geometry; MIT helper and footing stress reference",
+      "workbookParity": "Unverified"
     },
     {
       "module": "Reinforced Concrete Beam Ledge",

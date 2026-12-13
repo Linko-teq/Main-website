@@ -1285,6 +1285,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "slab-punching-shear",
+  "title": "Slab Punching Shear — ACI 318-19 Candidate",
+  "category": "Concrete",
+  "sourceWorkbook": "Slab Punching Shear and Reinforcement (ACI 318M-11 workbook; equivalence unverified)",
+  "summary": "Concrete-only direct punching resistance and critical perimeter for interior, flush edge and flush corner columns; reinforcement design pending.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Independent slab geometry; Structural Calculations MIT concrete helper and footing stress reference",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/concrete.py",
+    "version": "Pinned source; ACI 318-19 candidate; original workbook ACI 318M-11",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT reference; independent slab implementation",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 concrete-only direct punching candidate",
+    "clauses": "Table 22.6.5.2 candidate; size effect applied to all three terms unlike source helper; official text not independently reviewed.",
+    "units": "mm, MPa, kN",
+    "assumptions": [
+      "Normal-weight concrete, rectangular column, interior or flush free edge/corner; no openings or other nearby discontinuities.",
+      "Net direct shear supplied, no unbalanced moment transfer; user independently verifies applicability."
+    ],
+    "limitations": [
+      "No studs/stirrups or reinforced punching design, unbalanced moment, openings, drop panels, prestress or full code verification.",
+      "Concrete-only shortfall is not required stud resistance; workbook parity unverified."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent geometry/capacity arithmetic; pinned general footing stress benchmark (geometry/stress only)",
+      "expected": "400x400 mm, d200: interior bo2400, edge1600, corner1000 mm; interior demand 1.0416667 MPa at Vu500 kN.",
+      "actual": "8/8 native Node tests matched; all three stress branches, size effect, US conversion, boundaries and invalid inputs.",
+      "tolerance": "1e-9 scaled; US conversion 1e-8.",
+      "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
+      "status": "Node 22.16.0; strict engine TypeScript 5.8.3 exit 0; exact engine/test blobs matched.",
+      "untested": "Licensed ACI, published slab capacity benchmark, moment transfer and shear reinforcement, workbook parity, full UI/browser/build and engineering approval.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/slab-punching-shear.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
