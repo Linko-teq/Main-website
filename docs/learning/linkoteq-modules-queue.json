@@ -2019,7 +2019,7 @@
       "risk": "High: engineering / workflow validation",
       "route": "/knowledge/linkoteq-modules/slab-punching-shear",
       "stage": 2,
-      "status": "Advanced thin-line biaxial moment and opening shadow geometry; generic externally supplied stud/stirrup inner/outer screen and separate CSA external-resistance workflow. 11/11 new native tests and strict engine TS passed; original 8 historical tests, unchanged engine. Official ACI/CSA, product qualification, code-specific reinforcement and CSA strength formulas, slab benchmark, UI/build and engineering review pending.",
+      "status": "Product-aware US interior gravity-only automatic stud layout search with SRL/DECON research-transcribed product dimensions and externally verified design limits; 10/10 new native Node tests and strict engine TS passed. Earlier workflows retained. Official code, current product scope, published benchmarks, detailing, UI/build and engineering review pending.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
@@ -2030,7 +2030,13 @@
       "csaScreenEngineBlobSha": "0a69204499ef8ca9b79e1a6f17d9117cdc8f9e12",
       "reinforcementScreenEngineBlobSha": "4bb2b6ffbcf7cef77a0345db87f50817d32845c8",
       "advancedTestBlobSha": "77d4fab280b847368e5ad5ed609539011d668a90",
-      "normativeVerification": "Pending licensed ACI/CSA and manufacturer evidence"
+      "normativeVerification": "Pending licensed ACI/CSA and current scope/benchmark verification",
+      "studRailEngineBlobSha": "8ed7179c6d13f03a6eb25a90c5c6b392b9d8bc33",
+      "studRailTestBlobSha": "7bba46345562a3f0c1f6cdd7e5cbc6a4bf8b5626",
+      "studRailProductSources": [
+        "ICC-ES ESR-2938",
+        "ICC-ES ESR-2494"
+      ]
     },
     {
       "module": "Reinforced Concrete Beam Ledge",
