@@ -60,3 +60,12 @@ test('candidate out-of-plane one-way shear hand calculation',()=>{
  const r=design(d,wd),depth=192,area=Math.PI*12**2/4*1000/150,rho=area/(1000*depth),lambda=Math.min(1,Math.sqrt(2/(1+.004*depth))),stress=Math.min(.05*25,100*1000/(6*1000*250)),Vc=Math.max(0,Math.min(.42*Math.sqrt(25),.66*lambda*Math.cbrt(rho)*Math.sqrt(25)+stress))*1000*depth/1000;
  near(r.out.effectiveDepth,depth);near(r.out.Vc,Vc);near(r.out.shearResistance,.75*Vc);near(r.out.shearRatio!,20/(.75*Vc));assert.throws(()=>design(d,{...wd,outVu:-1}));
 });
+
+test('independent event-split equilibrium reference: three formerly missed in-plane roots',()=>{
+ const cases=[{lw:2000,t:200,fc:25,Nu:4538.892306369371,A:6000,M:3466.7340668455695},{lw:4000,t:300,fc:50,Nu:-764.1085625645392,A:2000,M:5791.881275210346},{lw:6000,t:200,fc:25,Nu:3534.232013360577,A:6000,M:28649.506282406965}];
+ for(const {A,M,...i} of cases){const r=design({...d,...i},{...wd,Mu:0,endArea:A,maxEndArea:A});near(r.flex.capacity!,M,1e-8);}
+});
+test('independent strip reference and actual mesh overlap guard',()=>{
+ const r=design({...d,t:300},{...wd,outNu:0});near(r.out.section.capacity!,76.76576200835022,1e-8);
+ assert.throws(()=>design({...d,lw:320,sv:12.1},{...wd,endCentroid:90,providedBoundaryLength:100,endArea:0,maxEndArea:0}));
+});
