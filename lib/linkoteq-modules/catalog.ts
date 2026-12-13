@@ -949,6 +949,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "steel-bolt-group-csa-s16",
+  "title": "Steel Bolt Group — CSA S16:19",
+  "category": "Steel",
+  "sourceWorkbook": "Independent Linkoteq candidate",
+  "summary": "Canadian candidate bolt shear and tension interaction, slip and plate limit states.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq independent candidate",
+    "sourceUrl": "https://github.com/dehghoon/Main-website",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/0cffdffe9f993d8f5502f4eab0d8a3fb9490fc39/lib/linkoteq-modules/steel-bolt-group-csa-s16.ts",
+    "version": "2019 target; edition/adoption unverified",
+    "sourceCommit": "0cffdffe9f993d8f5502f4eab0d8a3fb9490fc39",
+    "license": "Linkoteq project code; no unlicensed source imported",
+    "licenseUrl": "https://github.com/dehghoon/Main-website",
+    "standard": "CSA S16:19 candidate",
+    "clauses": "Licensed text unavailable; all factors and applicability require review.",
+    "units": "SI mm, MPa, kN, kN·m",
+    "assumptions": [
+      "Identical bolts, elastic in-plane loads, external tension and slip correction factors.",
+      "External critical plate paths and verified tearout coefficient."
+    ],
+    "limitations": [
+      "No automatic CSA slip factors, prying, critical path search, spacing compliance or seismic checks.",
+      "No professional design verdict."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13 (JS harness only)",
+    "evidence": {
+      "testCount": 8,
+      "source": "Eight arithmetic regression cases in isolated JS harness",
+      "expected": "Independent hand calculations for resistance, equilibrium, slip and plate checks.",
+      "actual": "8/8 JS harness cases passed.",
+      "tolerance": "1e-9 scaled",
+      "engineBlobSha": "32ba6c57c27df56f2066cc053cf5dcd0df5ef4b7",
+      "status": "Independent CSA S16:19 candidate; 8/8 JS harness cases passed; licensed CSA, native Node/TS, benchmarks and deployment pending",
+      "untested": "Native Node/TS, official CSA clauses, independent benchmark, build/browser.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-bolt-group-csa-s16.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
