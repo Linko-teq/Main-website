@@ -24,10 +24,11 @@ const dot3=(a:Vec3,b:Vec3)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross3=(a:Vec3,b:Vec3):Vec3=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const unit3=(a:Vec3):Vec3=>{const n=Math.hypot(...a);return [a[0]/n,a[1]/n,a[2]/n];};
 const add3=(p:Vec3,u:Vec3,v:Vec3,a:number,b:number):Vec3=>[p[0]+a*u[0]+b*v[0],p[1]+a*u[1]+b*v[1],p[2]+a*u[2]+b*v[2]];
-export function weldGroupICR(i:WeldInput,directional=false){
+export type IcrBranch="pre-peak"|"first-ultimate";
+export function weldGroupICR(i:WeldInput,directional=false,branch:IcrBranch="pre-peak"){
  const e=weldGroup(i),radius=Math.sqrt(e.J/e.L),P:Vec3=[i.Vx*1000,i.Vy*1000,e.M*1e6/radius],load=Math.hypot(...P);
- const unresolved={status:"unresolved",ratio:null,loadFactor:null,center:null,residual:null,meshChange:null,intervals:0,criticalSegment:null,peakLine:null,kind:"unresolved"};
- if(typeof directional!=="boolean")throw Error("Invalid directional-strength option.");
+ const unresolved={branch,relativeResidual:null,status:"unresolved",ratio:null,loadFactor:null,center:null,residual:null,meshChange:null,intervals:0,criticalSegment:null,peakLine:null,kind:"unresolved"};
+ if(typeof directional!=="boolean"||!["pre-peak","first-ultimate"].includes(branch))throw Error("Invalid ICR option.");
  if(!Number.isFinite(load)||!Number.isFinite(radius)||radius<=0)throw Error("Invalid ICR scale.");
  if(load===0)return {...unresolved,status:"zero-load",ratio:0,kind:"zero-load"};
  const p=unit3(P),axis:Vec3=Math.abs(p[2])<.8?[0,0,1]:[1,0,0],u=unit3(cross3(p,axis)),v=cross3(p,u);
@@ -38,7 +39,7 @@ export function weldGroupICR(i:WeldInput,directional=false){
   const sin=Math.min(1,Math.abs(s.dx*wy-s.dy*wx)/(Math.hypot(s.dx,s.dy)*speed)),angle=Math.asin(sin)*180/Math.PI;
   // Candidate empirical deformation law; pre-peak truncation avoids assuming post-peak redistribution.
   const dm=.209*Math.pow(angle+2,-.32)*i.leg,du=Math.min(.17,1.087*Math.pow(angle+6,-.65))*i.leg;
-  return {x,y,wx,wy,speed,angle,peak:dm,limit:Math.min(dm,du)/speed};
+  return {x,y,wx,wy,speed,angle,peak:dm,limit:(branch==="first-ultimate"?du:Math.min(dm,du))/speed};
  };
  const integrate=(q:Vec3,n:number):IcrState=>{
   let limit=Infinity,criticalSegment=0;
@@ -46,7 +47,7 @@ export function weldGroupICR(i:WeldInput,directional=false){
   const wrench:Vec3=[0,0,0];let peakLine=0;
   for(const s of lines)for(let j=0;j<n;j++){
    const m=motion(q,s,(j+.5)/n);if(m.speed<1e-15)continue;
-   const z=Math.max(0,Math.min(1,limit*m.speed/m.peak)),factor=Math.pow(z*(1.9-.9*z),.3),enhancement=directional?1+.5*Math.pow(Math.sin(m.angle*Math.PI/180),1.5):1;
+   const z=Math.max(0,Math.min(branch==="first-ultimate"?19/9:1,limit*m.speed/m.peak)),factor=Math.pow(Math.max(0,z*(1.9-.9*z)),.3),enhancement=directional?1+.5*Math.pow(Math.sin(m.angle*Math.PI/180),1.5):1;
    const f=e.R*enhancement*factor,fx=f*m.wx/m.speed*s.L/n,fy=f*m.wy/m.speed*s.L/n;
    wrench[0]+=fx;wrench[1]+=fy;wrench[2]+=m.x*fy-m.y*fx;peakLine=Math.max(peakLine,f);
   }
@@ -67,7 +68,7 @@ export function weldGroupICR(i:WeldInput,directional=false){
    for(let j=0;j<16;j++){const t=2**(-j),a=z.a+t*da,b=z.b+t*db;if(Math.hypot(a,b)>1e5)continue;const y=evaluate(a,b,n);if(Math.hypot(y.x,y.y)<norm){z=y;improved=true;break;}}
    if(!improved)break;
   }
-  return Math.hypot(z.x,z.y)<1e-7&&z.capacity>0&&Number.isFinite(z.capacity)?z:null;
+  return Math.hypot(z.x,z.y)<1e-7&&z.capacity>0&&Number.isFinite(z.capacity)&&Math.hypot(z.x,z.y)*e.R*e.L/z.capacity<1e-6?z:null;
  };
  let prev=solve(8,0,0);
  if(!prev){for(const a of [-1,0,1])for(const b of [-1,0,1]){if(prev)break;prev=solve(8,a,b);}}
@@ -76,10 +77,10 @@ export function weldGroupICR(i:WeldInput,directional=false){
   const z=solve(n,prev.a,prev.b);if(!z)return unresolved;
   const change=Math.abs(z.capacity-prev.capacity)/z.capacity;
   if(n>=32&&change<=.005){
-   const lambda=z.capacity/load,residual=Math.hypot(z.x,z.y),q=z.q,translation=Math.abs(q[2])<1e-7;
+   const residual=Math.hypot(z.x,z.y),q=z.q,translation=Math.abs(q[2])<1e-7;
    // Retain the lesser of the last two resolutions, not a proven lower bound.
    const loadFactor=Math.min(prev.capacity,z.capacity)/load;
-   return {status:"candidate-converged",ratio:1/loadFactor,loadFactor,center:translation?null:{x:e.cx-radius*q[1]/q[2],y:e.cy+radius*q[0]/q[2]},residual,meshChange:change,intervals:n,criticalSegment:z.s.criticalSegment,peakLine:z.s.peakLine,kind:translation?"translation":"rotation"};
+   return {status:"candidate-converged",branch,relativeResidual:residual*e.R*e.L/z.capacity,ratio:1/loadFactor,loadFactor,center:translation?null:{x:e.cx-radius*q[1]/q[2],y:e.cy+radius*q[0]/q[2]},residual,meshChange:change,intervals:n,criticalSegment:z.s.criticalSegment,peakLine:z.s.peakLine,kind:translation?"translation":"rotation"};
   }
   prev=z;
  }

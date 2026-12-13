@@ -1557,15 +1557,15 @@
       "license": [
         "MIT"
       ],
-      "standard": "AISC 360-22 candidate — elastic, pre-peak ICR and base metal",
+      "standard": "AISC 360-22 candidate — elastic, two ICR branches and base metal",
       "closestEnercalc": "Weld Group",
       "existingPage": "/knowledge/linkoteq-modules/steel-weld-group",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-weld-group",
       "stage": 1,
-      "status": "20/20 native Node tests passed; strict engine TypeScript passed; independent SciPy C-bracket pre-peak ICR comparison within 0.049%; numerical Cross-Checked only; code applicability and engineering review pending",
+      "status": "25/25 native Node tests passed; strict engine TypeScript passed; first-ultimate C bracket independent numerical discrepancy <0.04%; 96/96 sweep converged; engineering review pending",
       "validation": "Cross-Checked",
-      "engineBlobSha": "2630752356e6dd8e9fe6edde0ce1dbcd9072136e"
+      "engineBlobSha": "41b883cd5cb508d68847539b5f1d258a77d8f538"
     },
     {
       "module": "Steel Connection Checks",

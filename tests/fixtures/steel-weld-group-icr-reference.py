@@ -5,14 +5,14 @@ from scipy.optimize import minimize_scalar,brentq
 from math import hypot,asin,pi,sin,sqrt
 R=.75*.6*482.6*8/sqrt(2)
 segments=[(0,-100,0,100),(0,100,100,100),(0,-100,100,-100)]
-def calc(c,enh):
+def calc(c,enh,ultimate=False):
     def motion(s,t):
         x1,y1,x2,y2=s; dx=x2-x1;dy=y2-y1;L=hypot(dx,dy);x=x1+dx*t;y=y1+dy*t
         vx=y;vy=-(x-c);speed=hypot(vx,vy)
         if speed==0:return (x,y,L,vx,vy,speed,0,0,float('inf'))
         theta=asin(min(1,abs(dx*vy-dy*vx)/(L*speed)))*180/pi
         dm=.209*(theta+2)**(-.32)*8;du=min(.17,1.087*(theta+6)**(-.65))*8
-        return x,y,L,vx,vy,speed,theta,dm,min(dm,du)/speed
+        return x,y,L,vx,vy,speed,theta,dm,(du if ultimate else min(dm,du))/speed
     limits=[]
     for s in segments:
         fun=lambda t:motion(s,t)[8]
@@ -22,7 +22,7 @@ def calc(c,enh):
     def comp(s,t,mode):
         x,y,L,vx,vy,speed,theta,dm,_=motion(s,t)
         if speed==0:return 0
-        z=min(1,limit*speed/dm)
+        z=min(19/9 if ultimate else 1,limit*speed/dm)
         f=R*(1+.5*sin(theta*pi/180)**1.5 if enh else 1)*(z*(1.9-.9*z))**.3*L
         fx,fy=f*vx/speed,f*vy/speed
         return fy if mode==0 else (x-25)*fy-y*fx
@@ -34,3 +34,8 @@ if __name__=="__main__":
         c=brentq(lambda c:calc(c,enh)[1]-275*calc(c,enh)[0],-20,20,xtol=1e-9)
         Fy,M=calc(c,enh);ratio=150000/abs(Fy)
         print("directional",enh,"center",c,"ratio",ratio,"resistance kN",abs(Fy)/1000,"relative difference",abs(js-ratio)/ratio)
+
+    for enh,js in [(False,1.1480807177927124),(True,.9062175486577606)]:
+        c=brentq(lambda c:calc(c,enh,True)[1]-275*calc(c,enh,True)[0],-20,20,xtol=1e-9)
+        Fy,M=calc(c,enh,True);ratio=150000/abs(Fy)
+        print("first-ultimate directional",enh,"center",c,"ratio",ratio,"resistance kN",abs(Fy)/1000,"relative difference",abs(js-ratio)/ratio)
