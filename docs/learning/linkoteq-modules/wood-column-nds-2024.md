@@ -41,3 +41,6 @@ Display three decimals; retain numeric precision. No PASS/FAIL. No bending inter
 
 ## Evidence
 Engine blob 7c4e94417e14e42e9f2480a0856dca8b78114533. Eleven cases authored; execution pending. Source CP≈0.5561; independent example A=20000 mm², FcEy=4.5666667 MPa, fc=2 MPa, bearing ratio=0.5.
+
+## Executed evidence — 2026-12-13
+Node v22.16.0: 11/11 passed, 0 failed. Engine blob 7c4e94417e14e42e9f2480a0856dca8b78114533; test blob 9a541346ac866dbae8e03d5042d141b926bcc1a5; exact matches to commit d0dd3b13c25fe7d0f094d77055e21907f641f420. Command: node --experimental-strip-types --test tests/linkoteq-modules-wood-column-2024.test.ts. Strict engine typecheck: tsc --noEmit --strict --target es2022 --module esnext lib/linkoteq-modules/wood-column-2024.ts; TypeScript 5.8.3 exit 0. 11/11 passed; source CP=0.556140214749 (expected 0.5561 ±0.0001); independent FcEy=4.566666666667 MPa, fc=2 MPa and bearing ratio=0.5; all four material cases, invalid and boundary cases matched. Source FcE=4.795337612582 MPa, CP=0.556140214749, Fc′=3.834451801665 MPa. Tolerances as specified in test source. No full repository typecheck, hosted browser validation or engineering approval claimed.

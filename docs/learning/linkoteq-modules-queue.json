@@ -456,8 +456,8 @@
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/wood-column-nds-2024",
       "stage": 1,
-      "status": "Implemented limited wood column ASD compression preview; tests/build/browser review pending",
-      "validation": "Formula Reproduced",
+      "status": "11/11 engine tests passed; strict engine TypeScript check; build/browser and engineering review outstanding",
+      "validation": "Cross-Checked",
       "engineBlobSha": "7c4e94417e14e42e9f2480a0856dca8b78114533"
     },
     {

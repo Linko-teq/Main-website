@@ -352,17 +352,17 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "No combined bending, built-up members, tension, fire, connections, load combinations or automatic property/factor selection.",
       "Product evidence user asserted only; no PASS/FAIL or engineering approval."
     ],
-    "validation": "Formula Reproduced",
+    "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 0,
+      "testCount": 11,
       "source": "Pinned upstream test_CP_hand; independent rectangular example and four material cases",
       "expected": "Source CP≈0.5561; independent example A=20000 mm², FcEy=4.5666667 MPa, fc=2 MPa, bearing ratio=0.5.",
-      "actual": "Execution pending.",
+      "actual": "11/11 passed; source CP=0.556140214749 (expected 0.5561 ±0.0001); independent FcEy=4.566666666667 MPa, fc=2 MPa and bearing ratio=0.5; all four material cases, invalid and boundary cases matched.",
       "tolerance": "1e-9 relative-scaled; source CP absolute 1e-4; SI conversion 1e-8 scaled.",
       "engineBlobSha": "7c4e94417e14e42e9f2480a0856dca8b78114533",
-      "status": "11 tests authored; not yet executed.",
-      "untested": "Engine tests, build, hosted browser, engineering review.",
+      "status": "11/11 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Repository-wide typecheck/build, hosted browser/mobile, full upstream solver and engineering review.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-column-nds-2024.md"
     }
   }
