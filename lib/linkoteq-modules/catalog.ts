@@ -154,6 +154,49 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "snow-asce-7-22",
+    title: "Snow Loads — ASCE 7-22",
+    category: "Loads",
+    sourceWorkbook: "Structural Calculations (MIT)",
+    summary: "Explore balanced flat roof snow and separate leeward and windward roof-step drift geometry and pressure profiles.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "GitHub",
+      sourceName: "andrewcoul/structural-calculations",
+      sourceUrl: "https://github.com/andrewcoul/structural-calculations",
+      referenceUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/snow_loads.py",
+      version: "Pinned notebook suite; no release tag used",
+      sourceCommit: "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+      license: "MIT",
+      licenseUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+      standard: "ASCE 7-22 (limited flat roof / step drift arithmetic)",
+      clauses: "Source cites 7.3-1, 7.6-1, 7.7-1 and 7.7.1; applicability not independently verified.",
+      units: "SI: kPa, m, kN/m³; source empirical equations use psf, ft and pcf at conversion boundary.",
+      assumptions: [
+        "Strength-level ground snow load pg, Ce, Ct and W2 entered manually; no standard tables imported.",
+        "Both roofs flat, same Ce and Ct; two independent wind directions, not additive. Drift surcharge triangular on lower roof and cut off at its edge.",
+        "Source windward truncation expression explicitly requires independent verification; clearance ratio is informational only."
+      ],
+      limitations: [
+        "No hazard lookup, risk category, applicability checks, minimum snow load, rain-on-snow, partial loads, parapet, sliding, unbalanced slope, ponding or combinations.",
+        "Not an engineering design verdict. Zero geometric drift does not establish absence of required design loads."
+      ],
+      validation: "Cross-Checked",
+      lastValidation: "2026-12-13",
+      evidence: {
+        testCount: 7,
+        source: "Upstream Kansas City roof-step and truncated leeward tests; independent balanced load hand check",
+        expected: "Kansas City: pf 23.94 psf; leeward hd 3.763 ft, w 15.05 ft, pd 67.4 psf; windward hd 2.048 ft, w 16.4 ft, pd 36.7 psf.",
+        actual: "pf 1.1462534 kPa; leeward hd 1.14689288 m, w 4.58757152 m, pd 3.22490864 kPa; windward hd 0.62417320 m, w 4.99338559 m, pd 1.75509115 kPa.",
+        tolerance: "Upstream rounded benchmark: pf ±0.01 psf, hd ±0.002 ft, w ±0.02 ft, pd ±0.1 psf; independent checks absolute 1e-9 in test units.",
+        engineBlobSha: "67482908aafa691c953210be2909298d02f88acc",
+        status: "7/7 local Node tests passed; strict engine TypeScript check passed.",
+        untested: "Full upstream solver; applicability of ASCE clauses, windward truncation independent engineering verification, browser mobile and keyboard testing.",
+        contractUrl: "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/snow-asce-7-22.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
