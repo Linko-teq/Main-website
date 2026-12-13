@@ -1038,7 +1038,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Steel Connection Checks — AISC 360-22",
   "category": "Steel",
   "sourceWorkbook": "steeljoints (MIT)",
-  "summary": "Selected shear connection checks plus candidate bolted end-plate and welded moment connection force-transfer review.",
+  "summary": "Selected shear and moment connections with candidate section, uniform weld, local column, panel-zone and end-plate strip screens.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "GitHub",
@@ -1057,19 +1057,19 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "User-supplied material and fastener properties; moment model assumes fixed compression resultant and externally verified prying and load paths."
     ],
     "limitations": [
-      "No complete connection design, automatic end-plate yield lines or prying, column local strength, panel zone, weld design, slip, stiffness, fatigue or seismic qualification.",
+      "Selected local yielding and low-axial panel screens only; no complete connection design, yield lines or prying, buckling/crippling, reinforcement design, CJP, slip, stiffness, fatigue or seismic qualification.",
       "Normative and engineering review pending; Preview only."
     ],
     "validation": "Proposal",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 17,
+      "testCount": 26,
       "source": "Pinned block-shear example and independent analytic shear/bearing calculations",
       "expected": "Source example Agv=1800, Anv=1250, Ant=290 mm²; block resistance=316.275 kN.",
-      "actual": "Original 8/8 native shear tests; new 9/9 native moment tests; engineering validation pending.",
+      "actual": "18/18 current native moment tests passed (9 new + 9 previous); original 8/8 historical shear tests; engineering review pending.",
       "tolerance": "1e-9 scaled.",
       "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4",
-      "status": "Original shear 8/8 historical native tests; new moment engine 9/9 native Node tests and strict TS passed; candidate end-plate equilibrium and welded force transfer; external design resistances and engineering review required; full UI/build deferred",
+      "status": "18/18 native moment tests (9 new section/local checks and 9 previous), strict engine TS passed; 8 historical shear tests; limited geometry-based screens; normative, full UI and engineering review pending; build deferred",
       "untested": "Official AISC text, engineering approval, full repository typecheck/integration, browser and hosted build (deferred).",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-connection-checks.md"
     }

@@ -1609,10 +1609,12 @@
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-connection-checks",
       "stage": 1,
-      "status": "Original shear 8/8 historical native tests; new moment engine 9/9 native Node tests and strict TS passed; candidate end-plate equilibrium and welded force transfer; external design resistances and engineering review required; full UI/build deferred",
+      "status": "18/18 native moment tests (9 new section/local checks and 9 previous), strict engine TS passed; 8 historical shear tests; limited geometry-based screens; normative, full UI and engineering review pending; build deferred",
       "validation": "Proposal",
       "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4",
-      "momentEngineBlobSha": "7e1dc0b4e5d1f32af9ed36366c587700c10acd70"
+      "momentEngineBlobSha": "7e1dc0b4e5d1f32af9ed36366c587700c10acd70",
+      "screenEngineBlobSha": "f49baaab6f1a7b092dce7b9f8359584c3b34fd76",
+      "screenTestBlobSha": "1cbd44c072c12fa8cdc8a397e3abc13b24ec1cdb"
     },
     {
       "module": "CSA Steel Beam",
