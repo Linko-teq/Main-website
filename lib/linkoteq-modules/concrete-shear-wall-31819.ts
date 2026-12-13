@@ -41,7 +41,7 @@ function flexSection(B:number,H:number,fc:number,fy:number,layers:Layer[],N:numb
  const status=N>Pmax||N<Pmin?"axial-outside-preview": "section-preview";
  const strength=status==="section-preview"?at(false):null,nominal=status==="section-preview"?at(true):null;
  const capacity=strength?Math.max(0,strength.M):null,ratio=capacity!==null&&capacity>0?M/capacity:null;
- return {Ag,Ast,beta1,Pmax,Pmin,capacity,ratio,c:strength?.c??null,cNominal:nominal?.c??null,phi:strength?.phi??null,status:strength?status:"section-unresolved",state};
+ return {Ag,Ast,beta1,Pmax,Pmin,capacity,ratio,c:strength?.c??null,cNominal:nominal?.c??null,phi:strength?.phi??null,status:status==="axial-outside-preview"?status:strength?status:"section-unresolved",state};
 }
 export function wallDesign31819(i:WallInput,d:WallDesignInput){
  const shear=wall31819(i);
@@ -69,7 +69,7 @@ export function wallDesign31819(i:WallInput,d:WallDesignInput){
  const displacementTrigger=c===null||!displacementEligible?null:c>=cLimit;
  const trigger=d.boundaryMethod==="stress"?stressTrigger:displacementTrigger;
  const boundaryLength=trigger&&c!==null?Math.max(c-.1*lw,c/2):null;
- const verticalExtent=trigger&&d.boundaryMethod==="displacement"&&displacementEligible?Math.max(lw,d.seismicShear>0?d.Mu*1000/(4*d.seismicShear):lw):null;
+ const verticalExtent=trigger&&d.boundaryMethod==="displacement"&&displacementEligible&&d.seismicShear>0?Math.max(lw,d.Mu*1000/(4*d.seismicShear)):null;
  const minThickness=trigger?Math.max(d.clearHeight/16,c!==null&&c/lw>=.375&&displacementEligible?300:0):null;
  const seismicAlpha=Math.max(.17,Math.min(.25,.25-.16*(hw/lw-1.5)));
  const seismicCap=.75*.66*Math.sqrt(fc)*lw*t/1000;
