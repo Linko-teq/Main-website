@@ -47,3 +47,6 @@ Results display 3 decimals; retain float precision. No independent code complian
 
 ## Evidence
 Engine blob caca967c5b13d19e6b5fb0352213604420bfc87c. Seven test cases authored in tests/linkoteq-modules-steel-beam-722.test.ts; actual execution pending. Synthetic independent arithmetic expected Mu=105 kN·m, Vu=65 kN, phiVn=828 kN. No verified engine result claimed yet.
+
+## Executed evidence — 2026-12-13
+Node v22.16.0: 7/7 passed (combined steel suite 14/14, 0 failed). Exact engine blob caca967c5b13d19e6b5fb0352213604420bfc87c; test blob ad3adc8c952676a92b098e9c1454fe94d2d84ccc; both matched branch HEAD 4b8b32c0c1340b1399ae039488a126cda82dfb54. Command: node --experimental-strip-types --test tests/*.ts (isolated directory containing the two steel test files). TypeScript 5.8.3: tsc --noEmit --strict --target es2022 --module esnext lib/linkoteq-modules/*.ts (two steel engines), exit 0. 7/7 passed; source-converted UDL and plastic capacity, synthetic Mu=105 kN·m, Vu=65 kN, phiVn=828 kN, LTB transitions and invalid/ratio cases. Original test tolerances unchanged. Vercel Preview READY previously verified for each module; no browser verification or professional engineering approval. This is not a full repository typecheck or full upstream suite.

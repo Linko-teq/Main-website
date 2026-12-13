@@ -224,17 +224,17 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "No complete design verdict, lateral restraint design, load combinations, local bearing, fatigue, vibration, axial interaction, slender/noncompact sections or service deflection limit selection.",
       "Section properties and code applicability require independent verification."
     ],
-    "validation": "Formula Reproduced",
+    "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 0,
+      "testCount": 7,
       "source": "Upstream test_simple_span_udl and test_steel_beam_module; independent synthetic example",
       "expected": "Synthetic defaults Mu=105 kN·m, Vu=65 kN, phiVn=828 kN.",
-      "actual": "Expected arithmetic calculated independently; engine test execution pending.",
+      "actual": "7/7 passed; source-converted UDL and plastic capacity, synthetic Mu=105 kN·m, Vu=65 kN, phiVn=828 kN, LTB transitions and invalid/ratio cases.",
       "tolerance": "Planned 1e-9 relative-scaled, conversions 1e-8; LTB rounded boundary 0.5%.",
       "engineBlobSha": "caca967c5b13d19e6b5fb0352213604420bfc87c",
-      "status": "Seven automated tests authored; execution not yet verified.",
-      "untested": "All automated cases, build, browser, professional review.",
+      "status": "7/7 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed; Vercel Preview previously READY.",
+      "untested": "Full upstream suite, professional engineering applicability, hosted browser/mobile/keyboard.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-beam-aisc-360-22.md"
     }
   }
@@ -266,17 +266,17 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "No E7 slender elements, bending interaction, tension, second-order frame analysis, connections or load combinations.",
       "Not approved for professional engineering use; no PASS/FAIL verdict."
     ],
-    "validation": "Formula Reproduced",
+    "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 0,
+      "testCount": 7,
       "source": "Upstream test_hand_calc_Fcr; independent synthetic E3/E4 arithmetic",
       "expected": "Euler x/y and torsional stress, transition at Fy/Fe=2.25, resistance and ratio per documented equations.",
-      "actual": "Automated execution not yet verified.",
+      "actual": "7/7 passed; synthetic E3 source equation conversion, E3/E4 stress and resistance, three buckling modes, elastic boundary and invalid/ratio cases.",
       "tolerance": "Planned 1e-9 relative-scaled; boundary discontinuity <0.2%.",
       "engineBlobSha": "0875cf934499534bcaef0db235eeef6988041604",
-      "status": "Seven tests authored, not yet executed.",
-      "untested": "All automated cases, build, browser, engineering applicability.",
+      "status": "7/7 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed; Vercel Preview previously READY.",
+      "untested": "Full upstream suite, professional engineering applicability, hosted browser/mobile/keyboard.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-column-aisc-360-22.md"
     }
   }

@@ -42,3 +42,6 @@ Output precision: 3 decimal places in UI, full float internally. Governing mode 
 
 ## Evidence
 Engine blob 0875cf934499534bcaef0db235eeef6988041604. Seven tests authored; execution pending. Source and independent arithmetic examples are in tests/linkoteq-modules-steel-column-722.test.ts.
+
+## Executed evidence — 2026-12-13
+Node v22.16.0: 7/7 passed (combined steel suite 14/14, 0 failed). Exact engine blob 0875cf934499534bcaef0db235eeef6988041604; test blob 8c07f3b5bee458bec69656588adba5625f8d867c; both matched branch HEAD 4b8b32c0c1340b1399ae039488a126cda82dfb54. Command: node --experimental-strip-types --test tests/*.ts (isolated directory containing the two steel test files). TypeScript 5.8.3: tsc --noEmit --strict --target es2022 --module esnext lib/linkoteq-modules/*.ts (two steel engines), exit 0. 7/7 passed; synthetic E3 source equation conversion, E3/E4 stress and resistance, three buckling modes, elastic boundary and invalid/ratio cases. Original test tolerances unchanged. Vercel Preview READY previously verified for each module; no browser verification or professional engineering approval. This is not a full repository typecheck or full upstream suite.
