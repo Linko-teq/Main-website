@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {connectionChecks as run,connectionDefault as d} from '../lib/linkoteq-modules/steel-connection-checks.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('pinned block path example with source 22 mm deduction (comparison only)',()=>{const r=run({...d,dn:22});near(r.Agv,1800);near(r.Anv,1250);near(r.Ant,290);near(r.checks[4].capacity,.75*(Math.min(.6*430*1250,.6*275*1800)+430*290)/1000);});
+test('default separate net deduction changes net but not bearing',()=>{const r=run(d),s=run({...d,dn:22});near(r.An,1480);near(r.Anv,1200);near(r.Ant,280);near(r.bearingEdge,s.bearingEdge);assert.ok(r.checks[4].capacity<s.checks[4].capacity);});
+test('independent shear and bolt strength',()=>{const r=run(d);near(r.checks[0].capacity,3*.75*372*Math.PI*100/1000);near(r.checks[2].capacity,363);near(r.checks[3].capacity,.75*.6*430*1480/1000);});
+test('equal-share local edge governs rather than summing',()=>{const r=run(d);near(r.bearingEdge,.75*1.2*29*10*430/1000);near(r.bearingInterior,.75*2.4*20*10*430/1000);near(r.checks[1].capacity,3*r.bearingEdge);});
+test('block rupture branch and Ubs .5',()=>{const r=run({...d,Fy:400,Fu:430,Ubs:.5});near(r.checks[4].capacity,r.blockR);near(r.blockR,.75*(.6*430*1200+.5*430*280)/1000);});
+test('single bolt ignores pitch',()=>{const r=run({...d,n:1,p:NaN});near(r.H,80);near(r.checks[0].capacity,r.bolt);near(r.checks[1].capacity,r.bearingEdge);});
+test('zero and governing boundary',()=>{const r=run(d);near(run({...d,Vu:0}).governing.ratio,0);near(run({...d,Vu:r.governing.capacity}).governing.ratio,1);});
+test('invalid geometry, area deduction, material and load',()=>{for(const p of [{n:0},{p:24},{e:12},{edge:12},{width:50},{dn:20},{dh:19},{Fy:500},{Fu:NaN},{Vu:-1},{Ubs:.7}])assert.throws(()=>run({...d,...p} as typeof d));});

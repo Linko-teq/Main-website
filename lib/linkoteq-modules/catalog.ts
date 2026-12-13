@@ -1033,6 +1033,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "steel-connection-checks",
+  "title": "Steel Connection Checks — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Evaluate selected shear, bearing, tearout, and block shear limit states of a single-row bolted plate under direct shear.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/shear_tab.py",
+    "version": "Pinned 2026 source",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 limited LRFD single-row bolted plate checks",
+    "clauses": "Source cites J3.6, J3.10, J4.2, J4.3; official text not independently accessed.",
+    "units": "SI mm, MPa, kN",
+    "assumptions": [
+      "Single row, single shear plane, equal direct shear, symmetric ends, standard round holes; one selected block path.",
+      "User-supplied effective hole deduction, Fnv, Ubs and material properties."
+    ],
+    "limitations": [
+      "No eccentricity, other block paths, full connection or connected member checks, weld, plate bending, slip, tension, fatigue or complete detailing.",
+      "Normative and engineering review pending; Preview only."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned block-shear example and independent analytic shear/bearing calculations",
+      "expected": "Source example Agv=1800, Anv=1250, Ant=290 mm²; block resistance=316.275 kN.",
+      "actual": "8/8 native Node tests passed; independent checks and source geometry matched.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4",
+      "status": "Node 22.16.0; 8/8 passed; strict engine TypeScript 5.8.3 exit 0; engine/test blobs matched.",
+      "untested": "Official AISC text, engineering approval, full repository typecheck/integration, browser and hosted build (deferred).",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-connection-checks.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

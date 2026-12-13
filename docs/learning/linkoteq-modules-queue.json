@@ -1580,13 +1580,15 @@
       "license": [
         "MIT"
       ],
-      "standard": "AISC/EC3; exact edition pending",
+      "standard": "AISC 360-22 (limited single-row plate checks)",
       "closestEnercalc": "Steel Connection",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/steel-connection-checks",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-connection-checks",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "Implemented; 8/8 native Node tests and strict engine TypeScript passed; numerical Cross-Checked; normative/engineering/browser review pending; hosted build deferred; unmerged.",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4"
     },
     {
       "module": "CSA Steel Beam",
