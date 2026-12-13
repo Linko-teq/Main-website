@@ -17,8 +17,9 @@ export function concreteColumn31819(i:ConcreteColumnInput){
  const state=(c:number)=>{if(!Number.isFinite(c)||c<=0)throw Error("Neutral-axis depth must be positive and finite.");const a=Math.min(H,beta1*c);let area=B*a,first=area*(H/2-a/2);if(circular){const R=D/2,z=Math.max(-R,Math.min(R,R-a)),q=Math.sqrt(Math.max(0,R*R-z*z));area=R*R*Math.acos(z/R)-z*q;first=2*q**3/3;}
  let P=.85*fc*area,M=.85*fc*first,et=0;for(const bar of bars){const eps=.003*(c-bar.y)/c,fs=Math.max(-fy,Math.min(fy,Es*eps)),F=Ab*(fs-(bar.y<=a?.85*fc:0));P+=F;M+=F*(H/2-bar.y);et=Math.max(et,-eps);}
  const phi=phic+(.9-phic)*Math.min(1,Math.max(0,(et-fy/Es)/.003));return {c,a,et,phi,Pn:P/1000,Mn:M/1e6,P:Math.min(Pmax,phi*P/1000),M:phi*M/1e6};};
- const curve=[{P:-.9*fy*Ast/1000,M:0},...Array.from({length:801},(_,k)=>state(H*10**(-3+5*k/800))).map(s=>({P:s.P,M:s.M})),{P:Pmax,M:0}];
- let Mc=0;for(let k=1;k<curve.length;k++){const p=curve[k-1],q=curve[k];if(Pu>=Math.min(p.P,q.P)&&Pu<=Math.max(p.P,q.P)){const m=p.P===q.P?Math.max(p.M,q.M):p.M+(q.M-p.M)*(Pu-p.P)/(q.P-p.P);Mc=Math.max(Mc,m);}}
+ const rawCurve=[{P:-.9*fy*Ast/1000,M:0},...Array.from({length:801},(_,k)=>state(H*10**(-3+5*k/800))).map(s=>({P:s.phi*s.Pn,M:s.M})),{P:phic*Po,M:0}];
+ const curve=rawCurve.flatMap((s,k)=>{const prev=rawCurve[k-1],point={P:Math.min(Pmax,s.P),M:s.M};if(prev&&prev.P<Pmax&&s.P>Pmax){const t=(Pmax-prev.P)/(s.P-prev.P);return [{P:Pmax,M:prev.M+t*(s.M-prev.M)},point];}return [point];});
+ let Mc=0;for(let k=1;Pu<=Pmax&&k<rawCurve.length;k++){const p=rawCurve[k-1],q=rawCurve[k];if(Pu>=Math.min(p.P,q.P)&&Pu<=Math.max(p.P,q.P)){const m=p.P===q.P?Math.max(p.M,q.M):p.M+(q.M-p.M)*(Pu-p.P)/(q.P-p.P);Mc=Math.max(Mc,m);}}
  if(![Ag,Ast,rho,Po,Pmax,Mc,clear,...curve.flatMap(s=>[s.P,s.M])].every(Number.isFinite))throw Error("Calculation outside finite numeric range.");
  return {B,H,bars,Ag,Ast,rho,clear,beta1,Es,Po,Pmax,Mc,axialRatio:Pu/Pmax,momentRatio:Mc>0?Mu/Mc:null,curve,state};
 }
@@ -51,6 +52,7 @@ function memberAxis(a:ColumnAxisInput,Ig:number,Ag:number,depth:number,fc:number
  // Cm=1 is deliberately conservative for this limited no-sway candidate.
  const delta=Math.max(1,1/denominator),designMoment=delta*Math.max(M,minimumMoment);
  if(![delta,designMoment].every(Number.isFinite))throw Error("Moment magnification outside finite numerical range.");
+ if(delta>1.4)return {...base,status:"high-magnification-review" as const,delta,designMoment:null};
  return {...base,status:"magnified" as const,delta,designMoment};
 }
 export function concreteColumnBiaxial31819(i:ConcreteColumnInput,m:ColumnMemberInput){
