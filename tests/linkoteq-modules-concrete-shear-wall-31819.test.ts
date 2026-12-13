@@ -50,3 +50,13 @@ test('axial outside section scope and invalid geometry fail closed',()=>{
  const r=design({...d,Nu:100000},wd);assert.equal(r.flex.status,"axial-outside-preview");assert.equal(r.flex.ratio,null);assert.equal(r.requiredEndArea,null);
  assert.throws(()=>design(d,{...wd,cover:130}));assert.throws(()=>design(d,{...wd,maxEndArea:100}));assert.throws(()=>design(d,{...wd,outK:0}));
 });
+
+test('boundary provided length and required-to-provided ratio',()=>{
+ const r=design(d,{...wd,seismic:true,Mu:5000,providedBoundaryLength:400});
+ assert.ok(r.boundary.boundaryLength!==null);near(r.boundary.boundaryLengthRatio!,r.boundary.boundaryLength!/400);
+ assert.throws(()=>design(d,{...wd,providedBoundaryLength:2100}));
+});
+test('candidate out-of-plane one-way shear hand calculation',()=>{
+ const r=design(d,wd),depth=192,area=Math.PI*12**2/4*1000/150,rho=area/(1000*depth),lambda=Math.min(1,Math.sqrt(2/(1+.004*depth))),stress=Math.min(.05*25,100*1000/(6*1000*250)),Vc=Math.max(0,Math.min(.42*Math.sqrt(25),.66*lambda*Math.cbrt(rho)*Math.sqrt(25)+stress))*1000*depth/1000;
+ near(r.out.effectiveDepth,depth);near(r.out.Vc,Vc);near(r.out.shearResistance,.75*Vc);near(r.out.shearRatio!,20/(.75*Vc));assert.throws(()=>design(d,{...wd,outVu:-1}));
+});
