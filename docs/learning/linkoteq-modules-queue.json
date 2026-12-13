@@ -1647,13 +1647,16 @@
       "license": [
         "No license verified"
       ],
-      "standard": "CSA S16 edition not established",
+      "standard": "CSA S16:19 candidate; adoption unverified",
       "closestEnercalc": "Steel Bolt Group",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/steel-bolt-group-csa-s16",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-bolt-group-csa-s16",
-      "stage": 6,
-      "status": "License hold / independent implementation only until approved"
+      "stage": 1,
+      "status": "Independent CSA S16:19 candidate; 8/8 JS harness cases passed; licensed CSA, native Node/TS, benchmarks and deployment pending; original unlicensed source remains excluded",
+      "validation": "Proposal",
+      "engineBlobSha": "32ba6c57c27df56f2066cc053cf5dcd0df5ef4b7",
+      "implementationSource": "Independent Linkoteq implementation; original source license hold remains in effect"
     },
     {
       "module": "CSA Wood Member Checks",
