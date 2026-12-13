@@ -452,6 +452,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   }
 },
   {
+  "slug": "concrete-column-csa-a23-3-19",
+  "title": "Concrete Column — CSA A23.3:19",
+  "category": "Concrete",
+  "sourceWorkbook": "Independent Linkoteq candidate",
+  "summary": "Canadian candidate biaxial concrete column resistance and provisional two-axis slenderness screening; separate from ACI.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq independent candidate",
+    "sourceUrl": "https://github.com/dehghoon/Main-website/tree/feature/linkoteq-modules-prototypes/lib/linkoteq-modules",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/18fbe031017576cc0d2a3a86730cc608e4702d2e/lib/linkoteq-modules/concrete-column-csa-2019.ts",
+    "version": "Candidate 2019 edition; licensed text and adoption not verified",
+    "sourceCommit": "18fbe031017576cc0d2a3a86730cc608e4702d2e",
+    "license": "Linkoteq project code; no GPL imported",
+    "licenseUrl": "https://github.com/dehghoon/Main-website",
+    "standard": "CSA A23.3:19 target (unverified candidate)",
+    "clauses": "Resistance and stability assumptions require comparison with licensed CSA text; no clause compliance claimed.",
+    "units": "SI: mm, MPa, kN, kN·m.",
+    "assumptions": [
+      "Normal-weight concrete 20–60 MPa, Grade 400 steel, symmetric rectangular/circular perimeter reinforcement.",
+      "Separate concrete and steel resistance factors; provisional 22 slenderness screen and reduced-stiffness nonsway model."
+    ],
+    "limitations": [
+      "No verified CSA slenderness exemption, no sway magnification, no enhanced spiral resistance, no detailing or load combinations.",
+      "No professional design verdict; CSA edition and local adoption not verified."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "Not yet validated",
+    "evidence": {
+      "testCount": 0,
+      "source": "Eight candidate regression cases; independent hand-calculation expectations",
+      "expected": "Default Pr0=3808.81 kN, provisional cap=3047.048 kN.",
+      "actual": "Tests written, not executed.",
+      "tolerance": "Test-specific relative tolerances; independent benchmark pending.",
+      "engineBlobSha": "c33b46b4886e20331a8581f697ae13e65048cf24",
+      "status": "Canadian profile implemented; tests and engineering verification pending.",
+      "untested": "Licensed CSA clauses, independent benchmark, strict engine typecheck, build and browser.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-column-csa-a23-3-19.md"
+    }
+  }
+},
+  {
   "slug": "general-footing",
   "title": "General Footing — ACI 318-19",
   "category": "Concrete",
