@@ -286,7 +286,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Wood Beam — NDS 2024",
   "category": "Wood",
   "sourceWorkbook": "Structural Calculations (MIT)",
-  "summary": "Explore simple-span rectangular wood beam bending, shear, end bearing, stability and elastic deflection using manually adjusted values.",
+  "summary": "Explore sawn lumber, glulam, LVL and PSL beam bending, shear, bearing, CL/CV stability and elastic deflection using explicit sourced properties.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "GitHub",
@@ -297,28 +297,30 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
     "license": "MIT",
     "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
-    "standard": "NDS 2024 (limited ASD solid rectangular beam)",
-    "clauses": "Source cites 3.3, 3.3.3, 3.4.2 and 3.10.2; applicability not independently verified.",
+    "standard": "NDS 2024 (limited ASD rectangular sawn lumber, glulam, LVL and PSL beam)",
+    "clauses": "Pinned source cites 3.3, 3.3.3, 3.4.2, 3.10.2 and glulam 5.3.6; applicability not independently verified.",
     "units": "SI: m, mm, MPa, kN, kN·m; user supplies ASD and service loads.",
     "assumptions": [
-      "Simple span, full-span downward UDL and midspan point load, solid rectangular single sawn member.",
-      "Adjusted strengths and effective lateral length supplied manually; fully braced if le=0. End bearing without additional bearing-area factor."
+      "Simple span, full-span downward UDL and midspan point load, rectangular sawn, glulam, LVL or PSL member.",
+      "Reference values, adjustment factors and effective lateral length are explicit user inputs; fully braced if le=0.",
+      "Glulam uses the lesser of CL and CV. LVL/PSL values require manufacturer evidence or remain Preliminary / Unverified."
     ],
     "limitations": [
-      "No grade database, factor selection, glulam, SCL, LRFD, notches, creep, vibration, load combinations or restraint verification.",
-      "Not approved for professional engineering use. No PASS/FAIL verdict."
+      "Species, grade and product labels do not populate design values. No proprietary NDS or manufacturer value table is bundled.",
+      "No LRFD, multi-span analysis, notches, holes, creep, vibration, load combinations, restraint verification or automatic deflection-limit selection.",
+      "Not approved for professional engineering use. No PASS/FAIL verdict, including for user-asserted manufacturer evidence."
     ],
     "validation": "Formula Reproduced",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 0,
-      "source": "Upstream test_wood_beam_2x10 and isolated CL from test_wood_beam_glulam_CL; independent simple beam",
-      "expected": "Independent 4 m example: M=8 kN·m, V=6 kN, fb=12 MPa, fv=0.45 MPa, bearing=0.6 MPa.",
-      "actual": "Automated execution pending.",
-      "tolerance": "Planned 1e-9 scaled; source conversions 1e-8 scaled.",
-      "engineBlobSha": "59ec07bf20042c7cd57fb59bca2df7848eca2106",
-      "status": "Seven automated cases authored, execution not yet verified.",
-      "untested": "All automated cases, build, browser and engineering applicability.",
+      "testCount": 13,
+      "source": "Pinned upstream 2x10 and isolated glulam CL examples; independent simple beam, factor-chain, glulam CV, LVL/PSL status and boundary cases",
+      "expected": "Independent 4 m example: M=8 kN·m, V=6 kN, fb=12 MPa, fv=0.45 MPa, bearing=0.6 MPa; glulam uses min(CL,CV).",
+      "actual": "13/13 engine tests matched expected arithmetic, material-state and validation behavior.",
+      "tolerance": "1e-9 relative-scaled generally; pinned source SI conversions 1e-8 relative-scaled.",
+      "engineBlobSha": "9789f5543ffac4d809e6f4446111b05c65acf410",
+      "status": "13/13 local Node tests passed; repository TypeScript check passed.",
+      "untested": "Independent professional NDS applicability review, authorized product-property verification and hosted browser/mobile interaction.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-beam-nds-2024.md"
     }
   }

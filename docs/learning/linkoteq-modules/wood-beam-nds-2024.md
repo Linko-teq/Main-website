@@ -1,42 +1,70 @@
-# Wood Beam — NDS 2024 limited ASD arithmetic
-Pinned MIT source [wood_beam.py](https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_beam.py), [wood.py](https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/wood.py), [test_wood.py](https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/tests/test_wood.py). NDS 2024 3.3, 3.3.3, 3.4.2, 3.10.2 as cited by source, not independently reviewed. No species/grade or adjustment-factor tables copied. Single solid rectangular sawn member; simple span; ASD demand and service load entered separately, including self-weight. Input contract defined before implementation.
-## Inputs
-All fields required finite numbers, manually entered; blank rejected. Defaults illustrative, not certified material design values. User independently selects adjusted stresses (including applicable duration, wet service, size, temperature etc.), E′, Emin′ and effective lateral length le. le=0 denotes fully braced compression edge, not a computed bracing design. End bearing uses fully adjusted Fc⊥′, no bearing area enhancement. Reject nonpositive dimensions/materials, negative loads, excessive bearing length or RB>50.
-| Symbol | Definition | Unit | Default | Range |
-|---|---|---|---:|---|
-| L | Span L | m | 3.6576 | >0 |
-| b | Actual width b | mm | 38.1 | >0 |
-| d | Actual depth d | mm | 234.95 | >0 |
-| w | ASD uniform load w | kN/m | 3 | >=0 |
-| P | ASD midspan point load P | kN | 0 | >=0 |
-| ws | Service uniform load ws | kN/m | 2 | >=0 |
-| Ps | Service midspan load Ps | kN | 0 | >=0 |
-| lb | End bearing length lb | mm | 89 | >0; 2lb<=1000L |
-| Fb | Adjusted bending Fb* before CL | MPa | 8 | >0 |
-| Fv | Adjusted shear Fv′ | MPa | 1.2 | >0 |
-| Fcp | Adjusted end bearing Fc⊥′ | MPa | 3 | >0 |
-| E | Adjusted modulus E′ | MPa | 11000 | >0 |
-| Emin | Adjusted stability modulus Emin′ | MPa | 4000 | >0 |
-| le | Effective lateral length le (0=fully braced) | m | 0 | >=0; RB<=50 |
-## Outputs
-| Symbol | Unit | Definition / dependency | Role |
+# Wood Beam — NDS 2024 limited ASD formula preview
+
+## Identity
+
+- Pinned MIT source: [wood_beam.py](https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_beam.py), [wood.py](https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/wood.py) and [test_wood.py](https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/tests/test_wood.py).
+- Source revision: `199eb4ee9d41f4cfe804a9f973d06ede95829899`.
+- Source-cited references: NDS 2024 Sections 3.3, 3.3.3, 3.4.2, 3.10.2 and 5.3.6. Linkoteq has not independently verified applicability or reproduced proprietary tables.
+- Scope: simple-span rectangular Sawn Lumber, Glulam, LVL or PSL; ASD demand and service loads entered separately.
+- Validation: formula reproduction and automated cross-check only; not Engineering-Validated.
+
+## Material workflow
+
+| Material | Identity inputs | Property policy | Stability treatment |
 |---|---|---|---|
-| A | mm² | b d | information |
-| S | mm³ | b d²/6 | information |
-| I | mm⁴ | b d³/12 | information |
-| M | kN·m | wL²/8+PL/4 | demand |
-| V, R | kN | (wL+P)/2 | demand |
-| fb | MPa | 1e6 M/S | demand |
-| fv | MPa | 1500 V/A | demand |
-| fcp | MPa | 1000R/(b lb) | demand |
-| RB | — | sqrt(1000 le d/b²) | information |
-| FbE | MPa | 1.2 Emin′/RB²; null when fully braced | information |
-| CL | — | 1 when le=0; else stable equivalent of a−sqrt(a²−x/0.95), x=FbE/Fb*, a=(1+x)/1.9 | adjustment |
-| Fbp | MPa | Fb* CL | resistance |
-| ratios | — | fb/Fbp, fv/Fv′, fcp/Fc⊥′ | arithmetic only |
-| lb required | mm | 1000R/(b Fc⊥′) | arithmetic |
-| delta | mm | 5 ws (1000L)^4/(384 E′ I)+1000Ps(1000L)^3/(48 E′ I) | demand |
-Output display 3 decimals, internal full precision. No compliance verdict. No glulam volume factors, SCL, multi-ply, LRFD combinations, notch/opening, load reduction near supports, creep, vibration, deflection limit selection or restraint verification. Geometry sketch is live and schematic.
+| Sawn Lumber | Species, grade and nominal size labels | User enters authorized reference properties and factors; labels do not populate values | CL applies when `le > 0` |
+| Glulam | Combination/grade label | User enters authorized properties and factors | lesser of CL and CV governs |
+| LVL | Manufacturer Product or Custom Verified Properties | Manufacturer, product, source URL, document version, Fb, Fv, Fc perpendicular, E, Emin and specific gravity recorded | CL applies; unverified source remains Preliminary / Unverified |
+| PSL | Manufacturer Product or Custom Verified Properties | Same evidence contract as LVL | CL applies; unverified source remains Preliminary / Unverified |
+
+No proprietary NDS, AWC, APA, ICC-ES or manufacturer property table is bundled. Selection labels are descriptive only.
+
+## Input contract
+
+All numeric inputs are required and finite. Strength, geometry, modulus and adjustment factors must be positive. Loads and effective length must be nonnegative. Adjustment factors are limited to `(0, 3]` as an input-integrity guard, not an engineering acceptance range.
+
+| Group | Symbols | Units / role |
+|---|---|---|
+| Geometry | L, b, d, lb, le | m for L/le; mm for section and bearing |
+| ASD demand | w, P | kN/m and kN; full-span UDL and midspan point load |
+| Service demand | ws, Ps | kN/m and kN for elastic deflection |
+| Reference properties | Fb, Fv, Fc perpendicular, E, Emin | MPa; no automatic database lookup |
+| Bending factors | CD, CMb, Ctb, CF, Cib, Cr | explicit dimensionless inputs |
+| Shear factors | CD, CMv, Ctv, Civ | explicit dimensionless inputs |
+| Bearing factors | CMcp, Ctcp, Cb | explicit dimensionless inputs |
+| Modulus factors | CME, CtE, CiE | applied to E and Emin |
+| Glulam | volumeExponent | defaults to 0.1; explicit review input |
+
+LVL/PSL verified mode additionally requires nonblank manufacturer, product, source URL and document version. Selecting verified is a user assertion and does not create a Linkoteq approval.
+
+## Output contract and equations
+
+- `A = b d`, `S = b d²/6`, `I = b d³/12`.
+- `M = wL²/8 + PL/4`; `V = R = (wL + P)/2`.
+- `fb = 10⁶ M/S`; `fv = 1500 V/A`; `fcp = 1000 R/(b lb)`.
+- `Fb* = Fb CD CMb Ctb CF Cib Cr`.
+- `Fv′ = Fv CD CMv Ctv Civ`.
+- `Fc perpendicular′ = Fc perpendicular CMcp Ctcp Cb`.
+- `E′ = E CME CtE CiE`; the same explicit modulus-factor chain is applied to Emin for the limited stability preview.
+- `RB = sqrt(1000 le d/b²)`; reject `RB > 50`.
+- When unbraced: `FbE = 1.2 Emin′/RB²` and CL follows the pinned source stability expression. When `le=0`, `CL=1`.
+- Glulam only: `CV = min(1, [(21/Lft)(12/din)(5.125/bin)]^volumeExponent)` and the bending factor is `min(CL,CV)`. Other materials use CL and report `CV=1`.
+- Deflection uses elastic superposition of the service UDL and midspan point load.
+- Ratios are arithmetic demand/resistance previews only; the module issues no PASS/FAIL.
+
+## Parameter guide
+
+The page contains an original responsive SVG showing span, distributed and point loads, supports, compression edge, lateral restraint/effective length, section dimensions, bearing length, CL and CV. It uses the same symbols as the form and changes with the selected material and current inputs. It does not reproduce a source or standard illustration.
 
 ## Evidence
-Engine blob 59ec07bf20042c7cd57fb59bca2df7848eca2106. Seven cases authored in tests/linkoteq-modules-wood-beam-2024.test.ts; execution pending. Independent 4 m example: M=8 kN·m, V=6 kN, fb=12 MPa, fv=0.45 MPa, bearing=0.6 MPa.
+
+- Engine blob: `9789f5543ffac4d809e6f4446111b05c65acf410`.
+- Command: `node --experimental-strip-types --test tests/linkoteq-modules-wood-beam-2024.test.ts`.
+- Result: 13 passed, 0 failed on 2026-12-13.
+- TypeScript: `npm run typecheck` passed on 2026-12-13.
+- Benchmarks: pinned upstream 2x10 demand and isolated CL arithmetic; independent 4 m simple beam; explicit factor chain; glulam CV/min(CL,CV); verified LVL and unverified PSL state; all-material CL; input and boundary validation.
+- General tolerance: `1e-9 × max(1, |expected|)`; pinned source conversion cases use `1e-8`.
+
+## Known limitations
+
+No automatic grade/product values, LRFD, multi-span analysis, load combinations, notches, holes, shear reduction near support, creep, vibration, restraint verification, deflection-limit selection or professional code review. The page is a formula preview and is not approved for professional engineering use.

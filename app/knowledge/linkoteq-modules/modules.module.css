@@ -197,5 +197,8 @@
 .moduleTable th:first-child, .moduleTable td:first-child { text-align: left; }
 .storyFields { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 12px 0; min-width: 0; }
 .storyFields legend { font-weight: 700; }
-.inputGrid input:focus-visible, .actions button:focus-visible, .identityPanel a:focus-visible, .moduleTable:focus-visible { outline: 3px solid #1769a6; outline-offset: 2px; }
+.panel details { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.panel summary { cursor: pointer; font-weight: 750; }
+.panel details[open] summary { margin-bottom: 14px; }
+.inputGrid input:focus-visible, .inputGrid select:focus-visible, .actions button:focus-visible, .identityPanel a:focus-visible, .moduleTable:focus-visible, .panel summary:focus-visible { outline: 3px solid #1769a6; outline-offset: 2px; }
 @media (max-width: 560px) { .identityGrid { grid-template-columns: 1fr; } }
