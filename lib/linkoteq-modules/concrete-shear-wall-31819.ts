@@ -13,8 +13,8 @@ export function wall31819(i:WallInput){
 }
 
 /** Independent candidate extension. Licensed ACI 318-19 applicability and external benchmarks pending. */
-export type WallDesignInput={Mu:number;cover:number;endArea:number;endCentroid:number;maxEndArea:number;seismic:boolean;boundaryMethod:"stress"|"displacement";drift:number;clearHeight:number;seismicShear:number;outMu:number;outNu:number;outLength:number;outK:number;outSustained:number;outExternal:boolean;outBraced:boolean};
-export const wallDesignDefault:WallDesignInput={Mu:3000,cover:40,endArea:2000,endCentroid:150,maxEndArea:10000,seismic:false,boundaryMethod:"stress",drift:.01,clearHeight:3500,seismicShear:1200,outMu:30,outNu:100,outLength:3500,outK:1,outSustained:.5,outExternal:true,outBraced:true};
+export type WallDesignInput={Mu:number;cover:number;endArea:number;endCentroid:number;maxEndArea:number;seismic:boolean;boundaryMethod:"stress"|"displacement";drift:number;clearHeight:number;seismicShear:number;providedBoundaryLength:number;outMu:number;outVu:number;outNu:number;outLength:number;outK:number;outSustained:number;outExternal:boolean;outBraced:boolean};
+export const wallDesignDefault:WallDesignInput={Mu:3000,cover:40,endArea:2000,endCentroid:150,maxEndArea:10000,seismic:false,boundaryMethod:"stress",drift:.01,clearHeight:3500,seismicShear:1200,providedBoundaryLength:400,outMu:30,outVu:20,outNu:100,outLength:3500,outK:1,outSustained:.5,outExternal:true,outBraced:true};
 type Layer={z:number;area:number};
 function flexSection(B:number,H:number,fc:number,fy:number,layers:Layer[],N:number,M:number){
  const Ag=B*H,Ast=layers.reduce((s,b)=>s+b.area,0),Es=200000,beta1=Math.max(.65,.85-.05*Math.max(0,(fc/.006894757293168-4000)/1000)),Pmax=.8*.65*(.85*fc*(Ag-Ast)+fy*Ast)/1000,Pmin=-.9*fy*Ast/1000;
@@ -45,9 +45,9 @@ function flexSection(B:number,H:number,fc:number,fy:number,layers:Layer[],N:numb
 }
 export function wallDesign31819(i:WallInput,d:WallDesignInput){
  const shear=wall31819(i);
- if(![d.Mu,d.cover,d.endArea,d.endCentroid,d.maxEndArea,d.drift,d.clearHeight,d.seismicShear,d.outMu,d.outNu,d.outLength,d.outK,d.outSustained].every(Number.isFinite)||[d.Mu,d.endArea,d.maxEndArea,d.drift,d.seismicShear,d.outMu].some(v=>v<0)||d.cover<=0||d.endCentroid<=0||d.clearHeight<=0||d.outLength<=0||d.outK<=0||d.outSustained<0||d.outSustained>1||d.maxEndArea<d.endArea||typeof d.seismic!=="boolean"||typeof d.outExternal!=="boolean"||typeof d.outBraced!=="boolean"||!["stress","displacement"].includes(d.boundaryMethod))throw Error("Invalid extended wall inputs.");
+ if(![d.Mu,d.cover,d.endArea,d.endCentroid,d.maxEndArea,d.drift,d.clearHeight,d.seismicShear,d.providedBoundaryLength,d.outMu,d.outVu,d.outNu,d.outLength,d.outK,d.outSustained].every(Number.isFinite)||[d.Mu,d.endArea,d.maxEndArea,d.drift,d.seismicShear,d.providedBoundaryLength,d.outMu,d.outVu].some(v=>v<0)||d.cover<=0||d.endCentroid<=0||d.clearHeight<=0||d.outLength<=0||d.outK<=0||d.outSustained<0||d.outSustained>1||d.maxEndArea<d.endArea||typeof d.seismic!=="boolean"||typeof d.outExternal!=="boolean"||typeof d.outBraced!=="boolean"||!["stress","displacement"].includes(d.boundaryMethod))throw Error("Invalid extended wall inputs.");
  const {lw,hw,t,fc,fy,dv,sv,dh,Nu}=i,edge=d.cover+dh+dv/2,barArea=Math.PI*dv**2/4;
- if(2*edge>=Math.min(t,lw)||d.endCentroid<edge||d.endCentroid>=lw/2)throw Error("Vertical mesh or end reinforcement centroid does not fit.");
+ if(2*edge>=Math.min(t,lw)||d.endCentroid<edge||d.endCentroid>=lw/2||d.providedBoundaryLength>lw/2)throw Error("Vertical mesh or end reinforcement centroid does not fit.");
  const n=Math.ceil((lw-2*edge)/sv)+1;
  if(n<2||n>300)throw Error("In-plane layout requires 2–300 vertical bars per curtain.");
  const mesh=Array.from({length:n},(_,k)=>({z:edge+k*(lw-2*edge)/(n-1),area:2*barArea}));
@@ -74,7 +74,7 @@ export function wallDesign31819(i:WallInput,d:WallDesignInput){
  const seismicAlpha=Math.max(.17,Math.min(.25,.25-.16*(hw/lw-1.5)));
  const seismicCap=.75*.66*Math.sqrt(fc)*lw*t/1000;
  const seismicResistance=Nu<0?null:Math.min(seismicCap,.75*(seismicAlpha*Math.sqrt(fc)+shear.rhoH*fy)*lw*t/1000);
- const boundary={enabled:d.seismic,method:d.boundaryMethod,stress,oppositeStress,stressLimit:.2*fc,discontinueStress:.15*fc,stressTrigger,oppositeStressTrigger,c,cLimit,driftUsed,displacementEligible,displacementTrigger,trigger:d.seismic?trigger:null,boundaryLength:d.seismic?boundaryLength:null,verticalExtent:d.seismic?verticalExtent:null,minThickness:d.seismic?minThickness:null,thicknessRatio:d.seismic&&minThickness!==null?minThickness/t:null,seismicResistance:d.seismic?seismicResistance:null,seismicShearRatio:d.seismic&&seismicResistance!==null?d.seismicShear/seismicResistance:null};
+ const boundary={enabled:d.seismic,method:d.boundaryMethod,stress,oppositeStress,stressLimit:.2*fc,discontinueStress:.15*fc,stressTrigger,oppositeStressTrigger,c,cLimit,driftUsed,displacementEligible,displacementTrigger,trigger:d.seismic?trigger:null,boundaryLength:d.seismic?boundaryLength:null,providedBoundaryLength:d.providedBoundaryLength,boundaryLengthRatio:d.seismic&&boundaryLength!==null&&d.providedBoundaryLength>0?boundaryLength/d.providedBoundaryLength:null,verticalExtent:d.seismic?verticalExtent:null,minThickness:d.seismic?minThickness:null,thicknessRatio:d.seismic&&minThickness!==null?minThickness/t:null,seismicResistance:d.seismic?seismicResistance:null,seismicShearRatio:d.seismic&&seismicResistance!==null?d.seismicShear/seismicResistance:null};
  const stripWidth=1000,stripArea=barArea*stripWidth/sv,stripLayers=[{z:edge,area:stripArea},{z:t-edge,area:stripArea}],Ig=stripWidth*t**3/12,radius=Math.sqrt(Ig/(stripWidth*t)),slenderness=d.outK*d.outLength/radius;
  const Ec=4700*Math.sqrt(fc),EI=.4*Ec*Ig/(1+d.outSustained),Pc=Math.PI**2*EI/(d.outK*d.outLength)**2/1000,denom=1-Math.max(0,d.outNu)/(.75*Pc);
  if(![Pc,slenderness,EI].every(Number.isFinite)||Pc<=0)throw Error("Out-of-plane stiffness outside numerical scope.");
@@ -82,6 +82,8 @@ export function wallDesign31819(i:WallInput,d:WallDesignInput){
  const minMoment=Math.max(0,d.outNu)*(15+.03*t)/1000;
  const moment=d.outExternal?d.outMu:delta!==null&&delta<=1.4?delta*Math.max(d.outMu,minMoment):null;
  const outSection=flexSection(stripWidth,t,fc,fy,stripLayers,d.outNu,moment??0);
- const out={stripWidth,stripArea,radius,slenderness,Ec,EI,Pc,delta,minMoment,moment,section:outSection,ratio:moment!==null?outSection.ratio:null,status:moment===null?"second-order-unresolved":outSection.status};
+ // Candidate one-way out-of-plane shear, no transverse shear reinforcement credited. Verify 22.5.5.1 and wall applicability.
+ const effectiveDepth=t-edge,rho=stripArea/(stripWidth*effectiveDepth),sizeFactor=Math.min(1,Math.sqrt(2/(1+.004*effectiveDepth))),axialStressTerm=Math.min(.05*fc,d.outNu*1000/(6*stripWidth*t)),Vc=Math.max(0,Math.min(.42*Math.sqrt(fc),.66*sizeFactor*Math.cbrt(rho)*Math.sqrt(fc)+axialStressTerm))*stripWidth*effectiveDepth/1000,shearResistance=.75*Vc,shearRatio=shearResistance>0?d.outVu/shearResistance:null;
+ const out={effectiveDepth,rho,sizeFactor,axialStressTerm,Vc,shearResistance,shearRatio,stripWidth,stripArea,radius,slenderness,Ec,EI,Pc,delta,minMoment,moment,section:outSection,ratio:moment!==null?outSection.ratio:null,status:moment===null?"second-order-unresolved":outSection.status};
  return {shear,flex,meshBarsPerFace:n,actualSpacing:(lw-2*edge)/(n-1),requiredEndArea,boundary,out};
 }
