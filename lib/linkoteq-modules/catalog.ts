@@ -809,17 +809,17 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "Candidate flexure, boundary screen, and out-of-plane strip calculations are unverified; no confinement cage, full seismic detailing, biaxial combination, slender-wall deflection, openings, coupling or anchorage.",
       "No engineering verdict."
     ],
-    "validation": "Proposal",
+    "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 0,
-      "source": "Pinned Mento wall and equation tests; independent tension, cap and scaling",
+      "testCount": 20,
+      "source": "Pinned Mento ordinary-wall tests, independent Python/SciPy event-split equilibrium, boundary and strip hand calculations",
       "expected": "Vc 1250 kN; design resistance approx 2362.5 kN; cap 2475 kN; rhoVmin .003373.",
-      "actual": "Historical 8/8 ordinary-shear tests passed; 10 new extension cases added, not executed.",
+      "actual": "20/20 current tests passed; 504 independent Python section comparisons, maximum relative discrepancy 9.481e-12 after root-sampling correction.",
       "tolerance": "1e-9 scaled except rounded reference values as documented.",
-      "engineBlobSha": "821a371f89bbfa8ee7f35612e9b96e9883f7ba4b",
-      "status": "In-plane flexure and trial end steel sizing, special seismic boundary screening and out-of-plane P-M/stability/one-way shear candidate implemented; 10 added tests not yet executed; independent ACI and engineering review pending",
-      "untested": "18 current tests, strict TypeScript, independent benchmarks, licensed ACI code, full build/browser and engineering review.",
+      "engineBlobSha": "4efe5be55f9daba32e75885d7b92a02a74fa9a6f",
+      "status": "20/20 current Node tests passed; strict engine TypeScript passed; 252 combinations / 504 flexural reference comparisons; numeric Cross-Checked only; licensed ACI, detailing and browser review pending",
+      "untested": "Licensed ACI clauses, independent seismic and external design benchmarks, final build/browser, full confinement, combined bending, slender-wall deflection and engineering review.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-shear-wall-aci-318-19.md"
     }
   }
