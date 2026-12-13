@@ -490,11 +490,13 @@
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Concrete Beam",
-      "existingPage": "rc-flexure-and-shear (generic preview)",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-beam-aci-318-19",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/concrete-beam-aci-318-19",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "9/9 engine tests passed; strict engine TypeScript check; Preview build and engineering/browser review pending",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "73e22f182558a945e831b91eb5338f6aed0ea877"
     },
     {
       "module": "Concrete Column",

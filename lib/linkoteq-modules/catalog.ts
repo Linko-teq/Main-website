@@ -367,6 +367,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "concrete-beam-aci-318-19",
+  "title": "Concrete Beam — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore rectangular and T-beam positive flexure, one-way shear, reinforcement geometry and immediate effective-inertia deflection.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/concrete_beam.py",
+    "version": "Pinned source dated 2026-11-23; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited positive flexure RC beam)",
+    "clauses": "Source cites 22.2, 21.2.2, 22.5.5.1, 22.5.8.5.3, 9.6.1.2, 9.6.3.4, 9.7.6.2.2, 25.2.1 and 24.2.3.5; applicability unreviewed.",
+    "units": "SI: m, mm, MPa, kN, kN·m. Empirical source psi coefficients converted at formula boundary.",
+    "assumptions": [
+      "Rectangular or T, single span, normal weight, positive moment and tension-controlled singly reinforced section. User supplies effective flange width and bar properties.",
+      "Manual factored and service loads inclusive of self-weight. With or without stirrups; one-way shear at support."
+    ],
+    "limitations": [
+      "No compression reinforcement, negative bending, long-term deflection, torsion, seismic/detailing completeness, bar development or flange eligibility; no code verdict.",
+      "No grade or bar database. Material properties illustrative or user supplied."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 9,
+      "source": "Pinned test_concrete_beam.py: simple span, singly reinforced, T flange, no stirrup size effect; independent closed form",
+      "expected": "Mu=180 kN·m and Vu=120 kN for default; source conversions and closed-form cracked inertia.",
+      "actual": "9/9 engine tests matched expected; source conversions, geometry branches, boundaries, invalid inputs.",
+      "tolerance": "1e-9 relative-scaled; 1e-8 conversion cases.",
+      "engineBlobSha": "73e22f182558a945e831b91eb5338f6aed0ea877",
+      "status": "9/9 local Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Full repository typecheck, Build, hosted browser, engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-beam-aci-318-19.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
