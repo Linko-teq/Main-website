@@ -1,0 +1,10 @@
+import type {Metadata} from "next";
+import ModuleProposalHeader from "../module-header";
+import ModuleIdentity from "../module-identity";
+import styles from "../modules.module.css";
+import Wall from "./wall";
+const title="Concrete Shear Wall ACI 318-19 Formula Preview | Linkoteq";
+const description="Ordinary concrete wall in-plane shear resistance and distributed reinforcement preview.";
+const canonical="https://www.linkoteq.com/knowledge/linkoteq-modules/concrete-shear-wall-aci-318-19";
+export const metadata:Metadata={title,description,alternates:{canonical},robots:{index:false,follow:false},openGraph:{title,description,url:canonical}};
+export default function Page(){return <main className={styles.page}><ModuleProposalHeader slug="concrete-shear-wall-aci-318-19"/><Wall/><ModuleIdentity slug="concrete-shear-wall-aci-318-19"/></main>;}

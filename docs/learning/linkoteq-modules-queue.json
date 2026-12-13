@@ -1116,11 +1116,13 @@
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Concrete Shear Wall",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/concrete-shear-wall-aci-318-19",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/concrete-shear-wall-aci-318-19",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; ordinary wall in-plane shear only; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "e1c1f8eecbacef545c6608444bf8a22531b74091"
     },
     {
       "module": "Concrete EC2 material and section checks",

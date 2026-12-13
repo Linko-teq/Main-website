@@ -782,6 +782,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "concrete-shear-wall-aci-318-19",
+  "title": "Concrete Shear Wall — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Mento (MIT)",
+  "summary": "Explore ordinary wall in-plane shear resistance, distributed reinforcement requirements, aspect ratio and spacing limits.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "mento-calc/mento",
+    "sourceUrl": "https://github.com/mento-calc/mento",
+    "referenceUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/docs/source/theory/shear_wall_aci_318_19.rst",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/LICENSE",
+    "standard": "ACI 318-19 Chapter 11 (ordinary wall in-plane shear)",
+    "clauses": "11.5.4.2–4, 11.6.2, 11.7.2.1, 11.7.3.1; applicability unreviewed.",
+    "units": "SI mm, MPa, kN.",
+    "assumptions": [
+      "Normal weight solid ordinary rectangular cast-in-place wall; two identical mesh curtains.",
+      "Concurrent factored in-plane shear and signed axial force; no axial capacity check; conservative 11.6.2 minimum throughout."
+    ],
+    "limitations": [
+      "No flexure or axial interaction, special seismic walls, out-of-plane stability, openings, boundary elements, coupling, anchorage, cover or shear friction.",
+      "No engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned Mento wall and equation tests; independent tension, cap and scaling",
+      "expected": "Vc 1250 kN; design resistance approx 2362.5 kN; cap 2475 kN; rhoVmin .003373.",
+      "actual": "8/8 passed, including reference, aspect, tension, mesh, spacing, cap, scaling and invalid cases.",
+      "tolerance": "1e-9 scaled except rounded reference values as documented.",
+      "engineBlobSha": "e1c1f8eecbacef545c6608444bf8a22531b74091",
+      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 passed; exact engine/test blobs matched.",
+      "untested": "Full repository build, browser, complete wall design and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-shear-wall-aci-318-19.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

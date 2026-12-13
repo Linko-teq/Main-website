@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {wall31819 as run,wallDefault as d} from '../lib/linkoteq-modules/concrete-shear-wall-31819.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('Mento metric reference Vc Vs phiV and DCR',()=>{const r=run(d);near(r.Vc,1250);near(r.phiV,2362.5,.01);near(r.phiMax,2475);near(r.shearRatio,1200/2362.5,.01);near(r.rhoH,2*Math.PI*36/(250*200));});
+test('Mento aspect ratio boundary and interpolation',()=>{for(const [aspect,alpha] of [[.5,.25],[1.5,.25],[1.75,.21],[2,.17],[4,.17]])near(run({...d,hw:aspect*d.lw}).alpha,alpha);});
+test('Mento provided mesh and vertical minimum cap',()=>{const r=run({...d,sh:150,dv:10,sv:190,Vu:2000});near(r.rhoReq,.0033730,1e-6);near(r.rhoVmin,.0033730,1e-6);near(r.rhoV,.0033069,1e-6);assert.ok(r.vRatio>1);});
+test('independent tension branch and zero floor',()=>{near(run({...d,Nu:-1725}).alpha,.085);near(run({...d,Nu:-3450}).alpha,0);near(run({...d,Nu:2000}).alpha,.25);});
+test('Mento conditional spacing limits',()=>{const r=run({...d,lw:1000,t:100,Vu:500});near(r.shMax,200);near(r.svMax,300);const z=run({...d,lw:1000,t:100,Vu:0});near(z.shMax,300);near(z.svMax,300);});
+test('maximum shear cap independent of extra steel',()=>{const r=run({...d,dh:20,sh:100,Vu:3000});near(r.phiV,2475);assert.ok(r.shearRatio>1);});
+test('independent geometry scaling and zero demand',()=>{const a=run(d),b=run({...d,lw:8000,hw:7000,Vu:2400});near(b.phiV,2*a.phiV);near(b.shearRatio,a.shearRatio);near(run({...d,Vu:0}).shearRatio,0);near(run({...d,Vu:0}).rhoReq,.0025);});
+test('invalid inputs',()=>{for(const p of [{lw:0},{fc:NaN},{fy:500},{Vu:-1},{Nu:Infinity},{sh:12},{t:40},{dv:0}])assert.throws(()=>run({...d,...p}));});
