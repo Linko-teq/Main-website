@@ -42,14 +42,14 @@ function rectangleBlock(B:number,H:number,nx:number,ny:number,z:number){
 }
 function memberAxis(a:ColumnAxisInput,Ig:number,Ag:number,depth:number,fc:number,Pu:number,M:number,beta:number,external:boolean){
  if(![a.lu,a.k,a.endMomentRatio].every(Number.isFinite)||a.lu<=0||a.k<=0||Math.abs(a.endMomentRatio)>1||typeof a.braced!=="boolean")throw Error("Each axis requires positive unsupported length and k, a restraint classification and moment ratio between -1 and 1.");
- const radius=Math.sqrt(Ig/Ag),slenderness=a.k*a.lu/radius,limit=22; // conservative provisional screen, NOT the verified CSA exemption rule
+ const radius=Math.sqrt(Ig/Ag),slenderness=a.k*a.lu/radius,limit=22; // provisional triage threshold, NOT a verified CSA exemption rule
  const Ec=4500*Math.sqrt(fc),EI=.4*.65*Ec*Ig/(1+beta),Pc=Math.PI**2*EI/(a.k*a.lu)**2/1000,denominator=1-Pu/Pc; // provisional reduced-stiffness Euler model
  if(![radius,slenderness,limit,Ec,EI,Pc,denominator].every(Number.isFinite)||Pc<=0)throw Error("Member stiffness outside finite numerical range.");
- const slender=slenderness>limit,minimumMoment=Pu*(15+.03*depth)/1000;
+ const slender=slenderness>=limit,minimumMoment=Pu*(15+.03*depth)/1000;
  const base={radius,slenderness,limit,slender,Ec,EI,Pc,minimumMoment,firstOrderMoment:M};
  if(external)return {...base,status:"external" as const,delta:null,designMoment:M};
- if(!slender)return {...base,status:"below-preview-screen" as const,delta:1,designMoment:M};
  if(!a.braced)return {...base,status:"sway-analysis-required" as const,delta:null,designMoment:null};
+ if(!slender)return {...base,status:"below-preview-screen" as const,delta:1,designMoment:M};
  if(denominator<=0)return {...base,status:"stability-limit" as const,delta:null,designMoment:null};
  // Cm=1 is deliberately conservative for this limited no-sway candidate.
  const delta=Math.max(1,1/denominator),designMoment=delta*Math.max(M,minimumMoment);
