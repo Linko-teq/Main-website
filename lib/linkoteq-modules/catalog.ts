@@ -787,7 +787,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Concrete Shear Wall — ACI 318-19",
   "category": "Concrete",
   "sourceWorkbook": "Mento (MIT)",
-  "summary": "Explore ordinary wall in-plane shear resistance, distributed reinforcement requirements, aspect ratio and spacing limits.",
+  "summary": "Explore ordinary wall shear and candidate in-plane flexural design, seismic boundary screening, and out-of-plane bending, stability and shear.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "GitHub",
@@ -798,28 +798,28 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "sourceCommit": "4d33f7dba6108dac8d6c9562172e8f1e9697b763",
     "license": "MIT",
     "licenseUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/LICENSE",
-    "standard": "ACI 318-19 Chapter 11 (ordinary wall in-plane shear)",
-    "clauses": "11.5.4.2–4, 11.6.2, 11.7.2.1, 11.7.3.1; applicability unreviewed.",
-    "units": "SI mm, MPa, kN.",
+    "standard": "ACI 318-19 (ordinary shear plus unverified wall extension)",
+    "clauses": "Original shear cites Chapter 11; candidate extension targets Chapters 18 and 22, licensed text/applicability not verified.",
+    "units": "SI mm, MPa, kN, kN·m; out-of-plane forces per metre.",
     "assumptions": [
-      "Normal weight solid ordinary rectangular cast-in-place wall; two identical mesh curtains.",
-      "Concurrent factored in-plane shear and signed axial force; no axial capacity check; conservative 11.6.2 minimum throughout."
+      "Normal-weight solid rectangular wall, two identical mesh curtains and symmetric added end steel.",
+      "Concurrent factored in-plane forces; separate amplified seismic shear and out-of-plane strip forces; explicit second-order basis."
     ],
     "limitations": [
-      "No flexure or axial interaction, special seismic walls, out-of-plane stability, openings, boundary elements, coupling, anchorage, cover or shear friction.",
+      "Candidate flexure, boundary screen, and out-of-plane strip calculations are unverified; no confinement cage, full seismic detailing, biaxial combination, slender-wall deflection, openings, coupling or anchorage.",
       "No engineering verdict."
     ],
-    "validation": "Cross-Checked",
+    "validation": "Proposal",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 8,
+      "testCount": 0,
       "source": "Pinned Mento wall and equation tests; independent tension, cap and scaling",
       "expected": "Vc 1250 kN; design resistance approx 2362.5 kN; cap 2475 kN; rhoVmin .003373.",
-      "actual": "8/8 passed, including reference, aspect, tension, mesh, spacing, cap, scaling and invalid cases.",
+      "actual": "Historical 8/8 ordinary-shear tests passed; 10 new extension cases added, not executed.",
       "tolerance": "1e-9 scaled except rounded reference values as documented.",
-      "engineBlobSha": "e1c1f8eecbacef545c6608444bf8a22531b74091",
-      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 passed; exact engine/test blobs matched.",
-      "untested": "Full repository build, browser, complete wall design and engineering review.",
+      "engineBlobSha": "821a371f89bbfa8ee7f35612e9b96e9883f7ba4b",
+      "status": "In-plane flexure and trial end steel sizing, special seismic boundary screening and out-of-plane P-M/stability/one-way shear candidate implemented; 10 added tests not yet executed; independent ACI and engineering review pending",
+      "untested": "18 current tests, strict TypeScript, independent benchmarks, licensed ACI code, full build/browser and engineering review.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-shear-wall-aci-318-19.md"
     }
   }
