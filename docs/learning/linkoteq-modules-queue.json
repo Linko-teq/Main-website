@@ -563,11 +563,13 @@
       ],
       "standard": "ACI 318-19 (structural-calculations only)",
       "closestEnercalc": "General Footing",
-      "existingPage": "footing-with-pier (queued Excel)",
+      "existingPage": "/knowledge/linkoteq-modules/general-footing",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/general-footing",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "8229b1ca237d1ff630f03d819709a77764da9e37"
     },
     {
       "module": "Combined Footing",

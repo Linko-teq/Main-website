@@ -451,6 +451,47 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "general-footing",
+  "title": "General Footing — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore service soil pressure and separate concentric flexure, one-way shear and punching shear for a rectangular spread footing.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/general_footing.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited concentric concrete; independent service bearing)",
+    "clauses": "Source cites 22.2, 13.2.7.1, 22.5.5.1, 22.6.4.1, 22.6.5.2 and 7.6.1.1/24.4.3.2; IBC 1806 / ASCE 7-22 2.4 service bearing. Applicability unreviewed.",
+    "units": "SI: m, mm, MPa, kPa, kN, kN·m; empirical psi coefficients converted.",
+    "assumptions": [
+      "Centered rectangular isolated footing, normal-weight concrete, interior punching perimeter. Gross service bearing with full contact or uniaxial partial contact.",
+      "Independent concentric net factored column load for structural calculation; user confirms applicability. Manual material values and reinforcement areas."
+    ],
+    "limitations": [
+      "No biaxial partial contact, eccentric factored design, settlement, sliding, uplift, development, detailing, edge punching, load combinations or complete engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_general_footing.py concentric, biaxial kern and uniaxial partial contact; independent hand calculations",
+      "expected": "Source Mu=126.75 kip-ft, contact 75%; independent qmax=100 kPa and Mu=96 kN·m.",
+      "actual": "8/8 matched source conversions, independent calculations, boundary and invalid cases.",
+      "tolerance": "1e-9 relative-scaled",
+      "engineBlobSha": "8229b1ca237d1ff630f03d819709a77764da9e37",
+      "status": "8/8 local Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Full repository typecheck, Build, hosted browser, full upstream solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/general-footing.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
