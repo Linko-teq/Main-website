@@ -1963,12 +1963,16 @@
       ],
       "standard": "Not stated by source / pending source audit",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/concrete-interface-shear",
       "risk": "Unverified: source formulas and examples required",
       "route": "/knowledge/linkoteq-modules/concrete-interface-shear",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Independent ACI 318-19 candidate; 8/8 native Node tests and strict engine TypeScript passed; official code, external benchmark, workbook parity and engineering/browser review pending; build deferred; unmerged.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "eb530fbb47197ac298428eefe6531256338b2cf6",
+      "implementationSource": "Independent ACI 318-19 candidate; no verified upstream benchmark",
+      "workbookParity": "Unverified"
     },
     {
       "module": "Masonry Pier Checks",

@@ -1201,6 +1201,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "concrete-interface-shear",
+  "title": "Concrete Interface Shear — ACI 318-19 Candidate",
+  "category": "Concrete",
+  "sourceWorkbook": "Concrete Interface Shear (related workbook; equivalence unverified)",
+  "summary": "Explore preliminary shear-friction resistance, interface cap and required crossing reinforcement for three concrete surface conditions.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Independent shear-friction candidate; ACI 318-19 section 22.9 unverified",
+    "sourceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-interface-shear.md",
+    "referenceUrl": "https://www.concrete.org/",
+    "version": "Candidate coefficients; licensed standard not independently accessed",
+    "sourceCommit": "Independent implementation; no upstream code used",
+    "license": "Linkoteq independent engine; workbook redistribution unverified",
+    "licenseUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-interface-shear.md",
+    "standard": "ACI 318-19 section 22.9 candidate; US customary coefficient basis converted to SI",
+    "clauses": "Section 22.9 candidate; exact table and applicability unverified.",
+    "units": "SI mm, mm², MPa, kN, kN/m",
+    "assumptions": [
+      "Normal-weight concrete, perpendicular crossing bars, zero external normal force, verified anchorage and surface condition.",
+      "Direct factored shear or uniform externally supplied shear flow; no cohesion/compression credit."
+    ],
+    "limitations": [
+      "No steel interface, inclined reinforcement, lightweight concrete, axial force, anchorage, composite beam-specific provisions or complete detailing.",
+      "No licensed-code verification, independent published benchmark or workbook parity; candidate only."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent arithmetic examples and US customary conversion; no external source benchmark verified",
+      "expected": "US customary 12x24 in, 4 ksi, 4×0.79 in², 60 ksi: steel 142.2 kip, cap 172.8 kip.",
+      "actual": "8/8 native Node tests matched; surface coefficients, concrete cap branches, unit conversion, boundary and invalid inputs.",
+      "tolerance": "1e-9 scaled; conversion 1e-8.",
+      "engineBlobSha": "eb530fbb47197ac298428eefe6531256338b2cf6",
+      "status": "Node 22.16.0: 8/8; strict engine TypeScript 5.8.3 exit 0; exact engine/test blobs matched.",
+      "untested": "Licensed ACI, external benchmark, workbook parity, engineering approval, full UI/browser/build; hosted build deferred.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-interface-shear.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
