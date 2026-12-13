@@ -22,3 +22,22 @@ test("curvature changes nonsway slenderness threshold",()=>{const r=biax(d,{...s
 test("sway and instability fail closed; external mode explicit",()=>{const sway={...short,x:{...short.x,lu:4000,braced:false}};const r=biax(d,sway);assert.equal(r.status,"second-order-unresolved");assert.equal(r.ratio,null);assert.equal(r.x.status,"sway-analysis-required");const external=biax(d,{...sway,externalSecondOrder:true});assert.equal(external.x.status,"external");near(external.x.designMoment!,d.Mu);assert.equal(external.status,"section-preview");const unstable=biax(d,{...short,x:{...short.x,lu:50000}});assert.equal(unstable.x.status,"stability-limit");assert.equal(unstable.ratio,null);});
 test("axial exceedance and no moment",()=>{const r=biax({...d,Pu:run(d).Pmax*1.001},short);assert.equal(r.status,"axial-cap-exceeded");assert.equal(r.ratio,null);const zero=biax({...d,Mu:0},short);assert.equal(zero.ratio,0);});
 test("invalid member inputs fail closed",()=>{for(const m of [{...short,My:-1},{...short,sustainedRatio:1.1},{...short,x:{...short.x,k:0}},{...short,y:{...short.y,endMomentRatio:2}}])assert.throws(()=>biax(d,m));});
+
+test("independent rectangular strip-integral benchmarks, 15 contour states",()=>{
+ const expected=[
+  [0,0,283.90467041,0],[0,17.5,244.89954064,77.99851479],[0,45,161.87276497,161.87276497],[0,72.5,77.99851479,244.89954064],[0,90,0,283.90467041],
+  [1000,0,273.31396172,0],[1000,17.5,226.31671679,60.39022781],[1000,45,150.15669667,150.15669667],[1000,72.5,60.39022781,226.31671679],[1000,90,0,273.31396172],
+  [2000,0,211.85879738,0],[2000,17.5,193.23410535,48.42244493],[2000,45,131.14223959,131.14223959],[2000,72.5,48.42244493,193.23410535],[2000,90,0,211.85879738]
+ ];
+ for(const [Pu,angle,Mx,My] of expected){const p=biax({...d,Pu},short).contour[angle*2];near(p.Mx,Mx,1e-7);near(p.My,My,1e-7);}
+});
+test("axial-cap interpolation regression, circular spiral high-strength steel",()=>{
+ const i={...d,shape:"circle-spiral" as const,fc:30,fy:550,n:10,Ab:500},Pu=run(i).Pmax,u=run({...i,Pu}),r=biax({...i,Pu},short);
+ near(r.contour[0].Mx,89.81773267685642,1e-8);near(u.Mc,r.contour[0].Mx,.003);assert.ok(u.curve.some(p=>p.P===Pu&&Math.abs(p.M-u.Mc)<1e-8));
+});
+test("high nonsway magnification requires additional review",()=>{
+ const r=biax(d,{...short,x:{...short.x,lu:6500}});assert.ok(r.x.delta!>1.4);assert.equal(r.x.status,"high-magnification-review");assert.equal(r.status,"second-order-unresolved");assert.equal(r.ratio,null);
+});
+test("independent hand calculation for default member and diagonal bending",()=>{
+ const r=biax(d,{...md,My:100});near(r.x.radius,117.31757469933196);near(r.x.slenderness,25.57161625347752);near(r.x.Pc,16407.668173153394);near(r.x.delta!,1.0884505583497606);near(r.x.minimumMoment,27.192);near(r.x.designMoment!,108.84505583497605);near(r.ratio!,.7248764673794792,1e-7);
+});
