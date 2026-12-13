@@ -434,19 +434,19 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     ],
     "limitations": [
       "Sway magnification, automatic load combinations, tie/spiral qualification, seismic detailing and code verdict excluded.",
-      "181 orientation samples at fixed axial force; numerical convergence and independent ACI member/section benchmarks pending. Manual bars, no database."
+      "181 orientation samples at fixed axial force; selected numerical convergence and independent rectangular cross-check completed, ACI member/section applicability pending. Manual bars, no database."
     ],
-    "validation": "Proposal",
+    "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 0,
-      "source": "Pinned test_concrete_column.py: pure axial, balanced point, pure bending, layout; independent rectangle and circular block checks",
+      "testCount": 20,
+      "source": "Pinned legacy tests, independent SciPy rectangular strip integration and force equilibrium; numerical sweep and angular refinement",
       "expected": "Po=1323.2 kip; balanced Pn≈361.5 kip and Mn≈304 kip-ft; phi=0.65.",
-      "actual": "Historical 8/8 legacy engine tests passed; 8 additional regression cases added but not executed against current engine.",
+      "actual": "20/20 current engine tests passed; 15 independent rectangular contour states matched; 756 sweep cases resolved; 96 angular refinement comparisons.",
       "tolerance": "1e-9 relative-scaled; source axial 1e-8; balanced ±0.1 source units; pure bending interpolated 0.3%.",
-      "engineBlobSha": "febbd6080dea2b0c3aaa7701dcba9be2d42648d5",
-      "status": "Biaxial and two-axis slenderness candidate implemented; eight new regression cases added, not executed; independent ACI benchmark, build and browser review pending",
-      "untested": "Current engine tests, strict TypeScript check, full build, hosted browser, code clauses 6.2.5/6.6.4, independent biaxial benchmark and detailing.",
+      "engineBlobSha": "5520fe40eec81c2e88a05a544ab2153938612a13",
+      "status": "20/20 tests passed; strict engine TypeScript passed; 15 independent rectangular benchmark states, 756 sweep cases and 96 angular refinement comparisons; code/engineering and hosted browser review pending",
+      "untested": "Final build and hosted browser, licensed code clauses 6.2.5/6.6.4, independent circular biaxial benchmarks, detailing and engineering review.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-column-aci-318-19.md"
     }
   }
