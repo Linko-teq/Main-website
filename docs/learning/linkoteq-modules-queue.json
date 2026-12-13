@@ -529,9 +529,9 @@
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/concrete-column-aci-318-19",
       "stage": 1,
-      "status": "8/8 engine tests passed; strict engine TypeScript check; preview and engineering review outstanding",
-      "validation": "Cross-Checked",
-      "engineBlobSha": "a98289cd1d39bdce84c3f854c84e39e9475c1157"
+      "status": "Biaxial and two-axis slenderness candidate implemented; eight new regression cases added, not executed; independent ACI benchmark, build and browser review pending",
+      "validation": "Proposal",
+      "engineBlobSha": "febbd6080dea2b0c3aaa7701dcba9be2d42648d5"
     },
     {
       "module": "General Footing",
