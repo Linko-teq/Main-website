@@ -870,7 +870,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Steel Bolt Group — AISC 360-22",
   "category": "Steel",
   "sourceWorkbook": "steeljoints (MIT)",
-  "summary": "Explore elastic vector distribution of in-plane shear and eccentric moment for rectangular or custom bolt layouts.",
+  "summary": "Explore elastic bolt group shear with candidate tension-shear interaction, slip-critical resistance and connected-plate checks.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "GitHub",
@@ -881,28 +881,28 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
     "license": "MIT",
     "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
-    "standard": "AISC 360-22 J3.6; elastic vector method",
-    "clauses": "J3.6, Table J3.2 per source; Manual Part 7 elastic method; applicability unreviewed.",
+    "standard": "AISC 360-22 candidate extended bolt and plate checks",
+    "clauses": "Original J3.6/Table J3.2 elastic model; candidate Chapters D/J and RCSC slip provisions, normative applicability unverified.",
     "units": "SI mm, MPa, kN, kN·m",
     "assumptions": [
       "Identical bearing-type bolts, equal stiffness, in-plane elastic group, one or symmetric two shear planes.",
-      "User verifies Fnv and load eccentricity about centroid."
+      "User verifies Fnv/Fnt, tensile demands, slip parameters and critical plate path areas/demands."
     ],
     "limitations": [
-      "No ICR, slip, tension, bearing, tearout, block shear, net section, code spacing or complete connection checks.",
+      "No ICR, automatic prying, out-of-plane force distribution, critical path search, code spacing compliance, slotted-hole bearing or complete connection checks.",
       "No engineering verdict; no unlicensed CSA source used."
     ],
-    "validation": "Cross-Checked",
+    "validation": "Proposal",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 8,
-      "source": "Pinned steeljoints eccentric example and TestBoltGroup; independent equilibrium and vector checks",
+      "testCount": 16,
+      "source": "Historical pinned steeljoints reference; current isolated JS harness with hand-calculated extension checks",
       "expected": "A325-N example R≈79.5 kN; J=30937.5 mm²; force/moment equilibrium.",
-      "actual": "8/8 tests passed; reference and independent vector calculations matched.",
+      "actual": "16/16 JS harness cases passed; native current tests and strict TypeScript pending.",
       "tolerance": "1e-9 scaled except rounded R 0.1%.",
-      "engineBlobSha": "9a8e2380868751573860a2441b61d8b6f89b6126",
-      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 passed; exact blobs matched.",
-      "untested": "Repository build, browser, full connection design and engineering review.",
+      "engineBlobSha": "fb17db5e736397d10290d6df73c9bf87b0f84223",
+      "status": "Extended slip, combined tension-shear, local bearing/tearout and external-path plate checks; 16/16 isolated JS harness cases passed; native Node/TS, code review and independent benchmarks pending",
+      "untested": "Native Node and strict TS, licensed AISC/RCSC, external benchmarks, final build/browser and full engineering review.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-bolt-group.md"
     }
   }
