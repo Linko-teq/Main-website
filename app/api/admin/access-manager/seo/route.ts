@@ -1,4 +1,5 @@
 import {seoContext,seoError,privateHeaders,latestLighthouse,runLighthouse} from '@/lib/seo/server';
+import {productCatalog, PRODUCT_CATALOG_REVISION} from '@/lib/product-catalog';
 export const maxDuration=120;
 export async function GET(request:Request){try{
  const {db,root,key}=await seoContext(request);
@@ -8,7 +9,8 @@ export async function GET(request:Request){try{
   fetch(root+'/functions/v1/seo-weekly-report',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({health:true}),cache:'no-store',signal:AbortSignal.timeout(15000)})
  ]);
  if(reports.error||audits.error||!health.ok)throw Error('seo_reports_unavailable');
- const status=await health.json();return Response.json({reports:reports.data,audits:audits.data,connections:status.connections},{headers:privateHeaders});
+ const status=await health.json(),catalog=productCatalog();
+ return Response.json({reports:reports.data,audits:audits.data,connections:status.connections,agentInsights:{catalogRevision:PRODUCT_CATALOG_REVISION,agentKnowledgeRevision:null,lastSuccessfulSync:null,releasedModuleCoverage:null,missingModuleKnowledge:null,incorrectAnswerCount:null,verifiedLinkAccuracy:null,lastRealAgentTest:null,syncErrors:['Business Agent knowledge sync has not been verified.'],catalogCounts:catalog.counts}},{headers:privateHeaders});
 }catch(e){return seoError(e);}}
 export async function POST(request:Request){try{
  const {db,root,key}=await seoContext(request,true),b=await request.json();
