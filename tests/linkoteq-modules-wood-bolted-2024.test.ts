@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {bolt2024 as run,boltDefault as d,boltBearing as bearing} from '../lib/linkoteq-modules/wood-bolted-2024.ts';
+const psi=.006894757293168,lb=.0044482216152605,inch=25.4;
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('upstream bearing parallel perpendicular Hankinson',()=>{near(bearing(.5,.625*inch,0)/psi,5600);near(bearing(.5,.625*inch,90)/psi,2824,1/2824);near(bearing(.5,.625*inch,50)/psi,3551,1/3551);});
+test('upstream single shear reference',()=>{const r=run(d);assert.equal(r.mode,'II');near(r.Z/lb,483,1/483);assert.equal(Object.keys(r.modes).length,6);});
+test('Caltrans D13 as reproduced by pinned upstream',()=>{const r=run({...d,D:.625*inch,lm:12*inch,ls:1.5*inch,thetaM:50,shear:'double',n:6,Cg:.99,CD:1.6,load:13000*lb});assert.equal(r.mode,'IIIs');near(r.Z/lb,1389,1/1389);near(r.modes.Im/lb,5846,2/5846);near(r.modes.Is/lb,2305,1/2305);near(r.modes.IV/lb,1731,1/1731);near(r.total/lb,13201,10/13201);});
+test('LRFD reference conversion',()=>near(run({...d,method:'LRFD',time:.8}).total/run(d).total,3.32*.65*.8));
+test('steel side single and double independent bearing expressions',()=>{const i={...d,side:'steel' as const,FeSteel:87000*psi,D:19.05,ls:6.35,lm:88.9};const a=run(i),b=run({...i,shear:'double'});near(a.Fes,i.FeSteel);near(a.modes.Is,i.D*i.ls*i.FeSteel/4000);near(b.modes.Is,2*a.modes.Is);near(b.modes.IV,2*a.modes.IV);near(b.modes.Im,a.modes.Im);});
+test('independent factors and load ratio',()=>{const r=run({...d,n:4,Cg:.8,Cdelta:.7,CM:.9,Ct:.8,CD:1.6});near(r.total,r.Z*4*.8*.7*.9*.8*1.6);near(r.ratio,1/r.total);});
+test('boundary diameter angle and zero demand',()=>{for(const D of [6.35,25.4]){const r=run({...d,D,thetaM:90,load:0});near(r.kt,1.25);near(r.ratio,0);}});
+test('invalid geometry factors and inactive fields',()=>{for(const p of [{D:6},{lm:0},{Gm:0},{thetaM:91},{n:1.2},{Cg:1.1},{Cdelta:0},{load:-1},{Fyb:NaN},{side:'steel' as const,FeSteel:0}])assert.throws(()=>run({...d,...p}));assert.doesNotThrow(()=>run({...d,side:'steel',Gs:NaN,thetaS:NaN,time:NaN}));});

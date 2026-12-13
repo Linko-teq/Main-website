@@ -667,11 +667,13 @@
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Connection",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/wood-bolted-connection-nds-2024",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/wood-bolted-connection-nds-2024",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; lateral yield scope; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "692677a6e749518ccf7384606af483bb761a0508"
     },
     {
       "module": "Nailed / Screw Wood Connection",

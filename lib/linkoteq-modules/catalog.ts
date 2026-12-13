@@ -615,6 +615,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "wood-bolted-connection-nds-2024",
+  "title": "Bolted Wood Connection — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore wood and steel side-member bolt yield modes in single and symmetric double shear, with user-entered adjustment factors.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/wood_conn.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 Chapter 12 (limited lateral yield equations)",
+    "clauses": "Source cites 12.3.3, Tables 12.3.1A/B, Eq. 12.3-11, 12.3.6, 12.5.1 and Chapter 11; applicability unreviewed.",
+    "units": "SI: mm, MPa, kN; empirical psi/in coefficients converted.",
+    "assumptions": [
+      "Main wood; wood or steel sides, single or symmetric double shear, concentric lateral loading.",
+      "User supplied bearing values, fastener grade, geometry and group adjustment factors; no code table database."
+    ],
+    "limitations": [
+      "No automatic group/geometry calculation, spacing or edge/end checks, splitting, net section, tearout, withdrawal, combined loads or steel plate design.",
+      "Evidence user asserted only; no engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_bolt_connection.py; Caltrans D-13 as reproduced by upstream; independent steel and factor calculations",
+      "expected": "Single shear II ≈483 lb; double shear IIIs ≈1389 lb; adjusted D-13 total ≈13201 lb.",
+      "actual": "8/8 passed; source rounded benchmarks and independent cases matched.",
+      "tolerance": "1e-9 relative-scaled; rounded reference values 1–10 lb absolute as documented.",
+      "engineBlobSha": "692677a6e749518ccf7384606af483bb761a0508",
+      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 passed; exact engine/test blobs verified.",
+      "untested": "Repository-wide typecheck/build, browser, full geometry and group design, engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-bolted-connection-nds-2024.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
