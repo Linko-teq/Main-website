@@ -525,11 +525,13 @@
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "Concrete Column",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/concrete-column-aci-318-19",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/concrete-column-aci-318-19",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "a98289cd1d39bdce84c3f854c84e39e9475c1157"
     },
     {
       "module": "General Footing",

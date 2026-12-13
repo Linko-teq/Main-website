@@ -409,6 +409,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "concrete-column-aci-318-19",
+  "title": "Concrete Column — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore uniaxial compression–moment interaction, axial capacity, reinforcement layout and demand point for rectangular and circular reinforced concrete columns.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/concrete_column.py",
+    "version": "Pinned source dated 2026-11-23; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited uniaxial section P–M interaction)",
+    "clauses": "Source cites 22.4.2.1/22.4.2.2, 22.2, Table 21.2.2, 10.6.1.1 and 25.2.3; applicability not independently reviewed.",
+    "units": "SI: mm, MPa, kN, kN·m; source beta1 and Es converted from psi.",
+    "assumptions": [
+      "Rectangular tied, circular tied or circular spiral, symmetric perimeter reinforcement, normal-weight concrete.",
+      "User enters factored compression and uniaxial moment about x including second-order effects. Spiral qualification must be independently confirmed."
+    ],
+    "limitations": [
+      "No biaxial bending, sway/slenderness calculation, automatic load combinations, tie/spiral qualification, seismic detailing or code verdict.",
+      "800 logarithmic intervals with interpolation; approximate section curve. Manual bar properties; no database. No independent professional approval."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_concrete_column.py: pure axial, balanced point, pure bending, layout; independent rectangle and circular block checks",
+      "expected": "Po=1323.2 kip; balanced Pn≈361.5 kip and Mn≈304 kip-ft; phi=0.65.",
+      "actual": "8/8 Node tests passed, including converted source benchmark, three shapes, independent geometry, boundary and invalid cases.",
+      "tolerance": "1e-9 relative-scaled; source axial 1e-8; balanced ±0.1 source units; pure bending interpolated 0.3%.",
+      "engineBlobSha": "a98289cd1d39bdce84c3f854c84e39e9475c1157",
+      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 exit 0; exact engine/test blob SHA matched.",
+      "untested": "Full repository typecheck, Build, hosted browser, professional review, curve convergence and detailing.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-column-aci-318-19.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

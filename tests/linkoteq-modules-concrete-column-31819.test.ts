@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {concreteColumn31819 as run,concreteColumnDefault as d} from "../lib/linkoteq-modules/concrete-column-31819.ts";
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const kip=4.4482216152605,kipft=kip*.3048;
+test("source pure axial conversion and layout",()=>{const r=run(d);near(r.Po,1323.2*kip,1e-8);near(r.Pmax,.65*.8*1323.2*kip,1e-8);assert.equal(r.bars.length,8);near(r.rho,8/256);});
+test("source balanced point",()=>{const r=run(d),c=.003/(.003+d.fy/r.Es)*(d.h-d.cover-d.tie-d.db/2),s=r.state(c);near(s.Pn/kip,361.5,.1/361.5);near(s.Mn/kipft,304,.1/304);near(s.phi,.65);});
+test("source pure bending approximate interaction interpolation",()=>{const r=run({...d,Pu:0});near(r.Mc/kipft,.9*232.7,.003);});
+test("independent rectangular axial capacity",()=>{const r=run({...d,b:400,h:500,fc:30,fy:400,Ab:500});near(r.Po,(.85*30*(200000-4000)+400*4000)/1000);});
+test("circular tied and spiral geometry and caps",()=>{for(const shape of ["circle-tied","circle-spiral"] as const){const r=run({...d,shape});near(r.Ag,Math.PI*d.D**2/4);near(r.Pmax,r.Po*(shape==="circle-tied"?.65*.8:.75*.85));const s=r.state(d.D/(2*r.beta1));assert.ok(s.Mn>0);near(s.a,d.D/2);}});
+test("cap and beyond, zero demand",()=>{const r=run({...d,Pu:0,Mu:0});near(r.axialRatio,0);near(r.momentRatio!,0);const s=run({...d,Pu:r.Pmax*1.001});near(s.axialRatio,1.001);assert.equal(s.momentRatio,null);});
+test("invalid inputs",()=>{for(const p of [{Pu:-1},{Mu:NaN},{fc:0},{fy:Infinity},{nx:2.5},{cover:300},{Ab:1},{Ab:10000},{shape:"circle-spiral" as const,n:4}])assert.throws(()=>run({...d,...p}));});
+test("independent half-circle compression block first moment",()=>{const i={...d,shape:"circle-tied" as const},r=run(i),s=r.state(i.D/(2*r.beta1)),R=i.D/2,a=R;let p=.85*i.fc*Math.PI*R**2/2,m=.85*i.fc*2*R**3/3;for(const bar of r.bars){const fs=Math.max(-i.fy,Math.min(i.fy,r.Es*.003*(s.c-bar.y)/s.c)),F=i.Ab*(fs-(bar.y<=a?.85*i.fc:0));p+=F;m+=F*(R-bar.y);}near(s.Pn,p/1000);near(s.Mn,m/1e6);});
