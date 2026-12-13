@@ -5,9 +5,11 @@ import vm from 'node:vm';
 import ts from 'typescript';
 const root='supabase/functions/seo-weekly-report/';
 function load(path,extra={}){const code=ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;const c={exports:{},URL,URLSearchParams,Response,AbortSignal,Intl,TextEncoder,Date,Set,...extra};vm.runInNewContext(code,c);return c.exports;}
-const {periods,change,configuration,connectionStatus,Collector,recommendations}=load(root+'collector.ts');
+const {periods,change,anomaly,configuration,connectionStatus,Collector,recommendations}=load(root+'collector.ts');
 test('weekly windows use the Toronto date at UTC midnight and compare seven equal nonoverlapping days',()=>{
  const p=periods(new Date('2026-12-04T01:00:00Z'));assert.equal(p.end,'2026-11-30');assert.equal(p.start,'2026-11-24');assert.equal(p.previousEnd,'2026-11-23');assert.equal(p.previousStart,'2026-11-17');assert.equal(change(2,0),null);assert.equal(change(15,10),50);
+ assert.equal(anomaly(10,20,10).status,'insufficient_data');assert.equal(anomaly(10,20,10).change,null);
+ assert.equal(anomaly(10,20,100).status,'review');
 });
 test('missing Google credentials are needs_connection, never fabricated zero activity',async()=>{
  const c=configuration(()=>undefined);let calls=0;const s=await new Collector(c,async()=>{calls++;throw Error();}).google();assert.equal(calls,0);for(const r of Object.values(s)){assert.equal(r.status,'needs_connection');assert.equal(r.data,undefined);}assert.equal(connectionStatus(c).ga4.resource,'561630872');

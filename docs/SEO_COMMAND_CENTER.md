@@ -1,5 +1,13 @@
 # Command Center SEO workspace
 
+## December 2026 Google AI Search evidence boundary
+
+Google's December 2026 Search Central blog describes conversational search, unique first-hand expertise, multimodal content, authentic participation and new Search Console UI reporting. The accompanying AI optimization guide is the durable official guidance: core SEO remains applicable; publish accurate, useful, non-commodity content; keep pages crawlable/indexable; use relevant real images/video; and avoid scaled pages created mainly to manipulate search. The blog's examples and product announcements are not independent ranking guarantees or evidence that any metric is available through the Search Console API.
+
+The documented UI capabilities include generative-AI impressions, clicks, CTR, impression share, query groups, multimodal reporting and platform properties. This integration must expose each as `null` until the connected property and an officially supported data interface return it. UI availability never authorizes guessed API fields, scraped Search Console screens or zero-filled metrics. Sources: the official Search Central blog post dated 2026-12-01, the official AI optimization guide updated 2026-12-02, Search documentation updates, and Google's robots.txt documentation. Third-party GEO studies remain hypotheses or case studies and must be labelled separately.
+
+The module knowledge endpoint `/linkoteq-product-catalog.json` is generated from the existing module and workbook catalogs. It is not a parallel manually maintained inventory. Preview modules remain `Development Preview`, `publicAccess=false`, and noindex. A Business Agent knowledge revision, coverage score or successful sync is recorded only after a real host-side update and readback. Until then Agent Insights displays `null`/not verified rather than inferred success.
+
 Marketing → SEO adds a private owner workspace without removing existing tabs. Reports are stored in `seo_weekly_reports`; validated Lighthouse summaries are stored in `seo_lighthouse_reports`. Anonymous users and employees cannot access these tables or routes. Credentials are never included in report JSON, HTML, GitHub artifacts or errors. Native social publishing and Windsor connections are unchanged.
 
 ## Direct Google setup (one-time owner action)

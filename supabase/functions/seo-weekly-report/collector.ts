@@ -10,6 +10,11 @@ export function periods(now=new Date()){
  return {start:day(-9),end:day(-3),previousStart:day(-16),previousEnd:day(-10)};
 }
 export function change(current:number,previous:number){return previous===0?null:(current-previous)/previous*100;}
+export function anomaly(current:number|null,baseline:number|null,sample:number|null){
+ if(current===null||baseline===null||sample===null||sample<20||baseline===0)return {status:'insufficient_data',change:null};
+ const delta=(current-baseline)/baseline;
+ return {status:Math.abs(delta)>=.35?'review':'normal',change:delta};
+}
 export function configuration(get:(key:string)=>string|undefined){
  return {serviceAccount:get('SEO_GOOGLE_SERVICE_ACCOUNT_JSON')||'',clientId:get('SEO_GOOGLE_CLIENT_ID')||'',clientSecret:get('SEO_GOOGLE_CLIENT_SECRET')||'',refreshToken:get('SEO_GOOGLE_REFRESH_TOKEN')||'',businessRefreshToken:get('SEO_BUSINESS_REFRESH_TOKEN')||'',businessLocation:get('SEO_BUSINESS_LOCATION')||'',property:get('SEO_GA4_PROPERTY_ID')||'561630872',site:'sc-domain:linkoteq.com'};
 }
@@ -57,9 +62,12 @@ export class Collector {
    return {property:this.c.property,current:values(current),previous:values(previous),channels:rows(channels),pages:rows(pages),dataQuality:current.metadata||{}};
   });
   const searchConsole=run(status.searchConsole.configured,async()=>{
-   const report=(startDate:string,endDate:string,dimensions:string[]=[])=>this.json('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(this.c.site)+'/searchAnalytics/query',needToken(),{startDate,endDate,dimensions,rowLimit:50,dataState:'final',type:'web'});
-   const [current,previous,queries,pages]=await Promise.all([report(w.start,w.end),report(w.previousStart,w.previousEnd),report(w.start,w.end,['query']),report(w.start,w.end,['page'])]);
-   return {site:this.c.site,current:current.rows?.[0]||{clicks:null,impressions:null,ctr:null,position:null},previous:previous.rows?.[0]||{clicks:null,impressions:null,ctr:null,position:null},queries:queries.rows||[],pages:pages.rows||[],note:'Top query/page rows can omit anonymized and long-tail traffic; averages are provider values, never summed.'};
+   const report=(startDate:string,endDate:string,dimensions:string[]=[])=>this.json('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(this.c.site)+'/searchAnalytics/query',needToken(),{startDate,endDate,dimensions,rowLimit:dimensions.length?250:1,dataState:'final',type:'web'});
+   const day=(offset:number)=>new Date(Date.parse(w.end+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10);
+   const [current,previous,queries,pages,countries,devices,daily,period28,period90]=await Promise.all([report(w.start,w.end),report(w.previousStart,w.previousEnd),report(w.start,w.end,['query']),report(w.start,w.end,['page']),report(w.start,w.end,['country']),report(w.start,w.end,['device']),report(w.start,w.end,['date']),report(day(-27),w.end),report(day(-89),w.end)]);
+   const value=(r:any)=>r.rows?.[0]||{clicks:null,impressions:null,ctr:null,position:null};
+   const now=value(current),before=value(previous);
+   return {site:this.c.site,current:now,previous:before,periods:{days7:now,days28:value(period28),days90:value(period90)},queries:queries.rows||[],pages:pages.rows||[],countries:countries.rows||[],devices:devices.rows||[],daily:daily.rows||[],anomalies:{clicks:anomaly(now.clicks,before.clicks,now.impressions),impressions:anomaly(now.impressions,before.impressions,now.impressions),ctr:anomaly(now.ctr,before.ctr,now.impressions),position:anomaly(now.position,before.position,now.impressions)},generativeAi:{impressions:null,clicks:null,ctr:null,impressionShare:null,queryGroups:null,multimodal:null,platformProperties:null,availability:'Search Console UI features are documented, but no supported API fields were verified in this integration.'},note:'Top query/page rows can omit anonymized and long-tail traffic; averages are provider values, never summed. Low sample size and data latency can make changes non-actionable.'};
   });
   const business=run(status.business.configured,async()=>{
    const token=await this.token(true),metrics=['BUSINESS_IMPRESSIONS_DESKTOP_MAPS','BUSINESS_IMPRESSIONS_DESKTOP_SEARCH','BUSINESS_IMPRESSIONS_MOBILE_MAPS','BUSINESS_IMPRESSIONS_MOBILE_SEARCH','WEBSITE_CLICKS','CALL_CLICKS','BUSINESS_DIRECTION_REQUESTS'];
@@ -78,8 +86,11 @@ export class Collector {
    const meta=/<meta\b[^>]*\bname=["']description["'][^>]*>/i.exec(html)?.[0]||'';
    const description=/\bcontent=["']([^"']*)["']/i.exec(meta)?.[1]||'';
    const canonical=/<link\b[^>]*\brel=["']canonical["'][^>]*>/i.exec(html)?.[0]||'';
-   const issues:string[]=[];if(!r.ok)issues.push('http_'+r.status);if(!title)issues.push('missing_title');if(!description)issues.push('missing_description');if(!canonical)issues.push('missing_canonical');if(!/<h1\b/i.test(html))issues.push('missing_h1');
-   return {url,status:r.status,title,description,issues};
+   const issues:string[]=[];if(!r.ok)issues.push('http_'+r.status);if(r.status===429)issues.push('rate_limited');if(r.status>=500)issues.push('server_error');if(!title)issues.push('missing_title');if(!description)issues.push('missing_description');if(!canonical)issues.push('missing_canonical');if(!/<h1\b/i.test(html))issues.push('missing_h1');
+   const canonicalUrl=/\bhref=["']([^"']+)/i.exec(canonical)?.[1]||null;
+   if(canonicalUrl&&canonicalUrl!==url)issues.push('canonical_mismatch');
+   if(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(html))issues.push('noindex');
+   return {url,status:r.status,title,description,canonical:canonicalUrl,issues};
   }catch{return {url,status:null,title:'',description:'',issues:['page_unavailable']};}}));
   return {status:'ready',data:{pages,method:'Server HTML checks; not a Lighthouse score or a ranking forecast.'}};
  }
