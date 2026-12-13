@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {boltGroup as run,groupDefault as d,rectangular} from '../lib/linkoteq-modules/steel-bolt-group.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('pinned A325-N example bolt shear strength',()=>near(run(d).R,79.5,.001));
+test('upstream six-bolt eccentric example, independent vectors',()=>{const r=run(d);near(r.J,30937.5);near(r.critical.F,Math.hypot(40000*75/30937.5,200/6+40000*37.5/30937.5));});
+test('pinned three bolt concentric and eccentric invariants',()=>{const p=rectangular(1,3,75,75),a=run({...d,points:p,Vy:80,Mz:0}),b=run({...d,points:p,Vy:80,Mz:8});near(a.critical.F,80/3);near(a.concentric,3*a.R);assert.ok(b.critical.F>a.critical.F);});
+test('arbitrary layout signed biaxial force and moment equilibrium',()=>{const r=run({...d,points:[{x:20,y:10},{x:80,y:100},{x:150,y:50}],Vx:-45,Vy:120,Mz:-18});near(r.sumX,-45);near(r.sumY,120);near(r.sumM,-18);});
+test('translation invariance and sign reversal',()=>{const a=run(d),b=run({...d,points:d.points.map(p=>({x:p.x+400,y:p.y-300})),Vx:-d.Vx,Vy:-d.Vy,Mz:-d.Mz});near(a.critical.F,b.critical.F);a.bolts.forEach((p,i)=>{near(p.fx,-b.bolts[i].fx);near(p.fy,-b.bolts[i].fy);});});
+test('double shear planes and zero load',()=>{const a=run(d),b=run({...d,planes:2});near(b.R,2*a.R);near(b.critical.ratio,a.critical.ratio/2);near(run({...d,Vx:0,Vy:0,Mz:0}).critical.ratio,0);});
+test('single bolt direct load only',()=>{const a={...d,points:[{x:4,y:5}],Vx:3,Vy:4,Mz:0};near(run(a).critical.F,5);assert.throws(()=>run({...a,Mz:1}));});
+test('invalid input and overlapping geometry',()=>{for(const p of [{points:[]},{D:0},{Fnv:NaN},{Vx:Infinity},{planes:3},{points:[{x:0,y:0},{x:5,y:0}]}])assert.throws(()=>run({...d,...p} as typeof d));assert.throws(()=>rectangular(101,1,75,75));});

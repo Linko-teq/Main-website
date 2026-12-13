@@ -1,0 +1,10 @@
+import type {Metadata} from "next";
+import ModuleProposalHeader from "../module-header";
+import ModuleIdentity from "../module-identity";
+import styles from "../modules.module.css";
+import BoltGroup from "./group";
+const title="Steel Bolt Group AISC 360-22 Elastic Formula Preview | Linkoteq";
+const description="Elastic vector distribution of in-plane shear and eccentric moment to identical steel bolts.";
+const canonical="https://www.linkoteq.com/knowledge/linkoteq-modules/steel-bolt-group";
+export const metadata:Metadata={title,description,alternates:{canonical},robots:{index:false,follow:false},openGraph:{title,description,url:canonical}};
+export default function Page(){return <main className={styles.page}><ModuleProposalHeader slug="steel-bolt-group"/><BoltGroup/><ModuleIdentity slug="steel-bolt-group"/></main>;}

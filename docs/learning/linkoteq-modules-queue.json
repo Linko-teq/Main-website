@@ -1511,13 +1511,15 @@
         "MIT",
         "No license verified"
       ],
-      "standard": "AISC/EC3; exact edition pending",
+      "standard": "AISC 360-22 (elastic in-plane shear only)",
       "closestEnercalc": "Steel Bolt Group",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/steel-bolt-group",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-bolt-group",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; elastic in-plane bolt shear only; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "9a8e2380868751573860a2441b61d8b6f89b6126"
     },
     {
       "module": "Steel Weld Group",
