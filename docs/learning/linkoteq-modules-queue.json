@@ -1540,9 +1540,9 @@
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-bolt-group",
       "stage": 1,
-      "status": "8/8 engine tests passed; strict engine TypeScript check; elastic in-plane bolt shear only; preview and engineering review outstanding",
-      "validation": "Cross-Checked",
-      "engineBlobSha": "9a8e2380868751573860a2441b61d8b6f89b6126"
+      "status": "Extended slip, combined tension-shear, local bearing/tearout and external-path plate checks; 16/16 isolated JS harness cases passed; native Node/TS, code review and independent benchmarks pending",
+      "validation": "Proposal",
+      "engineBlobSha": "fb17db5e736397d10290d6df73c9bf87b0f84223"
     },
     {
       "module": "Steel Weld Group",
