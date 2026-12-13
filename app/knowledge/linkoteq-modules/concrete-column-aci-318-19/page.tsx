@@ -4,7 +4,7 @@ import ModuleIdentity from "../module-identity";
 import styles from "../modules.module.css";
 import Column from "./column";
 const title="Concrete Column ACI 318-19 Formula Preview | Linkoteq";
-const description="Limited uniaxial concrete column compression–moment interaction, rectangular and circular sections.";
+const description="Preliminary biaxial concrete column interaction and two-axis slenderness checks for rectangular and circular sections.";
 const canonical="https://www.linkoteq.com/knowledge/linkoteq-modules/concrete-column-aci-318-19";
 export const metadata:Metadata={title,description,alternates:{canonical},robots:{index:false,follow:false},openGraph:{title,description,url:canonical}};
 export default function Page(){return <main className={styles.page}><ModuleProposalHeader slug="concrete-column-aci-318-19"/><Column/><ModuleIdentity slug="concrete-column-aci-318-19"/></main>;}
