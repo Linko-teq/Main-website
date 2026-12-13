@@ -197,6 +197,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+  "slug": "steel-beam-aisc-360-22",
+  "title": "Steel Beam — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Review compact rolled W beam flexure, lateral-torsional buckling, shear and service deflection for a simple span.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/steel.py",
+    "version": "Pinned source; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "AISC 360-22 (limited compact rolled W LRFD arithmetic)",
+    "clauses": "Source cites F2, F2-5, F2-6, G2.1(a). Code applicability not independently reviewed.",
+    "units": "SI: m, mm, MPa, kN, kN·m; user-supplied loads.",
+    "assumptions": [
+      "Simple span with full-span downward UDL and midspan point load; user supplies factored and service loads including self-weight.",
+      "Compact doubly symmetric rolled W; manually supplied properties, Lb and Cb. No shape database imported."
+    ],
+    "limitations": [
+      "No complete design verdict, lateral restraint design, load combinations, local bearing, fatigue, vibration, axial interaction, slender/noncompact sections or service deflection limit selection.",
+      "Section properties and code applicability require independent verification."
+    ],
+    "validation": "Formula Reproduced",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 0,
+      "source": "Upstream test_simple_span_udl and test_steel_beam_module; independent synthetic example",
+      "expected": "Synthetic defaults Mu=105 kN·m, Vu=65 kN, phiVn=828 kN.",
+      "actual": "Expected arithmetic calculated independently; engine test execution pending.",
+      "tolerance": "Planned 1e-9 relative-scaled, conversions 1e-8; LTB rounded boundary 0.5%.",
+      "engineBlobSha": "caca967c5b13d19e6b5fb0352213604420bfc87c",
+      "status": "Seven automated tests authored; execution not yet verified.",
+      "untested": "All automated cases, build, browser, professional review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-beam-aisc-360-22.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
