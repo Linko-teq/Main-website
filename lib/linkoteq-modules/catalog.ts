@@ -991,6 +991,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "steel-weld-group",
+  "title": "Steel Weld Group — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Explore elastic in-plane weld group forces under biaxial direct load and eccentric moment with custom equal-leg fillet segments.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/weld_group.py",
+    "version": "Pinned 2026 source; manual edition for line method not independently verified",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 J2 / AISC Manual Part 8 (limited LRFD)",
+    "clauses": "Source cites J2.4 and Manual Part 8 Eq. 8-11; full applicability unreviewed.",
+    "units": "SI mm, MPa, kN, kN·m, N/mm",
+    "assumptions": [
+      "Uniform equal-leg fillet welds, effective straight segments in one plane.",
+      "User-entered electrode strength and effective lengths; no directional enhancement."
+    ],
+    "limitations": [
+      "No ICR, unequal weld sizes, out-of-plane loads, base-metal checks, fatigue, effective-length reductions or full detailing.",
+      "No engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned C-bracket example; independent analytic line integration and boundary cases",
+      "expected": "L=400 mm; cx=25 mm; J=3083333.333 mm³; M=-41.25 kN·m; peak=1920.868823 N/mm; required leg=12.508720 mm.",
+      "actual": "8/8 passed after correction of hand J in first test; equilibrium and independent benchmark matched.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "77de9da7bd91150f4e1a51b0a395861c1398aa66",
+      "status": "8/8 Node 22.16.0; strict engine TypeScript 5.8.3 passed; exact engine/test blobs matched.",
+      "untested": "Full build, browser, ICR, connection detailing and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

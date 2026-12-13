@@ -1557,13 +1557,15 @@
       "license": [
         "MIT"
       ],
-      "standard": "AISC/EC3; exact edition pending",
+      "standard": "AISC 360-22 (elastic in-plane equal-leg fillet welds only)",
       "closestEnercalc": "Weld Group",
-      "existingPage": "fillet-weld-strength (limited historical profile)",
+      "existingPage": "/knowledge/linkoteq-modules/steel-weld-group",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-weld-group",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; elastic in-plane equal-leg fillet welds only; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "77de9da7bd91150f4e1a51b0a395861c1398aa66"
     },
     {
       "module": "Steel Connection Checks",

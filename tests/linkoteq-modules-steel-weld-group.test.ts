@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {weldGroup as run,weldDefault as d} from '../lib/linkoteq-modules/steel-weld-group.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('pinned C bracket hand check',()=>{const r=run(d);near(r.L,400);near(r.cx,25);near(r.cy,0);near(r.J,(200**3/12+200*25**2+2*(100**3/12+100*(25**2+100**2))));near(r.M,-41.25);near(r.critical.demand,Math.hypot(41250000*100/(200**3/12+200*25**2+2*(100**3/12+100*(25**2+100**2))),375+41250000*75/(200**3/12+200*25**2+2*(100**3/12+100*(25**2+100**2)))));near(r.required,r.critical.demand*Math.SQRT2/(.75*.6*482.6));});
+test('concentric uniform force and zero load',()=>{const r=run({...d,loadMode:'centroid',Vx:80,Vy:60});near(r.critical.demand,250);near(run({...d,Vx:0,Vy:0}).ratio,0);});
+test('single line pure torsion analytical',()=>{const r=run({...d,segments:[{x1:0,y1:0,x2:100,y2:0}],loadMode:'centroid',Vx:0,Vy:0,Mz:1});near(r.J,100**3/12);near(r.critical.demand,600);});
+test('translation invariance',()=>{const r=run({...d,segments:d.segments.map(s=>({x1:s.x1+234,y1:s.y1-21,x2:s.x2+234,y2:s.y2-21})),px:d.px+234,py:d.py-21});near(r.ratio,run(d).ratio);});
+test('combined eccentric force and applied moment',()=>{const r=run({...d,Vx:50,Vy:-100,Mz:5,px:125,py:50});near(r.M,5-100*.1-50*.05);});
+test('independent force and moment equilibrium by exact line integration',()=>{const r=run({...d,Vx:41,Vy:-83,Mz:7});let X=0,Y=0,M=0;for(let j=0;j<d.segments.length;j++){const s=d.segments[j],a=r.points[2*j],b=r.points[2*j+1],L=Math.hypot(s.x2-s.x1,s.y2-s.y1);X+=L*(a.fx+b.fx)/2;Y+=L*(a.fy+b.fy)/2;const m=(t:number)=>((a.x+(b.x-a.x)*t-r.cx)*(a.fy+(b.fy-a.fy)*t)-(a.y+(b.y-a.y)*t-r.cy)*(a.fx+(b.fx-a.fx)*t));M+=L*(m(0)+4*m(.5)+m(1))/6;}near(X,41000);near(Y,-83000);near(M,r.M*1e6);});
+test('strength scaling and ratio boundary',()=>{const r=run(d);near(run({...d,leg:r.required}).ratio,1);near(run({...d,Fexx:2*d.Fexx}).ratio,r.ratio/2);});
+test('invalid geometry and inactive point inputs',()=>{for(const p of [{leg:0},{Fexx:NaN},{segments:[]},{segments:[d.segments[0],d.segments[0]]},{segments:[{x1:0,y1:0,x2:2,y2:0}]},{Vx:Infinity},{px:NaN}])assert.throws(()=>run({...d,...p}));assert.doesNotThrow(()=>run({...d,loadMode:'centroid',px:NaN,py:NaN}));});
