@@ -1075,6 +1075,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "steel-weld-group-csa-s16",
+  "title": "Steel Weld Group — CSA S16:19",
+  "category": "Steel",
+  "sourceWorkbook": "Independent Linkoteq Canadian strength profile; shared MIT-referenced geometry",
+  "summary": "Canadian candidate elastic weld group, research ICR and connected base-metal review.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq Canadian strength profile",
+    "sourceUrl": "https://github.com/dehghoon/Main-website",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group-csa-s16.md",
+    "version": "2019 candidate; adoption and S16:24 unverified",
+    "sourceCommit": "5baac5b354aa477876a39f905020e97bbc01c147",
+    "license": "Linkoteq project code; shared MIT attribution in US weld documentation",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "CSA S16:19 candidate",
+    "clauses": "Licensed text unavailable; weld and base-metal factors and applicability require review.",
+    "units": "SI mm, MPa, kN, kN·m, N/mm",
+    "assumptions": [
+      "Uniform equal-leg straight effective fillets; external material factors and base-metal failure paths.",
+      "Shared dimensionless ICR is research-only, no directional strength by default."
+    ],
+    "limitations": [
+      "No certified CSA ICR method, code detailing, automatic paths, post-fracture redistribution or professional sign-off.",
+      "No unequal weld sizes, out-of-plane or fatigue checks."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 9,
+      "source": "Native Node tests; hand calculations and scaled shared independent SciPy reference",
+      "expected": "C bracket geometry, Canadian candidate resistance, ICR scaling and base-metal limit states.",
+      "actual": "9/9 passed; elastic ratio 1.543750222; research ICR 1.171107675 and 1.133513166.",
+      "tolerance": "1e-9 scaled except reference integration tolerance in tests",
+      "engineBlobSha": "20509c3d22bf040ff6132197611c40a2b4e95138",
+      "status": "9/9 native Node tests passed; strict engine TypeScript passed; shared ICR scaled reference within 0.1%; licensed CSA, external Canadian benchmark, full UI/build and engineering review pending",
+      "untested": "Licensed CSA, independent Canadian benchmark, full UI/build and engineer sign-off.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group-csa-s16.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

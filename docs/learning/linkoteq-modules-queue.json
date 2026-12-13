@@ -1568,6 +1568,29 @@
       "engineBlobSha": "41b883cd5cb508d68847539b5f1d258a77d8f538"
     },
     {
+      "module": "CSA Steel Weld Group",
+      "slug": "steel-weld-group-csa-s16",
+      "sourceType": "Independent",
+      "sources": [
+        "Linkoteq independent Canadian strength profile; shared MIT-referenced solver"
+      ],
+      "sourceRefs": [
+        "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group-csa-s16.md"
+      ],
+      "license": [
+        "Linkoteq project code; shared MIT attribution"
+      ],
+      "standard": "CSA S16:19 candidate; adoption unverified",
+      "closestEnercalc": "Weld Group",
+      "existingPage": "/knowledge/linkoteq-modules/steel-weld-group-csa-s16",
+      "risk": "Licensed CSA, independent Canadian design benchmark and engineering approval required",
+      "route": "/knowledge/linkoteq-modules/steel-weld-group-csa-s16",
+      "stage": 1,
+      "status": "9/9 native Node tests passed; strict engine TypeScript passed; shared ICR scaled reference within 0.1%; licensed CSA, external Canadian benchmark, full UI/build and engineering review pending",
+      "validation": "Proposal",
+      "engineBlobSha": "20509c3d22bf040ff6132197611c40a2b4e95138"
+    },
+    {
       "module": "Steel Connection Checks",
       "slug": "steel-connection-checks",
       "sourceType": "GitHub",
