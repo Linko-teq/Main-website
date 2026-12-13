@@ -1557,15 +1557,15 @@
       "license": [
         "MIT"
       ],
-      "standard": "AISC 360-22 (elastic in-plane equal-leg fillet welds only)",
+      "standard": "AISC 360-22 candidate — elastic, pre-peak ICR and base metal",
       "closestEnercalc": "Weld Group",
       "existingPage": "/knowledge/linkoteq-modules/steel-weld-group",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-weld-group",
       "stage": 1,
-      "status": "8/8 engine tests passed; strict engine TypeScript check; elastic in-plane equal-leg fillet welds only; preview and engineering review outstanding",
+      "status": "20/20 native Node tests passed; strict engine TypeScript passed; independent SciPy C-bracket pre-peak ICR comparison within 0.049%; numerical Cross-Checked only; code applicability and engineering review pending",
       "validation": "Cross-Checked",
-      "engineBlobSha": "77de9da7bd91150f4e1a51b0a395861c1398aa66"
+      "engineBlobSha": "2630752356e6dd8e9fe6edde0ce1dbcd9072136e"
     },
     {
       "module": "Steel Connection Checks",

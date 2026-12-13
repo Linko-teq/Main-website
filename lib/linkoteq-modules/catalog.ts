@@ -996,7 +996,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Steel Weld Group — AISC 360-22",
   "category": "Steel",
   "sourceWorkbook": "steeljoints (MIT)",
-  "summary": "Explore elastic in-plane weld group forces under biaxial direct load and eccentric moment with custom equal-leg fillet segments.",
+  "summary": "Elastic and pre-peak ICR candidate weld group analysis with connected base-metal checks and external engineering review handoff.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "GitHub",
@@ -1007,28 +1007,28 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
     "license": "MIT",
     "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
-    "standard": "AISC 360-22 J2 / AISC Manual Part 8 (limited LRFD)",
-    "clauses": "Source cites J2.4 and Manual Part 8 Eq. 8-11; full applicability unreviewed.",
+    "standard": "AISC 360-22 candidate, elastic plus pre-peak ICR and base metal",
+    "clauses": "Original J2.4/Manual Part 8 per source; candidate ICR law and Chapters D/J base metal, licensed applicability unverified.",
     "units": "SI mm, MPa, kN, kN·m, N/mm",
     "assumptions": [
       "Uniform equal-leg fillet welds, effective straight segments in one plane.",
-      "User-entered electrode strength and effective lengths; no directional enhancement."
+      "User-entered electrode strength, effective lengths, external base-metal paths/demands; optional directional strength off by default."
     ],
     "limitations": [
-      "No ICR, unequal weld sizes, out-of-plane loads, base-metal checks, fatigue, effective-length reductions or full detailing.",
-      "No engineering verdict."
+      "Pre-peak ICR only, no post-peak or certified AISC ICR tables; no unequal sizes, out-of-plane loads, automatic base-metal paths, combined stress, fatigue, effective-length reductions or full detailing.",
+      "External engineering evidence handoff only; no professional approval."
     ],
     "validation": "Cross-Checked",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 8,
-      "source": "Pinned C-bracket example; independent analytic line integration and boundary cases",
+      "testCount": 20,
+      "source": "Pinned elastic C-bracket; independent SciPy adaptive integration/Brent ICR reference, Simpson torsion and base-metal hand checks",
       "expected": "L=400 mm; cx=25 mm; J=3083333.333 mm³; M=-41.25 kN·m; peak=1920.868823 N/mm; required leg=12.508720 mm.",
-      "actual": "8/8 passed after correction of hand J in first test; equilibrium and independent benchmark matched.",
-      "tolerance": "1e-9 scaled.",
-      "engineBlobSha": "77de9da7bd91150f4e1a51b0a395861c1398aa66",
-      "status": "8/8 Node 22.16.0; strict engine TypeScript 5.8.3 passed; exact engine/test blobs matched.",
-      "untested": "Full build, browser, ICR, connection detailing and engineering review.",
+      "actual": "20/20 passed; C-bracket ICR ratio 1.186158 vs SciPy 1.185752; with optional direction .936034 vs .935578.",
+      "tolerance": "1e-9 scaled except ICR numerical integration tolerances in tests.",
+      "engineBlobSha": "2630752356e6dd8e9fe6edde0ce1dbcd9072136e",
+      "status": "20/20 native Node tests passed; strict engine TypeScript passed; independent SciPy C-bracket pre-peak ICR comparison within 0.049%; numerical Cross-Checked only; code applicability and engineering review pending",
+      "untested": "Licensed AISC, published independent design benchmark, build/browser, full detailing, professional review and signed record.",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group.md"
     }
   }
