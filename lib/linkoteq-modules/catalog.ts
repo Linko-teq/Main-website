@@ -1063,13 +1063,13 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "validation": "Proposal",
     "lastValidation": "2026-12-13",
     "evidence": {
-      "testCount": 26,
+      "testCount": 34,
       "source": "Pinned block-shear example and independent analytic shear/bearing calculations",
       "expected": "Source example Agv=1800, Anv=1250, Ant=290 mm²; block resistance=316.275 kN.",
-      "actual": "18/18 current native moment tests passed (9 new + 9 previous); original 8/8 historical shear tests; engineering review pending.",
+      "actual": "26/26 current native moment tests; 8 historical native shear tests; engineering approval pending.",
       "tolerance": "1e-9 scaled.",
       "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4",
-      "status": "18/18 native moment tests (9 new section/local checks and 9 previous), strict engine TS passed; 8 historical shear tests; limited geometry-based screens; normative, full UI and engineering review pending; build deferred",
+      "status": "26/26 native moment tests (8 new reinforcement and prying screens, 18 prior), strict engine TS passed; 8 historical shear tests; partial candidate local/plate checks; normative, full UI and engineering review pending; build deferred",
       "untested": "Official AISC text, engineering approval, full repository typecheck/integration, browser and hosted build (deferred).",
       "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-connection-checks.md"
     }
