@@ -1072,11 +1072,13 @@
       ],
       "standard": "ACI 318-19",
       "closestEnercalc": "One-Way Slab",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/one-way-slab-aci-318-19",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/one-way-slab-aci-318-19",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; limited one-layer slab strip; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "e69a9b22bc14b2416d3546ec29b94cea2d315611"
     },
     {
       "module": "Footing Section",

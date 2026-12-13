@@ -740,6 +740,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "one-way-slab-aci-318-19",
+  "title": "One-Way Slab — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Mento (MIT)",
+  "summary": "Explore one-way slab strip flexure, concrete shear, minimum tension reinforcement and spacing for direct demands or uniform simple span loading.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "mento-calc/mento",
+    "sourceUrl": "https://github.com/mento-calc/mento",
+    "referenceUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/docs/source/theory/one_way_slab.rst",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/LICENSE",
+    "standard": "ACI 318-19 (limited one-way slab strip)",
+    "clauses": "7.6.1.1, 7.7.2.2/3, 24.3.2, 21.2.2, 22.2, 22.5.5.1(c), 22.5.5.1.3 and 22.5.3.1; applicability unreviewed.",
+    "units": "SI inputs mm, MPa, kN, kPa, kN·m; selectable SI or converted US equation coefficients.",
+    "assumptions": [
+      "Normal weight nonprestressed solid one-way strip; single tension reinforcement layer, no axial force or stirrups.",
+      "Direct factored forces or simple span uniform total factored loading; full support reaction used for shear."
+    ],
+    "limitations": [
+      "No continuous span analysis, deflection, punching, distribution reinforcement, anchorage, shear reinforcement, load combinations or complete detailing.",
+      "No engineering approval."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned Mento tests/elements/test_slab.py, corrected US fractional bar count and independent calculations",
+      "expected": "Metric flexure ratios 0.573/1.431; minimum steel 360 mm²; US shear 18.04 kN.",
+      "actual": "8/8 passed; actual ratios 0.5725755/1.4314388; source rounded benchmark and independent calculations matched.",
+      "tolerance": "1e-9 scaled except rounded references as documented.",
+      "engineBlobSha": "e69a9b22bc14b2416d3546ec29b94cea2d315611",
+      "status": "8/8 Node v22.16.0; strict engine TypeScript 5.8.3 passed; exact engine and test blobs matched.",
+      "untested": "Full repo build, browser, continuous slabs, deflection, complete detailing and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/one-way-slab-aci-318-19.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
