@@ -618,11 +618,13 @@
       ],
       "standard": "ACI 318-19 / IBC 2024 (source 0 only)",
       "closestEnercalc": "Cantilever Retaining Wall",
-      "existingPage": "retaining-wall-checks (queued Excel)",
+      "existingPage": "/knowledge/linkoteq-modules/cantilever-retaining-wall",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/cantilever-retaining-wall",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; dry static stem scope; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "9b2ff5ef533b14cd5265fa688256307692b380da"
     },
     {
       "module": "Wood Shear Wall",

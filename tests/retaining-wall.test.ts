@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {retainingWall31819 as run,wallDefault as d} from '../lib/linkoteq-modules/retaining-wall-31819.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const ft=.3048,kip=4.4482216152605;
+test('source Rankine coefficient',()=>near(run(d).K,1/3));
+test('source stability and stem hand case SI',()=>{const r=run({...d,H:10*ft,t:ft,toe:2*ft,heel:4*ft,hf:ft,gamma:.12*kip/ft**3,gc:.15*kip/ft**3});near(r.Pa,2.42*kip/ft);near(r.FSot,31.425/(2.42*11/3));near(r.FSsl,.5*7.35/2.42);const x=(31.425-2.42*11/3)/7.35;near(r.qtoe,7.35/7*(1+6*(3.5-x)/7)*kip/ft**2);near(r.Mu,1.6/3*.12*1000/6*kip);});
+test('equivalent fluid matches Rankine',()=>{const a=run(d),b=run({...d,method:'fluid'});near(a.Fh,b.Fh);near(a.Mu,b.Mu);});
+test('independent stem resistance',()=>{const r=run(d);near(r.Mu,1.6*19/3*27/6);near(r.phiMn,.9*1200*420*(240-1200*420/(2*.85*25*1000))/1e6);});
+test('surcharge lateral and bearing only vertical',()=>{const a=run(d),b=run({...d,q:10});near(b.Pq,10/3*3.3);near(b.N,a.N);near(b.Nb-a.Nb,12);near(b.Mu-a.Mu,1.6*10/3*9/2);});
+test('partial contact equilibrium',()=>{const r=run({...d,heel:.7});assert.ok(r.contactRatio<1);near(r.qheel,0);near(r.qtoe*r.contactRatio*r.B/2,r.Nb);near(r.x,r.contactRatio*r.B/3);});
+test('zero friction',()=>near(run({...d,mu:0}).FSsl,0));
+test('reject invalid and unstable',()=>{for(const p of [{H:0},{phi:60},{q:-1},{d:300},{As:100000},{fc:NaN},{mu:2},{heel:.01,toe:.01,H:10},{method:'fluid' as const,efp:0}])assert.throws(()=>run({...d,...p}));});

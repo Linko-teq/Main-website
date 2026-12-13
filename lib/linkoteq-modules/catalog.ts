@@ -533,6 +533,47 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "cantilever-retaining-wall",
+  "title": "Cantilever Retaining Wall — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore dry static earth pressure, friction sliding, overturning, bearing and stem resistance.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/retaining_wall.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 / IBC 2024 (limited dry static retaining wall)",
+    "clauses": "Source cites IBC 1807.2.3, 1806, ACI 22.2, 13.3.6, 22.5.5.1 and ASCE 7-22 2.3.1; applicability unreviewed.",
+    "units": "SI per metre of wall: m, mm, kPa, MPa, kN/m, kN·m/m.",
+    "assumptions": [
+      "Dry level backfill; Rankine active or user-supplied equivalent fluid. Uniform stem; no passive resistance or stabilizing surcharge credit in FS.",
+      "Gross service bearing includes surcharge weight; separate stem factored lateral load. Normal-weight, tension-controlled singly reinforced stem."
+    ],
+    "limitations": [
+      "No water, seismic, global stability, settlement, toe/heel design, minimum reinforcement, load combinations or detailing. No PASS/FAIL."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_retaining_wall.py Rankine, static stability and stem moment; independent hand checks",
+      "expected": "Pa=2.42 kip/ft; Mr=31.425 kip-ft/ft; source FS and stem moment, equivalent fluid and partial contact equilibrium.",
+      "actual": "8/8 local cases matched expected source conversions, independent and invalid cases.",
+      "tolerance": "1e-9 relative-scaled",
+      "engineBlobSha": "9b2ff5ef533b14cd5265fa688256307692b380da",
+      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Full repository typecheck/build, hosted browser, full upstream solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/cantilever-retaining-wall.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
