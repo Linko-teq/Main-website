@@ -37,6 +37,8 @@ export default function RotatedAnnotationOverlay({
   interactive,
   rotationEnabled,
   onSelect,
+  onBeginMove,
+  onBeginResize,
   onBeginRotate,
 }: {
   annotation: Annotation;
@@ -47,7 +49,9 @@ export default function RotatedAnnotationOverlay({
   selected: boolean;
   interactive: boolean;
   rotationEnabled: boolean;
-  onSelect: () => void;
+  onSelect: (event: PE<SVGPolygonElement>) => void;
+  onBeginMove: (event: PE<SVGPolygonElement>) => void;
+  onBeginResize: (event: PE<SVGCircleElement>, corner: number) => void;
   onBeginRotate: (event: PE<SVGCircleElement>) => void;
 }) {
   const mapped = corners(annotation).map((point) => {
@@ -84,12 +88,13 @@ export default function RotatedAnnotationOverlay({
         onPointerDown={(event) => {
           if (!interactive) return;
           event.stopPropagation();
-          onSelect();
+          onSelect(event);
+          onBeginMove(event);
         }}
         onKeyDown={(event) => {
           if (interactive && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();
-            onSelect();
+            onSelect(event as unknown as PE<SVGPolygonElement>);
           }
         }}
         style={{
@@ -112,6 +117,19 @@ export default function RotatedAnnotationOverlay({
       >
         {annotation.class}
       </text>
+      {interactive && selected && mapped.map((point, index) => (
+        <circle
+          key={index}
+          cx={point.x}
+          cy={point.y}
+          r={7}
+          fill="#fff"
+          stroke="#111827"
+          strokeWidth={2}
+          style={{ cursor: index % 2 ? "nesw-resize" : "nwse-resize", touchAction: "none" }}
+          onPointerDown={(event) => onBeginResize(event, index)}
+        />
+      ))}
       {rotationEnabled && selected && (
         <>
           <line
