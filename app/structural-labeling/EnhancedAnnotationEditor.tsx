@@ -180,7 +180,7 @@ export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:al
     onPointerMove={event=>{movePan(event);if(drawPointer.current?.id===event.pointerId)setDragEnd(point(event))}}
     onPointerUp={event=>{endPan(event);finishDraw(event)}}
     onPointerCancel={event=>{endPan(event);cancelPointer(event)}}
-    onLostPointerCapture={event=>{endPan(event);cancelPointer(event)}
+    onLostPointerCapture={event=>{endPan(event);cancelPointer(event)}}
     style={{
      position: "relative",
      width: dw,
