@@ -534,6 +534,29 @@
       "engineBlobSha": "5520fe40eec81c2e88a05a544ab2153938612a13"
     },
     {
+      "module": "Concrete Column — Canada",
+      "slug": "concrete-column-csa-a23-3-19",
+      "sourceType": "Independent",
+      "sources": [
+        "Linkoteq independent candidate"
+      ],
+      "sourceRefs": [
+        "https://github.com/dehghoon/Main-website/blob/18fbe031017576cc0d2a3a86730cc608e4702d2e/lib/linkoteq-modules/concrete-column-csa-2019.ts"
+      ],
+      "license": [
+        "Linkoteq project code; no GPL imported"
+      ],
+      "standard": "CSA A23.3:19 candidate — edition/adoption unverified",
+      "closestEnercalc": "Concrete Column",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-column-csa-a23-3-19",
+      "risk": "Licensed code and Canadian independent benchmarks required",
+      "route": "/knowledge/linkoteq-modules/concrete-column-csa-a23-3-19",
+      "stage": 1,
+      "status": "Independent Canadian candidate built; 8 regression cases added, not yet executed; licensed CSA text, benchmark and browser review pending",
+      "validation": "Proposal",
+      "engineBlobSha": "c33b46b4886e20331a8581f697ae13e65048cf24"
+    },
+    {
       "module": "General Footing",
       "slug": "general-footing",
       "sourceType": "GitHub",
