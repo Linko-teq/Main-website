@@ -382,11 +382,13 @@
       ],
       "standard": "AISC 360-22",
       "closestEnercalc": "Steel Column",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/steel-column-aisc-360-22",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-column-aisc-360-22",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "Implemented limited axial compression formula preview; tests and browser review pending",
+      "validation": "Formula Reproduced",
+      "engineBlobSha": "0875cf934499534bcaef0db235eeef6988041604"
     },
     {
       "module": "Wood Beam",

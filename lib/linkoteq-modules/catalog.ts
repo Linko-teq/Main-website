@@ -239,6 +239,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "steel-column-aisc-360-22",
+  "title": "Steel Column — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore axial compression resistance and flexural and torsional buckling for a non-slender doubly symmetric W column.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/steel.py",
+    "version": "Pinned source; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "AISC 360-22 (limited non-slender W axial compression)",
+    "clauses": "Source cites E3 and E4; applicability not independently verified.",
+    "units": "SI: m, mm, MPa, kN; manually selected LRFD demand.",
+    "assumptions": [
+      "Doubly symmetric non-slender W, concentric compression, user supplies effective-length factors and independently verified section properties.",
+      "Flexural and torsional elastic buckling stresses; minimum governs. No section database."
+    ],
+    "limitations": [
+      "No E7 slender elements, bending interaction, tension, second-order frame analysis, connections or load combinations.",
+      "Not approved for professional engineering use; no PASS/FAIL verdict."
+    ],
+    "validation": "Formula Reproduced",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 0,
+      "source": "Upstream test_hand_calc_Fcr; independent synthetic E3/E4 arithmetic",
+      "expected": "Euler x/y and torsional stress, transition at Fy/Fe=2.25, resistance and ratio per documented equations.",
+      "actual": "Automated execution not yet verified.",
+      "tolerance": "Planned 1e-9 relative-scaled; boundary discontinuity <0.2%.",
+      "engineBlobSha": "0875cf934499534bcaef0db235eeef6988041604",
+      "status": "Seven tests authored, not yet executed.",
+      "untested": "All automated cases, build, browser, engineering applicability.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-column-aisc-360-22.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
