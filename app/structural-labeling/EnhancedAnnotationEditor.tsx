@@ -21,7 +21,7 @@ function obb(a:Annotation):OrientedBBox{return a.oriented_bbox??{center_x:(a.bbo
 
 export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:allowedToEdit,onSaved,onMessage,onDirtyChange,onSavingChange}:{candidate:C;revisions:R[];canEdit:boolean;onSaved:()=>void;onMessage:(m:string)=>void;onDirtyChange?:(v:boolean)=>void;onSavingChange?:(v:boolean)=>void}){
  const latest=revisions.at(-1),ct=valid(candidate.transform_metadata)?candidate.transform_metadata:null,t=latest?.transform_metadata??ct;
- const [focused,setFocused]=useState(false),[a,setA]=useState<Annotation[]>(clone(latest?.annotations??[])),[hist,setHist]=useState<Annotation[][]>([]),[cls,setCls]=useState<LabelClass>("column"),[tool,setTool]=useState<Tool>("draw"),[rotate,setRotate]=useState(false),[selectedIds,setSelectedIds]=useState<string[]>([]),[line,setLine]=useState(3),[font,setFont]=useState(12),[zoom,setZoom]=useState(100),[start,setStart]=useState<Point2D|null>(null),[dragEnd,setDragEnd]=useState<Point2D|null>(null),[w,setW]=useState(0),[rotBase,setRotBase]=useState<Annotation[]|null>(null);
+ const [focused,setFocused]=useState(false),[a,setA]=useState<Annotation[]>(clone(latest?.annotations??[])),[hist,setHist]=useState<Annotation[][]>([]),[cls,setCls]=useState<LabelClass>("column"),[tool,setTool]=useState<Tool>("draw"),[rotate,setRotate]=useState(false),[selectedIds,setSelectedIds]=useState<string[]>([]),[multiSelect,setMultiSelect]=useState(false),[line,setLine]=useState(3),[font,setFont]=useState(12),[zoom,setZoom]=useState(100),[start,setStart]=useState<Point2D|null>(null),[dragEnd,setDragEnd]=useState<Point2D|null>(null),[w,setW]=useState(0),[rotBase,setRotBase]=useState<Annotation[]|null>(null);
  const [saving,setSaving]=useState(false);
  const selected=selectedIds.at(-1)??null;
  const canEdit=allowedToEdit&&!saving;
@@ -103,11 +103,11 @@ export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:al
  }
  const del=()=>{if(canEdit&&selectedIds.length){commit(a.filter(x=>!selectedIds.includes(x.annotation_id)));setSelectedIds([])}};
  const select=(event:PE<SVGPolygonElement>,id:string)=>setSelectedIds(ids=>{
-  if(event.shiftKey||event.ctrlKey||event.metaKey)return ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];
+  if(multiSelect||event.shiftKey||event.ctrlKey||event.metaKey)return ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];
   return ids.includes(id)?ids:[id];
  });
  const beginMove=(event:PE<SVGPolygonElement>,id:string)=>{
-  if(!canEdit||tool!=="select"||event.button!==0||event.shiftKey||event.ctrlKey||event.metaKey)return;
+  if(!canEdit||tool!=="select"||event.button!==0||multiSelect||event.shiftKey||event.ctrlKey||event.metaKey)return;
   const ids=selectedIds.includes(id)?selectedIds:[id];setSelectedIds(ids);event.preventDefault();event.stopPropagation();
   gesture.current={kind:"move",pointerId:event.pointerId,start:sourceFromClient(event.clientX,event.clientY,event.currentTarget.ownerSVGElement!),base:clone(a),ids};
   event.currentTarget.setPointerCapture(event.pointerId);
@@ -148,18 +148,21 @@ export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:al
  return <section className={`structural-annotation-workspace${focused?" is-focused":""}`} style={{width:"100%",background:"#fff"}}>
   <div className="structural-annotation-toolbar" style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",padding:"10px 0",position:"sticky",top:0,zIndex:20,background:"#fff"}}>
    <button type="button" className="structural-focus-toggle" onClick={()=>setFocused(v=>!v)} aria-pressed={focused}>{focused?"Exit focus":"Focus workspace"}</button>
-   <button type="button" aria-pressed={tool === "pan"} onClick={() => {cancelDraw();setTool("pan")}}>Pan</button>
-   {canEdit&&<strong>Label:</strong>}
-   {canEdit&&LABEL_CLASSES.map(x=><button key={x} disabled={!canEdit} aria-pressed={tool==="draw"&&cls===x} onClick={()=>{cancelDraw();setCls(x);setTool("draw");setSelectedIds([])}}>{x}</button>)}
+   <button type="button" aria-pressed={tool === "pan"} style={{fontWeight:700,border:"2px solid #2563eb",background:tool==="pan"?"#dbeafe":"#fff"}} onClick={() => {cancelDraw();setTool("pan");setMultiSelect(false)}}>✋ Pan canvas</button>
+   <button type="button" disabled={!canEdit} aria-pressed={tool==="select"} style={{fontWeight:700,border:"2px solid #2563eb",background:tool==="select"?"#dbeafe":"#fff"}} onClick={()=>{setTool("select");cancelDraw()}}>↖ Select &amp; move</button>
+   {canEdit&&tool==="select"&&<button type="button" aria-pressed={multiSelect} style={{fontWeight:700,background:multiSelect?"#fef3c7":"#fff"}} onClick={()=>setMultiSelect(v=>!v)}>☑ Multi-select {multiSelect?"ON":"OFF"}</button>}
+   {canEdit&&<strong>Draw label:</strong>}
+   {canEdit&&LABEL_CLASSES.map(x=><button key={x} disabled={!canEdit} aria-pressed={tool==="draw"&&cls===x} onClick={()=>{cancelDraw();setCls(x);setTool("draw");setMultiSelect(false);setSelectedIds([])}}>{x}</button>)}
    {canEdit&&<label style={{display:"inline-flex",gap:6,alignItems:"center",padding:"4px 7px",border:"1px solid #94a3b8",borderRadius:6}}>
     <input type="checkbox" checked={rotate} disabled={!canEdit} onChange={e=>{const v=e.target.checked;setRotate(v);cancelDraw();if(v)setTool("select")}}/>Rotate box
    </label>}
-   <button disabled={!canEdit} aria-pressed={tool==="select"} onClick={()=>{setTool(tool==="select"?"draw":"select");cancelDraw()}}>{tool==="select"?"Exit select":"Select"}</button>
    <button disabled={!canEdit||!selectedIds.length} onClick={del}>Delete selected{selectedIds.length>1?" ("+selectedIds.length+")":""}</button>
    {selectedIds.length>1&&<button type="button" onClick={()=>setSelectedIds([])}>Clear selection</button>}
    <label title="Display only">Box line <input type="range" min={1} max={8} value={line} onChange={e=>setLine(+e.target.value)}/>{line}px</label>
    <label title="Display only">Label font <input type="range" min={8} max={24} value={font} onChange={e=>setFont(+e.target.value)}/>{font}px</label>
-   <button type="button" aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(10,z-10))}>−</button><input aria-label="Zoom percentage" type="range" min={10} max={500} step={10} value={zoom} onChange={e=>setZoom(+e.target.value)}/><strong>{zoom}%</strong><button type="button" aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(500,z+10))}>+</button>
+   <span style={{display:"inline-flex",gap:6,alignItems:"center",padding:"5px 8px",border:"2px solid #0f766e",borderRadius:7,background:"#f0fdfa"}}>
+    <strong>🔍 Zoom</strong><button type="button" aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(10,z-10))}>−</button><input aria-label="Zoom percentage" type="range" min={10} max={500} step={10} value={zoom} onChange={e=>setZoom(+e.target.value)}/><strong>{zoom}%</strong><button type="button" aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(500,z+10))}>+</button><button type="button" onClick={()=>setZoom(100)}>Fit</button>
+   </span>
    <button disabled={!canEdit||!hist.length} onClick={undo}>Undo</button>{allowedToEdit&&<button disabled={saving} onClick={()=>void save()}>{saving?"Saving…":"Save revision"}</button>}
   </div>
   <p>{tool === "pan" || !canEdit
@@ -167,7 +170,9 @@ export default function EnhancedAnnotationEditor({candidate,revisions,canEdit:al
    : rotate
     ? "Select a label box and drag its circular rotation handle."
     : tool === "select"
-     ? "Click a box to select and drag it. Shift/Ctrl-click adds boxes; drag a corner handle to resize."
+     ? multiSelect
+      ? "Multi-select is ON: tap boxes to add/remove them, then turn it OFF and drag any selected box to move the group."
+      : "Drag a box to move it; drag a white corner handle to resize. Use Multi-select on mobile or Shift/Ctrl-click on desktop."
      : "Choose a label and drag a box. Choose Pan to move around the drawing."}</p>
   {phase2&&<aside className="phase2-evidence-status" role="status" style={{margin:"8px 0",padding:"10px 12px",borderRadius:8,border:`1px solid ${phase2Ready?"#15803d":"#b45309"}`,background:phase2Ready?"#f0fdf4":"#fffbeb"}}>
    <strong>Phase 2 · {phase2Ready?"Evidence ready":"Review required"}</strong>
