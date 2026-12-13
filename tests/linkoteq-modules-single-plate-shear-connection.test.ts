@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {shearTab as run,shearTabDefault as d} from '../lib/linkoteq-modules/single-plate-shear-connection.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('pinned four-bolt example geometry and independently reproduced bolt and gross shear',()=>{const r=run(d);near(r.plate.H,301);near(r.checks[0].capacity,4*.75*372*Math.PI*19.05**2/4000);near(r.checks[2].capacity,.6*345*301*9.5/1000);});
+test('independent double-weld direct and eccentric line force',()=>{const r=run(d);near(r.M,10.36);near(r.J,301**3/6);near(r.weldDemand,Math.hypot(280000/(2*301),3*10360000/301**2));near(r.weldR,.75*.6*482.6*6/Math.SQRT2);near(r.weldCapacity,d.Vu*r.weldR/r.weldDemand);});
+test('web local tearout and bearing cap',()=>{const r=run(d);near(r.lc,30);near(r.webBearing,.75*1.2*30*8*450/1000);const s=run({...d,webLc:100});near(s.lc,75-21.05);near(s.webBearing,.75*2.4*19.05*8*450/1000);});
+test('single bolt inactive pitch',()=>{const r=run({...d,n:1,p:NaN,weldL:76});near(r.plate.H,76);near(r.lc,30);near(r.checks[5].capacity,r.webBearing);});
+test('weld eccentricity increases demand',()=>{const a=run(d),b=run({...d,width:100});assert.ok(b.weldDemand>a.weldDemand);assert.ok(b.weldCapacity<a.weldCapacity);});
+test('weld sizing boundary and zero demand',()=>{const r=run(d),s=run({...d,weldLeg:r.requiredLeg});near(s.checks[6].ratio,1);near(run({...d,Vu:0}).governing.ratio,0);});
+test('force scaling and governing boundary',()=>{const r=run(d),s=run({...d,Vu:2*d.Vu});near(s.weldDemand,2*r.weldDemand);near(s.governing.ratio,2*r.governing.ratio);near(run({...d,Vu:r.governing.capacity}).governing.ratio,1);});
+test('invalid geometry, weld and web inputs',()=>{for(const p of [{webT:0},{webLc:-1},{Fexx:NaN},{weldL:302},{weldL:23},{weldLeg:0},{width:45},{Vu:-1}])assert.throws(()=>run({...d,...p}));});

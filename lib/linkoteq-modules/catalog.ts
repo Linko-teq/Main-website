@@ -1159,6 +1159,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "single-plate-shear-connection",
+  "title": "Single-Plate Shear Connection — AISC 360-22 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Single-Plate Shear Connection (AISC 360-16 workbook; equivalence unverified)",
+  "summary": "Integrated selected bolt, plate, beam web bearing and eccentric double-fillet-weld screens for a single-row shear connection.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq shared US plate engine; steeljoints MIT references",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/examples/shear_tab_single_plate_two_to_six_bolts_all_limit_states_governing_check_and_capacity.py",
+    "version": "Independent 360-22 candidate; original workbook 360-16",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT reference; Linkoteq independent integration",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 selected LRFD single-plate checks",
+    "clauses": "Source J3, J4.2, J4.3 and elastic line weld method; official text not independently accessed.",
+    "units": "SI mm, MPa, kN, kN·m, N/mm",
+    "assumptions": [
+      "Single row, single shear, equal bolt forces, full eccentric moment at two identical centered fillet weld lines.",
+      "Verified user input for bolt, web, effective net deduction and weld properties."
+    ],
+    "limitations": [
+      "No bolt eccentricity, plate flexure/buckling, web block shear, supporting member/base-metal weld checks, slip, tension, fatigue or complete detailing.",
+      "Original 360-16 workbook parity unverified; preview only."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned four-bolt geometry and independent bolt, plate, web and double-weld analytic checks",
+      "expected": "H=301 mm; bolt capacity 318.085620 kN; gross plate shear 591.9165 kN; weld moment 10.36 kN·m.",
+      "actual": "8/8 native Node tests; weld demand 577.937158 N/mm; required leg 3.763533 mm.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "52c4057d04139e140cf48087919b9241a9a10d2d",
+      "status": "Node 22.16.0; strict engine TypeScript 5.8.3 exit 0; exact engine/test and reused dependency hashes checked.",
+      "untested": "Full build/typecheck/browser, licensed AISC review, engineering and original workbook parity; hosted build deferred.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/single-plate-shear-connection.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

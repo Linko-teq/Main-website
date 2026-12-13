@@ -1860,12 +1860,16 @@
       ],
       "standard": "AISC 360-16",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/single-plate-shear-connection",
       "risk": "Unverified: source formulas and examples required",
       "route": "/knowledge/linkoteq-modules/single-plate-shear-connection",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented selected 360-22 single-plate screens reusing plate engine; 8/8 native Node tests and strict engine TypeScript passed; workbook 360-16 parity unverified; normative/engineering/browser review pending; build deferred; unmerged.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "52c4057d04139e140cf48087919b9241a9a10d2d",
+      "implementationSource": "Independent AISC 360-22 candidate, shared plate engine, MIT benchmark https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+      "workbookParity": "Unverified"
     },
     {
       "module": "Fillet Weld Strength",
