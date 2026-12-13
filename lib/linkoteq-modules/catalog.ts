@@ -1117,6 +1117,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "multi-span-beam-analysis",
+  "title": "Multi-Span Beam Analysis",
+  "category": "Analysis",
+  "sourceWorkbook": "Multi-Span Beam Analysis (related workbook; equivalence unverified)",
+  "summary": "Explore continuous beam support reactions, shear, moment and sampled deflection for variable spans and stiffness, point and distributed loads.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Euler–Bernoulli beam mechanics; IndeterminateBeam benchmark (MIT)",
+    "sourceUrl": "https://github.com/JesseBonanno/IndeterminateBeam",
+    "referenceUrl": "https://github.com/JesseBonanno/IndeterminateBeam/blob/4d504dff96b3855ef2bf37412de7dab3b37f69f9/tests/test_indeterminatebeam.py",
+    "version": "Pinned numerical benchmark; independent implementation",
+    "sourceCommit": "4d504dff96b3855ef2bf37412de7dab3b37f69f9",
+    "license": "MIT benchmark reference; independent engine",
+    "licenseUrl": "https://github.com/JesseBonanno/IndeterminateBeam/blob/4d504dff96b3855ef2bf37412de7dab3b37f69f9/LICENSE.txt",
+    "standard": "Linear elastic structural mechanics; no code edition",
+    "clauses": "Rotational stiffness, equilibrium, integration of curvature; no code design.",
+    "units": "m, kN, kN/m, kN·m, kN·m², mm, rad",
+    "assumptions": [
+      "1–12 continuous spans, constant EI per span, restrained vertical support translations, simple or fixed ends.",
+      "Signed full-span linear distributed loads and one interior point load per span."
+    ],
+    "limitations": [
+      "No overhang, internal hinge, settlement, springs, shear deformation, axial or second-order effects, contact uplift or design checks.",
+      "Sampled peak deflection; original workbook parity and engineering review pending."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned propped-cantilever upstream test and independent analytic mechanics examples",
+      "expected": "Reactions 10.3125/4.6875 kN; moments -16.875/+14.0625 kN·m; two-span reactions 18.75/62.5/18.75 kN.",
+      "actual": "8/8 native Node tests passed after correcting erroneous independent deflection expectation; results matched, deflection at x=3 m -16.3156077 mm.",
+      "tolerance": "1e-9 scaled; upstream rounded deflection consistent.",
+      "engineBlobSha": "4398fda4405ffcaa77acc3db5900c59ba4e9f9d9",
+      "status": "Node 22.16.0; 8/8 passed; strict engine TypeScript 5.8.3 exit 0; exact engine/test blobs matched.",
+      "untested": "Workbook parity, engineering approval, full repo build/typecheck/integration/browser; hosted build deferred.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/multi-span-beam-analysis.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

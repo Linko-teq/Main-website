@@ -1831,12 +1831,16 @@
       ],
       "standard": "Not stated by source / pending source audit",
       "closestEnercalc": "Beam/frame analysis",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/multi-span-beam-analysis",
       "risk": "Unverified: source formulas and examples required",
       "route": "/knowledge/linkoteq-modules/multi-span-beam-analysis",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Independent mechanics preview implemented; 8/8 native Node tests and strict engine TypeScript passed; numerical Cross-Checked; original workbook parity unverified; engineering/browser review pending; hosted build deferred; unmerged.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "4398fda4405ffcaa77acc3db5900c59ba4e9f9d9",
+      "implementationSource": "Independent mechanics; benchmark https://github.com/JesseBonanno/IndeterminateBeam/blob/4d504dff96b3855ef2bf37412de7dab3b37f69f9/tests/test_indeterminatebeam.py",
+      "workbookParity": "Unverified"
     },
     {
       "module": "Single-Plate Shear Connection",
