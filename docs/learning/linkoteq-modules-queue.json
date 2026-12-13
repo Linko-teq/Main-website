@@ -280,11 +280,13 @@
       ],
       "standard": "ASCE 7-22",
       "closestEnercalc": "Wind",
-      "existingPage": "wind-asce-7-10 (older edition; separate)",
+      "existingPage": "/knowledge/linkoteq-modules/wind-asce-7-22",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/wind-asce-7-22",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "Implemented limited flat-wall arithmetic preview; full design and browser review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "e4d98a55646782d34ea7527de804e3a87672be51"
     },
     {
       "module": "Snow Loads (modern profile)",

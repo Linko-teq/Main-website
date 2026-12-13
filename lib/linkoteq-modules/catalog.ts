@@ -111,6 +111,49 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
         }
     },
   },
+  {
+    slug: "wind-asce-7-22",
+    title: "Wind Loads — ASCE 7-22",
+    category: "Loads",
+    sourceWorkbook: "Structural Calculations (MIT)",
+    summary: "Explore wind velocity pressure, signed wall pressures and wall-only force and overturning for a rectangular flat-roof building.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "GitHub",
+      sourceName: "andrewcoul/structural-calculations",
+      sourceUrl: "https://github.com/andrewcoul/structural-calculations",
+      referenceUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wind_loads.py",
+      version: "Pinned notebook suite; no release tag used",
+      sourceCommit: "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+      license: "MIT",
+      licenseUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+      standard: "ASCE 7-22 (limited directional wall arithmetic)",
+      clauses: "Source cites Eq. 26.10-1 and 27.3-1; code applicability not independently verified.",
+      units: "SI: m, m/s, kPa, kN, kN·m. Source US coefficient converted at calculation boundary.",
+      assumptions: [
+        "Rectangular flat-roof building, one wind direction, constant projected wall width B; mean roof height equals h.",
+        "User supplies alpha, zg, Kzt, Ke, Kd, G, Cp,w, Cp,l, and magnitude GCpi independently; no coefficient lookup tables imported.",
+        "q at the leeward wall and internal pressure uses qh; uniform internal pressures cancel opposing equal projected walls. Windward external pressure varies with height; exact integral of the stated profile."
+      ],
+      limitations: [
+        "Not a complete MWFRS or C&C design. Excludes roof, side walls, torsion, exposure selection, hazard/site speed, enclosure selection, minimum loads, load combinations and tornado loads.",
+        "No code-compliance or professional engineering verdict. Assumes 0 ≤ z ≤ h ≤ zg, zg ≥ 4.572 m."
+      ],
+      validation: "Cross-Checked",
+      lastValidation: "2026-12-13",
+      evidence: {
+        testCount: 7,
+        source: "Upstream test_base_shear_flat_box_hand_calc; independent constant-pressure hand check and midpoint quadrature",
+        expected: "qh = 1.0432888119532853 kPa; wall force = 136.55478985210542 kN; moment = 312.164249601913 kN·m (converted upstream equations).",
+        actual: "qh = 1.0432888119532853 kPa; wall force = 136.55478985210542 kN; moment = 312.164249601913 kN·m.",
+        tolerance: "1e-9 × max(1, |expected|) generally; independent 20,000-strip quadrature 1e-7 × max(1, |expected|).",
+        engineBlobSha: "e4d98a55646782d34ea7527de804e3a87672be51",
+        status: "7/7 local Node tests passed; strict engine TypeScript check passed.",
+        untested: "Full upstream suite, code applicability, roof and C&C design, browser keyboard and mobile interaction.",
+        contractUrl: "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wind-asce-7-22.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

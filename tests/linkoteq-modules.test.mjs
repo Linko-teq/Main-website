@@ -100,3 +100,5 @@ test("seismic ELF has a live original SVG, identity and non-indexed route", asyn
   assert.match(catalog,/slug: "seismic-elf-asce-7-22"/);
   assert.match(identity,/Test Evidence/);
 });
+
+test("wind 7-22 remains a separate noindex wall preview with identity and SVG", async()=>{const [page,ui,cat]=await Promise.all([read("app/knowledge/linkoteq-modules/wind-asce-7-22/page.tsx"),read("app/knowledge/linkoteq-modules/wind-asce-7-22/wind-722-proposal.tsx"),read("lib/linkoteq-modules/catalog.ts")]);assert.match(page,/robots: \{ index: false, follow: false \}/);assert.match(page,/ModuleIdentity/);assert.match(ui,/<svg/);assert.match(ui,/Not approved for professional engineering use/);assert.match(cat,/slug: "wind-asce-7-22"/);assert.match(cat,/slug: "wind-asce-7-10"/);});
