@@ -824,6 +824,47 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "steel-base-plate",
+  "title": "Steel Base Plate — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Explore concentric compression bearing and conservative W-section base plate bending thickness with optional verified confinement.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/base_plate.py",
+    "version": "Pinned 2026 source; DG1 3rd edition",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 J8 / AISC Design Guide 1 (3rd ed.), limited LRFD",
+    "clauses": "J8; source cites DG1 §3.3.4; conservative lambda=1; normative applicability unreviewed.",
+    "units": "SI mm, MPa, kN",
+    "assumptions": [
+      "Centered W-section, rectangular unstiffened plate, positive concentric compression and uniform bearing.",
+      "Confinement default none; user confirms eligible centered similar support for credit."
+    ],
+    "limitations": [
+      "No moment, shear, uplift, anchors, welds, grout, pedestal design, stiffeners, seismic, detailing or engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned concentric axial example plus independent area, bending and scaling calculations",
+      "expected": "450 mm square: fp=9.87654 MPa, phiFp=15.47 MPa, m=77.75 mm, n=103 mm.",
+      "actual": "8/8 passed; example and independent calculations matched.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "3ca49ce5ca97bdae1725ff7fe02dab7c1bf08fd5",
+      "status": "8/8 Node v22.16.0; strict engine TypeScript 5.8.3 passed; exact engine and test blobs matched.",
+      "untested": "Full repository build, browser, complete base and anchorage design, engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-base-plate.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

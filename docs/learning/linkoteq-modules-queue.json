@@ -1485,13 +1485,15 @@
       "license": [
         "MIT"
       ],
-      "standard": "AISC/EC3; exact edition pending",
+      "standard": "AISC 360-22 / DG1 3rd edition (concentric compression only)",
       "closestEnercalc": "Steel Base Plate",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/steel-base-plate",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/steel-base-plate",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "8/8 engine tests passed; strict engine TypeScript check; concentric compression only; preview and engineering review outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "3ca49ce5ca97bdae1725ff7fe02dab7c1bf08fd5"
     },
     {
       "module": "Steel Bolt Group",
