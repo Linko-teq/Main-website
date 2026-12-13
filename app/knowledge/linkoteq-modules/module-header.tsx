@@ -17,7 +17,7 @@ export default function ModuleProposalHeader({ slug }: { slug: string }) {
         <p>{module.summary}</p>
       </div>
       <aside className={styles.heroAside}>
-        <strong>Source workbook</strong>
+        <strong>{module.identity?.sourceType === "GitHub" ? "Source repository" : "Source workbook"}</strong>
         <span>{module.sourceWorkbook}</span>
       </aside>
     </header>

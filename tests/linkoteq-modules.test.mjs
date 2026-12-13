@@ -19,7 +19,7 @@ test("proposal hub is explicitly non-production and non-indexable", async () => 
   const page = await read("app/knowledge/linkoteq-modules/page.tsx");
   assert.match(page, /robots: \{ index: false, follow: false \}/);
   assert.match(page, /Proposal branch only/);
-  assert.match(page, /not deployed|is deployed, indexed or approved/);
+  assert.match(page, /not deployed|is deployed, indexed or approved|Preview deployments only/);
 });
 
 test("wind proposal page preserves review-only disclosures", async () => {
@@ -86,4 +86,17 @@ test("anchor washer preview discloses unverified code edition and has a catalog 
   assert.match(workspace, /Not approved for professional engineering use/);
   assert.match(workspace, /Code edition not identified/);
   assert.match(catalog, /slug: "anchor-rod-plate-washer-dimensions"/);
+});
+
+test("seismic ELF has a live original SVG, identity and non-indexed route", async () => {
+  const [page, workspace, catalog, identity] = await Promise.all([
+    read("app/knowledge/linkoteq-modules/seismic-elf-asce-7-22/page.tsx"),read("app/knowledge/linkoteq-modules/seismic-elf-asce-7-22/seismic-elf-proposal.tsx"),
+    read("lib/linkoteq-modules/catalog.ts"),read("app/knowledge/linkoteq-modules/module-identity.tsx"),
+  ]);
+  assert.match(page,/robots: \{ index: false, follow: false \}/);
+  assert.match(page,/ModuleIdentity/);
+  assert.match(workspace,/<svg/);
+  assert.match(workspace,/Not approved for professional engineering use/);
+  assert.match(catalog,/slug: "seismic-elf-asce-7-22"/);
+  assert.match(identity,/Test Evidence/);
 });

@@ -254,11 +254,13 @@
       ],
       "standard": "ASCE 7-22",
       "closestEnercalc": "Seismic ELF",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/seismic-elf-asce-7-22",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/seismic-elf-asce-7-22",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "Implemented limited arithmetic preview; independent engineering and browser validation outstanding",
+      "validation": "Cross-Checked",
+      "engineBlobSha": "bca76b68ea7fb80a80f993d358c547db137532c3"
     },
     {
       "module": "Wind Loads (modern profile)",

@@ -182,3 +182,20 @@
   .hero { padding: 24px 20px; border-radius: 18px; }
   .inputGrid, .resultGrid { grid-template-columns: 1fr; }
 }
+
+.identityPanel { margin-top: 24px; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow-wrap: anywhere; }
+.identityGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.identityGrid > div { padding: 12px; background: #f4f8fb; border-radius: 10px; }
+.identityGrid dt { font-weight: 750; color: var(--ink-soft); }
+.identityGrid dd { margin: 6px 0 0; }
+.identityPanel a { text-decoration: underline; }
+.moduleDiagram { width: 100%; height: auto; max-width: 540px; display: block; margin: 14px auto; color: #153f56; }
+.moduleDiagram text { font-family: system-ui, sans-serif; font-size: 12px; fill: currentColor; }
+.moduleTable { overflow-x: auto; }
+.moduleTable table { width: 100%; border-collapse: collapse; font-size: .9rem; white-space: nowrap; }
+.moduleTable th, .moduleTable td { text-align: right; padding: 8px; border-bottom: 1px solid var(--line); }
+.moduleTable th:first-child, .moduleTable td:first-child { text-align: left; }
+.storyFields { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 12px 0; min-width: 0; }
+.storyFields legend { font-weight: 700; }
+.inputGrid input:focus-visible, .actions button:focus-visible, .identityPanel a:focus-visible, .moduleTable:focus-visible { outline: 3px solid #1769a6; outline-offset: 2px; }
+@media (max-width: 560px) { .identityGrid { grid-template-columns: 1fr; } }

@@ -3,7 +3,7 @@ import { LINKOTEQ_MODULE_PROPOSALS, linkoteqModulePath } from "@/lib/linkoteq-mo
 import styles from "./modules.module.css";
 
 const title = "Linkoteq Modules Page Proposals";
-const description = "Review proposed input-to-results pages derived from Linkoteq structural calculation workbooks.";
+const description = "Review proposed input-to-results pages derived from Linkoteq workbooks and selected open-source engineering references.";
 const canonical = "https://www.linkoteq.com/knowledge/linkoteq-modules";
 
 export const metadata: Metadata = {
@@ -26,11 +26,11 @@ export default function LinkoteqModulesPage() {
         <div>
           <span className={styles.eyebrow}>Knowledge Center · Design review</span>
           <h1>Linkoteq Modules</h1>
-          <p>Proposed calculator workspaces translate selected Linkoteq Excel workbooks into clear input, result and calculation-trace panels. Each page is reviewed independently before any validated engine or access-controlled release is connected.</p>
+          <p>Proposed calculator workspaces translate selected Linkoteq Excel workbooks and audited open-source references into clear input, result and calculation-trace panels. Each page is reviewed independently before any validated engine or access-controlled release is connected.</p>
         </div>
         <aside className={styles.heroAside}>
           <strong>Proposal branch only</strong>
-          <span>No page in this collection is deployed, indexed or approved for professional engineering use.</span>
+          <span>Preview deployments only. No page in this collection is approved for professional engineering use or indexing.</span>
         </aside>
       </header>
       <section className={styles.catalog} aria-label="Proposed Linkoteq modules">
@@ -39,7 +39,7 @@ export default function LinkoteqModulesPage() {
             <span className={styles.badge}>{module.readiness}</span>
             <h2>{module.title}</h2>
             <p>{module.summary}</p>
-            <small>Source workbook · {module.sourceWorkbook}</small>
+            <small>{module.identity?.sourceType === "GitHub" ? "Source repository" : "Source workbook"} · {module.sourceWorkbook}</small>
             <a href={linkoteqModulePath(module.slug)}>Review proposed page</a>
           </article>
         ))}
