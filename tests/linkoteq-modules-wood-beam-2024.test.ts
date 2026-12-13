@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {woodBeam2024 as run,woodBeamDefault as d} from "../lib/linkoteq-modules/wood-beam-2024.ts";
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test("source 2x10 demand benchmark converted to SI",()=>{const k=4.4482216152605,psi=.006894757293168;const o=run({...d,L:12*.3048,b:1.5*25.4,d:9.25*25.4,w:.3*k/.3048,ws:.2*k/.3048,E:1600000*psi,Fb:900*1.1*1.15*psi});near(o.fb,5.4*12000/(1.5*9.25**2/6)*psi,1e-8);near(o.fv,1.5*1800/13.875*psi,1e-8);near(o.delta,5*(.2/12)*144**4/(384*1600*(1.5*9.25**3/12))*25.4,1e-8);near(o.Fbp,900*1.1*1.15*psi);});
+test("source stability equation benchmark, isolated CL only",()=>{const psi=.006894757293168;const o=run({...d,b:5.125*25.4,d:16.5*25.4,le:1.84*288*.0254,Emin:950000*psi,Fb:2760*psi});const rb2=1.84*288*16.5/5.125**2,x=1.2*950000/rb2/2760,a=(1+x)/1.9;near(o.CL,a-Math.sqrt(a*a-x/.95));});
+test("independent simple beam including point load",()=>{const o=run({...d,L:4,b:100,d:200,w:2,P:4,ws:0,Ps:4,lb:100,E:10000});near(o.M,8);near(o.V,6);near(o.fb,12);near(o.fv,.45);near(o.fcp,.6);near(o.delta,4000*4000**3/(48*10000*(100*200**3/12)));});
+test("fully braced and zero loads",()=>{const o=run({...d,w:0,P:0,ws:0,Ps:0,le:0});near(o.CL,1);assert.equal(o.FbE,null);near(o.delta,0);near(o.requiredBearing,0);near(o.bendingRatio,0);});
+test("arithmetic ratio at unity both sides",()=>{for(const k of [.999,1,1.001]){const o=run({...d,le:0,P:0,w:d.Fb*(d.b*d.d**2/6)*8/1e6/d.L**2*k});near(o.bendingRatio,k);}});
+test("stability boundary and monotonic decrease",()=>{const le=50**2*d.b**2/(1000*d.d),o=run({...d,le:le*(1-1e-12)});near(o.RB,50,1e-8);assert.ok(o.CL<run({...d,le:le/2}).CL);assert.throws(()=>run({...d,le:le*1.001}));});
+test("invalid and nonfinite inputs",()=>{for(const p of [{L:0},{b:-1},{w:-1},{P:-1},{lb:5000},{Fb:0},{E:NaN},{Emin:Infinity},{le:-1},{d:Number.MAX_VALUE}])assert.throws(()=>run({...d,...p}));});

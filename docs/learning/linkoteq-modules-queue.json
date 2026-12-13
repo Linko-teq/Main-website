@@ -417,11 +417,13 @@
       ],
       "standard": "NDS 2024",
       "closestEnercalc": "Wood Beam",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/wood-beam-nds-2024",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
       "route": "/knowledge/linkoteq-modules/wood-beam-nds-2024",
       "stage": 1,
-      "status": "Queued; audit capability and benchmark before coding"
+      "status": "Implemented limited wood beam ASD formula preview; tests and browser review pending",
+      "validation": "Formula Reproduced",
+      "engineBlobSha": "59ec07bf20042c7cd57fb59bca2df7848eca2106"
     },
     {
       "module": "Wood Column",
