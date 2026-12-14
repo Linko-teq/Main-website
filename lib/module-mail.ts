@@ -13,7 +13,7 @@ export async function notify(id:string,revision:number){
  const db=service();
  const {data:r}=await db.from("module_requests").select("email,status,release_path,module_request_events(*)").eq("id",id).eq("revision",revision).single();
  const event=r?.module_request_events?.find((e:{revision:number})=>e.revision===revision);
- if(!event)return;
+ if(!r||!event)return;
  await Promise.all((["owner","customer"] as const).map(async who=>{
   const field=who+"_mail";
   if(["accepted","internal"].includes(event[field]))return;
