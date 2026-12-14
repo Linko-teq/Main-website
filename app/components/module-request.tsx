@@ -30,7 +30,7 @@ export default function ModuleRequest(){
   }
   return <section className={styles.panel} aria-labelledby="request-heading">
     <h2 id="request-heading">Repeat the same calculation? Request a module</h2>
-    <p><strong>Search existing modules with Ask Linkoteq AI above first. Only submit a request if you can’t find the tool you need.</strong> Share an Excel, Mathcad or PDF example, even if it’s unfinished. If we can validate your calculation, we’ll add the tool to Linkoteq Modules in under two business days.</p>
+    <p><strong>Search existing modules with Linkoteq Tool Finder above first. Only submit a request if you can’t find the tool you need.</strong> Share an Excel, Mathcad or PDF example, even if it’s unfinished. If we can validate your calculation, we’ll add the tool to Linkoteq Modules in under two business days.</p>
     <form onSubmit={submit}>
       <fieldset disabled={busy}>
         <label className={styles.file}><Paperclip size={18} aria-hidden="true"/><span>{name||"Attach sample · 3 MB max"}</span>
