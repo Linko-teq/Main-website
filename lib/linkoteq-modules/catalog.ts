@@ -1336,7 +1336,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
   "category": "Concrete",
   "sourceWorkbook": "Reinforced Concrete Beam Ledge (ACI 318M-11; equivalence unverified)",
-  "summary": "Independent single-reaction ledge mechanics, bearing, direct shear, entered punching perimeter, local strut-and-tie, hanger reinforcement, global torsion and four anchorage-length comparisons with separate external ACI/CSA evidence.",
+  "summary": "Independent single-reaction ledge mechanics, bearing, direct shear, entered punching perimeter, local strut-and-tie, hanger reinforcement, global torsion and four anchorage-length comparisons with separate external ACI/CSA evidence. Independent Canadian research route includes simultaneous load envelopes and metric reinforcement area/fit screening.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "Independent",

@@ -2063,15 +2063,18 @@
       "risk": "High: engineering / workflow validation",
       "route": "/knowledge/linkoteq-modules/beam-ledge",
       "stage": 2,
-      "status": "Independent ledge mechanics preview: bearing, shear, entered punching perimeter, STM/tie/hanger forces, separate global torsion and four anchorage comparisons; ACI/CSA external evidence adapters. Native Node 8/8 and strict engine TS passed; normative, published benchmark, UI/browser/build and engineering review pending; unmerged.",
+      "status": "Independent ledge mechanics and separate Canadian research route; 2019 candidate factors, explicit 2024 factors, load-case envelopes, metric bar area/fit and four external anchorage comparisons. Original native tests 8/8; Canadian native 6/6 and strict engine TS exit 0. Normative, independent benchmark, UI/browser/build and engineering review pending; unmerged.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineBlobSha": "5bfaea4bb1375d3488708b121cacbc8117d52847",
       "testBlobSha": "82048755bc33305221ceb00dffb27cdbb6722226",
       "aciAdapterBlobSha": "a380049948230ae314f7004b8153df7ed862b5e6",
       "csaAdapterBlobSha": "5bd6ab65e6e11748d7a9894eaeb047cda11dc7ac",
-      "normativeVerification": "Not verified; no code-specific strength equations or development derivation",
-      "workbookParity": "Unverified"
+      "normativeVerification": "Unverified; Canadian 2019 candidate material factors, 2024 explicit factors; no complete normative design",
+      "workbookParity": "Unverified",
+      "canadianRoute": "/knowledge/linkoteq-modules/beam-ledge/csa",
+      "canadianEngineBlobSha": "657f5f1a9300a4824f8c589170b3d184ca574b3f",
+      "canadianTestBlobSha": "ffdb35f34d02b73e115ebbe2d3870005b983974b"
     },
     {
       "module": "Reinforced Concrete Bracket and Corbel",
