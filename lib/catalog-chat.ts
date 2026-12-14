@@ -72,15 +72,18 @@ export function answer(input:string, items:Item[], context="") {
       return terms.length>0 && terms.every(k=>tokens.includes(k));
     }).sort((a,b)=>Number(/bolted/i.test(a.title))-Number(/bolted/i.test(b.title)));
     if(keys.includes("bolt") && !keys.includes("wood") && hits.some(i=>/Steel Bolt Group/i.test(i.title))) hits=hits.filter(i=>!/^Bolted Wood/i.test(i.title));
+    const reviews=(rows:Item[])=>rows.flatMap(row=>
+      row.url.startsWith("https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app/knowledge/linkoteq-modules/") && /^[a-z0-9-]+$/.test(row.url.slice("https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app/knowledge/linkoteq-modules/".length))
+        ? [link(say("Open preview · ","مشاهده پیش‌نمایش · ")+row.title,row.url)] : []);
     if(hits.length){
       const scope=hits.length===1&&hits[0].terms?" "+hits[0].terms:"";
       return reply(say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ")+hits.slice(0,5).map(i=>i.title).join(" · ")+scope+
-        (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),links);
+        (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),[...reviews(hits.slice(0,5)),...links]);
     }
     if(!links.length && keys.length>1 && !/\b(aisc|csa|aci|nds|asce|nbcc|\d+)\b/.test(q)){
-      const related=modules.map(m=>({title:m.title,n:keys.filter(k=>normalize(m.title).split(" ").includes(k)).length}))
+      const related=modules.map(m=>({...m,n:keys.filter(k=>normalize(m.title).split(" ").includes(k)).length}))
         .filter(m=>m.n>=Math.max(1,keys.length-1)).sort((a,b)=>b.n-a.n);
-      if(related.length) return reply(say("No exact match. Related development previews only: ","تطابق دقیق پیدا نشد. پیش‌نمایش‌های مرتبط: ")+related.slice(0,3).map(m=>m.title).join(" · "));
+      if(related.length) return reply(say("No exact match. Related development previews only: ","تطابق دقیق پیدا نشد. پیش‌نمایش‌های مرتبط: ")+related.slice(0,3).map(m=>m.title).join(" · "),reviews(related.slice(0,3)));
     }
     if(!modules.length&&!links.length&&/wall|column|plate/.test(topic))
       return reply(say("Development Preview catalog unavailable. Availability unconfirmed.","فهرست پیش‌نمایش در دسترس نیست. وضعیت تأیید نشد."));

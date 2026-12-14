@@ -38,3 +38,14 @@ test('preserve materials, codes and follow-up context',()=>{
  assert.match(answer('steel columns',previews).text,/No exact match/);
  assert.match(answer('steel bolts',previews).topic,/bolt/);
 });
+
+import {modules,previewOrigin,route} from '../lib/public-review-catalog.ts';
+test('both bolt editions link to registered reviews only',()=>{
+ const items=modules.map(m=>({kind:'module',title:m.title,url:previewOrigin+route+'/'+m.slug}));
+ for(const q of ['how can i design bolts?', 'طراحی پیچ']){
+  const result=answer(q,items);
+  assert.equal(result.links.length,2);
+  assert.ok(result.links.every(l=>l.url.startsWith(previewOrigin+route+'/steel-bolt-group')));
+ }
+ assert.equal(answer('steel bolts',items.map(i=>({...i,url:'https://private.example/'}))).links.length,0);
+});

@@ -1,3 +1,4 @@
+import {modules as publicReviews,previewOrigin,route} from "@/lib/public-review-catalog";
 import { ENGINEERING_TOOLS } from "@/lib/tool-access/catalog";
 import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
@@ -38,7 +39,10 @@ export async function GET() {
     }),
     ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
-    ...modules,
+    ...modules.map(item=>{
+      const review=publicReviews.find(entry=>entry.title===item.title);
+      return {...item,url:review ? previewOrigin+route+"/"+review.slug : ""};
+    }),
     ...posts
   ]);
 }

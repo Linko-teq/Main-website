@@ -48,14 +48,14 @@ export default function HomeAgent() {
       style={{padding:"clamp(16px, 2vw, 28px)", display:"grid", gap:14, minWidth:0,fontSize:"1rem"}}>
       <div style={{display:"flex", alignItems:"center", gap:12}}>
         <MessagesSquare size={28} color="var(--home-teal)" aria-hidden="true" />
-        <h2 id="home-agent-title" style={{fontSize:"clamp(1.4rem, 2.3vw, 2rem)"}}>Ask Linkoteq AI</h2>
+        <h2 id="home-agent-title" style={{fontSize:"clamp(1.4rem, 2.3vw, 2rem)"}}>Linkoteq Tool</h2>
       </div>
       <div ref={log} role="log" aria-label="Catalog conversation" style={{maxHeight:300,overflowY:"auto",overflowWrap:"anywhere"}}>
         <p>Search our engineering tools, modules and calculation resources. This chat doesn’t run calculations.</p>
         {history.map(({question,text,links},i)=><div key={i} style={{marginTop:12}}>
           <div dir="auto" style={{background:"var(--home-action)",color:"white",borderRadius:12,padding:"8px 12px",marginInlineStart:"10%"}}>{question}</div>
           <div dir="auto" style={{paddingBlock:10}}>{text}</div>
-          {links.map((l,j)=><a key={j} href={l.url} style={{display:"block",color:"var(--home-teal)",textDecoration:"underline",paddingBlock:5}}>{l.title}</a>)}
+          {links.map((l,j)=><a key={j} href={l.url} rel="nofollow noreferrer" style={{display:"block",color:"var(--home-teal)",textDecoration:"underline",paddingBlock:5}}>{l.title}</a>)}
         </div>)}
       </div>
       {!history.length && <div style={{display:"grid",gap:6}}>
