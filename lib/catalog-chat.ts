@@ -41,5 +41,5 @@ export function answer(input:string, items:Item[], context="") {
   const links=matches.slice(0,all?8:4).map(i=>({...i,title:i.title+(i.status?" · "+i.status:"")}));
   if(kind) links.push(link(say("Browse all","مشاهده فهرست"),kind==="article"?"/blog":"/learning/"+kind+"s"));
   if(matches.length)return reply(kind?say("Related resources. Check the edition before use.","منابع مرتبط. ویرایش استاندارد را بررسی کنید."):say("Tool status is shown below. Access may require approval.","وضعیت ابزارها در ادامه آمده است. دسترسی ممکن است نیازمند تأیید باشد."),links);
-  return reply(say("I couldn’t verify a specific match. Try a product name or ask the full agent below.","تطابق مشخصی پیدا نکردم. نام ابزار را وارد کنید یا از ایجنت پایین بپرسید."),links);
+  return reply(say("I couldn’t verify a specific match. Try a product name.","تطابق مشخصی پیدا نکردم. نام ابزار را وارد کنید."),links);
 }

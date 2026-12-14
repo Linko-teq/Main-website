@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, type MouseEvent } from "react";
-import { Send, ExternalLink, MessagesSquare } from "lucide-react";
+import { useState, useRef } from "react";
+import { Send, MessagesSquare } from "lucide-react";
 
 import {answer, type Item} from "@/lib/catalog-chat";
 
@@ -10,25 +10,6 @@ const questions = [
   "Is there a CSA concrete shear wall module?",
   "Can I turn structural drawings into a 3D model?",
 ];
-
-function openAgent(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-      window.innerWidth < 861 || window.innerHeight < 520) return;
-  const width = Math.min(520, window.innerWidth - 32);
-  const height = Math.min(760, window.innerHeight - 48);
-  const left = Math.round(window.screenX + (window.innerWidth - width) / 2);
-  const top = Math.round(window.screenY + (window.innerHeight - height) / 2);
-  const popup = window.open("about:blank", "_blank",
-    `popup=yes,resizable=yes,scrollbars=yes,width=${width},height=${height},left=${left},top=${top}`);
-  if (!popup) return; // Allow the normal link when popups are blocked.
-  try {
-    popup.opener = null;
-    popup.location.replace(event.currentTarget.href);
-    event.preventDefault();
-  } catch {
-    popup.close();
-  }
-}
 
 export default function HomeAgent() {
   const [history,setHistory]=useState<(ReturnType<typeof answer>&{question:string})[]>([]);
@@ -53,7 +34,7 @@ export default function HomeAgent() {
       setHistory(h=>[...h.slice(-19),{question,...result}]);
       setInput("");
     } catch {
-      setHistory(h=>[...h.slice(-19),{question,text:"Catalog unavailable. Try again or open ChatGPT. / دریافت فهرست ممکن نشد.",links:[],topic:""}]);
+      setHistory(h=>[...h.slice(-19),{question,text:"Catalog unavailable. Please try again. / دریافت فهرست ممکن نشد.",links:[],topic:""}]);
     } finally {
       setBusy(false);
       requestAnimationFrame(()=>log.current?.lastElementChild?.scrollIntoView({block:"nearest"}));
@@ -85,10 +66,7 @@ export default function HomeAgent() {
           value={input} onChange={e=>setInput(e.target.value)} />
         <button className="homeButton homePrimary" type="submit" aria-label="Send question" disabled={busy||!input.trim()}>{busy?"…":<Send size={18}/>}</button>
       </form>
-      <a className="homeTextLink" href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer" onClick={openAgent}>
-        Open full chat in ChatGPT <ExternalLink size={16} aria-hidden="true"/>
-      </a>
-      <small>Opens separately. Your questions here stay on this page.</small>
+      <small>Your questions here stay on this page.</small>
     </section>
   );
 }
