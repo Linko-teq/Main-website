@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import ModuleInbox from "./ModuleInbox";
 import OperationsWorkspace from "./OperationsWorkspace";
 import CoreHistory from "./CoreHistory";
 import type history from "@/lib/command-center/core-history.json";
@@ -14,7 +15,7 @@ export default function CommandCenter({token,section,onAccess,language,onLanguag
  if(section==="Operations")return <OperationsWorkspace token={token} language={language} onLanguageChange={onLanguageChange}/>;
  return <section aria-label={section} style={{minWidth:0}}><h2>{section}</h2>{error&&<p role="alert">{error}</p>}
  <button type="button" onClick={()=>void load()} disabled={busy}>Refresh release records</button>
- {section==='Owner Approval Inbox'&&<><p>Access approvals and Core release reviews share this entry point. Existing access review controls remain in Access Manager.</p><div style={{display:'flex',flexWrap:'wrap',gap:10}}>{['Employees','Beta Access','Pro Rewards'].map(s=><button key={s} onClick={()=>onAccess(s)}>{s}</button>)}</div></>}
+ {section==='Owner Approval Inbox'&&<><ModuleInbox token={token}/><p>Access approvals and Core release reviews share this entry point. Existing access review controls remain in Access Manager.</p><div style={{display:'flex',flexWrap:'wrap',gap:10}}>{['Employees','Beta Access','Pro Rewards'].map(s=><button key={s} onClick={()=>onAccess(s)}>{s}</button>)}</div></>}
  {data&&<><p>Repository inspection: {data.snapshot.inspectedAt}. Snapshot evidence is scoped to the linked commits; deployment and live test status are unverified.</p>
  {data.storageMessage&&<p role="status">{data.storageMessage}</p>}
  {section==='Structural Core'&&<><CoreHistory data={data.coreHistory} token={token}/><p><a href={`https://github.com/${data.snapshot.coreRepository}/tree/${data.snapshot.coreCommit}`}>Inspected Structural Core source</a> · <a href={`https://github.com/${data.snapshot.coreRepository}/blob/${data.snapshot.coreCommit}/${data.snapshot.migrationEvidencePath}`}>Existing v0.6.0 Migration Matrix</a></p><p>{data.snapshot.migrationReview}</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:12}}>{[['Production Core',data.snapshot.productionVersion??'Unverified'],['Inspected source',data.snapshot.sourceVersion],['Latest release / tag',data.snapshot.latestAvailableVersion??'Live discovery pending'],['Rollback readiness','Evidence required']].map(([label,value])=><article key={label} style={{padding:16,background:'#edf5fa',borderRadius:10}}><strong>{label}</strong><p>{value}</p></article>)}</div>

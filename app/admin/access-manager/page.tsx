@@ -23,6 +23,7 @@ export default function AccessManager() {
  const [section,setSection]=useState<(typeof sections)[number]>("Operations");
  const [state,setState]=useState<"loading"|"denied"|"allowed"|"error">("loading");
  const [token,setToken]=useState("");
+ useEffect(()=>{if(new URLSearchParams(location.search).has("moduleRequest"))setSection("Owner Approval Inbox");},[]);
  const [owner,setOwner]=useState(false);
  const [accountingInitial,setAccountingInitial]=useState(0);
  const [data,setData]=useState<Result|null>(null);

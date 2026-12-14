@@ -4,6 +4,7 @@ import {Paperclip, ArrowRight} from "lucide-react";
 import styles from "./module-request.module.css";
 
 export default function ModuleRequest(){
+  const [tracking,setTracking]=useState("");
   const [name,setName]=useState("");
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
@@ -12,7 +13,7 @@ export default function ModuleRequest(){
     if(busy) return;
     const form=event.currentTarget;
     const body=new FormData(form);
-    setBusy(true);
+    setTracking("");setBusy(true);
     setMessage("Uploading privately…");
     try{
       const r=await fetch("/api/module-request",{method:"POST",headers:{"x-module-intake":"1"},body});
@@ -23,7 +24,7 @@ export default function ModuleRequest(){
       const result=await r.json();
       if(!result.ok||!result.id) throw Error();
       setMessage("Received for validation. Reference: "+result.id);
-      form.reset();
+      setTracking(result.tracking);form.reset();
       setName("");
     } catch {setMessage("Upload could not be confirmed. Check your connection.");}
     finally {setBusy(false);}
@@ -45,7 +46,7 @@ export default function ModuleRequest(){
         <button type="submit" className="homeButton homePrimary">{busy?"Sending…":"Request module"} <ArrowRight size={16}/></button>
       </fieldset>
       <label className={styles.consent}><input type="checkbox" name="consent" required value="yes" disabled={busy}/> I have permission to share this sample, removed confidential data and agree to be contacted about this request. <a href="/privacy-policy">Privacy</a></label>
-      <div role="status">{message}</div>
+      <div role="status">{message} {tracking&&<a href={tracking}>Save your private tracking link</a>}</div>
     </form>
   </section>
 }
