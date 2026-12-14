@@ -1290,7 +1290,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
   "title": "Slab Punching Shear — ACI 318-19 Candidate",
   "category": "Concrete",
   "sourceWorkbook": "Slab Punching Shear and Reinforcement (ACI 318M-11 workbook; equivalence unverified)",
-  "summary": "Direct punching, advanced moment/opening screens, external CSA/steel checks, US interior product-aware stud search, and extended edge/corner/opening/biaxial layout screening using independent entered ACI or CSA evidence.",
+  "summary": "Direct punching, advanced moment/opening screens, external CSA/steel checks, US interior product-aware stud search, and extended edge/corner/opening/biaxial layout screening using independent entered ACI or CSA evidence, plus a separate CSA research preview with secondary 2024 concrete-only resistance and two-end anchorage evidence.",
   "readiness": "Page proposal",
   "identity": {
     "sourceType": "Independent",

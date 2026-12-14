@@ -2019,7 +2019,7 @@
       "risk": "High: engineering / workflow validation",
       "route": "/knowledge/linkoteq-modules/slab-punching-shear",
       "stage": 2,
-      "status": "Extended automated candidate search for interior, flush edge and corner, opening-aware rail collision/shadows, biaxial elastic demand, externally evidenced anchorage component capacities, separate ACI/CSA edition input wrappers; 11/11 new native Node tests and strict engine TS passed. Normative ACI/CSA strength, moment and perimeter provisions, anchorage derivation, product scope, independent benchmarks and engineering/UI/build validation pending.",
+      "status": "Independent CSA research preview: secondary 2024 concrete-only formula, 2019 external-only stress, right-hand load-combination envelope, separate two-end anchorage evidence and bounded external-limit layout search. Core native 8/8 and strict TS passed locally; integration, normative clauses, benchmarks, engineering/browser/build pending.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
@@ -2030,7 +2030,7 @@
       "csaScreenEngineBlobSha": "0a69204499ef8ca9b79e1a6f17d9117cdc8f9e12",
       "reinforcementScreenEngineBlobSha": "4bb2b6ffbcf7cef77a0345db87f50817d32845c8",
       "advancedTestBlobSha": "77d4fab280b847368e5ad5ed609539011d668a90",
-      "normativeVerification": "Pending licensed ACI/CSA, applicable product evidence, code-specific design and published benchmark validation",
+      "normativeVerification": "Partial research; licensed CSA 2019/2024 and ACI, product and normative design checks remain pending",
       "studRailEngineBlobSha": "8ed7179c6d13f03a6eb25a90c5c6b392b9d8bc33",
       "studRailTestBlobSha": "7bba46345562a3f0c1f6cdd7e5cbc6a4bf8b5626",
       "studRailProductSources": [
@@ -2040,7 +2040,9 @@
       "studLayoutExtendedEngineBlobSha": "b067006be4ac7fc23581b3ac4cfe6354ab2dab87",
       "studLayoutAciWrapperBlobSha": "5f14c64429d903e0a2e2eb0ee60dc342009ebc73",
       "studLayoutCsaWrapperBlobSha": "d0ee30e6a795300f313aedb9e20a5b758cf2591e",
-      "studLayoutExtendedTestBlobSha": "4cd5e128d2522a6ce79fb9fd3fe13545c55e2474"
+      "studLayoutExtendedTestBlobSha": "4cd5e128d2522a6ce79fb9fd3fe13545c55e2474",
+      "csaResearchCoreBlobSha": "a5ed8b9809dd12ce1756d6079a5622692ddcc0e6",
+      "csaResearchTestBlobSha": "777dfe81ed88a5b5e8de3b94a0e060a8b0407305"
     },
     {
       "module": "Reinforced Concrete Beam Ledge",
