@@ -3,7 +3,16 @@ import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
 import { publishedTutorials } from "@/lib/workbooks/tutorials";
 
-export const revalidate = 1800;
+import {previews} from "@/lib/module-discovery";
+
+export const revalidate = 900;
+async function moduleRows(){
+  const response=await fetch("https://raw.githubusercontent.com/dehghoon/Main-website/feature/linkoteq-modules-prototypes/lib/linkoteq-modules/catalog.ts",{
+    next:{revalidate:900},signal:AbortSignal.timeout(5000),redirect:"error"
+  });
+  if(!response.ok) throw Error("Module catalog unavailable");
+  return previews(await response.text());
+}
 
 async function articles() {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -20,7 +29,7 @@ async function articles() {
 }
 
 export async function GET() {
-  const [posts, tutorials] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[])]);
+  const [posts, tutorials, modules] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[]),moduleRows().catch(()=>[])]);
   const paths:Record<string,string> = {wind_load:"/tools/wind-load",earthquake:"/tools/seismic",wood_design:"/tools/wood-design",concrete_beam:"/tools/concrete-beam"};
   return Response.json([
     ...ENGINEERING_TOOLS.map(t=>{
@@ -29,6 +38,7 @@ export async function GET() {
     }),
     ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
+    ...modules,
     ...posts
   ]);
 }

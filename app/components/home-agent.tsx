@@ -16,6 +16,7 @@ export default function HomeAgent() {
   const [input,setInput]=useState("");
   const [busy,setBusy]=useState(false);
   const data=useRef<Item[]|null>(null);
+  const refreshed=useRef(0);
   const log=useRef<HTMLDivElement>(null);
 
   async function ask(value:string) {
@@ -23,12 +24,13 @@ export default function HomeAgent() {
     if(!question || busy) return;
     setBusy(true);
     try {
-      if(!data.current) {
+      if(!data.current || Date.now()-refreshed.current>900000) {
         const r=await fetch("/api/catalog-chat",{signal:AbortSignal.timeout(10000)});
         if(!r.ok) throw Error();
         const rows=await r.json();
         if(!Array.isArray(rows)) throw Error();
         data.current=rows;
+        refreshed.current=Date.now();
       }
       const result=answer(question,data.current,history[history.length-1]?.topic);
       setHistory(h=>[...h.slice(-19),{question,...result}]);
