@@ -17,6 +17,7 @@ export type LinkoteqModuleProposal = {
   summary: string;
   readiness: "Page proposal";
   identity?: ModuleIdentity;
+  applicationImage?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
 export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
@@ -1331,6 +1332,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
 },
   {
   "slug": "beam-ledge",
+  "applicationImage": {"src":"/images/linkoteq-modules/beam-ledge-application.svg","alt":"Isometric concrete beam ledge supporting a precast floor member on a bearing pad, with a local schematic of tie and hanger reinforcement and the compression load path.","caption":"Typical application: precast floor bearing on a one-sided concrete beam ledge. Original conceptual illustration, not a construction detail.","width":1200,"height":675},
   "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
   "category": "Concrete",
   "sourceWorkbook": "Reinforced Concrete Beam Ledge (ACI 318M-11; equivalence unverified)",

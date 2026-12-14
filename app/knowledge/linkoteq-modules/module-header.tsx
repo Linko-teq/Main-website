@@ -21,5 +21,11 @@ export default function ModuleProposalHeader({ slug }: { slug: string }) {
         <span>{module.sourceWorkbook}</span>
       </aside>
     </header>
+    {module.applicationImage && <figure className={styles.applicationFigure}>
+      {/* Original static SVG, intrinsic dimensions and descriptive alt text. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={module.applicationImage.src} alt={module.applicationImage.alt} width={module.applicationImage.width} height={module.applicationImage.height} decoding="async"/>
+      <figcaption>{module.applicationImage.caption}</figcaption>
+    </figure>}
   </>;
 }

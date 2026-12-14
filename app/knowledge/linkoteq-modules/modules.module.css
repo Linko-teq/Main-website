@@ -202,3 +202,10 @@
 .panel details[open] summary { margin-bottom: 14px; }
 .inputGrid input:focus-visible, .inputGrid select:focus-visible, .actions button:focus-visible, .identityPanel a:focus-visible, .moduleTable:focus-visible, .panel summary:focus-visible { outline: 3px solid #1769a6; outline-offset: 2px; }
 @media (max-width: 560px) { .identityGrid { grid-template-columns: 1fr; } }
+
+/* Module application artwork: separate from the live calculation diagram. */
+.applicationFigure { margin: 20px 0; padding: 14px; border: 1px solid #c9d9dc; border-radius: 18px; background: #f4f8f9; }
+.applicationFigure img, .moduleCardImage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 10px; }
+.applicationFigure figcaption { margin: 12px 4px 2px; color: #38565d; font-size: .92rem; line-height: 1.5; }
+.moduleCardImage { margin-bottom: 14px; background: #e7eff0; }
+@media (max-width: 640px) { .applicationFigure { margin: 14px 0; padding: 8px; } }

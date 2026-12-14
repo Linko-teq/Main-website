@@ -36,6 +36,10 @@ export default function LinkoteqModulesPage() {
       <section className={styles.catalog} aria-label="Proposed Linkoteq modules">
         {LINKOTEQ_MODULE_PROPOSALS.map((module) => (
           <article className={styles.moduleCard} key={module.slug}>
+            {module.applicationImage && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img className={styles.moduleCardImage} src={module.applicationImage.src} alt={module.applicationImage.alt} width={module.applicationImage.width} height={module.applicationImage.height} loading="lazy" decoding="async"/>
+            )}
             <span className={styles.badge}>{module.readiness}</span>
             <h2>{module.title}</h2>
             <p>{module.summary}</p>
