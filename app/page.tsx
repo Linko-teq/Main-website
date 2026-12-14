@@ -3,6 +3,7 @@ import Image from "next/image";
 import {
   ArrowRight, FileSearch, Layers3, ListChecks, Repeat2, Wrench,
 } from "lucide-react";
+import ModuleRequest from "./components/module-request";
 import HomeAgent from "./components/home-agent";
 import ThreeDModelShowcase from "./components/three-d-model-showcase";
 import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
@@ -42,6 +43,7 @@ export default function Home() {
           </div>
           <HomeAgent />
           <ThreeDModelShowcase />
+          <ModuleRequest />
           <ul className="homeMetrics" aria-label="Engineering workflow features">
             {workflowHighlights.map(({ title, detail, icon: Icon }) => (
               <li key={title}>

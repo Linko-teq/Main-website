@@ -1,0 +1,15 @@
+.panel {grid-column:1/-1;background:var(--home-white);border:1px solid var(--home-line);border-radius:14px;padding:clamp(16px,2vw,26px);font-size:1rem;overflow-wrap:anywhere}
+.panel h2:first-child {font-size:clamp(1.3rem,2vw,1.65rem)}
+.panel p:first-of-type {margin:8px 0 16px;max-width:none}
+.panel fieldset {min-width:0;display:grid;grid-template-columns:1fr 1.65fr 1fr auto;align-items:stretch;gap:10px;margin:0;padding:0;border:none}
+.panel textarea,.panel input[type=email],.file {min-width:0;border:1px solid var(--home-line);border-radius:8px;padding:10px;font:inherit;color:inherit}
+.panel textarea {resize:vertical;line-height:1.25}
+.file {position:relative;display:flex;align-items:center;gap:8px;overflow:hidden;border-style:dashed;color:var(--home-teal)}
+.file span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.file input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file:focus-within {outline:2px solid var(--home-teal)}
+.consent {display:block;margin-top:12px;font-size:.9rem}
+.consent a {text-decoration:underline}
+.panel [role=status]:not(:empty) {margin-top:10px;font-weight:600}
+@media(max-width:1000px){.panel fieldset{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.panel fieldset{grid-template-columns:minmax(0,1fr)}}

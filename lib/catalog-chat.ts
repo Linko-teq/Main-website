@@ -26,10 +26,6 @@ export function answer(input:string, items:Item[], context="") {
     return reply(say("Sign in and request access. Approval is required.","وارد حساب شوید و درخواست دسترسی بدهید. تأیید لازم است."),[link("Request access","/customer-login")]);
   if(!kind && /drawing|pdf|نقشه/i.test(input) && /3d|model|مدل/i.test(input))
     return reply(say("Drawing conversion is in development. The beta 3D workspace is separate.","تبدیل نقشه در حال توسعه است. محیط مدل‌سازی سه‌بعدی بتا و جداگانه است."),[link("3D Model","/tools/3d-model"),link("Roadmap","/knowledge/ai-structural-engineering")]);
-  if(!kind && !/wood|retaining/.test(topic) && (/concrete.*column|column.*concrete|shear wall|wall shear|base plate/.test(topic))){
-    const name=topic.includes("plate")?"Steel Base Plate · AISC 360-22":(topic.includes("column")?"Concrete Column":"Concrete Shear Wall")+" · CSA A23.3:19 / ACI 318-19";
-    return reply((fa?"ماژول ":"")+name+" — "+say("Development Preview only. Target editions, not verified compliance. No public calculator link.","فقط پیش‌نمایش توسعه. انطباق با این استانداردهای هدف تأیید نشده و لینک عمومی ندارد."));
-  }
   if(!kind && /calculate|solve|design my|محاسبه کن|طراحی کن/i.test(input))
     return reply(say("I can locate tools but cannot run engineering checks.","می‌توانم ابزار پیدا کنم، اما محاسبه مهندسی اجرا نمی‌کنم."),[link("Tools","/tools")]);
   const all=!kind&&!topic&&/which tools|available tools|public tools|what tools|ابزارها|چه ابزار/i.test(input);
@@ -40,6 +36,22 @@ export function answer(input:string, items:Item[], context="") {
   });
   const links=matches.slice(0,all?8:4).map(i=>({...i,title:i.title+(i.status?" · "+i.status:"")}));
   if(kind) links.push(link(say("Browse all","مشاهده فهرست"),kind==="article"?"/blog":"/learning/"+kind+"s"));
+  if(!kind&&!all){
+    const modules=items.filter(i=>i.kind==="module");
+    const vocab=new Set(modules.flatMap(i=>normalize(i.title).split(" ")));
+    const terms=[...new Set([...keys,...q.split(" ").filter(w=>w.length>2&&vocab.has(w)&&!["the","and","design","preview","checks"].includes(w))])];
+    const hits=modules.filter(i=>{
+      const tokens=normalize(i.title).split(" ");
+      return terms.length>0 && terms.every(k=>tokens.includes(k)||tokens.includes(k+"s"));
+    });
+    if(hits.length){
+      const scope=hits.length===1&&hits[0].terms?" "+hits[0].terms:"";
+      return reply(say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ")+hits.slice(0,5).map(i=>i.title).join(" · ")+scope+
+        (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),links);
+    }
+    if(!modules.length&&!links.length&&/wall|column|plate/.test(topic))
+      return reply(say("Development Preview catalog unavailable. Availability unconfirmed.","فهرست پیش‌نمایش در دسترس نیست. وضعیت تأیید نشد."));
+  }
   if(matches.length)return reply(kind?say("Related resources. Check the edition before use.","منابع مرتبط. ویرایش استاندارد را بررسی کنید."):say("Tool status is shown below. Access may require approval.","وضعیت ابزارها در ادامه آمده است. دسترسی ممکن است نیازمند تأیید باشد."),links);
   return reply(say("I couldn’t verify a specific match. Try a product name.","تطابق مشخصی پیدا نکردم. نام ابزار را وارد کنید."),links);
 }
