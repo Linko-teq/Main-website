@@ -51,7 +51,7 @@ export default function HomeAgent() {
         <h2 id="home-agent-title" style={{fontSize:"clamp(1.4rem, 2.3vw, 2rem)"}}>Ask Linkoteq AI</h2>
       </div>
       <div ref={log} role="log" aria-label="Catalog conversation" style={{maxHeight:300,overflowY:"auto",overflowWrap:"anywhere"}}>
-        <p>Search our catalog in English or فارسی. This chat finds resources and doesn’t run calculations.</p>
+        <p>Search our engineering tools, modules and calculation resources. This chat doesn’t run calculations.</p>
         {history.map(({question,text,links},i)=><div key={i} style={{marginTop:12}}>
           <div dir="auto" style={{background:"var(--home-action)",color:"white",borderRadius:12,padding:"8px 12px",marginInlineStart:"10%"}}>{question}</div>
           <div dir="auto" style={{paddingBlock:10}}>{text}</div>
