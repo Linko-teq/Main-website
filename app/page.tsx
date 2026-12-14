@@ -3,6 +3,7 @@ import Image from "next/image";
 import {
   ArrowRight, FileSearch, Layers3, ListChecks, Repeat2, Wrench,
 } from "lucide-react";
+import HomeAgent from "./components/home-agent";
 import ThreeDModelShowcase from "./components/three-d-model-showcase";
 import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import "./homepage.css";
@@ -34,11 +35,12 @@ export default function Home() {
     <main className="homepage" id="top">
       <section className="homeHero" aria-labelledby="homepage-heading">
         <div className="homeContainer homeHeroLayout">
-          <div className="homeHeroCopy">
+          <div className="homeHeroCopy" style={{gridColumn:"1 / -1"}}>
             <h1 id="homepage-heading">Structural engineering software from drawings to 3D models</h1>
             <p>Explore snow-load and steel checks today, and see how Linkoteq is connecting drawings, calculations and 3D models.</p>
             <a className="homeButton homePrimary" href="#tools">Explore engineering tools <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
+          <HomeAgent />
           <ThreeDModelShowcase />
           <ul className="homeMetrics" aria-label="Engineering workflow features">
             {workflowHighlights.map(({ title, detail, icon: Icon }) => (
