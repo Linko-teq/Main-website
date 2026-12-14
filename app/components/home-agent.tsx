@@ -48,7 +48,7 @@ export default function HomeAgent() {
       style={{padding:"clamp(16px, 2vw, 28px)", display:"grid", gap:14, minWidth:0,fontSize:"1rem"}}>
       <div style={{display:"flex", alignItems:"center", gap:12}}>
         <MessagesSquare size={28} color="var(--home-teal)" aria-hidden="true" />
-        <h2 id="home-agent-title" style={{fontSize:"clamp(1.4rem, 2.3vw, 2rem)"}}>Linkoteq Tool Finder</h2>
+        <h2 id="home-agent-title" style={{fontSize:"clamp(1.4rem, 2.3vw, 2rem)"}}>Linkoteq Tool</h2>
       </div>
       <div ref={log} role="log" aria-label="Catalog conversation" style={{maxHeight:300,overflowY:"auto",overflowWrap:"anywhere"}}>
         <p>Search our catalog in English or فارسی. This chat finds resources and doesn’t run calculations.</p>
