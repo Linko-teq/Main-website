@@ -2059,12 +2059,19 @@
       ],
       "standard": "ACI 318M-11",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
+      "existingPage": "/knowledge/linkoteq-modules/beam-ledge",
       "risk": "High: engineering / workflow validation",
       "route": "/knowledge/linkoteq-modules/beam-ledge",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Independent ledge mechanics preview: bearing, shear, entered punching perimeter, STM/tie/hanger forces, separate global torsion and four anchorage comparisons; ACI/CSA external evidence adapters. Native Node 8/8 and strict engine TS passed; normative, published benchmark, UI/browser/build and engineering review pending; unmerged.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineBlobSha": "5bfaea4bb1375d3488708b121cacbc8117d52847",
+      "testBlobSha": "82048755bc33305221ceb00dffb27cdbb6722226",
+      "aciAdapterBlobSha": "a380049948230ae314f7004b8153df7ed862b5e6",
+      "csaAdapterBlobSha": "5bd6ab65e6e11748d7a9894eaeb047cda11dc7ac",
+      "normativeVerification": "Not verified; no code-specific strength equations or development derivation",
+      "workbookParity": "Unverified"
     },
     {
       "module": "Reinforced Concrete Bracket and Corbel",

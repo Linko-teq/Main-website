@@ -1329,6 +1329,48 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "beam-ledge",
+  "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Reinforced Concrete Beam Ledge (ACI 318M-11; equivalence unverified)",
+  "summary": "Independent single-reaction ledge mechanics, bearing, direct shear, entered punching perimeter, local strut-and-tie, hanger reinforcement, global torsion and four anchorage-length comparisons with separate external ACI/CSA evidence.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Original static equilibrium and stress arithmetic",
+    "sourceUrl": "/learning/workbooks/beam-ledge",
+    "referenceUrl": "/learning/workbooks/beam-ledge",
+    "version": "Independent mechanics preview; historical workbook not reproduced",
+    "sourceCommit": "",
+    "license": "Independent implementation; private workbook rights not verified",
+    "licenseUrl": "",
+    "standard": "External evidence: ACI 318-19/-25 or CSA A23.3-19/-24",
+    "clauses": "No licensed clause verification; no normative equations implemented.",
+    "units": "mm, MPa, kN, kN·m",
+    "assumptions": [
+      "Single downward load and outward horizontal load at the idealized upper tie node; rectangular one-sided ledge.",
+      "All design resistances, effective areas, punching perimeter and development requirements independently supplied."
+    ],
+    "limitations": [
+      "Not a complete code design; no automatic critical section, torsion-shear interaction, strut/node factors, full beam design, development derivation or bar detailing.",
+      "No workbook parity, independent published benchmark, professional approval or construction use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent 3:4:5 static equilibrium and stress hand check",
+      "expected": "V120/H12 kN, a180/z240 mm: strut150 kN, tie102 kN, M21.6 kN·m, torque30 kN·m, bearing4 MPa.",
+      "actual": "All hand values reproduced; 8/8 native tests passed.",
+      "tolerance": "1e-9 scaled",
+      "engineBlobSha": "5bfaea4bb1375d3488708b121cacbc8117d52847",
+      "status": "Node 22.16.0: 8/8; TypeScript 5.8.3 strict engine exit 0.",
+      "untested": "Licensed ACI/CSA, independent published benchmarks, full repo TS/SEO, UI/browser/build, engineering approval.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/beam-ledge.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
