@@ -20,3 +20,21 @@ test('no synthetic links, computations or unsupported matches',()=>{
  assert.equal(answer('Which tools can I use today?',rows).links.length,1);
  assert.match(answer('Can I turn structural drawings into a 3D model?',rows).text,/in development/);
 });
+
+const previews=['Steel Bolt Group — AISC 360-22','Steel Bolt Group — CSA S16:19','Bolted Wood Connection — NDS 2024','Concrete Column — CSA A23.3:19'].map(title=>({kind:'module',url:'',title}));
+test('natural questions, plural, typo and Persian bolt searches',()=>{
+ for(const q of ['how to design bolts?','How can I design bolts','bolt','steel bolts','steel blots','طراحی پیچ','بولت‌های فولادی','پیچ‌ها']){
+  const result=answer(q,previews);
+  assert.match(result.text,/AISC 360-22/,q);
+  assert.match(result.text,/CSA S16:19/,q);
+  assert.doesNotMatch(result.text,/Wood/);
+  assert.deepEqual(result.links,[]);
+ }
+});
+test('preserve materials, codes and follow-up context',()=>{
+ assert.match(answer('bolted timber connections',previews).text,/NDS 2024/);
+ assert.doesNotMatch(answer('CSA steel bolts',previews).text,/AISC/);
+ assert.match(answer('concrete colums',previews).text,/Concrete Column/);
+ assert.match(answer('steel columns',previews).text,/No exact match/);
+ assert.match(answer('steel bolts',previews).topic,/bolt/);
+});

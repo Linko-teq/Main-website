@@ -1,16 +1,43 @@
 export type Item = {kind:string;title:string;url:string;terms?:string;status?:string};
+const aliases: Record<string,string> = {
+  bolted:"bolt",bolting:"bolt",timber:"wood",lumber:"wood",welded:"weld",welding:"weld",
+  footing:"footing",rebars:"rebar",reinforcement:"rebar",
+  baseplate:"base plate",rc:"concrete",
+};
+const engineering = "bolt weld beam column wall slab plate anchor steel wood shear concrete connection section footing seismic snow wind truss joist drift punching masonry retaining deck stair roof base group load ledge screw nail washer rod rebar".split(" ");
+function near(a:string,b:string) {
+  if(Math.abs(a.length-b.length)>1 || a.length<4) return false;
+  let i=0;
+  while(i<Math.min(a.length,b.length)&&a[i]===b[i]) i++;
+  if(a.length!==b.length) return a.length>b.length?a.slice(i+1)===b.slice(i):b.slice(i+1)===a.slice(i);
+  return a.slice(i+1)===b.slice(i+1) ||
+    (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+}
+function canonical(w:string) {
+  if(!/^[a-z]{4,}$/.test(w)) return w;
+  const singular=w.replace(/(truss|box|switch)es$/,"$1").replace(/(?<!s|i)s$/,"");
+  return Object.hasOwn(aliases,w)?aliases[w]:Object.hasOwn(aliases,singular)?aliases[singular]:singular;
+}
+function correct(w:string) {
+  if(!/^[a-z]{4,14}$/.test(w)||engineering.includes(w)||["what","with","have","will","well","show","both","find","tool","code","need","want","from","about","help","work","used","best","that","your","this","design","check","calculate","cost","made","load","built","build","more","free","size","high","good","only","wall","when","like","some","does","where","also","which","would","look","send","support","tell","list","give"].includes(w)) return w;
+  const choices=engineering.filter(t=>near(w,t) && (t.length>=5 || w.split("").sort().join("")===t.split("").sort().join("") || w.length>t.length));
+  return choices.length===1?choices[0]:w;
+}
 const normalize=(s:string)=>s.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک")
   .replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)))
+  .replace(/پیچ|بولت|بلت/g," bolt ").replace(/جوش/g," weld ").replace(/اتصال|اتصالات/g," connection ")
+  .replace(/پانچ/g," punching ").replace(/دال/g," slab ").replace(/فونداسیون|شالوده|(?:^|\s)پی(?=\s|$)/g," footing ")
+  .replace(/آرماتور|میلگرد/g," rebar ").replace(/نگهبان|حائل/g," retaining ").replace(/گروه/g," group ")
   .replace(/بتن[ی]?/g," concrete ").replace(/دیوار/g," wall ").replace(/برشی/g," shear ")
   .replace(/ستون/g," column ").replace(/تیر/g," beam ").replace(/برف/g," snow ")
   .replace(/باد/g," wind ").replace(/چوبی?/g," wood ").replace(/زلزله/g," seismic ")
   .replace(/صفحه پایه|بیس پلیت/g," base plate ").replace(/سه بعدی|مدل سه|۳بعدی|3بعدی/g," 3d ")
-  .replace(/فولاد[ی]?/g," steel ").replace(/[^a-z0-9]+/g," ").trim();
+  .replace(/فولاد[ی]?/g," steel ").replace(/[^a-z0-9]+/g," ").trim().split(" ").map(canonical).join(" ");
 
 export function answer(input:string, items:Item[], context="") {
   const fa=/[\u0600-\u06ff]/.test(input);
   const say=(en:string,ir:string)=>fa?ir:en;
-  const q=normalize(input);
+  const q=normalize(input).split(" ").map(correct).join(" ");
   const kind=/excel|workbook|spreadsheet|اکسل/i.test(input)?"workbook":/tutorial|video|آموزش/i.test(input)?"tutorial":/article|blog|مقاله|وبلاگ/i.test(input)?"article":"";
   const words=q.split(" ").filter(w=>/^(snow|wind|seismic|earthquake|wood|beam|3d|section|concrete|column|wall|shear|base|plate|footing|slab|steel|weld|bolt|truss|foundation|roof|drift|anchor|retaining|masonry|punching|timber|joist|stair|bridge|connection|deck|rebar|reinforcement|sap2000|etabs)$/.test(w));
   const follow=kind||/access|link|standard|دسترسی|لینک|استاندارد/i.test(input);
@@ -40,14 +67,20 @@ export function answer(input:string, items:Item[], context="") {
     const modules=items.filter(i=>i.kind==="module");
     const vocab=new Set(modules.flatMap(i=>normalize(i.title).split(" ")));
     const terms=[...new Set([...keys,...q.split(" ").filter(w=>w.length>2&&vocab.has(w)&&!["the","and","design","preview","checks"].includes(w))])];
-    const hits=modules.filter(i=>{
+    let hits=modules.filter(i=>{
       const tokens=normalize(i.title).split(" ");
-      return terms.length>0 && terms.every(k=>tokens.includes(k)||tokens.includes(k+"s"));
-    });
+      return terms.length>0 && terms.every(k=>tokens.includes(k));
+    }).sort((a,b)=>Number(/bolted/i.test(a.title))-Number(/bolted/i.test(b.title)));
+    if(keys.includes("bolt") && !keys.includes("wood") && hits.some(i=>/Steel Bolt Group/i.test(i.title))) hits=hits.filter(i=>!/^Bolted Wood/i.test(i.title));
     if(hits.length){
       const scope=hits.length===1&&hits[0].terms?" "+hits[0].terms:"";
       return reply(say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ")+hits.slice(0,5).map(i=>i.title).join(" · ")+scope+
         (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),links);
+    }
+    if(!links.length && keys.length>1 && !/\b(aisc|csa|aci|nds|asce|nbcc|\d+)\b/.test(q)){
+      const related=modules.map(m=>({title:m.title,n:keys.filter(k=>normalize(m.title).split(" ").includes(k)).length}))
+        .filter(m=>m.n>=Math.max(1,keys.length-1)).sort((a,b)=>b.n-a.n);
+      if(related.length) return reply(say("No exact match. Related development previews only: ","تطابق دقیق پیدا نشد. پیش‌نمایش‌های مرتبط: ")+related.slice(0,3).map(m=>m.title).join(" · "));
     }
     if(!modules.length&&!links.length&&/wall|column|plate/.test(topic))
       return reply(say("Development Preview catalog unavailable. Availability unconfirmed.","فهرست پیش‌نمایش در دسترس نیست. وضعیت تأیید نشد."));
