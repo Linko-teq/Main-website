@@ -1,0 +1,40 @@
+export type Item = {kind:string;title:string;url:string;terms?:string;status?:string};
+const normalize=(s:string)=>s.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک")
+  .replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)))
+  .replace(/بتن[ی]?/g," concrete ").replace(/دیوار/g," wall ").replace(/برشی/g," shear ")
+  .replace(/ستون/g," column ").replace(/تیر/g," beam ").replace(/برف/g," snow ")
+  .replace(/باد/g," wind ").replace(/چوبی?/g," wood ").replace(/زلزله/g," seismic ")
+  .replace(/صفحه پایه|بیس پلیت/g," base plate ").replace(/سه بعدی|مدل سه|۳بعدی|3بعدی/g," 3d ")
+  .replace(/فولاد[ی]?/g," steel ").replace(/[^a-z0-9]+/g," ").trim();
+
+export function answer(input:string, items:Item[], context="") {
+  const fa=/[\u0600-\u06ff]/.test(input);
+  const say=(en:string,ir:string)=>fa?ir:en;
+  const q=normalize(input);
+  const kind=/excel|workbook|spreadsheet|اکسل/i.test(input)?"workbook":/tutorial|video|آموزش/i.test(input)?"tutorial":/article|blog|مقاله|وبلاگ/i.test(input)?"article":"";
+  const words=q.split(" ").filter(w=>/^(snow|wind|seismic|earthquake|wood|beam|3d|section|concrete|column|wall|shear|plate|footing|slab|steel|weld|bolt|truss|foundation|roof|drift|anchor|retaining|masonry|punching|timber|joist|stair|bridge|connection|deck|rebar|reinforcement|sap2000|etabs)$/.test(w));
+  const follow=kind||/access|link|standard|دسترسی|لینک|استاندارد/i.test(input);
+  const topic=words.length?words.join(" "):follow?context:"";
+  const reply=(text:string,links:Item[]=[])=>({text,links,topic});
+  const link=(title:string,url:string)=>({kind:"link",title,url});
+  if(!kind && /beta tester|request access|ثبت نام|درخواست دسترسی|بتا تست/i.test(input))
+    return reply(say("Sign in and request access. Approval is required.","وارد حساب شوید و درخواست دسترسی بدهید. تأیید لازم است."),[link("Request access","/customer-login")]);
+  if(!kind && /drawing|pdf|نقشه/i.test(input) && /3d|model|مدل/i.test(input))
+    return reply(say("Drawing conversion is in development. The beta 3D workspace is separate.","تبدیل نقشه در حال توسعه است. محیط مدل‌سازی سه‌بعدی بتا و جداگانه است."),[link("3D Model","/tools/3d-model"),link("Roadmap","/knowledge/ai-structural-engineering")]);
+  if(!kind && !/wood|retaining/.test(topic) && (/concrete.*column|column.*concrete|shear wall|wall shear|base plate/.test(topic))){
+    const name=topic.includes("plate")?"Steel Base Plate · AISC 360-22":(topic.includes("column")?"Concrete Column":"Concrete Shear Wall")+" · CSA A23.3:19 / ACI 318-19";
+    return reply(name+" — "+say("Development Preview only. Target editions, not verified compliance. No public calculator link.","فقط پیش‌نمایش توسعه. انطباق با این استانداردهای هدف تأیید نشده و لینک عمومی ندارد."));
+  }
+  if(!kind && /calculate|solve|design my|محاسبه کن|طراحی کن/i.test(input))
+    return reply(say("I can locate tools but cannot run engineering checks.","می‌توانم ابزار پیدا کنم، اما محاسبه مهندسی اجرا نمی‌کنم."),[link("Tools","/tools")]);
+  const all=!kind&&!topic&&/which tools|available tools|public tools|what tools|ابزارها|چه ابزار/i.test(input);
+  const keys=topic?topic.split(" "):[];
+  const matches=items.filter(i=>i.kind===(kind||"tool")).filter(i=>{
+    const tokens=normalize(i.title+" "+(i.terms||"")).split(" ");
+    return all || (keys.length>0 && keys.every(k=>tokens.includes(k)));
+  });
+  const links=matches.slice(0,all?8:4).map(i=>({...i,title:i.title+(i.status?" · "+i.status:"")}));
+  if(kind) links.push(link(say("Browse all","مشاهده فهرست"),kind==="article"?"/blog":"/learning/"+kind+"s"));
+  if(matches.length)return reply(kind?say("Related resources. Check the edition before use.","منابع مرتبط. ویرایش استاندارد را بررسی کنید."):say("Tool status is shown below. Access may require approval.","وضعیت ابزارها در ادامه آمده است. دسترسی ممکن است نیازمند تأیید باشد."),links);
+  return reply(say("I couldn’t verify a specific match. Try a product name or ask the full agent below.","تطابق مشخصی پیدا نکردم. نام ابزار را وارد کنید یا از ایجنت پایین بپرسید."),links);
+}
