@@ -1,4 +1,15 @@
 import 'server-only';
+import {createClient} from '@supabase/supabase-js';
+import {openOAuth} from './youtube-oauth-crypto';
+async function youtubeRefreshToken(){
+ if(process.env.YOUTUBE_OAUTH_STORE_ENABLED!=='true')return setting('YOUTUBE_REFRESH_TOKEN');
+ const db=createClient(setting('NEXT_PUBLIC_SUPABASE_URL'),setting('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data,error}=await db.from('youtube_oauth_credentials').select('refresh_ciphertext,channel_id').eq('slot','youtube').maybeSingle();
+ if(error)throw Error('publish_oauth_storage_unavailable');
+ if(!data)throw Error('publish_reconnect_required');
+ if(data.channel_id!==setting('YOUTUBE_CHANNEL_ID'))throw Error('publish_account_mismatch');
+ return openOAuth(data.refresh_ciphertext,'youtube:'+data.channel_id);
+}
 const redditRoot='https://oauth.reddit.com';
 const userAgent='web:com.linkoteq.news:v1 (by /u/Linkoteq)';
 function setting(name:string){
@@ -12,7 +23,7 @@ async function request(url:string,init:RequestInit={}){
 export async function credentials(network:'youtube'|'reddit'){
  const reddit=network==='reddit', prefix=reddit?'REDDIT':'YOUTUBE';
  const id=setting(prefix+'_CLIENT_ID'),secret=setting(prefix+'_CLIENT_SECRET');
- const form=new URLSearchParams({grant_type:'refresh_token',refresh_token:setting(prefix+'_REFRESH_TOKEN')});
+ const form=new URLSearchParams({grant_type:'refresh_token',refresh_token:reddit?setting(prefix+'_REFRESH_TOKEN'):await youtubeRefreshToken()});
  const headers:Record<string,string>={};
  if(reddit){headers.Authorization='Basic '+Buffer.from(id+':'+secret).toString('base64');headers['User-Agent']=userAgent;}
  else{form.set('client_id',id);form.set('client_secret',secret);}
@@ -36,7 +47,7 @@ export async function credentials(network:'youtube'|'reddit'){
  const data=await identity.json();
  const name=reddit?data.name:data.items?.[0]?.snippet?.customUrl;
  if(!identity.ok){const reason=data.error?.errors?.[0]?.reason;throw Error(reason==='quotaExceeded'?'publish_quota_exceeded':identity.status===403?'publish_api_permission_denied':'publish_identity_check_failed');}
- if(name?.toLowerCase()!==(reddit?'linkoteq':'@linkoteq'))throw Error('publish_account_mismatch');
+ if(!reddit&&process.env.YOUTUBE_CHANNEL_ID ? data.items?.length!==1||data.items[0].id!==process.env.YOUTUBE_CHANNEL_ID : name?.toLowerCase()!==(reddit?'linkoteq':'@linkoteq'))throw Error('publish_account_mismatch');
  return auth;
 }
 type Headers=Awaited<ReturnType<typeof credentials>>;
@@ -86,8 +97,9 @@ export async function postYoutube(auth:Headers,title:string,description:string,u
 
 export async function connectionStatus(network:'youtube'|'reddit'){
  const prefix=network.toUpperCase();
- const missing=['CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN'].filter(k=>!process.env[prefix+'_'+k]);
+ const stored=network==='youtube'&&process.env.YOUTUBE_OAUTH_STORE_ENABLED==='true';
+ const missing=(stored?['CLIENT_ID','CLIENT_SECRET','CHANNEL_ID','OAUTH_ENCRYPTION_KEY']:['CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN']).filter(k=>!process.env[prefix+'_'+k]);
  if(missing.length)return {configured:false,verified:false,missing,error:'publish_account_not_connected'};
  try{await credentials(network);return {configured:true,verified:true,missing:[]};}
- catch(e){const allowed=['publish_reconnect_required','publish_oauth_client_rejected','publish_oauth_scope_invalid','publish_oauth_temporarily_unavailable','publish_oauth_token_response_invalid','publish_quota_exceeded','publish_api_permission_denied','publish_identity_check_failed','publish_account_mismatch'];const message=e instanceof Error?e.message:'';return {configured:true,verified:false,missing:[],error:allowed.includes(message)?message:'publish_connection_check_failed'};}
+ catch(e){const allowed=['publish_reconnect_required','publish_oauth_storage_unavailable','publish_oauth_client_rejected','publish_oauth_scope_invalid','publish_oauth_temporarily_unavailable','publish_oauth_token_response_invalid','publish_quota_exceeded','publish_api_permission_denied','publish_identity_check_failed','publish_account_mismatch'];const message=e instanceof Error?e.message:'';return {configured:true,verified:false,missing:[],error:allowed.includes(message)?message:'publish_connection_check_failed'};}
 }

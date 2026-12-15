@@ -1,5 +1,7 @@
 import {seoContext,seoError,privateHeaders} from '@/lib/seo/server';
 import {getWorkbook,workbooks} from '@/lib/workbooks/catalog';
+import {credentials,postYoutube} from '@/lib/news/video-networks';
+export const maxDuration=300;
 export const dynamic='force-dynamic';
 export async function GET(request:Request){try{
  const {db}=await seoContext(request);
@@ -30,7 +32,7 @@ export async function POST(request:Request){try{
   return Response.json(r.data||{error:'Draft unavailable'},{status:r.error||!r.data?409:200,headers:privateHeaders});
  }
  if(b.action==='prepare-dispatch'){
-  if(typeof b.id!=='string'||!['linkedin','facebook','instagram'].includes(b.platform)||typeof b.description!=='string'||b.description.trim().length<40||b.description.length>2200||typeof b.video_url!=='string'||b.video_url.length>1200)return Response.json({error:'Invalid dispatch'},{status:400,headers:privateHeaders});
+  if(typeof b.id!=='string'||!['linkedin','facebook','instagram','youtube'].includes(b.platform)||typeof b.description!=='string'||b.description.trim().length<40||b.description.length>2200||typeof b.video_url!=='string'||b.video_url.length>1200)return Response.json({error:'Invalid dispatch'},{status:400,headers:privateHeaders});
   const t=await db.from('workbook_tutorial_drafts').select('id').eq('id',b.id).eq('status','approved').maybeSingle();
   if(t.error||!t.data)return Response.json({error:'Approved tutorial required'},{status:409,headers:privateHeaders});
   try{const u=new URL(b.video_url);if(u.origin!==new URL(root).origin||u.protocol!=='https:'||u.search||u.hash||u.username||u.password||!u.pathname.startsWith('/storage/v1/object/public/blog-media/workbook-tutorials/'+b.id+'/')||!u.pathname.toLowerCase().endsWith('.mp4'))throw Error();}catch{return Response.json({error:'Invalid video URL'},{status:400,headers:privateHeaders});}
@@ -43,6 +45,23 @@ export async function POST(request:Request){try{
  }
  if(b.action==='dispatch'){
   if(typeof b.id!=='string'||!/^[0-9a-f-]{36}$/i.test(b.id))return Response.json({error:'Invalid dispatch ID'},{status:400,headers:privateHeaders});
+  const d=await db.from('workbook_tutorial_dispatches').select('*').eq('id',b.id).maybeSingle();
+  if(d.error||!d.data)return Response.json({error:'Dispatch unavailable'},{status:404,headers:privateHeaders});
+  if(d.data.platform==='youtube'){
+   const job=d.data;
+   const t=await db.from('workbook_tutorial_drafts').select('title,status').eq('id',job.tutorial_id).maybeSingle();
+   if(t.error||t.data?.status!=='approved'||!job.approved_at||job.status!=='draft')return Response.json({error:'Approval or reconciliation required'},{status:409,headers:privateHeaders});
+   const u=new URL(job.video_url);
+   if(u.origin!==new URL(root).origin||u.protocol!=='https:'||u.search||u.hash||u.username||u.password||!u.pathname.startsWith('/storage/v1/object/public/blog-media/workbook-tutorials/'+job.tutorial_id+'/')||!u.pathname.toLowerCase().endsWith('.mp4'))return Response.json({error:'Invalid video URL'},{status:400,headers:privateHeaders});
+   const auth=await credentials('youtube');
+   const claim=await db.from('workbook_tutorial_dispatches').update({status:'processing',updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','draft').eq('updated_at',job.updated_at).select('id').maybeSingle();
+   if(claim.error||!claim.data)return Response.json({error:'Already claimed'},{status:409,headers:privateHeaders});
+   let url:string;
+   try{url=await postYoutube(auth,t.data.title.slice(0,100),job.description,u.href);}
+   catch{await db.from('workbook_tutorial_dispatches').update({status:'unknown',updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','processing');return Response.json({error:'Reconciliation required'},{status:502,headers:privateHeaders});}
+   const saved=await db.from('workbook_tutorial_dispatches').update({status:'submitted',external_post_url:url,external_post_id:new URL(url).searchParams.get('v'),updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','processing').select('id').maybeSingle();
+   return Response.json(saved.error||!saved.data?{error:'Receipt save uncertain'}:{status:'submitted',external_post_url:url},{status:saved.error||!saved.data?502:200,headers:privateHeaders});
+  }
   const r=await fetch(root+'/functions/v1/workbook-tutorial-publish',{method:'POST',headers:{Authorization:'Bearer '+key,apikey:key,'Content-Type':'application/json'},body:JSON.stringify({id:b.id}),cache:'no-store',signal:AbortSignal.timeout(60000)});
   return Response.json({result:await r.json()},{status:r.status,headers:privateHeaders});
  }
