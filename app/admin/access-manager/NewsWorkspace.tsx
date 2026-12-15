@@ -145,7 +145,13 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('video-social',{action:'connection-status'});setVideoResults((['youtube','reddit'] as const).map(network=>{const s=result[network];return network+' · '+(s.verified?'Connection verified':s.error||'Connection check failed')+(s.missing?.length?' · Missing: '+s.missing.join(', '):'');}));})}>Test YouTube / Reddit Connection</button>
  <p>ویدیوی مربعی یا عمودی تا سه دقیقه برای Shorts ارسال می‌شود. ویدیوهای دیگر به‌صورت عادی بارگذاری می‌شوند. در Reddit لینک ویدیو به انجمن‌های عضو ارسال می‌شود و نتیجهٔ هر انجمن جدا ثبت می‌شود.</p>
  <details><summary>اتصال حساب‌های انتشار در Vercel</summary>
- <p>در تنظیمات Production پروژهٔ main-website، برای هر حساب سه متغیر سروری CLIENT_ID، CLIENT_SECRET و REFRESH_TOKEN را با پیشوند YOUTUBE_ یا REDDIT_ ثبت و دوباره دپلوی کنید. توکن Google باید دسترسی youtube.upload و youtube.readonly برای کانال @linkoteq داشته باشد. برای Reddit دسترسی‌های identity، mysubreddits، read و submit روی حساب u/Linkoteq لازم است.</p>
+ <button type="button" disabled={busy} onClick={()=>void run(async()=>{
+ const r=await fetch('/api/admin/access-manager/youtube-oauth/start',{method:'POST',headers:{Authorization:`Bearer ${token}`},cache:'no-store'});
+ const data=await r.json();if(!r.ok)throw Error(data.error||'publish_oauth_not_configured');
+ const u=new URL(data.url);if(u.origin!=='https://accounts.google.com'||u.pathname!=='/o/oauth2/v2/auth')throw Error('invalid_oauth_redirect');
+ window.location.assign(u.href);
+ })}>Reconnect YouTube</button>
+ <p>اتصال مجدد YouTube فقط برای مالک و کانال پیکربندی‌شده مجاز است. پس از تکمیل مجوز گوگل به Command Center برگردید و اتصال را بررسی کنید. Reddit همچنان از تنظیمات سروری مستقل استفاده می‌کند.</p>
  </details>
  <label>عنوان ویدیو <input maxLength={100} disabled={busy} value={videoTitle} onChange={e=>{setApproved(false);setVideoTitle(e.target.value);}}/></label>
  <label>توضیح YouTube <textarea maxLength={5000} disabled={busy} value={videoDescription} onChange={e=>{setApproved(false);setVideoDescription(e.target.value);}}/></label>
