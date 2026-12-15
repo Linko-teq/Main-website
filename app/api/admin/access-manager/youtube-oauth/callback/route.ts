@@ -3,9 +3,9 @@ import {createClient} from '@supabase/supabase-js';
 import {hashState} from '@/lib/news/youtube-oauth-state';
 import {openOAuth,sealOAuth} from '@/lib/news/youtube-oauth-crypto';
 export const runtime='nodejs';
-function finish(ok:boolean,reason='connected'){
+function finish(ok:boolean,reason='connected',comparison?:{expectedChannelId:string;actualChannelId:string}){
  if(!ok)console.warn('youtube_oauth_callback_failed',reason);
- const r=NextResponse.json({connected:ok,reason},{status:ok?200:400,headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'"}});
+ const r=NextResponse.json({connected:ok,reason,...(comparison??{})},{status:ok?200:400,headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'"}});
  r.cookies.set('__Host-linkoteq-youtube-oauth','',{httpOnly:true,secure:true,sameSite:'lax',path:'/',maxAge:0});
  return r;
 }
@@ -39,7 +39,9 @@ export async function GET(req:NextRequest){
   if(!Array.isArray(result.items))return finish(false,'channel_response_invalid');
   if(result.items.length===0)return finish(false,'channel_not_found');
   if(result.items.length!==1)return finish(false,'multiple_channels_returned');
-  if(result.items[0].id!==channel)return finish(false,'channel_id_mismatch');
+  const actual=result.items[0]?.id;
+  if(typeof actual!=='string'||!/^UC[A-Za-z0-9_-]{22}$/.test(actual))return finish(false,'channel_response_invalid');
+  if(actual!==channel)return finish(false,'channel_id_mismatch',{expectedChannelId:/^UC[A-Za-z0-9_-]{22}$/.test(channel)?channel:'invalid_configuration',actualChannelId:actual});
   stage='credential_storage';
   const saved=await db.from('youtube_oauth_credentials').upsert({slot:'youtube',refresh_ciphertext:sealOAuth(payload.refresh_token,'youtube:'+channel),channel_id:channel,updated_at:new Date().toISOString()});
   return finish(!saved.error,saved.error?'credential_storage_failed':'connected');
