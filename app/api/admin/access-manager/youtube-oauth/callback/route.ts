@@ -36,7 +36,10 @@ export async function GET(req:NextRequest){
   const identity=await fetch('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',{headers:{Authorization:'Bearer '+payload.access_token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
   const result=await identity.json();
   if(!identity.ok)return finish(false,'youtube_channel_api_rejected');
-  if(!Array.isArray(result.items)||result.items.length!==1||result.items[0].id!==channel)return finish(false,'channel_verification_failed');
+  if(!Array.isArray(result.items))return finish(false,'channel_response_invalid');
+  if(result.items.length===0)return finish(false,'channel_not_found');
+  if(result.items.length!==1)return finish(false,'multiple_channels_returned');
+  if(result.items[0].id!==channel)return finish(false,'channel_id_mismatch');
   stage='credential_storage';
   const saved=await db.from('youtube_oauth_credentials').upsert({slot:'youtube',refresh_ciphertext:sealOAuth(payload.refresh_token,'youtube:'+channel),channel_id:channel,updated_at:new Date().toISOString()});
   return finish(!saved.error,saved.error?'credential_storage_failed':'connected');
