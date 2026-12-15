@@ -17,8 +17,20 @@ export async function credentials(network:'youtube'|'reddit'){
  if(reddit){headers.Authorization='Basic '+Buffer.from(id+':'+secret).toString('base64');headers['User-Agent']=userAgent;}
  else{form.set('client_id',id);form.set('client_secret',secret);}
  const res=await request(reddit?'https://www.reddit.com/api/v1/access_token':'https://oauth2.googleapis.com/token',{method:'POST',headers,body:form});
- const token=(await res.json()).access_token;
- if(!res.ok||typeof token!=='string')throw Error('publish_reconnect_required');
+ const payload=await res.json().catch(()=>null);
+ const token=payload?.access_token;
+ if(!res.ok||typeof token!=='string'||!token){
+  const reason=payload?.error;
+  if(!reddit){
+   if(reason==='invalid_grant')throw Error('publish_reconnect_required');
+   if(reason==='invalid_client'||reason==='unauthorized_client')throw Error('publish_oauth_client_rejected');
+   if(reason==='invalid_scope')throw Error('publish_oauth_scope_invalid');
+   if(res.status===429||res.status>=500)throw Error('publish_oauth_temporarily_unavailable');
+   throw Error('publish_oauth_token_response_invalid');
+  }
+  throw Error('publish_reconnect_required');
+ }
+ if(!reddit&&typeof payload.scope==='string'&&!payload.scope.split(/\s+/).some((s:string)=>['https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.force-ssl','https://www.googleapis.com/auth/youtubepartner'].includes(s)))throw Error('publish_oauth_scope_invalid');
  const auth={Authorization:'Bearer '+token,...(reddit?{'User-Agent':userAgent}:{})};
  const identity=await request(reddit?redditRoot+'/api/v1/me':'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:auth});
  const data=await identity.json();
@@ -77,5 +89,5 @@ export async function connectionStatus(network:'youtube'|'reddit'){
  const missing=['CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN'].filter(k=>!process.env[prefix+'_'+k]);
  if(missing.length)return {configured:false,verified:false,missing,error:'publish_account_not_connected'};
  try{await credentials(network);return {configured:true,verified:true,missing:[]};}
- catch(e){const allowed=['publish_reconnect_required','publish_quota_exceeded','publish_api_permission_denied','publish_identity_check_failed','publish_account_mismatch'];const message=e instanceof Error?e.message:'';return {configured:true,verified:false,missing:[],error:allowed.includes(message)?message:'publish_connection_check_failed'};}
+ catch(e){const allowed=['publish_reconnect_required','publish_oauth_client_rejected','publish_oauth_scope_invalid','publish_oauth_temporarily_unavailable','publish_oauth_token_response_invalid','publish_quota_exceeded','publish_api_permission_denied','publish_identity_check_failed','publish_account_mismatch'];const message=e instanceof Error?e.message:'';return {configured:true,verified:false,missing:[],error:allowed.includes(message)?message:'publish_connection_check_failed'};}
 }
