@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url:origin+"/knowledge/ai-structural-engineering",changeFrequency:"monthly",priority:0.8},
     {url:origin+"/news",changeFrequency:"weekly",priority:0.7},
     {url:origin+"/pricing",changeFrequency:"monthly",priority:0.5},
+    {url:origin+"/contact",changeFrequency:"monthly",priority:0.5},
     {url:origin+"/privacy-policy",changeFrequency:"yearly",priority:0.3},
     {url:origin+"/terms-of-service",changeFrequency:"yearly",priority:0.3},
     {url:origin+"/tools/2d-analysis",changeFrequency:"monthly",priority:0.7},
