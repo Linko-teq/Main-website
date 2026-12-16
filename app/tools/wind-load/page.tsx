@@ -28,7 +28,7 @@ export default function WindPreviewPage() {
         <p>Review reference pressure inputs and distinguish overall building pressure calculations from components and cladding checks. Confirm project geometry, exposure and applicable code requirements before relying on results.</p>
         <p><a href="/tools/snow-load">Roof snow load calculator</a> · <a href="/learning/workbooks">Engineering workbooks</a></p>
         <ToolPreviewAnalytics toolKey="wind_load" trialDays={null} url={INTERNAL_CALCULATOR_URLS.wind_load} internalLabel="Open Wind Load Calculator" />
-      <p><a href="/knowledge/ai-structural-engineering">Structural engineering workflow roadmap</a> · <a href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer">Ask Linkoteq AI</a></p>
+      <p><a href="/knowledge/ai-structural-engineering">Structural engineering workflow roadmap</a> · <a href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer">Linkoteq AI</a></p>
       </header>
     </main>
   );

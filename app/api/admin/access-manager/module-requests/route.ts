@@ -17,7 +17,8 @@ async function handle(req:Request){
    }
    const {data,error}=await db.from("module_requests").select("id,email,details,extension,status,created_at,approved_at,revision,review_note,release_path,module_request_events(*)").not("status","in","(failed,uploading)").order("created_at",{ascending:false});
    if(error)throw error;
-   return json({rows:data,mail:configured()});
+   const reports=await db.from("module_report_priority").select("slug,kind,reporters,latest").limit(50);
+   return json({rows:data,mail:configured(),reports:reports.data});
   }
   const {id,revision,status,note,path,retry}=await req.json();
   const {data:row}=await db.from("module_requests").select("status,revision").eq("id",id).eq("revision",revision).single();

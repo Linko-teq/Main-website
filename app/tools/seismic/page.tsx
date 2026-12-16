@@ -29,7 +29,7 @@ export default function SeismicPreviewPage() {
         <p>Site hazard values are inputs to the building force calculation; this preview is not a replacement for an official seismic hazard lookup. Confirm the applicable code edition and project inputs.</p>
         <p><a href="/learning/workbooks">Structural engineering workbooks</a></p>
         <ToolPreviewAnalytics toolKey="earthquake" trialDays={null} url={INTERNAL_CALCULATOR_URLS.earthquake} internalLabel="Open Seismic Load Calculator" />
-      <p><a href="/knowledge/ai-structural-engineering">Structural engineering workflow roadmap</a> · <a href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer">Ask Linkoteq AI</a></p>
+      <p><a href="/knowledge/ai-structural-engineering">Structural engineering workflow roadmap</a> · <a href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer">Linkoteq AI</a></p>
       </header>
     </main>
   );

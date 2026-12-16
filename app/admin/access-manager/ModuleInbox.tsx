@@ -4,6 +4,7 @@ import {deadline,queueFor,labels,nextSteps} from "@/lib/module-flow";
 type Row={id:string;revision:number;email:string;details:string;extension:string;status:string;created_at:string;review_note:string;release_path:string;module_request_events:{revision:number;recorded_at:string;status:string;owner_mail:string;customer_mail:string}[]};
 const api="/api/admin/access-manager/module-requests";
 export default function ModuleInbox({token}:{token:string}){
+ const [reports,showReports]=useState<{slug:string;kind:string;reporters:number}[]>([]);
  const [filter,choose]=useState("All");
  const [rows,set]=useState<Row[]>([]),[error,err]=useState(""),[busy,lock]=useState(false),[mail,configured]=useState<boolean>(),[now,tick]=useState(Date.now);
  const headers={Authorization:"Bearer "+token,"Content-Type":"application/json"};
@@ -13,7 +14,7 @@ export default function ModuleInbox({token}:{token:string}){
    if(body){const res=await fetch(api,{method:"POST",headers,body:JSON.stringify(body)});if(!res.ok)throw Error((await res.json()).error||"Unable to update request.")}
    const r=await fetch(api,{headers,cache:"no-store"});if(!r.ok)throw Error("Inbox unavailable.");
    const data=await r.json();const focus=new URLSearchParams(location.search).get("moduleRequest");
-   set(data.rows.sort((a:Row,b:Row)=>Number(b.id===focus)-Number(a.id===focus)||Date.parse(a.created_at)-Date.parse(b.created_at)));configured(data.mail);
+   set(data.rows.sort((a:Row,b:Row)=>Number(b.id===focus)-Number(a.id===focus)||Date.parse(a.created_at)-Date.parse(b.created_at)));configured(data.mail);showReports(data.reports||[]);
   }catch(e){err(e instanceof Error?e.message:"Please refresh.")}finally{lock(false)}
  }
  useEffect(()=>{void run();const timer=setInterval(()=>tick(Date.now()),60000);return ()=>clearInterval(timer)},[token]);
@@ -34,6 +35,7 @@ export default function ModuleInbox({token}:{token:string}){
  }
  return <section style={{marginBlock:18}}><h3>Module requests ({rows.length})</h3>
  <button disabled={busy} onClick={()=>void run()}>Refresh requests</button>
+ <details><summary>Module feedback by category</summary>{reports.map(x=><p key={x.slug+x.kind}>{x.slug} · {x.kind} · {x.reporters}</p>)}</details>
  {mail===false&&<p role="alert">Email unavailable. Check Resend and sender settings.</p>}
  {error&&<p role="alert">{error}</p>}
  <p>Release target is 48 hours from receipt, subject to validation and owner approval.</p>
