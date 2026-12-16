@@ -23,7 +23,6 @@ export default function AccessManager() {
  const [section,setSection]=useState<(typeof sections)[number]>("Operations");
  const [state,setState]=useState<"loading"|"denied"|"allowed"|"error">("loading");
  const [token,setToken]=useState("");
- useEffect(()=>{if(new URLSearchParams(location.search).has("moduleRequest"))setSection("Owner Approval Inbox");},[]);
  const [owner,setOwner]=useState(false);
  const [accountingInitial,setAccountingInitial]=useState(0);
  const [data,setData]=useState<Result|null>(null);
@@ -183,6 +182,7 @@ export default function AccessManager() {
   void auth.auth.getSession().then(({data})=>check(data.session)).catch(()=>{if(live)setState("error");});
   return()=>{live=false;++revision;listener.subscription.unsubscribe();};
  },[]);
+ useEffect(()=>{if(new URLSearchParams(location.search).has("moduleRequest"))setSection("Owner Approval Inbox");},[]);
 
  useEffect(()=>{if(state!=="allowed"||!owner||!token||section!=="Customer Discovery")return;let live=true;
   async function load(){const response=await fetch("/api/admin/customer-discovery?page="+page,{headers:{Authorization:"Bearer "+token},cache:"no-store"});
