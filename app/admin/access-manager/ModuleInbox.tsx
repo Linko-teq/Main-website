@@ -36,7 +36,7 @@ export default function ModuleInbox({token}:{token:string}){
  return <section style={{marginBlock:18}}><h3>Module requests ({rows.length})</h3>
  <button disabled={busy} onClick={()=>void run()}>Refresh requests</button>
  <details><summary>Module feedback by category</summary>{reports.map(x=><p key={x.slug+x.kind}>{x.slug} · {x.kind} · {x.reporters}</p>)}</details>
- {mail===false&&<p role="alert">Email unavailable. Check Resend and sender settings.</p>}
+ {mail===false&&<p role="alert">Email unavailable. Check Namecheap Private Email credentials in Production.</p>}
  {error&&<p role="alert">{error}</p>}
  <p>Release target is 48 hours from receipt, subject to validation and owner approval.</p>
  <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
