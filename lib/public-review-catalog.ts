@@ -125,11 +125,6 @@ export const modules = [
     "category": "Steel"
   },
   {
-    "slug": "steel-bolt-group-csa-s16",
-    "title": "Steel Bolt Group — CSA S16:19",
-    "category": "Steel"
-  },
-  {
     "slug": "steel-bolt-group",
     "title": "Steel Bolt Group — AISC 360-22",
     "category": "Steel"
@@ -137,6 +132,51 @@ export const modules = [
   {
     "slug": "concrete-shear-wall-csa-a23-3-19",
     "title": "Concrete Shear Wall — CSA A23.3:19",
+    "category": "Concrete"
+  },
+  {
+    "slug": "steel-bolt-group-csa-s16",
+    "title": "Steel Bolt Group — CSA S16:19",
+    "category": "Steel"
+  },
+  {
+    "slug": "steel-weld-group",
+    "title": "Steel Weld Group — AISC 360-22",
+    "category": "Steel"
+  },
+  {
+    "slug": "steel-connection-checks",
+    "title": "Steel Connection Checks — AISC 360-22",
+    "category": "Steel"
+  },
+  {
+    "slug": "steel-weld-group-csa-s16",
+    "title": "Steel Weld Group — CSA S16:19",
+    "category": "Steel"
+  },
+  {
+    "slug": "multi-span-beam-analysis",
+    "title": "Multi-Span Beam Analysis",
+    "category": "Analysis"
+  },
+  {
+    "slug": "single-plate-shear-connection",
+    "title": "Single-Plate Shear Connection — AISC 360-22 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "concrete-interface-shear",
+    "title": "Concrete Interface Shear — ACI 318-19 Candidate",
+    "category": "Concrete"
+  },
+  {
+    "slug": "masonry-pier-checks",
+    "title": "Masonry Pier Checks — Mechanics Preview",
+    "category": "Masonry"
+  },
+  {
+    "slug": "slab-punching-shear",
+    "title": "Slab Punching Shear — ACI 318-19 Candidate",
     "category": "Concrete"
   }
 ] as const;

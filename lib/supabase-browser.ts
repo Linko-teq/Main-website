@@ -32,6 +32,7 @@ type Database = { public: { Tables: {
   blog_posts: { Row: BlogPostRow; Insert: BlogPostInsert; Update: Partial<BlogPostRow>; Relationships: [] };
   blog_ai_settings: { Row: BlogAiSettingsRow; Insert: BlogAiSettingsInsert; Update: Partial<BlogAiSettingsRow>; Relationships: [] };
 }; Views: Record<string, never>; Functions: {
+  report_module_issue: { Args: { module_slug:string; issue_kind:string; details:string }; Returns: undefined };
   platform_my_permissions: { Args: Record<never, never>; Returns: string[] };
   platform_access_is_owner: { Args: Record<never, never>; Returns: boolean };
   learning_can_edit: { Args: Record<never, never>; Returns: boolean };

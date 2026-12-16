@@ -49,3 +49,13 @@ test('both bolt editions link to registered reviews only',()=>{
  }
  assert.equal(answer('steel bolts',items.map(i=>({...i,url:'https://private.example/'}))).links.length,0);
 });
+
+import {registeredPreviews} from '../lib/module-discovery.ts';
+test('registered bolt links survive missing upstream catalog',()=>{
+ const rows=registeredPreviews([],modules,previewOrigin+route);
+ for(const question of ['how to design bolts?', 'how can i design bolts?', 'طراحی پیچ']){
+  const result=answer(question,rows);
+  assert.equal(result.links.length,2);
+  assert.match(result.text,/preview|پیش‌نمایش/i);
+ }
+});
