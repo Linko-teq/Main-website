@@ -4,7 +4,7 @@ import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
 import { publishedTutorials } from "@/lib/workbooks/tutorials";
 
-import {previews} from "@/lib/module-discovery";
+import {previews,registeredPreviews} from "@/lib/module-discovery";
 
 export const revalidate = 900;
 async function moduleRows(){
@@ -39,10 +39,7 @@ export async function GET() {
     }),
     ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
-    ...modules.map(item=>{
-      const review=publicReviews.find(entry=>entry.title===item.title);
-      return {...item,url:review ? previewOrigin+route+"/"+review.slug : ""};
-    }),
+    ...registeredPreviews(modules,publicReviews,previewOrigin+route),
     ...posts
   ]);
 }

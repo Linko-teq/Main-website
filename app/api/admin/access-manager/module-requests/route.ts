@@ -1,6 +1,6 @@
 import {requireCommandCenterOwner,commandCenterError} from "@/lib/command-center/server";
 import {service,notify,configured} from "@/lib/module-mail";
-import {nextSteps,validPath} from "@/lib/module-flow";
+import {nextSteps,validPath,verifiedRelease} from "@/lib/module-flow";
 const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
 async function handle(req:Request){
  try{
@@ -23,12 +23,12 @@ async function handle(req:Request){
   const {data:row}=await db.from("module_requests").select("status,revision").eq("id",id).eq("revision",revision).single();
   if(!row)return json({error:"Request changed. Refresh."},409);
   if(retry===true){await notify(id,revision);return json({ok:true})}
-  if(!nextSteps[row.status]?.includes(status))return json({},409);
+  if(typeof status!=="string"||!nextSteps[row.status]?.includes(status))return json({},409);
   if(status==="rejected"&&(!note?.trim()||note.length>600))return json({error:"Enter a reason for the requester."},400);
   if(status==="released"){
    if(!validPath(path))return json({error:"Enter a production module path."},400);
    const response=await fetch("https://www.linkoteq.com"+path,{redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(7000)});
-   if(response.status!==200||!response.headers.get("content-type")?.includes("text/html")||/noindex|development preview/i.test((await response.text()).split("</head>")[0]))return json({error:"Public release not verified."},422);
+   if(response.status!==200||!response.headers.get("content-type")?.includes("text/html")||!verifiedRelease(await response.text(),path))return json({error:"Public release not verified."},422);
   }
   const {data,error}=await db.from("module_requests").update({status,review_note:status==="rejected"?note:null,release_path:status==="released"?path:null}).eq("id",id).eq("revision",revision).select("revision").single();
   if(error||!data)return json({error:"Update failed. Refresh and retry."},409);

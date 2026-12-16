@@ -34,7 +34,7 @@ export async function POST(req:Request) {
   // Quarantine originals as opaque binary. Never preview, execute or publish user files.
   const upload=await db.storage.from("module-request-samples").upload(data.id+".bin",bytes,{contentType:"application/octet-stream",upsert:false});
   const saved=await db.from("module_requests").update({status:upload.error?"failed":"received"}).eq("id",data.id).select("id,revision").single();
-  if(upload.error||saved.error) return fail(503);
+  if(upload.error||saved.error||!saved.data) return fail(503);
   await notify(data.id,saved.data.revision).catch(()=>null);
   return Response.json({ok:true,id:data.id,tracking:track(data.id)},{status:201,headers:{"Cache-Control":"no-store"}});
 }
