@@ -26,6 +26,7 @@ Deno.serve(async req=>{
  }
 
  const b=await req.json().catch(()=>({}));
+ if(b.videoPinVersion===true)return reply({videoPinVersion:1});
  if(b.health===true){
   const connections=Object.fromEntries(await Promise.all(networks.map(async p=>[p,{...(b.verify===true?await publisher.verify(p):{configured:missing(config,p).length===0,verified:false,missing:missing(config,p)}),windsor_configured:windsor.configured(),windsor_action_available:b.verify===true?await windsor.available({platform:p,kind:'image',description:'',hashtags:''}):false}])));
   return reply({provider:'direct-with-windsor-fallback',connections});
@@ -46,10 +47,12 @@ Deno.serve(async req=>{
  }
  const resume=b.reconcile===true&&job.status==='processing'&&job.provider_state?.phase==='waiting-media';
  if(!resume&&job.status!=='draft')return reply({error:'publish_already_claimed'},409);
- const {data:media,error:mediaError}=await db.from('news_workspace_media').select('*').eq('asset_id',job.asset_id).eq('status','ready').order('created_at',{ascending:false});
+ const {data:media,error:mediaError}=await db.from('news_workspace_media').select('*').eq('asset_id',job.asset_id).order('created_at',{ascending:false}).order('id',{ascending:false});
  if(mediaError)return reply({error:'media_unavailable'},503);
- const newest=(kind:string,slot:number)=>media?.find(m=>m.kind===kind&&m.slot===slot)?.public_url;
- const urls:string[]=resume?job.media_urls:job.kind==='video'?[newest('video',0)]:platform==='instagram'?[0,1,2,3,4].map(s=>newest('image',s)):[newest('image',5)];
+ const newest=(kind:string,slot:number)=>media?.find(m=>m.kind===kind&&m.slot===slot&&m.status==='ready')?.public_url;
+ const latestVideo=media?.find(m=>m.kind==='video'&&m.slot===0);
+ if(job.kind==='video'&&!resume&&(!latestVideo||latestVideo.status!=='ready'||typeof b.mediaId!=='string'||latestVideo.id!==b.mediaId))return reply({error:'media_video_selection_required'},409);
+ const urls:string[]=resume?job.media_urls:job.kind==='video'?[latestVideo?.public_url]:platform==='instagram'?[0,1,2,3,4].map(s=>newest('image',s)):[newest('image',5)];
  try{
   if(!Array.isArray(urls)||urls.length!==(job.kind==='image'&&platform==='instagram'?5:1)||urls.some(u=>typeof u!=='string')||!newest('image',5))throw new DirectError('media_required_upload_and_finalize');
   for(const url of urls)sourceUrl(url,config,job.asset_id);
