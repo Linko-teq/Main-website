@@ -1,6 +1,7 @@
 import {seoContext,seoError,privateHeaders} from '@/lib/seo/server';
 import {getWorkbook,workbooks} from '@/lib/workbooks/catalog';
-import {credentials,postYoutube} from '@/lib/news/video-networks';
+import {credentials,postYoutube,postReddit,checkCommunity} from '@/lib/news/video-networks';
+import {readyTutorialMedia,tutorialIdPattern} from '@/lib/workbooks/tutorial-media';
 export const maxDuration=300;
 export const dynamic='force-dynamic';
 export async function GET(request:Request){try{
@@ -11,9 +12,11 @@ export async function GET(request:Request){try{
  if(queue.error)throw Error('seo_tutorial_queue_unavailable');
  const r=await db.from('workbook_tutorial_drafts').select('id,week_start,workbook_id,title,package_text,status').order('week_start',{ascending:false}).limit(52);
  if(r.error)throw Error('seo_tutorial_storage_unavailable');
- const dispatches=await db.from('workbook_tutorial_dispatches').select('id,tutorial_id,platform,description,video_url,status,approved_at,external_post_url').order('updated_at',{ascending:false}).limit(260);
+ const dispatches=await db.from('workbook_tutorial_dispatches').select('id,tutorial_id,platform,description,video_url,status,approved_at,external_post_url,provider_state').order('updated_at',{ascending:false}).limit(260);
  if(dispatches.error)throw Error('seo_tutorial_storage_unavailable');
- return Response.json({drafts:r.data,queue:queue.data,dispatches:dispatches.data},{headers:privateHeaders});
+ const media=await db.from('workbook_tutorial_media').select('id,tutorial_id,kind,status,public_url,filename,byte_size,created_at').order('created_at',{ascending:false}).order('id',{ascending:false}).limit(600);
+ if(media.error)throw Error('seo_tutorial_storage_unavailable');
+ return Response.json({drafts:r.data,queue:queue.data,dispatches:dispatches.data,media:media.data},{headers:privateHeaders});
 }catch(e){return seoError(e);}}
 export async function POST(request:Request){try{
  const b=await request.json();
@@ -32,27 +35,69 @@ export async function POST(request:Request){try{
   return Response.json(r.data||{error:'Draft unavailable'},{status:r.error||!r.data?409:200,headers:privateHeaders});
  }
  if(b.action==='prepare-dispatch'){
-  if(typeof b.id!=='string'||!['linkedin','facebook','instagram','youtube'].includes(b.platform)||typeof b.description!=='string'||b.description.trim().length<40||b.description.length>2200||typeof b.video_url!=='string'||b.video_url.length>1200)return Response.json({error:'Invalid dispatch'},{status:400,headers:privateHeaders});
+  if(typeof b.id!=='string'||!tutorialIdPattern.test(b.id)||!['linkedin','facebook','instagram','youtube','reddit'].includes(b.platform)||
+     typeof b.description!=='string'||b.description.trim().length<40||b.description.length>2200)return Response.json({error:'Invalid dispatch'},{status:400,headers:privateHeaders});
   const t=await db.from('workbook_tutorial_drafts').select('id').eq('id',b.id).eq('status','approved').maybeSingle();
   if(t.error||!t.data)return Response.json({error:'Approved tutorial required'},{status:409,headers:privateHeaders});
-  try{const u=new URL(b.video_url);if(u.origin!==new URL(root).origin||u.protocol!=='https:'||u.search||u.hash||u.username||u.password||!u.pathname.startsWith('/storage/v1/object/public/blog-media/workbook-tutorials/'+b.id+'/')||!u.pathname.toLowerCase().endsWith('.mp4'))throw Error();}catch{return Response.json({error:'Invalid video URL'},{status:400,headers:privateHeaders});}
-  const r=await db.from('workbook_tutorial_dispatches').insert({tutorial_id:b.id,platform:b.platform,description:b.description.trim(),video_url:b.video_url,status:'draft'}).select('id').single();
-  return Response.json(r.data||{error:'Dispatch already exists or unavailable'},{status:r.error?409:201,headers:privateHeaders});
+  let media;
+  try{media=await readyTutorialMedia(db,root,b.id,'video');}
+  catch{return Response.json({error:'Upload and finalize the newest video first'},{status:409,headers:privateHeaders});}
+  if(b.video_url!==media.public_url)return Response.json({error:'Video changed; select the latest upload'},{status:409,headers:privateHeaders});
+  const community=typeof b.community==='string'?b.community:'';
+  if(b.platform==='reddit'&&!/^[A-Za-z0-9_]{2,21}$/.test(community))return Response.json({error:'Select one joined Reddit community'},{status:400,headers:privateHeaders});
+  const state=b.platform==='reddit'?{community}:{};const description=b.description.trim();
+  const existing=await db.from('workbook_tutorial_dispatches').select('id,video_url,description,status,approved_at,provider_state').eq('tutorial_id',b.id).eq('platform',b.platform).maybeSingle();
+  if(existing.error)return Response.json({error:'Dispatch storage unavailable'},{status:503,headers:privateHeaders});
+  if(existing.data){
+   const d=existing.data;
+   if(d.status!=='draft')return Response.json({error:'Dispatch already started; reconcile existing post'},{status:409,headers:privateHeaders});
+   if(d.approved_at){
+    if(d.video_url===media.public_url&&d.description===description&&(b.platform!=='reddit'||d.provider_state?.community===community))
+     return Response.json({id:d.id,already_approved:true},{headers:privateHeaders});
+    return Response.json({error:'Already approved; do not replace without reconciliation'},{status:409,headers:privateHeaders});
+   }
+   const updated=await db.from('workbook_tutorial_dispatches').update({description,video_url:media.public_url,provider_state:state,updated_at:new Date().toISOString()})
+    .eq('id',d.id).eq('status','draft').is('approved_at',null).select('id').maybeSingle();
+   return Response.json(updated.data||{error:'Dispatch changed'},{status:updated.error||!updated.data?409:200,headers:privateHeaders});
+  }
+  const inserted=await db.from('workbook_tutorial_dispatches').insert({tutorial_id:b.id,platform:b.platform,description,video_url:media.public_url,provider_state:state,status:'draft'}).select('id').single();
+  return Response.json(inserted.data||{error:'Dispatch already exists or unavailable'},{status:inserted.error?409:201,headers:privateHeaders});
  }
  if(b.action==='approve-dispatch'){
   const r=await db.from('workbook_tutorial_dispatches').update({approved_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',b.id).eq('status','draft').is('approved_at',null).select('id').maybeSingle();
   return Response.json(r.data||{error:'Dispatch unavailable'},{status:r.error||!r.data?409:200,headers:privateHeaders});
  }
  if(b.action==='dispatch'){
-  if(typeof b.id!=='string'||!/^[0-9a-f-]{36}$/i.test(b.id))return Response.json({error:'Invalid dispatch ID'},{status:400,headers:privateHeaders});
+  if(typeof b.id!=='string'||!tutorialIdPattern.test(b.id))return Response.json({error:'Invalid dispatch ID'},{status:400,headers:privateHeaders});
   const d=await db.from('workbook_tutorial_dispatches').select('*').eq('id',b.id).maybeSingle();
   if(d.error||!d.data)return Response.json({error:'Dispatch unavailable'},{status:404,headers:privateHeaders});
-  if(d.data.platform==='youtube'){
-   const job=d.data;
+  const job=d.data;
+  if(job.status==='draft'){
+   if(!job.approved_at)return Response.json({error:'Dispatch approval required'},{status:409,headers:privateHeaders});
+   try{const current=await readyTutorialMedia(db,root,job.tutorial_id,'video');if(current.public_url!==job.video_url)throw Error();}
+   catch{return Response.json({error:'Selected video changed; do not publish older file'},{status:409,headers:privateHeaders});}
+  }
+  if(job.platform==='reddit'){
+   const {data:t}=await db.from('workbook_tutorial_drafts').select('title,status').eq('id',job.tutorial_id).maybeSingle();
+   if(t?.status!=='approved'||!job.approved_at||job.status!=='draft')return Response.json({error:'Approval or reconciliation required'},{status:409,headers:privateHeaders});
+   const community=job.provider_state?.community;
+   if(typeof community!=='string'||!/^[A-Za-z0-9_]{2,21}$/.test(community))return Response.json({error:'Reddit community missing'},{status:409,headers:privateHeaders});
+   const auth=await credentials('reddit');await checkCommunity(auth,community);
+   const claim=await db.from('workbook_tutorial_dispatches').update({status:'processing',updated_at:new Date().toISOString()})
+    .eq('id',job.id).eq('status','draft').eq('updated_at',job.updated_at).select('id').maybeSingle();
+   if(!claim.data||claim.error)return Response.json({error:'Already claimed'},{status:409,headers:privateHeaders});
+   let url:string;
+   try{url=await postReddit(auth,community,('Linkoteq: '+t.title).slice(0,300),job.video_url);}
+   catch{await db.from('workbook_tutorial_dispatches').update({status:'unknown',updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','processing');return Response.json({error:'Reddit outcome needs reconciliation; do not retry'},{status:502,headers:privateHeaders});}
+   const saved=await db.from('workbook_tutorial_dispatches').update({status:'submitted',external_post_url:url,external_post_id:new URL(url).pathname.split('/').filter(Boolean).at(-1),updated_at:new Date().toISOString()})
+    .eq('id',job.id).eq('status','processing').select('id').maybeSingle();
+   return Response.json(saved.data?{status:'submitted',external_post_url:url}:{error:'Receipt save uncertain'},{status:saved.error||!saved.data?502:200,headers:privateHeaders});
+  }
+  if(job.platform==='youtube'){
    const t=await db.from('workbook_tutorial_drafts').select('title,status').eq('id',job.tutorial_id).maybeSingle();
    if(t.error||t.data?.status!=='approved'||!job.approved_at||job.status!=='draft')return Response.json({error:'Approval or reconciliation required'},{status:409,headers:privateHeaders});
+   // The submitted URL was pinned when the owner approved the dispatch; never replace it with an older fallback.
    const u=new URL(job.video_url);
-   if(u.origin!==new URL(root).origin||u.protocol!=='https:'||u.search||u.hash||u.username||u.password||!u.pathname.startsWith('/storage/v1/object/public/blog-media/workbook-tutorials/'+job.tutorial_id+'/')||!u.pathname.toLowerCase().endsWith('.mp4'))return Response.json({error:'Invalid video URL'},{status:400,headers:privateHeaders});
    const auth=await credentials('youtube');
    const claim=await db.from('workbook_tutorial_dispatches').update({status:'processing',updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','draft').eq('updated_at',job.updated_at).select('id').maybeSingle();
    if(claim.error||!claim.data)return Response.json({error:'Already claimed'},{status:409,headers:privateHeaders});
