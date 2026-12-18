@@ -1,4 +1,4 @@
-import {assetId,newsOwner,newsHeaders,newsError} from '@/lib/news/server';
+import {assetId,newsOwner,newsHeaders,newsError,selectedNewsVideo} from '@/lib/news/server';
 import {platforms,validateCopy,externalPublicationUrl} from '@/lib/news/policy';
 import {publishNewsBatch} from '@/lib/news/batch';
 import type {Platform} from '@/lib/news/policy';
@@ -14,6 +14,14 @@ export async function POST(request:Request){
   return Response.json({provider:'direct-with-windsor-fallback',connections:Object.fromEntries(['instagram','facebook','linkedin'].map(p=>[p,{configured:health.connections?.[p]?.configured===true,verified:health.connections?.[p]?.verified===true,windsor_configured:health.connections?.[p]?.windsor_configured===true}]))},{headers:newsHeaders});
  }
  const id=assetId(b.assetId);
+ let pinnedVideoId:string|undefined;
+ if(b.kind==='video'&&['publish','publish-all'].includes(b.action)){
+  if(b.approved!==true)throw Error('publish_approval_required');
+  pinnedVideoId=(await selectedNewsVideo(db,id,b.mediaId)).id;
+  // A mixed deployment must fail closed instead of calling an old edge function which ignores mediaId.
+  const check=await fetch(root+'/functions/v1/news-manual-publish',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({videoPinVersion:true}),signal:AbortSignal.timeout(10000)});
+  if(!check.ok||(await check.json()).videoPinVersion!==1)throw Error('publish_video_pin_unavailable');
+ }
  if(b.action==='publish-all'){
  const {data:asset}=await db.from('ai_news_social_assets').select('id').eq('id',id).maybeSingle();if(!asset)throw Error('invalid_asset');
  const results=await publishNewsBatch({kind:b.kind,approved:b.approved,copies:b.copies},{
@@ -30,7 +38,7 @@ export async function POST(request:Request){
  if(saved.error)throw Error('draft_save_failed');return saved.data?.id??null;
  },
  async publish(jobId){
- const response=await fetch(root+'/functions/v1/news-manual-publish',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({id:jobId}),signal:AbortSignal.timeout(240000)});
+ const response=await fetch(root+'/functions/v1/news-manual-publish',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({id:jobId,mediaId:pinnedVideoId}),signal:AbortSignal.timeout(240000)});
  const result=await response.json();return response.ok?{status:result.status}:{status:'blocked',error:result.error||'publish_unavailable'};
  }
  });
@@ -64,7 +72,7 @@ export async function POST(request:Request){
  if(save||!job)throw Error('draft_save_failed');
  if(b.action==='save')return Response.json({job},{headers:newsHeaders});
  if(b.approved!==true)throw Error('publish_approval_required');
- const response=await fetch(root+'/functions/v1/news-manual-publish',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({id:job.id}),signal:AbortSignal.timeout(240000)});
+ const response=await fetch(root+'/functions/v1/news-manual-publish',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({id:job.id,mediaId:pinnedVideoId}),signal:AbortSignal.timeout(240000)});
  const result=await response.json();if(!response.ok)return Response.json({error:result.error||'publish_unavailable'},{status:409,headers:newsHeaders});
  return Response.json(result,{headers:newsHeaders});
  }catch(error){return newsError(error);}
