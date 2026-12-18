@@ -173,3 +173,9 @@ test('server checks the newest video attempt even when it is not ready',async()=
  assert.equal((await mod.exports.selectedNewsVideo(db,'story',fresh)).id,fresh);
  assert.equal(filters.some(([k])=>k==='status'),false);
 });
+
+test('news workspace JSX compiles without syntax diagnostics',()=>{
+ const path='app/admin/access-manager/NewsWorkspace.tsx';
+ const result=ts.transpileModule(read(path),{fileName:path,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext}});
+ assert.deepEqual(result.diagnostics,[]);
+});
