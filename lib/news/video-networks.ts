@@ -103,3 +103,27 @@ export async function connectionStatus(network:'youtube'|'reddit'){
  try{await credentials(network);return {configured:true,verified:true,missing:[]};}
  catch(e){const allowed=['publish_reconnect_required','publish_oauth_storage_unavailable','publish_oauth_client_rejected','publish_oauth_scope_invalid','publish_oauth_temporarily_unavailable','publish_oauth_token_response_invalid','publish_quota_exceeded','publish_api_permission_denied','publish_identity_check_failed','publish_account_mismatch'];const message=e instanceof Error?e.message:'';return {configured:true,verified:false,missing:[],error:allowed.includes(message)?message:'publish_connection_check_failed'};}
 }
+
+export async function deleteYoutubeVideo(auth:Headers,postUrl:string){
+ const u=new URL(postUrl),id=u.searchParams.get('v');
+ if(u.protocol!=='https:'||!['youtube.com','www.youtube.com'].includes(u.hostname)||u.pathname!=='/watch'||u.username||u.password||u.port||!id||! /^[\w-]{11}$/.test(id))throw Error('publish_delete_manual_required');
+ const channel=setting('YOUTUBE_CHANNEL_ID');
+ const lookup=await request('https://www.googleapis.com/youtube/v3/videos?part=snippet&id='+encodeURIComponent(id),{headers:auth});
+ const data=await lookup.json().catch(()=>null);
+ if(!lookup.ok||data?.items?.length!==1||data.items[0].id!==id||data.items[0].snippet?.channelId!==channel)throw Error('publish_delete_manual_required');
+ const deleted=await request('https://www.googleapis.com/youtube/v3/videos?id='+encodeURIComponent(id),{method:'DELETE',headers:auth});
+ if(deleted.status!==204)throw Error('publish_delete_unconfirmed');
+}
+export async function deleteRedditVideo(auth:Headers,destination:string,postUrl:string){
+ const u=new URL(postUrl),m=u.pathname.match(/^\/r\/([a-zA-Z0-9_]{2,21})\/comments\/([a-z0-9]+)\/?$/);
+ if(u.protocol!=='https:'||!['reddit.com','www.reddit.com'].includes(u.hostname)||u.username||u.password||u.port||!m||'r/'+m[1].toLowerCase()!==destination)throw Error('publish_delete_manual_required');
+ const id='t3_'+m[2],info=async()=>{
+  const r=await request(redditRoot+'/api/info?id='+encodeURIComponent(id),{headers:auth});
+  const b=await r.json().catch(()=>null);if(!r.ok||!Array.isArray(b?.data?.children))throw Error('publish_delete_unconfirmed');return b.data.children;
+ };
+ const before=await info();
+ if(before.length!==1||before[0].data?.name!==id||before[0].data?.author?.toLowerCase()!=='linkoteq'||before[0].data?.subreddit?.toLowerCase()!==m[1].toLowerCase())throw Error('publish_delete_manual_required');
+ const deleted=await request(redditRoot+'/api/del',{method:'POST',headers:auth,body:new URLSearchParams({id})});
+ if(!deleted.ok)throw Error('publish_delete_unconfirmed');
+ const after=await info();if(after.length!==0&&!(after.length===1&&after[0].data?.author==='[deleted]'))throw Error('publish_delete_unconfirmed');
+}
