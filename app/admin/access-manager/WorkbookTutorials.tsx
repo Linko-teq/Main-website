@@ -172,7 +172,7 @@ export default function WorkbookTutorials({token,preview}:{token:string;preview:
     </section>
     <section aria-label="Tutorial publishing" style={{border:'1px solid #dbe5ed',borderRadius:8,padding:12,marginTop:14}}>
      <h4>Review captions and publish</h4>
-     <p>The Publish button sends only to checked destinations, using each platform's caption. Existing, processing and uncertain submissions will not be resent.</p>
+     <p>The Publish button sends only to checked destinations, using each platform's caption, except Reddit, which posts a disclosure-labelled title and a link to the MP4 (its draft caption is for review only). Existing, processing and uncertain submissions will not be resent.</p>
      {platforms.map(platform=><div key={platform} style={{padding:8,borderBottom:'1px solid #eee'}}>
       <label><input type="checkbox" checked={selected.includes(platform)} disabled={busy||preview} onChange={()=>togglePlatform(platform)}/> {platform}{platform==='reddit'?' (link post; subreddit rules apply)':''}</label>
       <textarea rows={3} aria-label={platform+' tutorial caption'} disabled={busy||preview} value={chosen(t,platform)}
