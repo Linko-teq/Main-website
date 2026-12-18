@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
       db.from("ai_news_website_feed")
         .select("asset_id,slug,summary,social_links,video_links")
         .in("asset_id", ids),
-      db.from("news_workspace_media").select("*").in("asset_id",ids).order("created_at",{ascending:false}),
+      db.from("news_workspace_media").select("*").in("asset_id",ids).order("created_at",{ascending:false}).order("id",{ascending:false}),
       db.from("news_manual_dispatches").select("*").in("asset_id",ids),
     ]);
     if (publications.error || website.error || media.error || dispatches.error) throw new Error("news_outputs_unavailable");
