@@ -3,9 +3,9 @@ export type Network = 'instagram'|'facebook'|'linkedin';
 export type Kind = 'image'|'video';
 export type State = {phase:string; container_id?:string; media_urn?:string; external_id?:string; provider?:'direct'|'windsor'};
 export type Job = {platform:Network;kind:Kind;description:string;hashtags:string};
-export type Config = {root:string;metaToken:string;pageId:string;instagramId:string;graphVersion:string;linkedinToken:string;organizationId:string;linkedinVersion:string;enabled:boolean};
+export type Config = {root:string;metaToken:string;pageId:string;instagramId:string;instagramDeleteToken?:string;graphVersion:string;linkedinToken:string;organizationId:string;linkedinVersion:string;enabled:boolean};
 export function configuration(get:(name:string)=>string|undefined):Config {
- return {root:get('SUPABASE_URL')||'',metaToken:get('META_PAGE_ACCESS_TOKEN')||'',pageId:get('FACEBOOK_PAGE_ID')||'',instagramId:get('INSTAGRAM_ACCOUNT_ID')||'',graphVersion:get('META_GRAPH_VERSION')||'v25.0',linkedinToken:get('LINKEDIN_ACCESS_TOKEN')||'',organizationId:get('LINKEDIN_ORGANIZATION_ID')||'',linkedinVersion:get('LINKEDIN_API_VERSION')||'202609',enabled:get('NEWS_DIRECT_PUBLISH_ENABLED')==='true'};
+ return {root:get('SUPABASE_URL')||'',metaToken:get('META_PAGE_ACCESS_TOKEN')||'',pageId:get('FACEBOOK_PAGE_ID')||'',instagramId:get('INSTAGRAM_ACCOUNT_ID')||'',instagramDeleteToken:get('META_INSTAGRAM_DELETE_USER_ACCESS_TOKEN')||'',graphVersion:get('META_GRAPH_VERSION')||'v25.0',linkedinToken:get('LINKEDIN_ACCESS_TOKEN')||'',organizationId:get('LINKEDIN_ORGANIZATION_ID')||'',linkedinVersion:get('LINKEDIN_API_VERSION')||'202609',enabled:get('NEWS_DIRECT_PUBLISH_ENABLED')==='true'};
 }
 export function missing(c:Config,p:Network):string[] {
  const names=p==='linkedin'?[['LINKEDIN_ACCESS_TOKEN',c.linkedinToken],['LINKEDIN_ORGANIZATION_ID',c.organizationId]]:[['META_PAGE_ACCESS_TOKEN',c.metaToken],['FACEBOOK_PAGE_ID',c.pageId],...(p==='instagram'?[['INSTAGRAM_ACCOUNT_ID',c.instagramId]]:[])];
@@ -76,6 +76,40 @@ export class DirectPublisher {
    }
    return {configured:true,verified:true,missing:[]};
   }catch(e){return {configured:true,verified:false,missing:[],error:e instanceof DirectError?e.code:'publish_connection_failed'};}
+ }
+ // Delete only a post whose canonical permalink and account ownership are verified.
+ async deleteVideoPost(platform:Network,postUrl:string,externalId?:string){
+  if(!(await this.verify(platform)).verified)fail('publish_delete_manual_required');
+  const url=new URL(postUrl);
+  if(url.protocol!=='https:'||url.username||url.password||url.port||url.search||url.hash)fail('publish_delete_manual_required');
+  if(platform==='instagram'){
+   const token=this.c.instagramDeleteToken;
+   if(!token||!externalId||!/^\d+$/.test(externalId)||!['instagram.com','www.instagram.com'].includes(url.hostname)||!/^\/(?:reel|p)\/[\w-]+\/?$/.test(url.pathname))fail('publish_delete_manual_required');
+   const base='https://graph.facebook.com/'+this.c.graphVersion+'/'+externalId;
+   const {data}=await this.json(base+'?fields=id,owner,permalink,media_type',token!);
+   const verified=new URL(String(data?.permalink||''));
+   if(data?.id!==externalId||data?.owner?.id!==this.c.instagramId||data?.media_type!=='VIDEO'||!['instagram.com','www.instagram.com'].includes(verified.hostname)||verified.pathname.replace(/\/$/,'')!==url.pathname.replace(/\/$/,'') )fail('publish_delete_manual_required');
+   const response=await this.request(base,{method:'DELETE',headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(45000)});
+   const result=await response.json().catch(()=>null);
+   if(!response.ok||result?.success!==true||String(result.deleted_id)!==externalId)fail('publish_delete_unconfirmed');
+  }else if(platform==='facebook'){
+   const parts=url.pathname.match(/^\/(\d+)\/posts\/(\d+)\/?$/);
+   if(!['facebook.com','www.facebook.com'].includes(url.hostname)||!parts||parts[1]!==this.c.pageId)fail('publish_delete_manual_required');
+   const id=parts![1]+'_'+parts![2];
+   const {data}=await this.graph(id+'?fields=id,from,permalink_url');
+   if(data?.id!==id||data?.from?.id!==this.c.pageId)fail('publish_delete_manual_required');
+   const response=await this.request('https://graph.facebook.com/'+this.c.graphVersion+'/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+this.c.metaToken},redirect:'error',signal:AbortSignal.timeout(45000)});
+   const result=await response.json().catch(()=>null);
+   if(!response.ok||result?.success!==true)fail('publish_delete_unconfirmed');
+  }else{
+   const match=url.pathname.match(/^\/feed\/update\/(urn:li:(?:ugcPost|share):\d+)\/?$/);
+   if(!['linkedin.com','www.linkedin.com'].includes(url.hostname)||!match)fail('publish_delete_manual_required');
+   const id=encodeURIComponent(match![1]);
+   const {data}=await this.li('posts/'+id);
+   if(data?.id!==match![1]||data?.author!=='urn:li:organization:'+this.c.organizationId)fail('publish_delete_manual_required');
+   const response=await this.request('https://api.linkedin.com/rest/posts/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+this.c.linkedinToken,'LinkedIn-Version':this.c.linkedinVersion,'X-Restli-Protocol-Version':'2.0.0','X-Restli-Method':'DELETE'},redirect:'error',signal:AbortSignal.timeout(45000)});
+   if(response.status!==204)fail('publish_delete_unconfirmed');
+  }
  }
  async bytes(url:string,kind:Kind){return readMedia(await this.request(url,{redirect:'error',signal:AbortSignal.timeout(45000)}),kind);}
  async videoRange(url:string,start:number,end:number,total?:number){
