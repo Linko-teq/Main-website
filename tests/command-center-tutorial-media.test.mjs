@@ -100,3 +100,13 @@ test('new tutorial media remains private to owner/service role at the database i
  assert.match(sql,/grant select,insert,update,delete .* service_role/);
  assert.match(sql,/storage_path text not null unique/);
 });
+
+test('tutorial publisher reuses verified direct-to-Windsor fallback only for definite auth rejection',()=>{
+ const source=read('supabase/functions/workbook-tutorial-publish/index.ts');
+ assert.match(source,/WindsorPublisher,fallbackAllowed,windsorPermalink/);
+ assert.match(source,/const useWindsor=missing\(config,platform\)/);
+ assert.match(source,/fallbackAllowed\(e\)/);
+ assert.match(source,/provider_state:\{\.\.\.state,phase:'sent',provider,external_id:id\}/);
+ assert.match(source,/status:'unknown'/);
+ assert.doesNotMatch(source,/catch\s*\([^)]*\)\s*\{[^}]*await sendWindsor\(\)/);
+});
