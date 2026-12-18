@@ -108,5 +108,5 @@ test('tutorial publisher reuses verified direct-to-Windsor fallback only for def
  assert.match(source,/fallbackAllowed\(e\)/);
  assert.match(source,/provider_state:\{\.\.\.state,phase:'sent',provider,external_id:id\}/);
  assert.match(source,/status:'unknown'/);
- assert.doesNotMatch(source,/catch\s*\([^)]*\)\s*\{[^}]*await sendWindsor\(\)/);
+ assert.match(source,/if\(!id&&fallbackAllowed\(e\)&&windsor.configured\(\)\)await sendWindsor\(\)/);
 });
