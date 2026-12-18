@@ -96,7 +96,7 @@ test('tutorial panel compiles, selects the current MP4 and exposes explicit publ
 test('new tutorial media remains private to owner/service role at the database interface',()=>{
  const sql=read('supabase/migrations/20261218224500_workbook_tutorial_media.sql');
  assert.match(sql,/enable row level security/);
- assert.match(sql,/revoke all .* anon,authenticated/);
+ assert.match(sql,/revoke all .*from public,anon,authenticated/);
  assert.match(sql,/grant select,insert,update,delete .* service_role/);
  assert.match(sql,/storage_path text not null unique/);
 });
