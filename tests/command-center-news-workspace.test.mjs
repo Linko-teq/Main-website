@@ -198,3 +198,61 @@ test('removed video never falls back to an earlier upload and the UI permits rem
  assert.match(page,/latestAttempt\?\.status!=='failed'/);
  assert.match(route,/neq\('status','failed'\)/);
 });
+
+test('replacement archives only the exact deleted video receipt, unlinks it and preserves other posts',async()=>{
+ const {PGlite}=await import('@electric-sql/pglite');const db=new PGlite();
+ const asset='00000000-0000-4000-8000-000000000001',old='https://instagram.com/reel/OLD',yt='https://www.youtube.com/watch?v=abcdefghijk';
+ await db.exec(`create role anon;create role authenticated;create role service_role;
+ create table ai_news_social_assets(id uuid primary key,slug text,title text,subtitle text,source_url text,image_url text,creative_brief jsonb);
+ create table ai_news_website_feed(asset_id uuid primary key,slug text,title text,summary text,source_url text,image_url text,image_alt text,social_links jsonb,video_links jsonb,published_at timestamptz);
+ grant select,update on ai_news_website_feed to service_role;grant select on ai_news_social_assets to service_role;
+ insert into ai_news_social_assets values('${asset}','story','title','summary','https://example.test/news',null,'{}');
+ insert into ai_news_website_feed(asset_id,slug,social_links,video_links,published_at) values('${asset}','story','{"instagram":"image"}','{"instagram":"${old}","facebook":"keep","youtube":"${yt}"}','2026-12-01');`);
+ for(const migration of ['supabase/migrations/20261202061733_news_command_center.sql','supabase/migrations/20261202195505_news_direct_publisher_state.sql','supabase/migrations/20261205180000_news_video_destinations.sql','supabase/migrations/20261218114118_news_video_replacement.sql'])await db.exec(read(migration));
+ await db.exec(`insert into news_manual_dispatches(asset_id,platform,kind,status,external_post_url) values('${asset}','instagram','video','published','${old}'),('${asset}','instagram','image','published','https://instagram.com/p/IMAGE'),('${asset}','facebook','video','published','https://facebook.com/1/posts/2');
+ insert into news_video_destinations(asset_id,destination,status,post_url) values('${asset}','youtube','submitted','${yt}'),('${asset}','r/bim','unknown',null);`);
+ const reset=(destination,url)=>db.query('select news_reset_deleted_video($1,$2,$3,$4)',[asset,destination,url,'owner_confirmed']);
+ await assert.rejects(reset('instagram','https://instagram.com/reel/WRONG'),/publication_changed/);
+ await reset('instagram',old);
+ assert.equal((await db.query("select count(*)::int as n from news_manual_dispatches where platform='instagram' and kind='video'")).rows[0].n,0);
+ assert.equal((await db.query("select count(*)::int as n from news_manual_dispatches where kind='image'")).rows[0].n,1);
+ let card=(await db.query('select * from ai_news_website_feed')).rows[0];assert.deepEqual(card.video_links,{facebook:'keep',youtube:yt});assert.deepEqual(card.social_links,{instagram:'image'});assert.equal(card.published_at.toISOString(),'2026-12-01T00:00:00.000Z');
+ await assert.rejects(reset('instagram',old),/publication_changed/);assert.equal((await db.query('select count(*)::int as n from news_video_replacement_history')).rows[0].n,1);
+ await reset('youtube',yt);
+ assert.equal((await db.query("select count(*)::int as n from news_video_destinations where destination='youtube'")).rows[0].n,0);
+ assert.equal((await db.query("select status from news_video_destinations where destination='r/bim'")).rows[0].status,'unknown');
+ const fresh='https://www.youtube.com/watch?v=mnopqrstuvw';
+ await db.query("insert into news_video_destinations(asset_id,destination,status,post_url) values($1,'youtube','submitted',$2)",[asset,fresh]);
+ await db.query("select news_record_extra_video_link($1,'youtube',$2)",[asset,fresh]);
+ card=(await db.query('select * from ai_news_website_feed')).rows[0];assert.equal(card.video_links.youtube,fresh);
+ assert.equal((await db.query('select count(*)::int as n from news_video_replacement_history')).rows[0].n,2);
+ await db.exec('set role authenticated');await assert.rejects(reset('youtube',fresh),/permission denied/);await assert.rejects(db.query('select * from news_video_replacement_history'),/permission denied/);
+ await db.close();
+});
+test('replacement refuses external deletion until history schema and exact stored receipt are available',()=>{
+ const route=read('app/api/admin/access-manager/news/replacement/route.ts');
+ assert.match(route,/newsOwner\(req\)/);assert.match(route,/b.approved!==true/);assert.match(route,/existingUrl!==b.expectedUrl/);
+ assert.ok(route.indexOf("news_video_replacement_history")<route.indexOf("await deleteYoutubeVideo"));
+ assert.match(route,/outcome\?\.deleted!==true/);assert.match(route,/news_reset_deleted_video/);
+ const page=read('app/admin/access-manager/NewsWorkspace.tsx');assert.match(page,/window.confirm\(prompt\)/);assert.match(page,/پست را دستی حذف کردم/);
+});
+
+test('native delete checks ownership and exact provider acknowledgement before success',async()=>{
+ const code=ts.transpileModule(read('supabase/functions/news-manual-publish/direct.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ const mod={exports:{}};vm.runInNewContext(code,{exports:mod.exports,URL,Response,AbortSignal,Uint8Array,fetch:()=>{throw Error('unexpected network');}});
+ const {DirectPublisher,configuration}=mod.exports;
+ const config=configuration(n=>({SUPABASE_URL:'https://example.supabase.co',NEWS_DIRECT_PUBLISH_ENABLED:'true',META_PAGE_ACCESS_TOKEN:'page',FACEBOOK_PAGE_ID:'1234',INSTAGRAM_ACCOUNT_ID:'3456',META_INSTAGRAM_DELETE_USER_ACCESS_TOKEN:'ig-user',LINKEDIN_ACCESS_TOKEN:'li',LINKEDIN_ORGANIZATION_ID:'7890'})[n]);
+ let deletes=0,owner='urn:li:organization:7890',success=true;
+ const publisher=new DirectPublisher(config,async(url,init)=>{
+  if(init.method==='DELETE'){deletes++;return new Response(null,{status:success?204:403});}
+  if(String(url).includes('organizations/'))return Response.json({id:7890});
+  if(String(url).includes('/posts/'))return Response.json({id:'urn:li:ugcPost:12345',author:owner});
+  throw Error('unexpected request');
+ });
+ await assert.rejects(publisher.deleteVideoPost('linkedin','https://www.linkedin.com/feed/update/urn:li:ugcPost:99999/'),/publish_delete_manual_required/);assert.equal(deletes,0);
+ owner='urn:li:organization:wrong';
+ await assert.rejects(publisher.deleteVideoPost('linkedin','https://www.linkedin.com/feed/update/urn:li:ugcPost:12345/'),/publish_delete_manual_required/);assert.equal(deletes,0);
+ owner='urn:li:organization:7890';success=false;
+ await assert.rejects(publisher.deleteVideoPost('linkedin','https://www.linkedin.com/feed/update/urn:li:ugcPost:12345/'),/publish_delete_unconfirmed/);
+ success=true;await publisher.deleteVideoPost('linkedin','https://www.linkedin.com/feed/update/urn:li:ugcPost:12345/');assert.equal(deletes,2);
+});

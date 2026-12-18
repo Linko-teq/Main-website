@@ -27,6 +27,13 @@ Deno.serve(async req=>{
 
  const b=await req.json().catch(()=>({}));
  if(b.videoPinVersion===true)return reply({videoPinVersion:1});
+ if(b.action==='delete-video-post'){
+  if(typeof b.id!=='string'||!/^[0-9a-f-]{36}$/i.test(b.id)||typeof b.expectedUrl!=='string')return reply({error:'invalid_dispatch'},400);
+  const {data:job,error}=await db.from('news_manual_dispatches').select('*').eq('id',b.id).maybeSingle();
+  if(error||!job||job.kind!=='video'||!networks.includes(job.platform)||!['published','submitted'].includes(job.status)||job.external_post_url!==b.expectedUrl)return reply({error:'publication_changed'},409);
+  try{await publisher.deleteVideoPost(job.platform,job.external_post_url,job.external_post_id);return reply({deleted:true});}
+  catch(e){return reply({error:safeError(e)},409);}
+ }
  if(b.health===true){
   const connections=Object.fromEntries(await Promise.all(networks.map(async p=>[p,{...(b.verify===true?await publisher.verify(p):{configured:missing(config,p).length===0,verified:false,missing:missing(config,p)}),windsor_configured:windsor.configured(),windsor_action_available:b.verify===true?await windsor.available({platform:p,kind:'image',description:'',hashtags:''}):false}])));
   return reply({provider:'direct-with-windsor-fallback',connections});
