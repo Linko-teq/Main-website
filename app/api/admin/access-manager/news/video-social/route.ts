@@ -1,4 +1,4 @@
-import {assetId,newsError,newsHeaders,newsOwner} from '@/lib/news/server';
+import {assetId,newsError,newsHeaders,newsOwner,selectedNewsVideo} from '@/lib/news/server';
 import {credentials,communities,checkCommunity,postReddit,postYoutube,Rejection,connectionStatus} from '@/lib/news/video-networks';
 export const maxDuration=300;
 const reply=(value:unknown)=>Response.json(value,{headers:newsHeaders});
@@ -20,9 +20,8 @@ export async function POST(req:Request){
   const youtube=b.network==='youtube',dest=youtube?'youtube':'r/'+name.toLowerCase();
   const auth=await credentials(b.network);
   if(!youtube)await checkCommunity(auth,name);
-  const media=await db.from('news_workspace_media').select('id,byte_size').eq('asset_id',asset).eq('kind','video').eq('slot',0).eq('status','ready').order('created_at',{ascending:false}).limit(1).maybeSingle();
-  if(media.error||!media.data||media.data.byte_size>80*1024*1024)throw Error('media_required_upload_and_finalize');
-  const url=root+'/storage/v1/object/public/blog-media/news-command-center/'+asset+'/'+assetId(media.data.id)+'.mp4';
+  const media=await selectedNewsVideo(db,asset,b.mediaId);
+  const url=root+'/storage/v1/object/public/blog-media/news-command-center/'+asset+'/'+assetId(media.id)+'.mp4';
   const title=String(b.title||'').trim(),description=String(b.description||'');
   if(!title||title.length>(youtube?100:300)||description.length>5000)throw Error('invalid_video_copy');
   const claim=await table().insert({asset_id:asset,destination:dest,status:'sending'});
