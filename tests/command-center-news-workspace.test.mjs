@@ -179,3 +179,10 @@ test('news workspace JSX compiles without syntax diagnostics',()=>{
  const result=ts.transpileModule(read(path),{fileName:path,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext}});
  assert.deepEqual(result.diagnostics,[]);
 });
+
+
+test('each news video preview remounts with an explicit neutral poster',()=>{
+ const page=read('app/admin/access-manager/NewsWorkspace.tsx');
+ assert.match(page,/const neutralVideoPoster='data:image\/gif;base64,/);
+ assert.match(page,/<video key=\{report\.id\+':'\+videoPreview\}[^>]*poster=\{neutralVideoPoster\}[^>]*src=\{videoPreview\}/);
+});
