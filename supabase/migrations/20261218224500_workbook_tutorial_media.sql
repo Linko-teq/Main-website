@@ -5,7 +5,7 @@ create table if not exists public.workbook_tutorial_media (
  tutorial_id uuid not null references public.workbook_tutorial_drafts(id) on delete restrict,
  kind text not null check (kind in ('video','thumbnail')),
  status text not null default 'uploading' check (status in ('uploading','ready','removed')),
- storage_path text not null unique check (storage_path ~ '^workbook-tutorials/[0-9a-f-]{36}/[0-9a-f-]{36}\\.(mp4|jpg)$'),
+ storage_path text not null unique check (storage_path ~ '^workbook-tutorials/[0-9a-f-]{36}/[0-9a-f-]{36}[.](mp4|jpg)$'),
  public_url text not null check (length(public_url)<=1200),
  filename text not null check (length(filename)<=180),
  byte_size bigint not null check (byte_size between 1 and 83886080),
