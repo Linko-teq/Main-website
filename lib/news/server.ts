@@ -8,6 +8,13 @@ export async function newsOwner(request:Request) {
  return {db:createClient(root,key,{auth:{persistSession:false,autoRefreshToken:false}}),root,key};
 }
 export function assetId(value:unknown): string {if(typeof value!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value))throw Error('invalid_asset');return value;}
+// The newest attempt, including an unfinished one, invalidates older media for new sends.
+export async function selectedNewsVideo(db:Awaited<ReturnType<typeof newsOwner>>['db'],id:string,mediaId:unknown){
+ const selected=assetId(mediaId);
+ const {data,error}=await db.from('news_workspace_media').select('id,status,byte_size,public_url').eq('asset_id',id).eq('kind','video').eq('slot',0).order('created_at',{ascending:false}).order('id',{ascending:false}).limit(1).maybeSingle();
+ if(error||!data||data.id!==selected||data.status!=='ready'||!data.byte_size||data.byte_size>80*1024*1024)throw Error('media_video_selection_required');
+ return data;
+}
 export async function github(path:string, method='GET',body?:unknown) {
  const tokens=[process.env.COMMAND_CENTER_GITHUB_WRITE_TOKEN,process.env.GPT7_GITHUB_TOKEN,process.env.WORKBOOK_GITHUB_TOKEN].map(v=>v?.trim()).filter((v):v is string=>!!v);
  if(!tokens.length)throw Error('github_media_token_missing');
