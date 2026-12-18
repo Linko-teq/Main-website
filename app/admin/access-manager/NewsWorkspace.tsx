@@ -20,7 +20,7 @@ function defaultCopy(report:WorkspaceReport,platform:Platform,kind:MediaKind){
  return {description,hashtags:tags};
 }
 const errors:Record<string,string>={invalid_news_zip:'فایل ZIP معتبر نیست یا از ۶۰ مگابایت بیشتر است.',zip_requires_six_jpegs:'فایل ZIP باید دقیقاً پنج اسلاید JPEG و یک کلاژ JPEG داشته باشد؛ فایل‌های اضافی را حذف کنید.',zip_invalid_jpeg:'حداقل یکی از فایل‌های داخل ZIP تصویر JPEG معتبر نیست.',zip_image_dimensions_invalid:'پنج تصویر باید ۱۲۰۰×۱۲۰۰ و کلاژ باید ۱۶۰۰×۱۲۰۰ پیکسل باشد.',publish_already_claimed:'این ارسال قبلاً آغاز شده است؛ وضعیت را تازه‌سازی کنید.',existing_publication_requires_reconciliation:'برای این خبر قبلاً ارسال ثبت شده؛ ابتدا نتیجهٔ قبلی را بررسی کنید.',github_media_write_denied:'توکن سرور مجوز نوشتن در مخزن Main-website ندارد. فایل بارگذاری شده و ثبت در GitHub را می‌توانید دوباره امتحان کنید.',image_requires_1200_square_or_1600_collage:'اسلاید باید ۱۲۰۰×۱۲۰۰ و تصویر کلاژ ۱۶۰۰×۱۲۰۰ پیکسل باشد.',media_required_upload_and_finalize:'رسانه‌های لازم و کلاژ را ابتدا بارگذاری کنید.',description_length_invalid:'توضیح حداقل ۴۰ نویسه باشد و از محدودیت شبکه بیشتر نشود.',publish_provider_not_configured:'اتصال انتشار روی سرور پیکربندی نشده است.'};
-Object.assign(errors,{media_video_selection_required:'ویدیوی جدید هنوز آماده یا تأیید نشده است. انتشار مسدود شد؛ دوباره فایل را انتخاب کنید.',publish_video_pin_unavailable:'نسخهٔ امن انتشار ویدیو هنوز فعال نیست.',publish_permission_denied:'مجوز انتشار مستقیم این حساب کافی نیست یا اعتبار اتصال تمام شده است.',publish_connection_check_failed:'بررسی اتصال سرور انجام نشد؛ تنظیمات انتشار مستقیم را بررسی کنید.',publish_provider_rejected:'شبکه درخواست را نپذیرفت؛ نتیجهٔ قبلی را پیش از هر ارسال بررسی کنید.',publish_media_processing_failed:'پردازش رسانه در شبکه ناموفق بود؛ نیازمند بررسی است.'});
+Object.assign(errors,{media_video_remove_failed:'حذف ویدیو انجام نشد؛ دوباره تلاش کنید.',media_removed:'این ویدیو حذف شده است؛ فایل تازه‌ای انتخاب کنید.',media_video_selection_required:'ویدیوی جدید هنوز آماده یا تأیید نشده است. انتشار مسدود شد؛ دوباره فایل را انتخاب کنید.',publish_video_pin_unavailable:'نسخهٔ امن انتشار ویدیو هنوز فعال نیست.',publish_permission_denied:'مجوز انتشار مستقیم این حساب کافی نیست یا اعتبار اتصال تمام شده است.',publish_connection_check_failed:'بررسی اتصال سرور انجام نشد؛ تنظیمات انتشار مستقیم را بررسی کنید.',publish_provider_rejected:'شبکه درخواست را نپذیرفت؛ نتیجهٔ قبلی را پیش از هر ارسال بررسی کنید.',publish_media_processing_failed:'پردازش رسانه در شبکه ناموفق بود؛ نیازمند بررسی است.'});
 export default function NewsWorkspace({report,token,onRefresh}:{report:WorkspaceReport;token:string;onRefresh:()=>void}){
  const brief=briefValue(report.creative_brief),[platform,setPlatform]=useState<Platform>('instagram'),[kind,setKind]=useState<MediaKind>('image');
  const initial=(p:Platform,k:MediaKind)=>report.dispatches?.find(d=>d.platform===p&&d.kind===k)||defaultCopy(report,p,k);
@@ -28,6 +28,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  const [batchResults,setBatchResults]=useState<BatchResult[]>([]);
  const [communityPreview,setCommunityPreview]=useState<string[]>([]);
  const [selectedVideo,setSelectedVideo]=useState<{url:string;filename:string;id?:string;media?:Media}|null>(null);
+ const [videoCleared,setVideoCleared]=useState(false);
  const [approvedVideoId,setApprovedVideoId]=useState<string|null>(null);
  const localVideoUrl=selectedVideo?.url;
  useEffect(()=>()=>{if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);},[localVideoUrl]);
@@ -39,7 +40,9 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  const key=platform+kind,draft=copy[key]||initial(platform,kind),job=report.dispatches?.find(d=>d.platform===platform&&d.kind===kind),locked=!!job&&job.status!=='draft',legacy=kind==='image'&&report.publications.some(p=>p.platform===platform&&['published','processing'].includes(p.status));
  const latest=(k:MediaKind,slot:number)=>report.media?.find(m=>m.kind===k&&m.slot===slot&&m.status==='ready');
  // Never skip an unfinished newer video and silently fall back to an older ready one.
- const latestVideo=report.media?.find(m=>m.kind==='video'&&m.slot===0);
+ const latestAttempt=report.media?.find(m=>m.kind==='video'&&m.slot===0);
+ // Failed is the existing terminal, non-publishable state; removal invalidates all prior attempts.
+ const latestVideo=!videoCleared&&latestAttempt?.status!=='failed'?latestAttempt:undefined;
  const currentVideo=selectedVideo?selectedVideo.media:latestVideo;
  const videoId=currentVideo?.status==='ready'&&safeUrl(currentVideo.public_url)?currentVideo.id:null;
  const videoPreview=selectedVideo?.url||(videoId?safeUrl(currentVideo?.public_url):undefined);
@@ -80,7 +83,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  async function run(action:()=>Promise<void>){setBusy(true);setMessage('');try{await action();}catch(e){const code=e instanceof Error?e.message:'request_failed';setMessage(errors[code]||`عملیات انجام نشد: ${code}`);onRefresh();}finally{setBusy(false);}}
 
  async function uploadVideo(file:File){
-  setApproved(false);setApprovedVideoId(null);
+  setVideoCleared(false);setApproved(false);setApprovedVideoId(null);
   const url=URL.createObjectURL(file);
   const selection={url,filename:file.name};
   setSelectedVideo(selection);
@@ -94,6 +97,15 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
    if(result.media?.id!==init.mediaId||result.media.status!=='ready')throw Error('media_video_selection_required');
    setSelectedVideo({...selection,id:init.mediaId,media:result.media});
    setMessage('ویدیوی انتخاب‌شده آماده است؛ پیش از انتشار دوباره تأیید کنید.');onRefresh();
+  });
+ }
+ async function removeVideo(){
+  if(!window.confirm('ویدیوی فعلی و نسخه‌های قبلی آن از این خبر حذف شوند؟ پست‌های منتشرشده و سوابق انتشار تغییر نمی‌کنند.'))return;
+  setApproved(false);setApprovedVideoId(null);
+  await run(async()=>{
+   await api('media',{action:'remove-video',assetId:report.id});
+   setSelectedVideo(null);setVideoCleared(true);
+   setMessage('ویدیو از این خبر حذف شد. فایل جدید را انتخاب کنید.');onRefresh();
   });
  }
  async function uploadZip(file:File){await run(async()=>{
@@ -149,11 +161,14 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {latest('image',slot)?.github_path&&<a href={`https://github.com/dehghoon/Main-website/blob/main/${latest('image',slot)?.github_path}`} target="_blank" rel="noreferrer">ثبت‌شده در GitHub</a>}
  </figure>)}</div>
  <p>فایل ZIP باید شامل پنج اسلاید برای Instagram و یک کلاژ برای Facebook و LinkedIn باشد. نام فایل‌ها ترتیب اسلایدها را مشخص می‌کند.</p>
- <h4>ویدیو</h4>{videoPreview&&<video key={videoPreview} controls preload="metadata" src={videoPreview} style={{width:'100%',maxHeight:400}}/>}
+ <h4>ویدیو</h4>
+ {(selectedVideo||latestVideo)&&<button type="button" disabled={busy} onClick={()=>void removeVideo()} style={{color:'#a32020',marginBottom:8}}>حذف ویدیو</button>}
+ {!selectedVideo&&!latestVideo&&<p>هیچ ویدیویی انتخاب نشده است.</p>}
+ {videoPreview&&<video key={videoPreview} controls preload="metadata" src={videoPreview} style={{width:'100%',maxHeight:400}}/>}
   {(selectedVideo||latestVideo)&&<p dir="auto">{selectedVideo?.filename||latestVideo?.filename} · {videoId?'آمادهٔ تأیید انتشار':'بارگذاری تکمیل نشده؛ انتشار ویدیو مسدود است'}</p>}
  <label>MP4 · حداکثر ۸۰ مگابایت<input type="file" accept="video/mp4" aria-label="بارگذاری ویدیو" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void uploadVideo(f);e.target.value='';}}/></label>
  {currentVideo?.github_path&&<p><a href={`https://github.com/dehghoon/Main-website/blob/main/${currentVideo?.github_path}`} target="_blank" rel="noreferrer">ویدیو در GitHub</a></p>}
- {report.media?.filter(m=>!m.github_path&&(m.kind!=='video'||m.id===(selectedVideo?selectedVideo.id:latestVideo?.id))).map(m=><p key={m.id}>{m.filename} · ثبت در GitHub تکمیل نشده <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:m.id});if(m.kind==='video'){setApproved(false);setApprovedVideoId(null);if(result.media?.id!==m.id||result.media.status!=='ready')throw Error('media_video_selection_required');if(selectedVideo)setSelectedVideo({...selectedVideo,media:result.media});}setMessage('ثبت در GitHub تکمیل شد.');onRefresh();})}>تکمیل ثبت</button></p>)}
+ {report.media?.filter(m=>!m.github_path&&(m.kind!=='video'||(!videoCleared&&m.status!=='failed'&&m.id===(selectedVideo?selectedVideo.id:latestVideo?.id)))).map(m=><p key={m.id}>{m.filename} · ثبت در GitHub تکمیل نشده <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:m.id});if(m.kind==='video'){setApproved(false);setApprovedVideoId(null);if(result.media?.id!==m.id||result.media.status!=='ready')throw Error('media_video_selection_required');if(selectedVideo)setSelectedVideo({...selectedVideo,media:result.media});}setMessage('ثبت در GitHub تکمیل شد.');onRefresh();})}>تکمیل ثبت</button></p>)}
  </section>
  <section aria-label="انتشار جداگانه شبکه‌ها" style={{paddingTop:20}}><h4>توضیح، هشتگ و انتشار هر شبکه</h4>
  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{(['instagram','facebook','linkedin'] as Platform[]).map(p=><button key={p} type="button" aria-pressed={platform===p} disabled={busy} onClick={()=>{setPlatform(p);setApproved(false);setPostUrl('');}}>{p}</button>)}</div>
