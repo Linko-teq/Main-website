@@ -19,6 +19,8 @@ Deno.serve(async req=>{
  const platform=d.platform as Network,job:Job={platform,kind:'video',description:d.description,hashtags:''};
  const useWindsor=missing(config,platform).length>0&&config.enabled&&windsor.configured();
  if(missing(config,platform).length&&!useWindsor)return reply({error:'connection_pending'},503);
+ // Probe a missing native provider before claiming the one-shot dispatch.
+ if(useWindsor&&!await windsor.available(job))return reply({error:'connection_pending'},503);
  const {data:t}=await db.from('workbook_tutorial_drafts').select('status').eq('id',d.tutorial_id).maybeSingle();
  if(t?.status!=='approved'||!d.approved_at)return reply({error:'approval_required'},403);
  if(d.external_post_id&&['submitted','published','unknown'].includes(d.status)){
