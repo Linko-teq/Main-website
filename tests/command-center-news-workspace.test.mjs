@@ -179,3 +179,22 @@ test('news workspace JSX compiles without syntax diagnostics',()=>{
  const result=ts.transpileModule(read(path),{fileName:path,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext}});
  assert.deepEqual(result.diagnostics,[]);
 });
+
+test('remove-video invalidates every old video on only this news asset and blocks re-finalization',async()=>{
+ const path='app/api/admin/access-manager/news/media/route.ts',code=ts.transpileModule(read(path),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ const rows=[{id:'old',asset_id:'story',kind:'video',slot:0,status:'ready'},{id:'new',asset_id:'story',kind:'video',slot:0,status:'uploading'},{id:'image',asset_id:'story',kind:'image',slot:0,status:'ready'},{id:'other',asset_id:'other',kind:'video',slot:0,status:'ready'}];
+ const db={from(table){const filters=[];let patch;const q={select(){return q;},update(p){patch=p;return q;},eq(k,v){filters.push(r=>r[k]===v);return q;},maybeSingle(){return Promise.resolve({data:{id:'story'},error:null});},single(){return Promise.resolve({data:rows.find(r=>filters.every(f=>f(r))),error:null});},then(resolve){const matches=rows.filter(r=>filters.every(f=>f(r)));if(patch)matches.forEach(r=>Object.assign(r,patch));return Promise.resolve({data:matches,error:null}).then(resolve);}};return q;}};
+ const mod={exports:{}},server={assetId:v=>v,newsOwner:async()=>({db,root:'https://example.supabase.co'}),newsHeaders:{},newsError:e=>Response.json({error:e.message},{status:400})};
+ vm.runInNewContext(code,{exports:mod.exports,require:n=>n==='next/server'?{NextResponse:Response}:n==='@/lib/news/server'?server:{},Response,fetch:()=>{throw Error('must not fetch removed file');}});
+ const call=body=>mod.exports.POST(new Request('https://example.test',{method:'POST',body:JSON.stringify({assetId:'story',...body})}));
+ assert.equal((await call({action:'remove-video'})).status,200);
+ assert.deepEqual(rows.map(r=>r.status),['failed','failed','ready','ready']);
+ const rejected=await call({action:'finalize',mediaId:'old'});assert.equal(rejected.status,400);assert.equal((await rejected.json()).error,'media_removed');
+ assert.equal((await call({action:'remove-video'})).status,200);
+});
+test('removed video never falls back to an earlier upload and the UI permits removing a pending selection',()=>{
+ const page=read('app/admin/access-manager/NewsWorkspace.tsx'),route=read('app/api/admin/access-manager/news/media/route.ts');
+ assert.match(page,/حذف ویدیو/);assert.match(page,/setSelectedVideo\(null\);setVideoCleared\(true\)/);
+ assert.match(page,/latestAttempt\?\.status!=='failed'/);
+ assert.match(route,/neq\('status','failed'\)/);
+});
