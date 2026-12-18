@@ -42,7 +42,7 @@ export default function WorkbookTutorials({token,preview}:{token:string;preview:
  const [previews,setPreviews]=useState<Record<string,string>>({});
  const previewRefs=useRef<Record<string,string>>({});
  useEffect(()=>()=>{for(const url of Object.values(previewRefs.current))URL.revokeObjectURL(url);},[]);
- const latest=(id:string,kind:Kind)=>media.find(m=>m.tutorial_id===id&&m.kind===kind&&!(!m.id));
+ const latest=(id:string,kind:Kind)=>media.find(m=>m.tutorial_id===id&&m.kind===kind);
  const chosen=(t:Draft,p:Platform)=>copies[t.id+':'+p]??fromPackage(t,p);
  async function load(){
   const r=await fetch('/api/admin/access-manager/tutorials',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
@@ -160,7 +160,7 @@ export default function WorkbookTutorials({token,preview}:{token:string;preview:
     </>}
     <section aria-label="Tutorial media" style={{border:'1px solid #dbe5ed',borderRadius:8,padding:12,marginTop:14}}>
      <h4>Video · Choose File</h4>
-     {videoUrl&&<video key={videoUrl} src={videoUrl} controls preload="metadata" style={{width:'100%',maxWidth:720,maxHeight:420}}/>}
+     {videoUrl&&<video key={videoUrl} src={videoUrl} poster={thumbnailUrl||undefined} controls preload="metadata" style={{width:'100%',maxWidth:720,maxHeight:420}}/>}
      <p>{video?video.filename+' · '+video.status:'No video uploaded'} · New upload never falls back to a previous video.</p>
      <label>Upload or replace MP4<input type="file" accept="video/mp4,.mp4" aria-label="Upload tutorial MP4" disabled={busy||preview} onChange={e=>{const file=e.target.files?.[0];if(file)void upload(t,'video',file);e.target.value='';}}/></label>
      {video&&video.status!=='removed'&&<button type="button" disabled={busy||preview} onClick={()=>void remove(t,'video')}>Remove video</button>}
