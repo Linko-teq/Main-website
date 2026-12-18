@@ -36,6 +36,12 @@ export async function POST(req:Request){
   catch(e){status=e instanceof Rejection?'rejected':'unknown';detail=e instanceof Rejection?e.message:'receipt_unconfirmed';}
   const saved=await table().update({status,post_url,detail}).eq('asset_id',asset).eq('destination',dest).eq('status','sending');
   if(saved.error)throw Error('publish_result_save_uncertain');
-  return reply({status,post_url,detail});
+  // Link only a confirmed receipt. A link-write failure never triggers another post.
+  let website='unchanged';
+  if(status==='submitted'&&post_url){
+   const linked=await db.rpc('news_record_extra_video_link',{p_asset:asset,p_destination:dest,p_post_url:post_url});
+   website=linked.error?'reconciliation_required':linked.data?'updated':'unchanged';
+  }
+  return reply({status,post_url,detail,website});
  }catch(e){return newsError(e);}
 }
