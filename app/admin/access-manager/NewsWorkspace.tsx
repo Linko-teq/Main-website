@@ -10,6 +10,8 @@ type Dispatch={platform:Platform;kind:MediaKind;description:string;hashtags:stri
 type Brief={website?:{title?:string;summary?:string;image_alt?:string};slides?:{headline?:string;detail?:string;visual?:string}[];captions?:Partial<Record<Platform,string>>;claim_limitations?:string};
 export type WorkspaceReport={id:string;title:string;subtitle?:string|null;source_url:string;creative_brief:unknown;image_url?:string|null;carousel_urls?:string[];media?:Media[];dispatches?:Dispatch[];publications:{platform:string;status:string;external_post_url:string|null;caption?:string|null}[]};
 function briefValue(value:unknown):Brief{return value&&typeof value==='object'&&!Array.isArray(value)?value as Brief:{};}
+// Explicit neutral poster prevents mobile browsers from showing a cached video thumbnail.
+const neutralVideoPoster='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 function safeUrl(value:unknown){try{const u=new URL(String(value));return u.protocol==='https:'&&!u.username&&!u.password?u.href:undefined;}catch{return undefined;}}
 function defaultCopy(report:WorkspaceReport,platform:Platform,kind:MediaKind){
  const brief=briefValue(report.creative_brief),raw=(brief.captions?.[platform]||brief.website?.summary||report.subtitle||report.title).replace(/\\n/g,'\n');
@@ -149,7 +151,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {latest('image',slot)?.github_path&&<a href={`https://github.com/dehghoon/Main-website/blob/main/${latest('image',slot)?.github_path}`} target="_blank" rel="noreferrer">ثبت‌شده در GitHub</a>}
  </figure>)}</div>
  <p>فایل ZIP باید شامل پنج اسلاید برای Instagram و یک کلاژ برای Facebook و LinkedIn باشد. نام فایل‌ها ترتیب اسلایدها را مشخص می‌کند.</p>
- <h4>ویدیو</h4>{videoPreview&&<video key={videoPreview} controls preload="metadata" src={videoPreview} style={{width:'100%',maxHeight:400}}/>}
+ <h4>ویدیو</h4>{videoPreview&&<video key={report.id+':'+videoPreview} controls preload="metadata" poster={neutralVideoPoster} src={videoPreview} style={{width:'100%',maxHeight:400,background:'#111'}}/>}
   {(selectedVideo||latestVideo)&&<p dir="auto">{selectedVideo?.filename||latestVideo?.filename} · {videoId?'آمادهٔ تأیید انتشار':'بارگذاری تکمیل نشده؛ انتشار ویدیو مسدود است'}</p>}
  <label>MP4 · حداکثر ۸۰ مگابایت<input type="file" accept="video/mp4" aria-label="بارگذاری ویدیو" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void uploadVideo(f);e.target.value='';}}/></label>
  {currentVideo?.github_path&&<p><a href={`https://github.com/dehghoon/Main-website/blob/main/${currentVideo?.github_path}`} target="_blank" rel="noreferrer">ویدیو در GitHub</a></p>}
