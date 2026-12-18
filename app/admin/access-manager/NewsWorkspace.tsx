@@ -20,7 +20,7 @@ function defaultCopy(report:WorkspaceReport,platform:Platform,kind:MediaKind){
  return {description,hashtags:tags};
 }
 const errors:Record<string,string>={invalid_news_zip:'فایل ZIP معتبر نیست یا از ۶۰ مگابایت بیشتر است.',zip_requires_six_jpegs:'فایل ZIP باید دقیقاً پنج اسلاید JPEG و یک کلاژ JPEG داشته باشد؛ فایل‌های اضافی را حذف کنید.',zip_invalid_jpeg:'حداقل یکی از فایل‌های داخل ZIP تصویر JPEG معتبر نیست.',zip_image_dimensions_invalid:'پنج تصویر باید ۱۲۰۰×۱۲۰۰ و کلاژ باید ۱۶۰۰×۱۲۰۰ پیکسل باشد.',publish_already_claimed:'این ارسال قبلاً آغاز شده است؛ وضعیت را تازه‌سازی کنید.',existing_publication_requires_reconciliation:'برای این خبر قبلاً ارسال ثبت شده؛ ابتدا نتیجهٔ قبلی را بررسی کنید.',github_media_write_denied:'توکن سرور مجوز نوشتن در مخزن Main-website ندارد. فایل بارگذاری شده و ثبت در GitHub را می‌توانید دوباره امتحان کنید.',image_requires_1200_square_or_1600_collage:'اسلاید باید ۱۲۰۰×۱۲۰۰ و تصویر کلاژ ۱۶۰۰×۱۲۰۰ پیکسل باشد.',media_required_upload_and_finalize:'رسانه‌های لازم و کلاژ را ابتدا بارگذاری کنید.',description_length_invalid:'توضیح حداقل ۴۰ نویسه باشد و از محدودیت شبکه بیشتر نشود.',publish_provider_not_configured:'اتصال انتشار روی سرور پیکربندی نشده است.'};
-Object.assign(errors,{media_video_remove_failed:'حذف ویدیو انجام نشد؛ دوباره تلاش کنید.',media_removed:'این ویدیو حذف شده است؛ فایل تازه‌ای انتخاب کنید.',media_video_selection_required:'ویدیوی جدید هنوز آماده یا تأیید نشده است. انتشار مسدود شد؛ دوباره فایل را انتخاب کنید.',publish_video_pin_unavailable:'نسخهٔ امن انتشار ویدیو هنوز فعال نیست.',publish_permission_denied:'مجوز انتشار مستقیم این حساب کافی نیست یا اعتبار اتصال تمام شده است.',publish_connection_check_failed:'بررسی اتصال سرور انجام نشد؛ تنظیمات انتشار مستقیم را بررسی کنید.',publish_provider_rejected:'شبکه درخواست را نپذیرفت؛ نتیجهٔ قبلی را پیش از هر ارسال بررسی کنید.',publish_media_processing_failed:'پردازش رسانه در شبکه ناموفق بود؛ نیازمند بررسی است.'});
+Object.assign(errors,{publish_replacement_unavailable:'قابلیت جایگزینی هنوز روی سرور فعال نیست.',publish_replacement_changed:'وضعیت انتشار تغییر کرده؛ صفحه را تازه‌سازی کنید.',publish_delete_manual_required:'حذف مستقیم برای این پست در دسترس نیست؛ پست را در خود شبکه حذف کنید.',publish_delete_unconfirmed:'حذف مستقیم تأیید نشد. پست را در شبکه بررسی کنید؛ هنوز انتشار مجدد باز نشده است.',publish_replacement_unconfirmed:'ثبت حذف تأیید نشد؛ بعد از بررسی پست، حذف دستی را تأیید کنید.',media_video_remove_failed:'حذف ویدیو انجام نشد؛ دوباره تلاش کنید.',media_removed:'این ویدیو حذف شده است؛ فایل تازه‌ای انتخاب کنید.',media_video_selection_required:'ویدیوی جدید هنوز آماده یا تأیید نشده است. انتشار مسدود شد؛ دوباره فایل را انتخاب کنید.',publish_video_pin_unavailable:'نسخهٔ امن انتشار ویدیو هنوز فعال نیست.',publish_permission_denied:'مجوز انتشار مستقیم این حساب کافی نیست یا اعتبار اتصال تمام شده است.',publish_connection_check_failed:'بررسی اتصال سرور انجام نشد؛ تنظیمات انتشار مستقیم را بررسی کنید.',publish_provider_rejected:'شبکه درخواست را نپذیرفت؛ نتیجهٔ قبلی را پیش از هر ارسال بررسی کنید.',publish_media_processing_failed:'پردازش رسانه در شبکه ناموفق بود؛ نیازمند بررسی است.'});
 export default function NewsWorkspace({report,token,onRefresh}:{report:WorkspaceReport;token:string;onRefresh:()=>void}){
  const brief=briefValue(report.creative_brief),[platform,setPlatform]=useState<Platform>('instagram'),[kind,setKind]=useState<MediaKind>('image');
  const initial=(p:Platform,k:MediaKind)=>report.dispatches?.find(d=>d.platform===p&&d.kind===k)||defaultCopy(report,p,k);
@@ -49,13 +49,22 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  const videoApproved=!!videoId&&approved&&approvedVideoId===videoId;
  const imageUrls=[0,1,2,3,4,5].map((slot)=>latest('image',slot)?.public_url||(slot===5?report.image_url:report.carousel_urls?.[slot]));
  async function api(path:string,body:unknown){const r=await fetch('/api/admin/access-manager/news/'+path,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'request_failed');return data;}
+ async function replacePublished(destination:string,url:string,direct:boolean){
+  const prompt=direct?'پست منتشرشده در '+destination+' به‌صورت دائمی از شبکه حذف شود؟ پس از تأیید حذف، امکان انتشار مجدد باز می‌شود.':'آیا پست قبلی را در '+destination+' واقعاً حذف کرده‌اید؟ با تأیید، لینک قبلی برداشته می‌شود و امکان انتشار مجدد باز خواهد شد.';
+  if(!window.confirm(prompt))return;
+  setApproved(false);setApprovedVideoId(null);
+  await run(async()=>{
+   await api('replacement',{action:direct?'delete-direct':'confirm-deleted',assetId:report.id,destination,expectedUrl:url,approved:true});
+   setMessage('حذف ثبت شد؛ اکنون ویدیوی صحیح را انتخاب و دوباره تأیید کنید.');await refreshReceipts();onRefresh();
+  });
+ }
  async function refreshReceipts(){const result=await api('video-social',{action:'status',assetId:report.id});setReceipts(result.rows);}
  useEffect(()=>{let live=true;api('video-social',{action:'status',assetId:report.id}).then(result=>{if(live)setReceipts(result.rows);}).catch(()=>{});return ()=>{live=false;};},[report.id,token]);
- async function publishExtra(network:'youtube'|'reddit'){
+ async function publishExtra(network:'youtube'|'reddit',singleCommunity?:string){
   if(!videoApproved)throw Error('media_video_selection_required');
   const messages:string[]=[];
   try{
-   const groups:string[]=network==='reddit'?(await api('video-social',{action:'memberships',assetId:report.id})).communities:[''];
+   const groups:string[]=network==='reddit'?(singleCommunity?[singleCommunity]:(await api('video-social',{action:'memberships',assetId:report.id})).communities):[''];
    if(network==='reddit'){setCommunityPreview(groups);if(!groups.length)messages.push('Reddit · No joined communities');}
    for(const community of groups){
     const label=community?'r/'+community:'YouTube';
@@ -123,7 +132,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
   setMessage('هر شش تصویر از ZIP بارگذاری و در GitHub ثبت شدند.');
   onRefresh();
  });}
- async function send(action:string){await run(async()=>{if(action==='publish'&&kind==='video'&&!videoApproved)throw Error('media_video_selection_required');const result=await api('workspace',{action,assetId:report.id,platform,kind,...draft,mediaId:kind==='video'?videoId:undefined,approved:kind==='video'?videoApproved:approved,url:postUrl});setMessage(action==='save'?'پیش‌نویس ذخیره شد.':action==='verify'?'لینک انتشار ثبت و کارت خبر به‌روز شد.':result.status==='submitted'?'ارسال ثبت شد؛ نتیجه را در شبکه بررسی و لینک پست را ثبت کنید.':'نتیجهٔ ارسال نامشخص است؛ پیش از هر اقدامی شبکه را بررسی کنید.');setApproved(false);onRefresh();});}
+ async function send(action:string){await run(async()=>{if(action==='publish'&&kind==='video'&&!videoApproved)throw Error('media_video_selection_required');const result=await api('workspace',{action,assetId:report.id,platform,kind,...draft,mediaId:kind==='video'?videoId:undefined,approved:kind==='video'?videoApproved:approved,url:postUrl});setMessage(action==='save'?'پیش‌نویس ذخیره شد.':action==='verify'?'لینک انتشار ثبت و کارت خبر به‌روز شد.':['published','submitted'].includes(result.status)?'ارسال ثبت شد؛ نتیجه را در شبکه بررسی کنید.':'نتیجهٔ ارسال نامشخص است؛ پیش از هر اقدامی شبکه را بررسی کنید.');setApproved(false);onRefresh();});}
  async function publishAll(mediaKind:MediaKind){await run(async()=>{
   if(mediaKind==='video'&&!videoApproved)throw Error('media_video_selection_required');
  const copies=Object.fromEntries(newsDestinations.map(p=>[p,copy[p+mediaKind]||initial(p,mediaKind)]));
@@ -181,11 +190,27 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {legacy&&<p>انتشار قبلی این خبر در همین شبکه ثبت شده؛ ارسال دوباره مسدود است.</p>}
  {!locked&&!legacy&&<button type="button" disabled={busy} onClick={()=>void send('save')}>ذخیرهٔ پیش‌نویس {platform}</button>}
  <label style={{display:'block',margin:'12px 0'}}><input type="checkbox" checked={approved} disabled={busy} onChange={e=>{setApproved(e.target.checked);setApprovedVideoId(e.target.checked?videoId:null);}}/> متن و رسانه را برای مقصدهای دکمهٔ انتخاب‌شده تأیید می‌کنم.</label>
+ {!locked&&!legacy&&kind==='video'&&<button type="button" disabled={busy||!videoApproved} onClick={()=>void send('publish')}>انتشار ویدیوی جدید فقط در {platform}</button>}
  <div style={{display:'flex',gap:12,flexWrap:'wrap'}}><button type="button" disabled={busy||!approved} onClick={()=>void publishAll('image')}>انتشار عکس در هر سه شبکه</button><button type="button" disabled={busy||!videoApproved} onClick={()=>void publishAll('video')}>انتشار ویدیو در هر پنج شبکه</button></div>
  <p>هر دکمه با متن و هشتگ مخصوص هر شبکه ارسال می‌کند. ارسال‌های ثبت‌شده یا نامشخص دوباره ارسال نمی‌شوند.</p>
  {report.dispatches?.filter(d=>['processing','submitted','unknown'].includes(d.status)).map(d=><p key={d.platform+d.kind}>{d.platform} · {d.kind==='image'?'عکس':'ویدیو'} · {d.status==='processing'?'در حال آماده‌سازی؛ ادامهٔ پردازش به‌صورت خودکار بررسی می‌شود':d.status==='submitted'?'ارسال ثبت شده؛ لینک در حال بررسی است':'نتیجه نامشخص؛ ارسال دوباره مسدود است'} <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('workspace',{action:'reconcile',assetId:report.id,platform:d.platform,kind:d.kind});setMessage(result.status==='published'?'انتشار تأیید شد و لینک خبر به‌روز شد.':result.status==='processing'?'رسانه هنوز در شبکه در حال پردازش است.':'وضعیت بررسی شد؛ اگر لینک تأیید نشد، همان پست موجود را در شبکه بررسی کنید.');onRefresh();})}>بررسی نتیجهٔ همین ارسال</button></p>)}
  {batchResults.length>0&&<ul aria-label="نتیجهٔ انتشار در سه شبکه">{batchResults.map(r=><li key={r.platform}>{r.platform}: {statusLabels[r.status]||r.status}{r.error&&<> · {errors[r.error]||r.error}</>}</li>)}</ul>}
 
+ <section aria-label="مدیریت ویدیوهای منتشرشده" style={{padding:12,border:'1px solid #dbe5ed',borderRadius:8,marginTop:16}}>
+ <h4>حذف و جایگزینی ویدیوی منتشرشده</h4>
+ <p>پس از حذف پست قبلی در همان شبکه، لینک قبلی از خبر برداشته و انتشار ویدیوی جدید برای همان مقصد باز می‌شود. ابتدا حذف را تأیید کنید؛ انتشار جدید خودکار نیست.</p>
+ {[
+  ...(report.dispatches??[]).filter(d=>d.kind==='video'&&['published','submitted'].includes(d.status)&&d.external_post_url).map(d=>({destination:d.platform,url:d.external_post_url!})),
+  ...receipts.filter(r=>r.status==='submitted'&&r.post_url).map(r=>({destination:r.destination,url:r.post_url!}))
+ ].map(({destination,url})=><div key={destination} style={{padding:8,borderBottom:'1px solid #dbe5ed'}}>
+  <strong dir="ltr">{destination}</strong>{safeUrl(url)&&<> · <a href={safeUrl(url)} target="_blank" rel="noreferrer">باز کردن پست قبلی</a></>}
+  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+   <button type="button" disabled={busy} onClick={()=>void replacePublished(destination,url,true)} style={{color:'#a32020'}}>حذف مستقیم پست</button>
+   <button type="button" disabled={busy} onClick={()=>void replacePublished(destination,url,false)}>پست را دستی حذف کردم · جایگزینی</button>
+  </div>
+ </div>)}
+ <p>اگر حذف مستقیم به‌دلیل مجوز شبکه انجام نشد، لینک پست را باز کنید، آن را در شبکه حذف کنید و سپس گزینهٔ تأیید حذف دستی را بزنید.</p>
+ </section>
  <section><h4>YouTube @linkoteq · Reddit u/Linkoteq</h4>
  <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('video-social',{action:'connection-status'});setVideoResults((['youtube','reddit'] as const).map(network=>{const s=result[network];return network+' · '+(s.verified?'Connection verified':s.error||'Connection check failed')+(s.missing?.length?' · Missing: '+s.missing.join(', '):'');}));})}>Test YouTube / Reddit Connection</button>
  <p>ویدیوی مربعی یا عمودی تا سه دقیقه برای Shorts ارسال می‌شود. ویدیوهای دیگر به‌صورت عادی بارگذاری می‌شوند. در Reddit لینک ویدیو به انجمن‌های عضو ارسال می‌شود و نتیجهٔ هر انجمن جدا ثبت می‌شود.</p>
@@ -201,7 +226,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  <label>عنوان ویدیو <input maxLength={100} disabled={busy} value={videoTitle} onChange={e=>{setApproved(false);setVideoTitle(e.target.value);}}/></label>
  <label>توضیح YouTube <textarea maxLength={5000} disabled={busy} value={videoDescription} onChange={e=>{setApproved(false);setVideoDescription(e.target.value);}}/></label>
  <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('video-social',{action:'memberships',assetId:report.id});setCommunityPreview(result.communities);setMessage(result.communities.length+' انجمن');})}>نمایش انجمن‌های عضو</button>
- {communityPreview.length>0&&<p dir="ltr">{communityPreview.map(n=>'r/'+n).join(' · ')}</p>}
+ {communityPreview.length>0&&<div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{communityPreview.map(n=><button key={n} type="button" disabled={busy||!videoApproved} onClick={()=>void run(async()=>{setVideoResults([]);await publishExtra('reddit',n);setApproved(false);})}>انتشار فقط در r/{n}</button>)}</div>}
  {(['youtube','reddit'] as const).map(network=><button key={network} type="button" disabled={busy||!videoApproved} onClick={()=>void run(async()=>{setVideoResults([]);await publishExtra(network);setApproved(false);})}>انتشار ویدیو · {network}</button>)}
  {videoResults.map((line,i)=><p key={i} dir="auto">{line}</p>)}
  {receipts.map(r=><p key={r.destination} dir="auto">{r.destination} · {r.detail||r.status} {r.post_url&&<a href={r.post_url} target="_blank" rel="noreferrer">مشاهدهٔ پست</a>}</p>)}
