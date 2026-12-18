@@ -8,6 +8,13 @@ export async function POST(request:Request){
  try{
  const {db,root}=await newsOwner(request);const b=await request.json();const id=assetId(b.assetId);
  const {data:asset}=await db.from('ai_news_social_assets').select('id').eq('id',id).maybeSingle();if(!asset)throw Error('invalid_asset');
+ if(b.action==='remove-video'){
+  // Invalidate every attempt for this story, not just the latest: no older video can reappear.
+  // Keep immutable storage/GitHub bytes for existing approved dispatches and published links.
+  const {error:removed}=await db.from('news_workspace_media').update({status:'failed'}).eq('asset_id',id).eq('kind','video').eq('slot',0);
+  if(removed)throw Error('media_video_remove_failed');
+  return NextResponse.json({removed:true},{headers:newsHeaders});
+ }
  if(b.action==='prepare'){
   const kind=b.kind,slot=Number(b.slot),limit=(kind==='image'?8:80)*1024*1024;
   if(!['image','video'].includes(kind)||!Number.isInteger(slot)||slot<0||slot>(kind==='image'?5:0)||!Number.isSafeInteger(b.size)||b.size<1||b.size>limit)throw Error('invalid_media_size_or_slot');
@@ -20,6 +27,7 @@ export async function POST(request:Request){
  }
  if(b.action!=='finalize')throw Error('invalid_action');
  const {data:media,error}=await db.from('news_workspace_media').select('*').eq('id',assetId(b.mediaId)).eq('asset_id',id).single();if(error||!media)throw Error('invalid_media');
+ if(media.status==='failed')throw Error('media_removed');
  if(media.status==='ready'&&media.github_commit)return NextResponse.json({media},{headers:newsHeaders});
  const res=await fetch(media.public_url,{cache:'no-store',signal:AbortSignal.timeout(90000)});if(!res.ok||!res.body)throw Error('uploaded_file_unavailable');
  const limit=(media.kind==='image'?8:80)*1024*1024;
@@ -30,10 +38,11 @@ export async function POST(request:Request){
  else if(!videoSignature(bytes))throw Error('real_mp4_required');
  const githubPath=`public/marketing/news/${id}/${media.id}.${media.kind==='image'?'jpg':'mp4'}`;
  // Public delivery can work independently while a GitHub credential is repaired.
- const {error:validated}=await db.from('news_workspace_media').update({status:'ready'}).eq('id',media.id);
- if(validated)throw Error('upload_validation_save_failed');
+ const {data:validated,error:validationError}=await db.from('news_workspace_media').update({status:'ready'}).eq('id',media.id).neq('status','failed').select('id').maybeSingle();
+ if(validationError)throw Error('upload_validation_save_failed');
+ if(!validated)throw Error('media_removed');
  const sha=await commitNewsFiles([{path:githubPath,content:bytes.toString('base64')}]);
- const {data:saved,error:save}=await db.from('news_workspace_media').update({status:'ready',github_path:githubPath,github_commit:sha}).eq('id',media.id).select().single();if(save)throw Error('github_saved_finalize_again');
+ const {data:saved,error:save}=await db.from('news_workspace_media').update({status:'ready',github_path:githubPath,github_commit:sha}).eq('id',media.id).neq('status','failed').select().maybeSingle();if(save)throw Error('github_saved_finalize_again');if(!saved)throw Error('media_removed');
  return NextResponse.json({media:saved},{headers:newsHeaders});
  }catch(error){return newsError(error);}
 }
