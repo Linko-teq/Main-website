@@ -51,9 +51,9 @@ test('website reconciliation keeps original publication date, slug and image/vid
  const after=(await db.query('select * from ai_news_website_feed')).rows[0];assert.equal(after.slug,before.slug);assert.equal(after.published_at.getTime(),before.published_at.getTime());assert.equal(after.social_links.instagram,'https://instagram.com/p/IMAGE');assert.equal(after.video_links.instagram,'https://instagram.com/reel/VIDEO');
  await db.exec('set role authenticated');await assert.rejects(db.query('select * from news_manual_dispatches'),/permission denied/);await assert.rejects(db.query(`select news_confirm_publication('00000000-0000-4000-8000-000000000002',null)`),/permission denied/);await db.close();
 });
-function publisherHarness({uncertain=false,serviceVerification=false,processing=false,windsorEnabled=false,permissionDenied=false,missingToken=false}={}){
- const root='https://example.supabase.co',job={id:'00000000-0000-4000-8000-000000000001',asset_id:'asset',platform:'instagram',kind:'image',status:'draft',description:'An engineering news description with enough detail for publishing.',hashtags:'#BIM',updated_at:'v1'};
- const tables={news_manual_dispatches:[job],news_workspace_media:[0,1,2,3,4,5].map(slot=>({slot,kind:'image',status:'ready',asset_id:'asset',public_url:root+'/storage/v1/object/public/blog-media/news-command-center/asset/'+slot+'.jpg'})),ai_news_social_publications:[]};
+function publisherHarness({uncertain=false,serviceVerification=false,processing=false,windsorEnabled=false,permissionDenied=false,missingToken=false,videoRows=[]}={}){
+ const root='https://example.supabase.co',job={id:'00000000-0000-4000-8000-000000000001',asset_id:'asset',platform:'instagram',kind:videoRows.length?'video':'image',status:'draft',description:'An engineering news description with enough detail for publishing.',hashtags:'#BIM',updated_at:'v1'};
+ const tables={news_manual_dispatches:[job],news_workspace_media:[...videoRows.map(m=>({...m,kind:'video',slot:0,asset_id:'asset',public_url:root+'/storage/v1/object/public/blog-media/news-command-center/asset/'+m.id+'.mp4'})),...[0,1,2,3,4,5].map(slot=>({slot,kind:'image',status:'ready',asset_id:'asset',public_url:root+'/storage/v1/object/public/blog-media/news-command-center/asset/'+slot+'.jpg'}))],ai_news_social_publications:[]};
  let handler,sends=0,windsorSends=0;
  const db={rpc:async()=>({error:null}),from(table){let patch=null;const filters=[];const q={select(){return q;},order(){return q;},eq(k,v){filters.push(r=>(k==='provider_state->>phase'?r.provider_state?.phase:r[k])===v);return q;},in(k,v){filters.push(r=>v.includes(r[k]));return q;},update(p){patch=p;return q;},run(single){const matches=tables[table].filter(r=>filters.every(fn=>fn(r)));if(patch)matches.forEach(r=>Object.assign(r,patch));const result=structuredClone(matches);return {data:single?result[0]||null:result,error:null};},maybeSingle(){return Promise.resolve(q.run(true));},then(resolve,reject){return Promise.resolve(q.run(false)).then(resolve,reject);}};return q;}};
  const compile=path=>ts.transpileModule(read(path),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
@@ -62,6 +62,7 @@ function publisherHarness({uncertain=false,serviceVerification=false,processing=
  const mockFetch=async(url,options)=>{
   if(options?.method==='HEAD')return new Response(null,{status:serviceVerification?200:401});
   if(String(url).includes('connectors.windsor.ai')){if(options?.method==='POST'){windsorSends++;return Response.json({media_id:'99999999999999'});}return Response.json([{id:'create_carousel_post'}]);}
+  if(String(url).endsWith('.mp4'))return new Response(new Uint8Array([0,0,0,24,102,116,121,112,105,115,111,109]),{status:206,headers:{'content-range':'bytes 0-11/1024'}});
   if(String(url).includes('/storage/'))return new Response(new Uint8Array([255,216,255,192,0,11,8,4,176,4,176,1,1,17,0,255,217]));
   if(String(url).includes('/media_publish')){sends++;if(permissionDenied)return Response.json({error:{code:190}},{status:400});if(uncertain)throw Error('timeout');return Response.json({id:'12345678912345'});}
   if(String(url).includes('status_code'))return Response.json({status_code:processing&&checks++===0?'IN_PROGRESS':'FINISHED'});
@@ -129,4 +130,52 @@ test('explicit auth rejection falls back once under concurrent clicks and saves 
 test('configured Windsor handles missing native token but never follows an ambiguous native timeout',async()=>{
  const missing=publisherHarness({windsorEnabled:true,missingToken:true});await missing.call();assert.equal(missing.sends,0);assert.equal(missing.windsorSends,1);
  const timed=publisherHarness({windsorEnabled:true,uncertain:true});await timed.call();assert.equal(timed.job.status,'unknown');assert.equal(timed.windsorSends,0);
+});
+
+test('a newer unfinished video blocks an older ready video and no network request is sent',async()=>{
+ const h=publisherHarness({videoRows:[{id:'new',status:'uploading'},{id:'old',status:'ready'}]});
+ for(const mediaId of [undefined,'old','new']){
+  const response=await h.call(true,{mediaId});assert.equal(response.status,409);
+  assert.equal((await response.json()).error,'media_video_selection_required');
+ }
+ assert.equal(h.sends,0);assert.equal(h.job.status,'draft');
+});
+test('the ready selected video alone becomes the immutable approved media URL',async()=>{
+ const h=publisherHarness({videoRows:[{id:'new',status:'ready'},{id:'old',status:'ready'}]});
+ assert.equal((await h.call(true,{mediaId:'old'})).status,409);
+ const response=await h.call(true,{mediaId:'new'});assert.equal(response.status,200);
+ assert.equal(h.sends,1);assert.equal(h.job.media_urls[0].endsWith('/new.mp4'),true);
+});
+test('video preview uses the chosen local file and all new sends carry its approved ID',()=>{
+ const page=read('app/admin/access-manager/NewsWorkspace.tsx');
+ assert.match(page,/URL.createObjectURL\(file\)/);
+ assert.match(page,/URL.revokeObjectURL\(localVideoUrl\)/);
+ assert.match(page,/setApproved\(false\);setApprovedVideoId\(null\)/);
+ assert.match(page,/videoPreview=selectedVideo\?\.url/);
+ assert.match(page,/mediaId:videoId,approved:videoApproved/);
+ assert.match(page,/mediaId:mediaKind==='video'\?videoId:undefined/);
+ assert.match(read('app/api/admin/access-manager/news/workspace/route.ts'),/videoPinVersion!==1/);
+ assert.match(read('app/api/admin/access-manager/news/video-social/route.ts'),/selectedNewsVideo\(db,asset,b.mediaId\)/);
+});
+
+test('server checks the newest video attempt even when it is not ready',async()=>{
+ const mod={exports:{}};
+ vm.runInNewContext(ts.transpileModule(read('lib/news/server.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:mod.exports,require:()=>({}),URL});
+ const old='00000000-0000-4000-8000-000000000021',fresh='00000000-0000-4000-8000-000000000022';
+ let row={id:fresh,status:'uploading',byte_size:1024};
+ const filters=[];
+ const q={select(){return q;},eq(k,v){filters.push([k,v]);return q;},order(){return q;},limit(){return q;},maybeSingle:async()=>({data:row,error:null})};
+ const db={from:()=>q};
+ await assert.rejects(mod.exports.selectedNewsVideo(db,'story',old),/media_video_selection_required/);
+ await assert.rejects(mod.exports.selectedNewsVideo(db,'story',fresh),/media_video_selection_required/);
+ row={...row,status:'ready'};
+ await assert.rejects(mod.exports.selectedNewsVideo(db,'story',old),/media_video_selection_required/);
+ assert.equal((await mod.exports.selectedNewsVideo(db,'story',fresh)).id,fresh);
+ assert.equal(filters.some(([k])=>k==='status'),false);
+});
+
+test('news workspace JSX compiles without syntax diagnostics',()=>{
+ const path='app/admin/access-manager/NewsWorkspace.tsx';
+ const result=ts.transpileModule(read(path),{fileName:path,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext}});
+ assert.deepEqual(result.diagnostics,[]);
 });
