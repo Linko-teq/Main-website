@@ -40,8 +40,25 @@ export type CatalogFetch=(url:string,init:RequestInit)=>Promise<Response>;
 export type SyncCache={snapshot:CatalogProjection|null};
 const empty=():CatalogProjection=>({schemaVersion:CATALOG_SCHEMA_VERSION,synchronization:"unavailable",sourceRevision:null,lastSuccessfulSync:null,error:null,products:[]});
 /** A validated last-known-good snapshot is process-local; cross-instance persistence needs a separately approved store. */
-export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={snapshot:null}){
+export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={snapshot:null},cooldownMs=0){
+  let inFlight:Promise<CatalogProjection>|null=null;
+  let lastAttempt=0;
+  let lastResult:CatalogProjection|null=null;
   return async function synchronize(token:string|undefined,now:()=>string=()=>new Date().toISOString()):Promise<CatalogProjection>{
+    // Revalidate immediately when credentials disappear, never report a cached live result.
+    if(!token)return attempt(token,now);
+    if(inFlight)return inFlight;
+    const stamp=Date.parse(now());
+    if(cooldownMs>0 && lastResult && Number.isFinite(stamp) &&
+       stamp>=lastAttempt && stamp-lastAttempt<cooldownMs)return lastResult;
+    inFlight=attempt(token,now);
+    try{
+      const result=await inFlight;
+      if(Number.isFinite(stamp)){lastAttempt=stamp;lastResult=result;}
+      return result;
+    }finally{inFlight=null;}
+  };
+  async function attempt(token:string|undefined,now:()=>string):Promise<CatalogProjection>{
     let error:CatalogProjection["error"]=null;
     if(!token)error="missing_credentials";
     else try{
