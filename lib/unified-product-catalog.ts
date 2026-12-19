@@ -1,0 +1,71 @@
+/**
+ * CAT-001: versioned, sanitized projection. Never use this public data as an
+ * entitlement or release signal. Source metadata is strictly allowlisted.
+ */
+export const CATALOG_SCHEMA_VERSION = 1 as const;
+export const LIFECYCLES = ["Released","Beta","Development Preview","In Development","Planned","Unavailable"] as const;
+export type Lifecycle = typeof LIFECYCLES[number];
+export type SyncState = "live" | "stale" | "unavailable";
+export type LiveVerification = "verified" | "unverified";
+export type CatalogProduct = {
+  id:string; slug:string; title:string; category:string; lifecycle:Lifecycle;
+  url:string|null; entitlement:"unverified"; liveVerification:LiveVerification;
+  sourceRevision:string|null;
+};
+export type CatalogProjection = {
+  schemaVersion:1; synchronization:SyncState; sourceRevision:string|null;
+  lastSuccessfulSync:string|null; error:"missing_credentials"|"http_error"|"invalid_source"|"timeout"|null;
+  products:CatalogProduct[];
+};
+type SourceRow={slug?:unknown;title?:unknown;category?:unknown;status?:unknown};
+const validText=(s:unknown)=>typeof s==="string" && s.length>0 && s.length<=150 &&
+  !/[<>@]|https?:|private|secret|token|confidential/i.test(s);
+const validSlug=(s:unknown)=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=100;
+const revision=(s:string|null)=>s && /^[a-f0-9]{40}$/.test(s)?s:null;
+/** Returns only public metadata; ignores source summary, path, workbook or queue fields. */
+export function sanitizeModules(input:unknown, sourceRevision:string|null):CatalogProduct[] {
+  if(!Array.isArray(input)||!input.length||input.length>2000)throw Error("invalid_source");
+  const used=new Set<string>();
+  return input.map((value:SourceRow)=>{
+    if(!value || typeof value!=="object" || !validSlug(value.slug) ||
+      !validText(value.title)||!validText(value.category)|| value.status!=="preview" ||
+      used.has(value.slug as string))throw Error("invalid_source");
+    const slug=value.slug as string;used.add(slug);
+    return {id:"module:"+slug,slug,title:value.title as string,category:value.category as string,
+      lifecycle:"Development Preview" as const,url:null,entitlement:"unverified" as const,
+      liveVerification:"unverified" as const,sourceRevision:revision(sourceRevision)};
+  });
+}
+export type CatalogFetch=(url:string,init:RequestInit)=>Promise<Response>;
+export type SyncCache={snapshot:CatalogProjection|null};
+const empty=():CatalogProjection=>({schemaVersion:CATALOG_SCHEMA_VERSION,synchronization:"unavailable",sourceRevision:null,lastSuccessfulSync:null,error:null,products:[]});
+/** A validated last-known-good snapshot is process-local; cross-instance persistence needs a separately approved store. */
+export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={snapshot:null}){
+  return async function synchronize(token:string|undefined,now:()=>string=()=>new Date().toISOString()):Promise<CatalogProjection>{
+    let error:CatalogProjection["error"]=null;
+    if(!token)error="missing_credentials";
+    else try{
+      const response=await fetcher("https://api.github.com/repos/Linko-teq/linkoteq-modules/contents/catalog.json?ref=main",{
+        headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github.raw+json"},
+        cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4000)
+      });
+      if(!response.ok){error="http_error";}
+      else{
+        const bytes=await response.text();
+        if(bytes.length>1_000_000)throw Error("invalid_source");
+        const sha=response.headers.get("x-github-blob-sha");
+        // GitHub raw responses may not expose a blob SHA: revision is then unverified, never fabricated.
+        const sourceRevision=revision(sha);
+        const products=sanitizeModules(JSON.parse(bytes),sourceRevision);
+        const valid:CatalogProjection={schemaVersion:1,synchronization:"live",sourceRevision,
+          lastSuccessfulSync:now(),error:null,products};
+        cache.snapshot=valid;return valid;
+      }
+    }catch(e){error=e instanceof Error && (e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"invalid_source";}
+    const old=cache.snapshot;
+    return old?{...old,synchronization:"stale",error}: {...empty(),error};
+  };
+}
+export const selectCatalogItems=(projection:CatalogProjection)=>projection.products.map(x=>({
+  kind:"module",title:x.title,status:x.lifecycle,url:x.url||"",id:x.id
+}));
