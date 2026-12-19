@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {csaConcreteResearch,csaMomentResearch,csaEnvelope,csaAnchorageResearch,type Section,type Anchorage,type Load} from '../lib/linkoteq-modules/csa-punching-research.ts';
+const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)));
+const p:Section={bo:1000,d:200,X:175,Y:175,Ixx:5.208333333333333e9,Iyy:5.208333333333333e9,Ixy:-3.125e9,det:5.208333333333333e9**2-3.125e9**2,segments:[{a:{x:300,y:-200},b:{x:300,y:300}},{a:{x:300,y:300},b:{x:-200,y:300}}]};
+const l:Load={id:'ULS1',Vu:100,Mx:0,My:0,gx:.4,gy:.4,refX:0,refY:0};
+const c={edition:'CSA A23.3-24' as const,position:'corner' as const,cx:400,cy:400,d:200,bo:1000,fc:25,lambda:1,phiC:.65};
+const a:Anchorage={diameter:12,fy:400,assemblyHeight:195,h:250,topCover:25,bottomCover:25,minHeight:180,minThickness:5,minRatio:5,astmRequired:true,top:{diameter:40,thickness:8,mechanical:true,designN:30000,nominalProofN:50000},bottom:{diameter:42,thickness:8,mechanical:true,designN:25000,nominalProofN:50000},steelDesignN:35000,railDesignN:28000,productEvidence:'synthetic',proofEvidence:'synthetic'};
+test('2024 reported formula and size effect',()=>{near(csaConcreteResearch(c).stress,1.235);near(csaConcreteResearch({...c,d:500}).sizeEffect!,1300/1500);});
+test('2019 has no automatic 2024 fallback',()=>{assert.throws(()=>csaConcreteResearch({...c,edition:'CSA A23.3-19'}));near(csaConcreteResearch({...c,edition:'CSA A23.3-19',external2019Stress:1.1}).capacityKN,220);});
+test('right-hand transport and fractions after translation',()=>{const r=csaMomentResearch(p,l);near(r.mxG,-17500000);near(r.myG,17500000);near(r.mx,-7000000);near(r.my,-7000000);near(r.avg,.5);});
+test('same physical loads re-referenced give same demand',()=>{const x=csaMomentResearch(p,l),y=csaMomentResearch(p,{...l,refX:100,refY:200,Mx:-20,My:10});near(x.peak,y.peak);});
+test('envelope retains simultaneous combinations and rejects duplicate IDs',()=>{const r=csaEnvelope(p,[l,{...l,id:'ULS2',Mx:200}]);assert.equal(r.governing.loadId,'ULS2');assert.throws(()=>csaEnvelope(p,[l,l]));});
+test('two heads and conditional ASTM gross ratio',()=>{const r=csaAnchorageResearch(a);assert.ok(r.eligible);near(r.force,25000);near(r.yieldN,36*Math.PI*400);assert.equal(r.status,'NOT_VERIFIED_CODE_TEXT');const smaller={...a,bottom:{...a.bottom,diameter:30}};assert.equal(csaAnchorageResearch(smaller).eligible,false);assert.equal(csaAnchorageResearch({...smaller,astmRequired:false}).eligible,true);});
+test('missing head, proof, evidence, and fit independently block layout',()=>{for(const x of [{...a,top:{...a.top,mechanical:false}},{...a,bottom:{...a.bottom,nominalProofN:1000}},{...a,productEvidence:''},{...a,assemblyHeight:220}])assert.equal(csaAnchorageResearch(x).eligible,false);});
+test('invalid inputs rejected',()=>{assert.throws(()=>csaConcreteResearch({...c,fc:NaN}));assert.throws(()=>csaMomentResearch(p,{...l,gx:2}));assert.throws(()=>csaAnchorageResearch({...a,diameter:0}));});

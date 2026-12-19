@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {nail2024 as run,nailDefault as d} from '../lib/linkoteq-modules/wood-nailed-2024.ts';
+const lb=.0044482216152605,inch=25.4,psi=.006894757293168;
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('upstream 16d smooth nail lateral',()=>{const r=run(d);assert.equal(r.mode,'IV');assert.equal(Math.round(r.Z/lb),141);});
+test('upstream 16d withdrawal',()=>near(run(d).Wref*inch/lb,39.5,.1/39.5));
+test('upstream conventional #10 screw withdrawal',()=>{const r=run({...d,kind:'screw',D:.190*inch,Dr:.190*inch,L:3*inch,p:1.5*inch,pt:1.5*inch,Fyb:80000*psi});near(r.Wp/lb,2850*.25*.190*1.5);});
+test('combined nail independent linear interaction',()=>{const r=run({...d,V:3,W:2});near(r.ratio,3/(4*r.Zp)+2/(4*r.Wp));});
+test('combined screw independent squared interaction',()=>{const r=run({...d,kind:'screw',V:3,W:2});near(r.ratio,(9/(4*r.Zp)+4/(4*r.Wp))/Math.hypot(3,2));});
+test('end grain lateral only and withdrawal rejected',()=>{near(run({...d,grain:'end'}).Zp,run(d).Z*.67);assert.throws(()=>run({...d,grain:'end',W:1}));});
+test('LRFD and pure withdrawal, required number',()=>{const r=run({...d,method:'LRFD',time:.8,V:0,W:2});near(r.Wp/run(d).Wp,3.32*.65*.8);near(r.Za,r.Wp);assert.equal(r.required,Math.ceil(2/r.Wp));});
+test('invalid and boundary penetration, root diameter, inactive field',()=>{assert.throws(()=>run({...d,p:6*d.D-.001}));assert.doesNotThrow(()=>run({...d,p:6*d.D}));for(const p of [{D:6.35},{n:0},{V:-1},{Gm:NaN},{p:99},{kind:'screw',Dr:5},{kind:'screw',pt:99}])assert.throws(()=>run({...d,...p} as typeof d));assert.doesNotThrow(()=>run({...d,Dr:NaN,pt:NaN,time:NaN}));});

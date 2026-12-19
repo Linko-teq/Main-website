@@ -1,5 +1,5 @@
 import {modules} from "./public-review-catalog";
-const snapshot=[...modules,{slug:"beam-ledge",title:"Reinforced Concrete Beam Ledge — Mechanics Preview",category:"Concrete"}];
+const snapshot=[...modules];
 const registered=new Set<string>(modules.map(m=>m.slug));
 export async function moduleRows(){
  const fallback=snapshot.map(m=>({...m,available:registered.has(m.slug)}));

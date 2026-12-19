@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {concreteBeam31819 as run,concreteBeamDefault as d} from "../lib/linkoteq-modules/concrete-beam-31819.ts";
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const psi=.006894757293168,kip=4.4482216152605,inch=25.4;
+const us={...d,b:12*inch,h:24*inch,fc:4000*psi,fy:60000*psi,fyt:60000*psi,cover:1.5*inch,ds:.375*inch,db:inch,Ab:.79*inch**2,n:3,Av:.22*inch**2,s:10*inch,L:20*.3048,wu:3.48*kip/.3048,Ec:57000*Math.sqrt(4000)*psi};
+test("source simple span factored demand and shear",()=>{const o=run(us);near(o.Mu,3.48*20**2/8*kip*.3048);const depth=24-1.5-.375-.5;near(o.phiVn,.75*(2*Math.sqrt(4000)*12*depth/1000+.22*60*depth/10)*kip,1e-8);});
+test("source singly reinforced rectangular flexure",()=>{const o=run({...us,cover:2*inch,ds:0,Av:0,s:0});const a=2.37*60/(.85*4*12);near(o.Mn,2.37*60*(21.5-a/2)*kip*.0254,1e-8);});
+test("source T flange block",()=>{const o=run({...us,shape:"tee",bf:48*inch,hf:4*inch,cover:2*inch,ds:0,Av:0,s:0});const a=2.37*60/(.85*4*48);near(o.Mn,2.37*60*(21.5-a/2)*kip*.0254,1e-8);});
+test("T block extends into web",()=>{const o=run({...d,shape:"tee",bf:600,hf:20});assert.ok(o.a>20);const A=600*20+300*(o.a-20),y=(600*20*10+300*(o.a-20)*(20+(o.a-20)/2))/A;near(o.Mn,o.As*d.fy*(o.d-y)/1e6);});
+test("no stirrup size effect source",()=>{const o=run({...us,ds:0,Av:0,s:0});const depth=22,rho=2.37/(12*depth),ls=Math.sqrt(2/(1+depth/10));near(o.phiVn,.75*8*ls*Math.cbrt(rho)*Math.sqrt(4000)*12*depth/1000*kip,1e-8);});
+test("independent load and cracked rectangle",()=>{const o=run(d),n=29000000*psi/d.Ec,r=o.As/(d.b*o.d),k=Math.sqrt((r*n)**2+2*r*n)-r*n;near(o.Mu,180);near(o.Vu,120);near(o.kd,k*o.d);near(o.Icr,d.b*(k*o.d)**3/3+n*o.As*(o.d-k*o.d)**2);});
+test("effective inertia boundary and zero loads",()=>{const z=run({...d,wu:0,Pu:0,ws:0,Ps:0});near(z.delta,0);near(z.Ie,z.Ig);const w=(2*z.Mcr/3)*8/d.L**2;near(run({...d,ws:w*(1-1e-8)}).Ie,z.Ig);assert.ok(run({...d,ws:w*1.001}).Ie<z.Ig);});
+test("ratio around unity",()=>{const a=run(d);for(const k of [.999,1,1.001])near(run({...d,wu:a.phiMn*8/d.L**2*k}).flexRatio,k);});
+test("invalid section and load inputs",()=>{for(const p of [{fc:NaN},{L:0},{wu:-1},{n:2.5},{cover:500},{fy:1000},{Av:0},{s:0},{shape:"tee" as const,hf:700},{n:30},{Ec:Infinity}])assert.throws(()=>run({...d,...p}));});

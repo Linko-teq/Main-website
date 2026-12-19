@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {ledgeMechanics,ledgeExample as e} from '../lib/linkoteq-modules/beam-ledge.ts';
+import {aciLedge} from '../lib/linkoteq-modules/beam-ledge-aci.ts';
+import {csaLedge} from '../lib/linkoteq-modules/beam-ledge-csa.ts';
+const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b)));
+const check=(r:ReturnType<typeof ledgeMechanics>,name:string)=>r.checks.find(c=>c.name===name)!;
+test('independent 3-4-5 equilibrium and units',()=>{const r=ledgeMechanics(e);near(r.rootMoment,21.6);near(r.torque,30);near(r.tie,102);near(r.strut,150);near(r.hanger,120);near(r.tieRequiredArea,340);near(r.hangerRequiredArea,400);near(r.theta,53.13010235415598);});
+test('bearing, direct shear, and supplied punching perimeter arithmetic',()=>{const r=ledgeMechanics(e);near(r.padArea,30000);near(check(r,'Bearing pressure').demand,4);near(check(r,'Direct shear').capacity,130.5);near(check(r,'Punching (entered critical perimeter)').capacity,243.6);});
+test('strut and tie equilibrium',()=>{const r=ledgeMechanics(e),t=r.theta*Math.PI/180;near(r.strut*Math.sin(t),e.V);near(r.strut*Math.cos(t)+e.H,r.tie);near(check(r,'Diagonal strut').capacity,200);near(check(r,'Local tie / flexure').capacity,150);});
+test('both ends of both reinforcement paths checked independently',()=>{assert.equal(ledgeMechanics(e).anchorageOK,false);const good={...e,tieFar:400};assert.ok(ledgeMechanics(good).anchorageOK);for(const k of ['tieNear','tieFar','hangerTop','hangerBottom'] as const)assert.equal(ledgeMechanics({...good,[k]:0}).anchorageOK,false);assert.equal(check(ledgeMechanics({...good,tieNear:0}),'Tie near anchorage').ratio,null);});
+test('signed global torque and horizontal tie load',()=>{const r=ledgeMechanics({...e,torsionArm:-250,horizontalTorsionArm:100});near(r.torque,-28.8);near(check(r,'Global torsion demand only').demand,28.8);near(ledgeMechanics({...e,V:0,H:12}).tie,12);});
+test('zero loads and pad touching boundaries',()=>{const r=ledgeMechanics({...e,V:0,H:0,a:75,y:100});near(r.tie,0);near(r.strut,0);near(r.torque,0);});
+test('invalid geometry and nonfinite inputs hard stop',()=>{for(const p of [{a:20},{y:950},{z:300},{d:350},{V:-1},{H:-1},{punchingPerimeter:0},{shearArea:1e9},{tieStress:NaN}])assert.throws(()=>ledgeMechanics({...e,...p}));});
+test('separate edition evidence, no automatic PASS',()=>{assert.equal(aciLedge({...e,edition:'ACI 318-19',usEvidence:'synthetic'}).profile,'US_EXTERNAL');assert.equal(csaLedge({...e,edition:'CSA A23.3-24',canadianEvidence:'synthetic'}).status,'NOT_VERIFIED_CODE_TEXT');assert.throws(()=>csaLedge({...e,edition:'CSA A23.3-19',canadianEvidence:''}));assert.throws(()=>aciLedge({...e,edition:'ACI 318-25',usEvidence:''}));});

@@ -1,0 +1,10 @@
+import {punchingPerimeter,punchingDemand,type Geometry} from './punching-perimeter.ts';
+export type ReinforcedInput=Geometry&{Vu:number;Mx:number;My:number;gx:number;gy:number;kind:'stud'|'stirrup';area:number;designFy:number;spacing:number;first:number;rows:number;rails:number;concreteDesignStress:number;maxDesignStress:number;outerDesignStress:number;outerOffset:number;maxSpacing:number;maxFirst:number};
+/** Layout screen only: externally verified design coefficients, effective crossing count and outer offset. */
+export function reinforcementScreen(i:ReinforcedInput){
+ const {area,designFy,spacing,first,rows,rails,concreteDesignStress,maxDesignStress,outerDesignStress,outerOffset,maxSpacing,maxFirst}=i;
+ if(!['stud','stirrup'].includes(i.kind)||![area,designFy,spacing,first,rows,rails,concreteDesignStress,maxDesignStress,outerDesignStress,outerOffset,maxSpacing,maxFirst].every(Number.isFinite)||Math.min(area,designFy,spacing,first,outerDesignStress,maxSpacing,maxFirst)<=0||concreteDesignStress<0||maxDesignStress<=concreteDesignStress||!Number.isInteger(rows)||rows<1||rows>40||!Number.isInteger(rails)||rails<1||rails>100||outerOffset<=first+(rows-1)*spacing||outerOffset<=i.d/2)throw Error('Invalid reinforcement layout or externally verified resistance limits.');
+ const inner=punchingPerimeter(i),outer=punchingPerimeter(i,outerOffset),demand=punchingDemand(inner,i.Vu,i.Mx,i.My,i.gx,i.gy),outside=punchingDemand(outer,i.Vu,i.Mx,i.My,i.gx,i.gy);
+ const Av=rails*area,steel=Av*designFy/(inner.bo*spacing),capacity=Math.min(maxDesignStress,concreteDesignStress+steel),requiredArea=demand.peak>maxDesignStress?null:Math.max(0,demand.peak-concreteDesignStress)*inner.bo*spacing/designFy;
+ return {inner,outer,demand,outside,Av,steel,capacity,requiredArea,requiredCrossings:requiredArea===null?null:Math.ceil(requiredArea/area),innerRatio:demand.peak/capacity,outerRatio:outside.peak/outerDesignStress,spacingScreen:spacing<=maxSpacing&&first<=maxFirst,totalElements:rails*rows,last:first+(rows-1)*spacing};
+}

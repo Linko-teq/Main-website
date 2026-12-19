@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {momentConnection as run,momentDefault as d} from '../lib/linkoteq-modules/steel-moment-connection.ts';
+const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('flange force couple and signed axial equilibrium',()=>{const r=run({...d,mode:'welded',N:80});near(r.top,540);near(r.bottom,-460);near(r.top+r.bottom,80);near((r.top-r.bottom)*400/2000,200);});
+test('end plate compression resultant and moment equilibrium',()=>{const r=run(d).boltRows!;assert.equal(r.status,'candidate-equilibrium');const z=[0,30,330,420],J=2*z.reduce((a,b)=>a+b*b,0);r.rows.forEach((b,k)=>near(b.primary,200000*z[k]/J));near(r.sumT!,r.compression!);near(r.momentResidual!,0);});
+test('moment reversal swaps symmetric bolt forces',()=>{const a=run(d).boltRows!,b=run({...d,M:-d.M}).boltRows!;a.rows.forEach((r,k)=>near(r.primary,b.rows[3-k].primary));});
+test('concurrent tension and shear and external prying',()=>{const r=run({...d,prying:15}).boltRows!,Ab=Math.PI*22**2/4,frv=100/8*1000/Ab,R=.75*Ab*Math.min(620,1.3*620-620*frv/(.75*372))/1000;near(r.rows[3].Rt,R);near(r.rows[3].tension,r.rows[3].primary+15);near(r.rows[0].tension,0);near(r.rows[3].shear,12.5);});
+test('bearing local minimum and shear path strengths',()=>{const r=run({...d,Agv:3000,Anv:2400});near(r.boltRows!.localR,.75*Math.min(1.2*28*20*450,2.4*22*20*450)/1000);near(r.checks.find(x=>x.name==='End plate gross shear yielding')!.resistance!,.6*345*3000/1000);near(r.checks.find(x=>x.name==='End plate net shear rupture')!.resistance!,.75*.6*450*2400/1000);});
+test('zero moment and invalid compression equilibrium unresolved',()=>{for(const i of [{M:0},{N:10000},{N:-10000}]){const r=run({...d,...i});assert.equal(r.boltRows!.status,'unresolved-compression-model');assert.equal(r.boltRows!.rows.length,0);assert.equal(r.unresolved,true);}});
+test('high shear or tension marks exceedance including exhausted tension resistance',()=>{const r=run({...d,V:3000});assert.equal(r.exceeded,true);assert.equal(r.boltRows!.rows[3].Rt,0);assert.equal(r.boltRows!.rows[3].ratio,null);});
+test('external resistances and missing data not approval',()=>{const r=run({...d,mode:'welded',flangeTensionR:400,flangeCompressionR:600,panelDemand:90,panelR:100});assert.equal(r.exceeded,true);near(r.checks[0].ratio!,1.25);near(r.checks[7].ratio!,.9);assert.equal(r.unresolved,true);assert.match(r.status,/NOT APPROVED/);});
+test('invalid geometry and resistance rejected',()=>{for(const p of [{h:0},{rows:[-100,-90,100]},{rows:[100,200]},{perRow:0},{dh:10},{plateT:0},{Anv:100,Agv:0},{endPlateMr:-1},{M:Infinity}])assert.throws(()=>run({...d,...p}));});

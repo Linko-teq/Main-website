@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {interfaceShear as run,interfaceDefault as d} from '../lib/linkoteq-modules/concrete-interface-shear.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const psi=.006894757293168;
+test('independent hand check roughened plane',()=>{const r=run(d);near(r.Ac,300000);near(r.Avf,1256);near(r.steel,.75*1256*60000*psi/1000);near(r.cap,.75*Math.min(5.6,480*psi+2.24,1600*psi)*300000/1000);near(r.requiredArea!,250000/(.75*60000*psi));assert.equal(r.requiredBars,3);});
+test('three interface coefficients and caps',()=>{const a=run(d),b=run({...d,surface:'monolithic'}),c=run({...d,surface:'smooth'});near(b.steel,1.4*a.steel);near(c.steel,.6*a.steel);near(c.capStress,800*psi);near(a.cap,b.cap);});
+test('low and high concrete strength limit branches',()=>{near(run({...d,fc:17}).capStress,3.4);near(run({...d,fc:40}).capStress,480*psi+3.2);near(run({...d,fc:69}).capStress,480*psi+5.52);});
+test('US customary independent check',()=>{const inch=25.4,kip=4.4482216152605,r=run({...d,width:12*inch,length:24*inch,fc:4000*psi,fy:60000*psi,Ab:.79*inch**2,n:4,Vu:50*kip});near(r.steel/kip,.75*4*.79*60,1e-8);near(r.cap/kip,.75*.8*288,1e-8);});
+test('interface cap boundary and excessive demand',()=>{const a=run({...d,n:1000});near(a.resistance,a.cap);near(run({...d,n:1000,Vu:a.cap}).ratio!,1);assert.equal(run({...d,Vu:a.cap*1.001}).requiredArea,null);});
+test('line load and inactive fields',()=>{const r=run({...d,mode:'line',q:125,length:2000,Vu:NaN});near(r.demand,250);near(run({...d,q:NaN}).demand,250);});
+test('zero reinforcement and zero load',()=>{assert.equal(run({...d,n:0}).ratio,null);near(run({...d,n:0,Vu:0}).ratio!,0);near(run({...d,Vu:0}).requiredBars!,0);});
+test('invalid inputs and effective yield cap',()=>{for(const p of [{fc:0},{width:0},{length:NaN},{fy:600},{Ab:0},{n:1.5},{n:-1},{Vu:-1},{mode:'line',q:Infinity},{surface:'steel'}])assert.throws(()=>run({...d,...p} as typeof d));near(run({...d,fy:500}).steel,run(d).steel);});

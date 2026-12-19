@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {combined31819 as run,combinedDefault as d,pressure} from '../lib/linkoteq-modules/combined-footing-31819.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const ft=.3048,kip=4.4482216152605,inch=25.4;
+const ref={...d,L:20*ft,B:6*ft,x1:2*ft,x2:16*ft,c1:16*inch,c2:18*inch,Ps1:160*kip,Ps2:240*kip,W:58.2*kip,Pu1:216*kip,Pu2:324*kip};
+test('source service gross bearing',()=>{const r=run(ref),R=458.2,e=160/R;near(r.service.max,R/20*(1+6*e/20)/6*kip/ft**2);});
+test('source negative moment',()=>{const r=run(ref),x=(-23.76+Math.sqrt(23.76**2+4*.162*216))/(2*.162),M=11.88*x*x+.054*x**3-216*(x-2);near(r.Mneg,-M*kip*ft,1e-8);});
+test('source free-end closure',()=>{const r=run(ref);near(r.end.V,0);near(r.end.M,0);});
+test('independent symmetric case',()=>{const r=run({...d,L:6,B:2,x1:1,x2:5,c1:400,c2:400,Ps1:600,Ps2:600,W:0,Pu1:900,Pu2:900});near(r.service.left,100);near(r.service.right,100);near(r.ultimate.left,150);near(r.Mneg,450);near(r.Mpos,96,1e-9);});
+test('partial contact and mirrored eccentricity',()=>{const p=pressure(100,2,8,6),n=pressure(100,-2,8,6);near(p.max,100/18);near(p.ratio,.75);near(p.right,n.left);near(p.left,0);});
+test('kern limit continuous',()=>{const r=pressure(100,1,6,2);near(r.left,0);near(r.right,100/6);near(r.ratio,1);});
+test('independent resistance',()=>{const r=run(d),a=d.Ab*d.fy/(.85*d.fc*d.B*1000);near(r.bot.phiM,.9*d.Ab*d.fy*(d.db-a/2)/1e6);near(r.ratioV,r.Vmax/Math.min(r.bot.phiV,r.top.phiV));});
+test('invalid and unsupported inputs',()=>{for(const p of [{L:0},{qa:NaN},{fc:Infinity},{Ps1:-1},{x1:0},{x2:1},{x2:7},{Pu1:0,Pu2:0},{Ms1:1e8},{Ab:1e8},{Pu1:0,Pu2:1300}])assert.throws(()=>run({...d,...p}));});

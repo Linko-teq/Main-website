@@ -178,6 +178,11 @@ export const modules = [
     "slug": "slab-punching-shear",
     "title": "Slab Punching Shear — ACI 318-19 Candidate",
     "category": "Concrete"
+  },
+  {
+    "slug": "beam-ledge",
+    "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
+    "category": "Concrete"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
