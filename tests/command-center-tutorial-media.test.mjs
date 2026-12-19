@@ -110,3 +110,11 @@ test('tutorial publisher reuses verified direct-to-Windsor fallback only for def
  assert.match(source,/status:'unknown'/);
  assert.match(source,/if\(!id&&fallbackAllowed\(e\)&&windsor.configured\(\)\)await sendWindsor\(\)/);
 });
+
+test('tutorial publisher verifies rotated service JWT just like AI News',()=>{
+ const source=read('supabase/functions/workbook-tutorial-publish/index.ts');
+ assert.match(source,/claims.role!=='service_role'/);
+ assert.match(source,/rest\/v1\/workbook_tutorial_dispatches\?select=id&limit=0/);
+ assert.match(source,/if\(!verified.ok\)return reply\(\{error:'forbidden'\},403\)/);
+ assert.match(source,/approval_required/);
+});
