@@ -30,27 +30,27 @@ export const verifiedEvidenceProducts:ReadonlyArray<CatalogProduct>=Object.freez
  ...ENGINEERING_TOOLS.map(t=>({
    id:"tool:"+t.key,slug:t.key,title:descriptions[t.key]||t.name,
    category:"Engineering Tool",lifecycle:lifecycleByKey[t.key],
-   url:publicToolUrl(t.key),entitlement:"unverified" as const,
+   url:publicToolUrl(t.key),canonicalUrl:t.url||null,entitlement:"unverified" as const,
    liveVerification:"unverified" as const,sourceRevision:sourceRevisions[t.key]||null
  })),
  {id:"tool:2d_analysis",slug:"2d-analysis",title:"2D Structural Analysis",category:"Engineering Tool",
-   lifecycle:"Beta",url:"/tools/2d-analysis",entitlement:"unverified",
+   lifecycle:"Beta",url:"/tools/2d-analysis",canonicalUrl:"https://www.linkoteq.com/tools/2d-analysis",entitlement:"unverified",
    liveVerification:"unverified",sourceRevision:"f132384b561fde1272eb47ad6e12e8222dd6d092"},
  {id:"product:pdf-to-model",slug:"pdf-to-model",title:"PDF-to-Model",category:"Reconstruction",
-   lifecycle:"In Development",url:null,entitlement:"unverified",
+   lifecycle:"In Development",url:null,canonicalUrl:null,entitlement:"unverified",
    liveVerification:"unverified",sourceRevision:"28549cbaff78e8656a53f3936d0f94414694a0ec"},
  {id:"product:drawing-reconstruction",slug:"drawing-reconstruction",title:"Drawing Reconstruction",
-   category:"Reconstruction",lifecycle:"In Development",url:null,entitlement:"unverified",
+   category:"Reconstruction",lifecycle:"In Development",url:null,canonicalUrl:null,entitlement:"unverified",
    liveVerification:"unverified",sourceRevision:"28549cbaff78e8656a53f3936d0f94414694a0ec"},
  {id:"product:structural-detection",slug:"structural-detection",title:"AI Structural Detection",
-   category:"Detection",lifecycle:"In Development",url:null,entitlement:"unverified",
+   category:"Detection",lifecycle:"In Development",url:null,canonicalUrl:null,entitlement:"unverified",
    liveVerification:"unverified",sourceRevision:"ebcdcd619827f7f904b29dba9310121df1fe9418"},
  {id:"product:structural-labeling",slug:"structural-labeling",title:"Structural Labeling Studio",
-   category:"Detection",lifecycle:null,url:null,entitlement:"unverified",
+   category:"Detection",lifecycle:null,url:null,canonicalUrl:null,entitlement:"unverified",
    liveVerification:"unverified",sourceRevision:null},
  ...["etabs","sap2000","staad-pro"].map(slug=>({
    id:"importer:"+slug,slug,title:slug==="etabs"?"ETABS Importer":slug==="sap2000"?"SAP2000 Importer":"STAAD.Pro Importer",
-   category:"Importer",lifecycle:null,url:null,entitlement:"unverified" as const,
+   category:"Importer",lifecycle:null,url:null,canonicalUrl:null,entitlement:"unverified" as const,
    liveVerification:"unverified" as const,sourceRevision:"6654d7c24d4207071d39ff70374a04f58ec60ede"
  }))
 ] satisfies CatalogProduct[]);
