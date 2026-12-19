@@ -8,7 +8,7 @@ export type Lifecycle = typeof LIFECYCLES[number];
 export type SyncState = "live" | "stale" | "unavailable";
 export type LiveVerification = "verified" | "unverified";
 export type CatalogProduct = {
-  id:string; slug:string; title:string; category:string; lifecycle:Lifecycle;
+  id:string; slug:string; title:string; category:string; lifecycle:Lifecycle|null;
   url:string|null; entitlement:"unverified"; liveVerification:LiveVerification;
   sourceRevision:string|null;
 };
@@ -71,5 +71,7 @@ export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={
   };
 }
 export const selectCatalogItems=(projection:CatalogProjection)=>projection.products.map(x=>({
-  kind:"module",title:x.title,status:x.lifecycle,url:x.url||"",id:x.id
+  kind:x.id.startsWith("module:")?"module":"tool",title:x.title,
+  status:x.lifecycle||"Lifecycle pending verification",url:x.url||"",id:x.id,
+  sourceRevision:x.sourceRevision
 }));
