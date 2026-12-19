@@ -1,13 +1,11 @@
 import {unifiedCatalog} from "@/lib/unified-product-catalog-server";
 import {selectCatalogItems} from "@/lib/unified-product-catalog";
-import { ENGINEERING_TOOLS } from "@/lib/tool-access/catalog";
-import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
 import { publishedTutorials } from "@/lib/workbooks/tutorials";
 
 
 
-export const revalidate = 900;
+export const dynamic = "force-dynamic";
 
 async function articles() {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -25,18 +23,15 @@ async function articles() {
 
 export async function GET() {
   const [posts, tutorials, modules] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[]),unifiedCatalog()]);
-  const paths:Record<string,string> = {wind_load:"/tools/wind-load",earthquake:"/tools/seismic",wood_design:"/tools/wood-design",concrete_beam:"/tools/concrete-beam"};
-  const rows=[
+  const records=[
     ...selectCatalogItems(modules),
-  ];
-  return Response.json([
-    ...ENGINEERING_TOOLS.map(t=>{
-      const page=PUBLIC_TOOLS.find(p=>p.key===t.key);
-      return {kind:"tool",title:t.name,status:t.readiness,url:page?toolPreviewPath(page):paths[t.key]||"/tools"};
-    }),
     ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
-    ...rows,
     ...posts
-  ]);
+  ];
+  return Response.json(records,{headers:{
+    "Cache-Control":"no-store, max-age=0",
+    "X-Catalog-Revision":modules.sourceRevision||"unavailable",
+    "X-Catalog-Synchronization":modules.synchronization
+  }});
 }
