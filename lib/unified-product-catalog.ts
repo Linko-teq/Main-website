@@ -9,7 +9,7 @@ export type SyncState = "live" | "stale" | "unavailable";
 export type LiveVerification = "verified" | "unverified";
 export type CatalogProduct = {
   id:string; slug:string; title:string; category:string; lifecycle:Lifecycle|null;
-  url:string|null; entitlement:"unverified"; liveVerification:LiveVerification;
+  url:string|null; canonicalUrl:string|null; entitlement:"unverified"; liveVerification:LiveVerification;
   sourceRevision:string|null;
 };
 export type CatalogProjection = {
@@ -32,7 +32,7 @@ export function sanitizeModules(input:unknown, sourceRevision:string|null):Catal
       used.has(value.slug as string))throw Error("invalid_source");
     const slug=value.slug as string;used.add(slug);
     return {id:"module:"+slug,slug,title:value.title as string,category:value.category as string,
-      lifecycle:"Development Preview" as const,url:null,entitlement:"unverified" as const,
+      lifecycle:"Development Preview" as const,url:null,canonicalUrl:null,entitlement:"unverified" as const,
       liveVerification:"unverified" as const,sourceRevision:revision(sourceRevision)};
   });
 }
