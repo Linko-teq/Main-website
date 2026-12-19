@@ -10,7 +10,18 @@ const windsor=new WindsorPublisher(Deno.env.get('WINDSOR_API_KEY')||'');
 const reply=(body:unknown,status=200)=>Response.json(body,{status});
 Deno.serve(async req=>{
  if(req.method!=='POST')return reply({error:'POST_only'},405);
- if(req.headers.get('authorization')!=='Bearer '+key)return reply({error:'forbidden'},403);
+ // A rotated, still-valid service JWT may differ from the runtime's default key.
+ // Verify both its role and its signature/authorization at PostgREST, never just decode it.
+ const authorization=req.headers.get('authorization')||'';
+ if(authorization!==`Bearer ${key}`){
+  try{
+   const token=authorization.startsWith('Bearer ')?authorization.slice(7):'';
+   const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+   if(claims.role!=='service_role')return reply({error:'forbidden'},403);
+   const verified=await fetch(root+'/rest/v1/workbook_tutorial_dispatches?select=id&limit=0',{method:'HEAD',headers:{apikey:key,Authorization:authorization},signal:AbortSignal.timeout(10000)});
+   if(!verified.ok)return reply({error:'forbidden'},403);
+  }catch{return reply({error:'forbidden'},403);}
+ }
  const b=await req.json().catch(()=>({}));
  if(typeof b.id!=='string'||!/^[0-9a-f-]{36}$/i.test(b.id))return reply({error:'invalid_dispatch'},400);
  const {data:d,error}=await db.from('workbook_tutorial_dispatches').select('*').eq('id',b.id).maybeSingle();
