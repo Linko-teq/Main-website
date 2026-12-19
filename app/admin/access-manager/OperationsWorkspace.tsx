@@ -13,6 +13,7 @@ import WorkbookTutorials from "./WorkbookTutorials";
 import CompetitorWorkspace from "./CompetitorWorkspace";
 import CrmWorkspace from "./CrmWorkspace";
 import MarketingOverview from "./MarketingOverview";
+import ProductCatalogHealth from "./ProductCatalogHealth";
 import styles from "./operations.module.css";
 
 type Tool = {
@@ -376,6 +377,7 @@ export default function OperationsWorkspace({ token, employee = false, previewSn
     </>}
 
     {view === "tools" && <div className={styles.panel}>
+       {!employee && !previewSnapshot && <ProductCatalogHealth />}
       <div className={styles.title}><Boxes aria-hidden="true" /><h2>مراحل توسعهٔ ابزارها</h2></div>
       {failed ? <p role="alert">سوابق مخزن در دسترس نیست. صفحه را دوباره بارگذاری کنید.</p> : !snapshot ? <p role="status">در حال خواندن سوابق ابزارها…</p> : <>
         {employee && tools.length === 0 && <p>هنوز دسترسی Operations برای ابزاری به شما اختصاص داده نشده است.</p>}
