@@ -7,6 +7,7 @@ on:
       - 'app/api/product-catalog/**'
       - 'app/api/catalog-chat/**'
       - 'tests/cat-001-catalog.test.mjs'
+      - 'tests/module-lifecycle.test.mjs'
       - '.github/workflows/cat-001-catalog.yml'
 permissions:
   contents: read
@@ -20,5 +21,5 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --test tests/cat-001-catalog.test.mjs
+      - run: node --test tests/cat-001-catalog.test.mjs tests/module-lifecycle.test.mjs
       - run: npm run typecheck
