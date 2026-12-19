@@ -10,7 +10,9 @@ const code=ts.transpileModule(fs.readFileSync("lib/unified-product-catalog.ts","
 vm.runInNewContext(code,{exports,Response,AbortSignal,Date,Set,Error});
 const {sanitizeModules,createCatalogSynchronizer,selectCatalogItems}=exports;
 const row=(slug="sample")=>({slug,title:"Sample module",category:"Steel",status:"preview",summary:"private source",path:"/internal",secret:"hidden"});
-const valid=(rows,sha="a".repeat(40))=>new Response(JSON.stringify(rows),{status:200,headers:{"x-github-blob-sha":sha}});
+const valid=(rows)=>new Response(JSON.stringify(rows),{status:200});
+const head=(sha="a".repeat(40))=>Response.json({object:{sha}});
+const respond=(data,revision="a".repeat(40))=>async url=>url.includes("/git/ref/")?head(revision):data;
 test("sanitized versioned schema, stable ID, new and updated records",async()=>{
  const first=sanitizeModules([row()], "a".repeat(40));
  assert.equal(first[0].id,"module:sample");
@@ -31,17 +33,18 @@ test("atomic duplicate, invalid slug, status, and malformed data rejection",()=>
 });
 test("missing token -> unavailable and 401/403/404/429/500 -> unavailable",async()=>{
  for(const code of [401,403,404,429,500]){
-  const sync=createCatalogSynchronizer(async()=>new Response("",{status:code}));
+  const sync=createCatalogSynchronizer(respond(new Response("",{status:code})));
   const state=await sync("secret");assert.equal(state.synchronization,"unavailable");assert.equal(state.error,"http_error");
  }
- let called=false;const sync=createCatalogSynchronizer(async()=>{called=true;return valid([row()])});
+ let called=false;const sync=createCatalogSynchronizer(async url=>{called=true;return url.includes("/git/ref/")?head():valid([row()])});
  const unavailable=await sync(undefined);assert.equal(unavailable.error,"missing_credentials");assert.equal(called,false);
 });
 test("last-known-good staleness and cache recovery",async()=>{
- let mode="ok";const sync=createCatalogSynchronizer(async()=>{
+ let mode="ok";const sync=createCatalogSynchronizer(async url=>{
+  if(url.includes("/git/ref/"))return head(mode==="new"?"b".repeat(40):"a".repeat(40));
   if(mode==="fail")return new Response("",{status:503});
   if(mode==="malformed")return new Response("{bad",{status:200});
-  return valid([row()],mode==="new"?"b".repeat(40):"a".repeat(40));
+  return valid([row()]);
  });
  const live=await sync("secret",()=> "2026-12-19T18:00:00.000Z");
  assert.equal(live.synchronization,"live");
@@ -53,6 +56,18 @@ test("last-known-good staleness and cache recovery",async()=>{
  assert.equal(recovered.synchronization,"live");assert.notEqual(recovered.sourceRevision,live.sourceRevision);
 });
 test("oversized payload rejects atomically",async()=>{
- const sync=createCatalogSynchronizer(async()=>new Response("x".repeat(1_000_001),{status:200}));
+ const sync=createCatalogSynchronizer(respond(new Response("x".repeat(1_000_001),{status:200})));
  const result=await sync("secret");assert.equal(result.synchronization,"unavailable");
+});
+
+test("source HEAD invalid, malformed, and revision pinning",async()=>{
+ const malformed=createCatalogSynchronizer(async()=>Response.json({object:{sha:"invalid"}}));
+ assert.equal((await malformed("secret")).synchronization,"unavailable");
+ let pinned=false;
+ const sync=createCatalogSynchronizer(async url=>{
+  if(url.includes("/git/ref/"))return head("c".repeat(40));
+  pinned=url.includes("ref="+"c".repeat(40));return valid([row()]);
+ });
+ const result=await sync("secret");assert.equal(result.synchronization,"live");
+ assert.equal(result.sourceRevision,"c".repeat(40));assert.equal(pinned,true);
 });
