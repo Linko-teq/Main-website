@@ -3,7 +3,7 @@ const snapshot=[...modules,{slug:"beam-ledge",title:"Reinforced Concrete Beam Le
 const registered=new Set<string>(modules.map(m=>m.slug));
 export async function moduleRows(){
  const fallback=snapshot.map(m=>({...m,available:registered.has(m.slug)}));
- const token=process.env.MODULE_CATALOG_READ_TOKEN||process.env.COMMAND_CENTER_GITHUB_READ_TOKEN||process.env.COMMAND_CENTER_GITHUB_WRITE_TOKEN;
+ const token=process.env.MODULE_CATALOG_READ_TOKEN||process.env.WORKBOOK_GITHUB_TOKEN;
  if(!token)return fallback;
  try{
   const res=await fetch("https://api.github.com/repos/Linko-teq/linkoteq-modules/contents/catalog.json?ref=main",{
