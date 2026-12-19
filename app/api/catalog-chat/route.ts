@@ -1,13 +1,14 @@
-import {previewOrigin,route} from "@/lib/public-review-catalog";
+import {unifiedCatalog} from "@/lib/unified-product-catalog-server";
+import {selectCatalogItems} from "@/lib/unified-product-catalog";
 import { ENGINEERING_TOOLS } from "@/lib/tool-access/catalog";
 import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
 import { publishedTutorials } from "@/lib/workbooks/tutorials";
 
-import {registeredPreviews} from "@/lib/module-discovery";
+
 
 export const revalidate = 900;
-import {moduleRows} from "@/lib/module-registry";
+
 async function articles() {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -23,8 +24,11 @@ async function articles() {
 }
 
 export async function GET() {
-  const [posts, tutorials, modules] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[]),moduleRows()]);
+  const [posts, tutorials, modules] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[]),unifiedCatalog()]);
   const paths:Record<string,string> = {wind_load:"/tools/wind-load",earthquake:"/tools/seismic",wood_design:"/tools/wood-design",concrete_beam:"/tools/concrete-beam"};
+  const rows=[
+    ...selectCatalogItems(modules),
+  ];
   return Response.json([
     ...ENGINEERING_TOOLS.map(t=>{
       const page=PUBLIC_TOOLS.find(p=>p.key===t.key);
@@ -32,8 +36,7 @@ export async function GET() {
     }),
     ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
-    ...registeredPreviews([],modules.filter(m=>m.available),previewOrigin+route),
-    ...modules.filter(m=>!m.available).map(m=>({kind:"module",title:m.title,url:"",status:"Preview pending"})),
+    ...rows,
     ...posts
   ]);
 }
