@@ -9,7 +9,7 @@ const code=ts.transpileModule(fs.readFileSync("lib/unified-product-catalog.ts","
 }).outputText;
 vm.runInNewContext(code,{exports,Response,AbortSignal,Date,Set,Error});
 const {sanitizeModules,createCatalogSynchronizer,selectCatalogItems}=exports;
-const row=(slug="sample")=>({slug,title:"Sample module",category:"Steel",status:"preview",summary:"private source",path:"/internal",secret:"hidden"});
+const row=(slug="sample")=>({slug,title:"Sample module",category:"Steel",status:"preview",summary:"private source",path:"/knowledge/linkoteq-modules/"+slug,secret:"hidden"});
 const valid=(rows)=>new Response(JSON.stringify(rows),{status:200});
 const head=(sha="a".repeat(40))=>Response.json({object:{sha}});
 const respond=(data,revision="a".repeat(40))=>async url=>url.includes("/git/ref/")?head(revision):data;
@@ -21,13 +21,14 @@ test("sanitized versioned schema, stable ID, new and updated records",async()=>{
  assert.equal(first[0].url,null);
  assert.equal(first[0].secret,undefined);
  assert.equal(first[0].path,undefined);
+ assert.equal(first[0].canonicalUrl,null);
  const revised=sanitizeModules([{...row(),title:"Updated"},{...row("new-module")}], "b".repeat(40));
  assert.equal(revised[0].id,first[0].id);
  assert.equal(revised[1].id,"module:new-module");
  assert.equal(selectCatalogItems({products:revised})[1].url,"");
 });
 test("atomic duplicate, invalid slug, status, and malformed data rejection",()=>{
- for(const rows of [[row(),row()],[row("BAD")],[{...row(),status:"released"}],[{...row(),title:"<script>"}],[]]){
+ for(const rows of [[row(),row()],[row("BAD")],[{...row(),status:"released"}],[{...row(),path:"/wrong"}],[{...row(),path:undefined}],[{...row(),title:"<script>"}],[]]){
   assert.throws(()=>sanitizeModules(rows,null),/invalid_source/);
  }
 });
