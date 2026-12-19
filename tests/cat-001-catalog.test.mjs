@@ -71,3 +71,42 @@ test("source HEAD invalid, malformed, and revision pinning",async()=>{
  const result=await sync("secret");assert.equal(result.synchronization,"live");
  assert.equal(result.sourceRevision,"c".repeat(40));assert.equal(pinned,true);
 });
+
+test("concurrent read coalescing, freshness interval, and credential removal",async()=>{
+  let calls=0;
+  const sync=createCatalogSynchronizer(async url=>{
+    calls++;
+    return url.includes("/git/ref/")?head():valid([row()]);
+  },undefined,60_000);
+  const stamp=()=> "2026-12-19T18:00:00.000Z";
+  const [first,second]=await Promise.all([sync("secret",stamp),sync("secret",stamp)]);
+  assert.equal(calls,2);assert.equal(first.sourceRevision,second.sourceRevision);
+  assert.equal((await sync("secret",()=> "2026-12-19T18:00:30.000Z")).synchronization,"live");
+  assert.equal(calls,2);
+  const stale=await sync(undefined,stamp);
+  assert.equal(stale.synchronization,"stale");assert.equal(stale.error,"missing_credentials");
+  assert.equal(calls,2);
+  assert.equal((await sync("secret",()=> "2026-12-19T18:01:01.000Z")).synchronization,"live");
+  assert.equal(calls,4);
+});
+test("timeout is explicit and keeps prior verified snapshot",async()=>{
+  let broken=false;
+  const sync=createCatalogSynchronizer(async url=>{
+    if(broken)throw Object.assign(new Error("timed out"),{name:"TimeoutError"});
+    return url.includes("/git/ref/")?head():valid([row()]);
+  });
+  assert.equal((await sync("secret")).synchronization,"live");
+  broken=true;
+  const failed=await sync("secret");
+  assert.equal(failed.synchronization,"stale");assert.equal(failed.error,"timeout");
+});
+test("consumer routes share schema and revision contract",()=>{
+ const code=p=>fs.readFileSync(p,"utf8");
+ assert.match(code("app/api/product-catalog/route.ts"),/unifiedCatalog\(/);
+ assert.match(code("app/api/catalog-chat/route.ts"),/unifiedCatalog\(/);
+ assert.match(code("app/api/catalog-chat/route.ts"),/X-Catalog-Revision/);
+ assert.match(code("lib/module-registry.ts"),/unifiedCatalog\(/);
+ assert.match(code("app/admin/access-manager/ProductCatalogHealth.tsx"),/\/api\/product-catalog/);
+ assert.match(code("app/learning/tutorials/page.tsx"),/unifiedCatalog\(/);
+ assert.match(code("docs/SEO_COMMAND_CENTER.md"),/CAT-001 unified catalog consumption/);
+});
