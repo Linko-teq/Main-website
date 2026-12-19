@@ -37,7 +37,7 @@ export async function readWorkbookAsset(asset: Asset) {
   const token = process.env.WORKBOOK_GITHUB_TOKEN;
   if (!token) return null;
   const encoded = asset.path.split('/').map(encodeURIComponent).join('/');
-  const url = new URL(`https://api.github.com/repos/dehghoon/Linkoteq_Excels/contents/${encoded}`);
+  const url = new URL(`https://api.github.com/repos/Linko-teq/Linkoteq_Excels/contents/${encoded}`);
   url.searchParams.set('ref', asset.ref);
   try {
     const response = await fetch(url, {
