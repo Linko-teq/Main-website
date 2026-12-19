@@ -1,0 +1,28 @@
+"use client";
+import {useEffect,useState} from "react";
+import type {CatalogProjection} from "@/lib/unified-product-catalog";
+/** Read-only visibility into the same public projection consumed by agents. */
+export default function ProductCatalogHealth(){
+  const [state,setState]=useState<CatalogProjection|null>(null);
+  const [error,setError]=useState(false);
+  useEffect(()=>{
+    const ctl=new AbortController();
+    fetch("/api/product-catalog",{cache:"no-store",signal:ctl.signal})
+      .then(async r=>{if(!r.ok)throw Error("unavailable");return r.json() as Promise<CatalogProjection>})
+      .then(v=>{if(!ctl.signal.aborted)setState(v)})
+      .catch(()=>{if(!ctl.signal.aborted)setError(true)});
+    return ()=>ctl.abort();
+  },[]);
+  const modules=state?.products.filter(p=>p.id.startsWith("module:"))||[];
+  return <section aria-label="CAT-001 unified product catalog synchronization" style={{padding:16,border:"1px solid currentColor",borderRadius:8,marginBottom:16}}>
+    <h3>CAT-001 · Unified Product Catalog</h3>
+    {error?<p role="alert">Catalog endpoint unavailable; synchronization cannot be verified.</p>:
+    !state?<p role="status">Checking catalog synchronization…</p>:<>
+      <p>Synchronization: <strong>{state.synchronization}</strong> · Module candidates: {modules.length} · All records: {state.products.length}</p>
+      <p>Module source revision: <code>{state.sourceRevision||"Unverified"}</code></p>
+      <p>Last successful synchronization: {state.lastSuccessfulSync||"None verified"}</p>
+      <p>Catalog listings do not grant access. Module prototypes are not production releases.</p>
+      <a href="/api/product-catalog">Inspect sanitized catalog JSON</a>
+    </>}
+  </section>;
+}
