@@ -45,7 +45,12 @@ export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={
     let error:CatalogProjection["error"]=null;
     if(!token)error="missing_credentials";
     else try{
-      const response=await fetcher("https://api.github.com/repos/Linko-teq/linkoteq-modules/contents/catalog.json?ref=main",{
+      const head=await fetcher("https://api.github.com/repos/Linko-teq/linkoteq-modules/git/ref/heads/main",{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4000)});
+      if(!head.ok){error="http_error";throw Error("http_error");}
+      const refPayload=await head.json();
+      const pinnedRevision=revision(refPayload?.object?.sha);
+      if(!pinnedRevision)throw Error("invalid_source");
+      const response=await fetcher("https://api.github.com/repos/Linko-teq/linkoteq-modules/contents/catalog.json?ref="+pinnedRevision,{
         headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github.raw+json"},
         cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4000)
       });
@@ -53,15 +58,14 @@ export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={
       else{
         const bytes=await response.text();
         if(bytes.length>1_000_000)throw Error("invalid_source");
-        const sha=response.headers.get("x-github-blob-sha");
-        // GitHub raw responses may not expose a blob SHA: revision is then unverified, never fabricated.
-        const sourceRevision=revision(sha);
+        // Pin source fetch to the independently retrieved branch-head commit.
+        const sourceRevision=pinnedRevision;
         const products=sanitizeModules(JSON.parse(bytes),sourceRevision);
         const valid:CatalogProjection={schemaVersion:1,synchronization:"live",sourceRevision,
           lastSuccessfulSync:now(),error:null,products};
         cache.snapshot=valid;return valid;
       }
-    }catch(e){error=e instanceof Error && (e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"invalid_source";}
+    }catch(e){if(error!=="http_error")error=e instanceof Error && (e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"invalid_source";}
     const old=cache.snapshot;
     return old?{...old,synchronization:"stale",error}: {...empty(),error};
   };
