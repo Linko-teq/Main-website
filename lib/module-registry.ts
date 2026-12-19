@@ -6,7 +6,7 @@ export async function moduleRows(){
  const token=process.env.MODULE_CATALOG_READ_TOKEN||process.env.COMMAND_CENTER_GITHUB_READ_TOKEN||process.env.COMMAND_CENTER_GITHUB_WRITE_TOKEN;
  if(!token)return fallback;
  try{
-  const res=await fetch("https://api.github.com/repos/dehghoon/linkoteq-modules/contents/catalog.json?ref=main",{
+  const res=await fetch("https://api.github.com/repos/Linko-teq/linkoteq-modules/contents/catalog.json?ref=main",{
    headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github.raw+json"},
    next:{revalidate:900},signal:AbortSignal.timeout(4000),redirect:"error"});
   if(!res.ok)return fallback;
