@@ -17,7 +17,7 @@ export type CatalogProjection = {
   lastSuccessfulSync:string|null; error:"missing_credentials"|"http_error"|"invalid_source"|"timeout"|null;
   products:CatalogProduct[];
 };
-type SourceRow={slug?:unknown;title?:unknown;category?:unknown;status?:unknown};
+type SourceRow={slug?:unknown;title?:unknown;category?:unknown;status?:unknown;path?:unknown};
 const validText=(s:unknown)=>typeof s==="string" && s.length>0 && s.length<=150 &&
   !/[<>@]|https?:|private|secret|token|confidential/i.test(s);
 const validSlug=(s:unknown)=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=100;
@@ -29,7 +29,8 @@ export function sanitizeModules(input:unknown, sourceRevision:string|null):Catal
   return input.map((value:SourceRow)=>{
     if(!value || typeof value!=="object" || !validSlug(value.slug) ||
       !validText(value.title)||!validText(value.category)|| value.status!=="preview" ||
-      used.has(value.slug as string))throw Error("invalid_source");
+      used.has(value.slug as string) ||
+      value.path!=="/knowledge/linkoteq-modules/"+value.slug)throw Error("invalid_source");
     const slug=value.slug as string;used.add(slug);
     return {id:"module:"+slug,slug,title:value.title as string,category:value.category as string,
       lifecycle:"Development Preview" as const,url:null,canonicalUrl:null,entitlement:"unverified" as const,
