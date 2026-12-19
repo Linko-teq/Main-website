@@ -1,0 +1,1382 @@
+export type ModuleIdentity = {
+  sourceType: "Excel" | "GitHub" | "Independent";
+  sourceName: string; sourceUrl: string; referenceUrl: string;
+  version: string; sourceCommit: string; license: string; licenseUrl: string;
+  standard: string; clauses: string; units: string; assumptions: readonly string[];
+  limitations: readonly string[];
+  validation: "Proposal" | "Formula Reproduced" | "Cross-Checked" | "Benchmark-Validated" | "Engineering-Reviewed";
+  lastValidation: string;
+  evidence: { testCount: number; source: string; expected: string; actual: string; tolerance: string; engineBlobSha: string; status: string; untested: string; contractUrl: string };
+};
+
+export type LinkoteqModuleProposal = {
+  slug: string;
+  title: string;
+  category: "Loads" | "Steel" | "Concrete" | "Wood" | "Masonry" | "Foundation" | "Geotechnical" | "Analysis";
+  sourceWorkbook: string;
+  summary: string;
+  readiness: "Page proposal";
+  identity?: ModuleIdentity;
+  applicationImage?: { src: string; alt: string; caption: string; width: number; height: number };
+};
+
+export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
+  {
+    slug: "wind-asce-7-10",
+    title: "Wind Loads",
+    category: "Loads",
+    sourceWorkbook: "ASCE 7-10 Wind Loads",
+    summary: "A proposed input-to-results workspace for velocity pressure, net wall pressure and a transparent preliminary force summary.",
+    readiness: "Page proposal",
+  },
+  {
+    slug: "roof-snow-and-drift",
+    title: "Roof Snow and Drift",
+    category: "Loads",
+    sourceWorkbook: "Roof Snow and Drift Worksheets",
+    summary: "A proposed roof-condition workspace for uniform snow, parapet and lower-roof accumulation inputs.",
+    readiness: "Page proposal",
+  },
+  {
+    slug: "steel-beam-selection",
+    title: "Steel Beam Selection",
+    category: "Steel",
+    sourceWorkbook: "Steel Beam Selection Table",
+    summary: "A proposed beam workspace that separates factored strength checks from service-load deflection results.",
+    readiness: "Page proposal",
+  },
+  {
+    slug: "rc-flexure-and-shear",
+    title: "RC Flexure and Shear",
+    category: "Concrete",
+    sourceWorkbook: "RC Flexure and Shear Capacity",
+    summary: "A proposed concrete section workspace for geometry, reinforcement, demands and governing utilization.",
+    readiness: "Page proposal",
+  },
+  {
+    slug: "fillet-weld-strength",
+    title: "Fillet Weld Strength",
+    category: "Steel",
+    sourceWorkbook: "Fillet Weld Strength (historical S16-09)",
+    summary: "Review the source worksheet's weld and base-metal resistance arithmetic with live inputs and a trace.",
+    readiness: "Page proposal",
+  },
+  {
+    slug: "anchor-rod-plate-washer-dimensions",
+    title: "Anchor Rod Plate Washer Dimensions",
+    category: "Steel",
+    sourceWorkbook: "Plate Washer Dimensions for Anchor Rods",
+    summary: "Explore the worksheet arithmetic for square plate side, bearing pressure and washer thickness.",
+    readiness: "Page proposal",
+  },
+  {
+    slug: "seismic-elf-asce-7-22",
+    title: "Seismic ELF — ASCE 7-22",
+    category: "Loads",
+    sourceWorkbook: "Structural Calculations (MIT)",
+    summary: "Explore base shear and vertical seismic force distribution using user-supplied period and system factors.",
+    readiness: "Page proposal",
+    identity: {
+        "sourceType": "GitHub",
+        "sourceName": "andrewcoul/structural-calculations",
+        "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+        "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/seismic_loads.py",
+        "version": "Pinned notebook suite; no release tag used",
+        "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+        "standard": "ASCE 7-22 (limited ELF Method 1 arithmetic)",
+        "clauses": "Source cites 12.8-1 through 12.8-6 and 12.8-11 / 12.8-12; applicability not independently verified.",
+        "units": "SI: m, kN, kN·m, s; spectral accelerations as ratios to g; no implicit conversion.",
+        "assumptions": [
+            "T, R, Ie and effective level weights are supplied by the user; no code tables imported.",
+            "Positive story heights, 1–20 levels, forces applied at level elevations; fixed base datum.",
+            "Two-period spectrum; excludes optional source 12.8.1.3 adjustment."
+        ],
+        "limitations": [
+            "No ELF eligibility, SDC, height limits, period cap, seismic hazard/site selection, load combinations, drift, torsion, P–Delta or structural capacity checks.",
+            "Not approved for professional engineering use. No code-compliance or PASS/FAIL verdict."
+        ],
+        "validation": "Cross-Checked",
+        "lastValidation": "2026-12-13",
+        "evidence": {
+            "testCount": 6,
+            "source": "Upstream test_short_period_cs_12_8_2 and independent two-level hand example",
+            "expected": "Cs = 1.58/6.5; V = 87.69018789788461 kN; independent V = 40 kN, M = 200 kN·m",
+            "actual": "Cs = 0.24307692307692308; V = 87.69018789788461 kN; independent V = 40 kN, M = 200 kN·m",
+            "tolerance": "Absolute error ≤ 1e-9 × max(1, |expected|), in comparison units.",
+            "engineBlobSha": "bca76b68ea7fb80a80f993d358c547db137532c3",
+            "status": "6/6 local Node tests passed; strict engine TypeScript check passed.",
+            "untested": "Full upstream solver, independent code verification, full-building design, browser accessibility and mobile interaction.",
+            "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/seismic-elf-asce-7-22.md"
+        }
+    },
+  },
+  {
+    slug: "wind-asce-7-22",
+    title: "Wind Loads — ASCE 7-22",
+    category: "Loads",
+    sourceWorkbook: "Structural Calculations (MIT)",
+    summary: "Explore wind velocity pressure, signed wall pressures and wall-only force and overturning for a rectangular flat-roof building.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "GitHub",
+      sourceName: "andrewcoul/structural-calculations",
+      sourceUrl: "https://github.com/andrewcoul/structural-calculations",
+      referenceUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wind_loads.py",
+      version: "Pinned notebook suite; no release tag used",
+      sourceCommit: "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+      license: "MIT",
+      licenseUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+      standard: "ASCE 7-22 (limited directional wall arithmetic)",
+      clauses: "Source cites Eq. 26.10-1 and 27.3-1; code applicability not independently verified.",
+      units: "SI: m, m/s, kPa, kN, kN·m. Source US coefficient converted at calculation boundary.",
+      assumptions: [
+        "Rectangular flat-roof building, one wind direction, constant projected wall width B; mean roof height equals h.",
+        "User supplies alpha, zg, Kzt, Ke, Kd, G, Cp,w, Cp,l, and magnitude GCpi independently; no coefficient lookup tables imported.",
+        "q at the leeward wall and internal pressure uses qh; uniform internal pressures cancel opposing equal projected walls. Windward external pressure varies with height; exact integral of the stated profile."
+      ],
+      limitations: [
+        "Not a complete MWFRS or C&C design. Excludes roof, side walls, torsion, exposure selection, hazard/site speed, enclosure selection, minimum loads, load combinations and tornado loads.",
+        "No code-compliance or professional engineering verdict. Assumes 0 ≤ z ≤ h ≤ zg, zg ≥ 4.572 m."
+      ],
+      validation: "Cross-Checked",
+      lastValidation: "2026-12-13",
+      evidence: {
+        testCount: 7,
+        source: "Upstream test_base_shear_flat_box_hand_calc; independent constant-pressure hand check and midpoint quadrature",
+        expected: "qh = 1.0432888119532853 kPa; wall force = 136.55478985210542 kN; moment = 312.164249601913 kN·m (converted upstream equations).",
+        actual: "qh = 1.0432888119532853 kPa; wall force = 136.55478985210542 kN; moment = 312.164249601913 kN·m.",
+        tolerance: "1e-9 × max(1, |expected|) generally; independent 20,000-strip quadrature 1e-7 × max(1, |expected|).",
+        engineBlobSha: "e4d98a55646782d34ea7527de804e3a87672be51",
+        status: "7/7 local Node tests passed; strict engine TypeScript check passed.",
+        untested: "Full upstream suite, code applicability, roof and C&C design, browser keyboard and mobile interaction.",
+        contractUrl: "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wind-asce-7-22.md"
+      }
+    }
+  },
+  {
+    slug: "snow-asce-7-22",
+    title: "Snow Loads — ASCE 7-22",
+    category: "Loads",
+    sourceWorkbook: "Structural Calculations (MIT)",
+    summary: "Explore balanced flat roof snow and separate leeward and windward roof-step drift geometry and pressure profiles.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "GitHub",
+      sourceName: "andrewcoul/structural-calculations",
+      sourceUrl: "https://github.com/andrewcoul/structural-calculations",
+      referenceUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/snow_loads.py",
+      version: "Pinned notebook suite; no release tag used",
+      sourceCommit: "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+      license: "MIT",
+      licenseUrl: "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+      standard: "ASCE 7-22 (limited flat roof / step drift arithmetic)",
+      clauses: "Source cites 7.3-1, 7.6-1, 7.7-1 and 7.7.1; applicability not independently verified.",
+      units: "SI: kPa, m, kN/m³; source empirical equations use psf, ft and pcf at conversion boundary.",
+      assumptions: [
+        "Strength-level ground snow load pg, Ce, Ct and W2 entered manually; no standard tables imported.",
+        "Both roofs flat, same Ce and Ct; two independent wind directions, not additive. Drift surcharge triangular on lower roof and cut off at its edge.",
+        "Source windward truncation expression explicitly requires independent verification; clearance ratio is informational only."
+      ],
+      limitations: [
+        "No hazard lookup, risk category, applicability checks, minimum snow load, rain-on-snow, partial loads, parapet, sliding, unbalanced slope, ponding or combinations.",
+        "Not an engineering design verdict. Zero geometric drift does not establish absence of required design loads."
+      ],
+      validation: "Cross-Checked",
+      lastValidation: "2026-12-13",
+      evidence: {
+        testCount: 7,
+        source: "Upstream Kansas City roof-step and truncated leeward tests; independent balanced load hand check",
+        expected: "Kansas City: pf 23.94 psf; leeward hd 3.763 ft, w 15.05 ft, pd 67.4 psf; windward hd 2.048 ft, w 16.4 ft, pd 36.7 psf.",
+        actual: "pf 1.1462534 kPa; leeward hd 1.14689288 m, w 4.58757152 m, pd 3.22490864 kPa; windward hd 0.62417320 m, w 4.99338559 m, pd 1.75509115 kPa.",
+        tolerance: "Upstream rounded benchmark: pf ±0.01 psf, hd ±0.002 ft, w ±0.02 ft, pd ±0.1 psf; independent checks absolute 1e-9 in test units.",
+        engineBlobSha: "67482908aafa691c953210be2909298d02f88acc",
+        status: "7/7 local Node tests passed; strict engine TypeScript check passed.",
+        untested: "Full upstream solver; applicability of ASCE clauses, windward truncation independent engineering verification, browser mobile and keyboard testing.",
+        contractUrl: "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/snow-asce-7-22.md"
+      }
+    }
+  },
+  {
+  "slug": "steel-beam-aisc-360-22",
+  "title": "Steel Beam — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Review compact rolled W beam flexure, lateral-torsional buckling, shear and service deflection for a simple span.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/steel.py",
+    "version": "Pinned source; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "AISC 360-22 (limited compact rolled W LRFD arithmetic)",
+    "clauses": "Source cites F2, F2-5, F2-6, G2.1(a). Code applicability not independently reviewed.",
+    "units": "SI: m, mm, MPa, kN, kN·m; user-supplied loads.",
+    "assumptions": [
+      "Simple span with full-span downward UDL and midspan point load; user supplies factored and service loads including self-weight.",
+      "Compact doubly symmetric rolled W; manually supplied properties, Lb and Cb. No shape database imported."
+    ],
+    "limitations": [
+      "No complete design verdict, lateral restraint design, load combinations, local bearing, fatigue, vibration, axial interaction, slender/noncompact sections or service deflection limit selection.",
+      "Section properties and code applicability require independent verification."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 7,
+      "source": "Upstream test_simple_span_udl and test_steel_beam_module; independent synthetic example",
+      "expected": "Synthetic defaults Mu=105 kN·m, Vu=65 kN, phiVn=828 kN.",
+      "actual": "7/7 passed; source-converted UDL and plastic capacity, synthetic Mu=105 kN·m, Vu=65 kN, phiVn=828 kN, LTB transitions and invalid/ratio cases.",
+      "tolerance": "Planned 1e-9 relative-scaled, conversions 1e-8; LTB rounded boundary 0.5%.",
+      "engineBlobSha": "caca967c5b13d19e6b5fb0352213604420bfc87c",
+      "status": "7/7 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed; Vercel Preview previously READY.",
+      "untested": "Full upstream suite, professional engineering applicability, hosted browser/mobile/keyboard.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-beam-aisc-360-22.md"
+    }
+  }
+},
+  {
+  "slug": "steel-column-aisc-360-22",
+  "title": "Steel Column — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore axial compression resistance and flexural and torsional buckling for a non-slender doubly symmetric W column.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/steel.py",
+    "version": "Pinned source; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "AISC 360-22 (limited non-slender W axial compression)",
+    "clauses": "Source cites E3 and E4; applicability not independently verified.",
+    "units": "SI: m, mm, MPa, kN; manually selected LRFD demand.",
+    "assumptions": [
+      "Doubly symmetric non-slender W, concentric compression, user supplies effective-length factors and independently verified section properties.",
+      "Flexural and torsional elastic buckling stresses; minimum governs. No section database."
+    ],
+    "limitations": [
+      "No E7 slender elements, bending interaction, tension, second-order frame analysis, connections or load combinations.",
+      "Not approved for professional engineering use; no PASS/FAIL verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 7,
+      "source": "Upstream test_hand_calc_Fcr; independent synthetic E3/E4 arithmetic",
+      "expected": "Euler x/y and torsional stress, transition at Fy/Fe=2.25, resistance and ratio per documented equations.",
+      "actual": "7/7 passed; synthetic E3 source equation conversion, E3/E4 stress and resistance, three buckling modes, elastic boundary and invalid/ratio cases.",
+      "tolerance": "Planned 1e-9 relative-scaled; boundary discontinuity <0.2%.",
+      "engineBlobSha": "0875cf934499534bcaef0db235eeef6988041604",
+      "status": "7/7 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed; Vercel Preview previously READY.",
+      "untested": "Full upstream suite, professional engineering applicability, hosted browser/mobile/keyboard.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-column-aisc-360-22.md"
+    }
+  }
+},
+  {
+  "slug": "wood-beam-nds-2024",
+  "title": "Wood Beam — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore sawn lumber, glulam, LVL and PSL beam bending, shear, bearing, CL/CV stability and elastic deflection using explicit sourced properties.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_beam.py",
+    "version": "Pinned source; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 (limited ASD rectangular sawn lumber, glulam, LVL and PSL beam)",
+    "clauses": "Pinned source cites 3.3, 3.3.3, 3.4.2, 3.10.2 and glulam 5.3.6; applicability not independently verified.",
+    "units": "SI: m, mm, MPa, kN, kN·m; user supplies ASD and service loads.",
+    "assumptions": [
+      "Simple span, full-span downward UDL and midspan point load, rectangular sawn, glulam, LVL or PSL member.",
+      "Reference values, adjustment factors and effective lateral length are explicit user inputs; fully braced if le=0.",
+      "Glulam uses the lesser of CL and CV. LVL/PSL values require manufacturer evidence or remain Preliminary / Unverified."
+    ],
+    "limitations": [
+      "Species, grade and product labels do not populate design values. No proprietary NDS or manufacturer value table is bundled.",
+      "No LRFD, multi-span analysis, notches, holes, creep, vibration, load combinations, restraint verification or automatic deflection-limit selection.",
+      "Not approved for professional engineering use. No PASS/FAIL verdict, including for user-asserted manufacturer evidence."
+    ],
+    "validation": "Formula Reproduced",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 13,
+      "source": "Pinned upstream 2x10 and isolated glulam CL examples; independent simple beam, factor-chain, glulam CV, LVL/PSL status and boundary cases",
+      "expected": "Independent 4 m example: M=8 kN·m, V=6 kN, fb=12 MPa, fv=0.45 MPa, bearing=0.6 MPa; glulam uses min(CL,CV).",
+      "actual": "13/13 engine tests matched expected arithmetic, material-state and validation behavior.",
+      "tolerance": "1e-9 relative-scaled generally; pinned source SI conversions 1e-8 relative-scaled.",
+      "engineBlobSha": "9789f5543ffac4d809e6f4446111b05c65acf410",
+      "status": "13/13 local Node tests passed; repository TypeScript check passed.",
+      "untested": "Independent professional NDS applicability review, authorized product-property verification and hosted browser/mobile interaction.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-beam-nds-2024.md"
+    }
+  }
+},
+  {
+  "slug": "wood-column-nds-2024",
+  "title": "Wood Column — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore concentric compression, two-axis column stability and plate bearing for rectangular timber and engineered wood members.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_column.py",
+    "version": "Pinned source dated 2026-11-23; no release tag used",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 (limited ASD concentric rectangular wood column)",
+    "clauses": "Source cites 3.7.1 and 3.10.2/3.10.4; applicability not independently verified.",
+    "units": "SI: m, mm, MPa, kN; manually entered ASD load.",
+    "assumptions": [
+      "Single rectangular sawn lumber, glulam, LVL or PSL column; concentric axial compression; b ≤ d.",
+      "User enters reference values, applicable factors, effective lengths and adjusted plate bearing strength. No property database."
+    ],
+    "limitations": [
+      "No combined bending, built-up members, tension, fire, connections, load combinations or automatic property/factor selection.",
+      "Product evidence user asserted only; no PASS/FAIL or engineering approval."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 11,
+      "source": "Pinned upstream test_CP_hand; independent rectangular example and four material cases",
+      "expected": "Source CP≈0.5561; independent example A=20000 mm², FcEy=4.5666667 MPa, fc=2 MPa, bearing ratio=0.5.",
+      "actual": "11/11 passed; source CP=0.556140214749 (expected 0.5561 ±0.0001); independent FcEy=4.566666666667 MPa, fc=2 MPa and bearing ratio=0.5; all four material cases, invalid and boundary cases matched.",
+      "tolerance": "1e-9 relative-scaled; source CP absolute 1e-4; SI conversion 1e-8 scaled.",
+      "engineBlobSha": "7c4e94417e14e42e9f2480a0856dca8b78114533",
+      "status": "11/11 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Repository-wide typecheck/build, hosted browser/mobile, full upstream solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-column-nds-2024.md"
+    }
+  }
+},
+  {
+  "slug": "concrete-beam-aci-318-19",
+  "title": "Concrete Beam — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT); related Concrete Beam Reinforcement workbook (parity unverified)",
+  "summary": "Analysis / Check plus positive-flexure Design and Detailing: automatic ranked bar layouts, one/two tension rows, prescribed compression steel; original shear and deflection Check preserved.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/concrete_beam.py",
+    "version": "Pinned source dated 2026-11-23; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited positive flexure RC beam)",
+    "clauses": "Source cites 22.2, 21.2.2, 22.5.5.1, 22.5.8.5.3, 9.6.1.2, 9.6.3.4, 9.7.6.2.2, 25.2.1 and 24.2.3.5; applicability unreviewed.",
+    "units": "SI: m, mm, MPa, kN, kN·m. Empirical source psi coefficients converted at formula boundary.",
+    "assumptions": [
+      "Check: original single-span, singly reinforced rect/T, positive moment, user loads.",
+      "Design/Detailing: independent tension-controlled layered positive-flexure section, prescribed compression steel and user product data."
+    ],
+    "limitations": [
+      "Check shear and deflection only for original single-layer scope; Design/Detailing flexure only.",
+      "No bundles, skin/hanger steel, development, negative bending, full detailing, code or engineering approval; workbook parity unverified."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 9,
+      "source": "Pinned test_concrete_beam.py: simple span, singly reinforced, T flange, no stirrup size effect; independent closed form",
+      "expected": "Mu=180 kN·m and Vu=120 kN for default; source conversions and closed-form cracked inertia.",
+      "actual": "Original 9/9 matched earlier; extension 8/8 passed, adapted quadratic compression steel and ranked layout tests matched.",
+      "tolerance": "1e-9 relative-scaled; 1e-8 conversion cases.",
+      "engineBlobSha": "73e22f182558a945e831b91eb5338f6aed0ea877",
+      "status": "Original 9/9 Check tests historical, engine unchanged; extension 8/8 native Node and strict engine TS passed; exact extension SHA in contract.",
+      "untested": "Full repo typecheck/build/browser, normative and engineering approval, workbook parity; original Check tests not rerun in this batch.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-beam-aci-318-19.md"
+    }
+  }
+},
+  {
+  "slug": "concrete-column-aci-318-19",
+  "title": "Concrete Column — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore candidate biaxial compression–moment interaction and automatic two-axis slenderness screening for rectangular and circular reinforced concrete columns.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/concrete_column.py",
+    "version": "Pinned source dated 2026-11-23; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (biaxial and nonsway stability candidate)",
+    "clauses": "Source cites 22.4.2.1/22.4.2.2, 22.2, Table 21.2.2, 10.6.1.1 and 25.2.3; applicability not independently reviewed.",
+    "units": "SI: mm, MPa, kN, kN·m; source beta1 and Es converted from psi.",
+    "assumptions": [
+      "Rectangular tied, circular tied or circular spiral, symmetric perimeter reinforcement, normal-weight concrete.",
+      "User enters factored compression, both moment magnitudes, unsupported lengths, effective length factors and restraint per axis. External second-order mode requires independent verification."
+    ],
+    "limitations": [
+      "Sway magnification, automatic load combinations, tie/spiral qualification, seismic detailing and code verdict excluded.",
+      "181 orientation samples at fixed axial force; selected numerical convergence and independent rectangular cross-check completed, ACI member/section applicability pending. Manual bars, no database."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 20,
+      "source": "Pinned legacy tests, independent SciPy rectangular strip integration and force equilibrium; numerical sweep and angular refinement",
+      "expected": "Po=1323.2 kip; balanced Pn≈361.5 kip and Mn≈304 kip-ft; phi=0.65.",
+      "actual": "20/20 current engine tests passed; 15 independent rectangular contour states matched; 756 sweep cases resolved; 96 angular refinement comparisons.",
+      "tolerance": "1e-9 relative-scaled; source axial 1e-8; balanced ±0.1 source units; pure bending interpolated 0.3%.",
+      "engineBlobSha": "5520fe40eec81c2e88a05a544ab2153938612a13",
+      "status": "20/20 tests passed; strict engine TypeScript passed; 15 independent rectangular benchmark states, 756 sweep cases and 96 angular refinement comparisons; code/engineering and hosted browser review pending",
+      "untested": "Final build and hosted browser, licensed code clauses 6.2.5/6.6.4, independent circular biaxial benchmarks, detailing and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-column-aci-318-19.md"
+    }
+  }
+},
+  {
+  "slug": "concrete-column-csa-a23-3-19",
+  "title": "Concrete Column — CSA A23.3:19",
+  "category": "Concrete",
+  "sourceWorkbook": "Independent Linkoteq candidate",
+  "summary": "Canadian candidate biaxial concrete column resistance and provisional two-axis slenderness screening; separate from ACI.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq independent candidate",
+    "sourceUrl": "https://github.com/dehghoon/Main-website/tree/feature/linkoteq-modules-prototypes/lib/linkoteq-modules",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/18fbe031017576cc0d2a3a86730cc608e4702d2e/lib/linkoteq-modules/concrete-column-csa-2019.ts",
+    "version": "Candidate 2019 edition; licensed text and adoption not verified",
+    "sourceCommit": "18fbe031017576cc0d2a3a86730cc608e4702d2e",
+    "license": "Linkoteq project code; no GPL imported",
+    "licenseUrl": "https://github.com/dehghoon/Main-website",
+    "standard": "CSA A23.3:19 target (unverified candidate)",
+    "clauses": "Resistance and stability assumptions require comparison with licensed CSA text; no clause compliance claimed.",
+    "units": "SI: mm, MPa, kN, kN·m.",
+    "assumptions": [
+      "Normal-weight concrete 20–60 MPa, Grade 400 steel, symmetric rectangular/circular perimeter reinforcement.",
+      "Separate concrete and steel resistance factors; provisional 22 slenderness screen and reduced-stiffness nonsway model."
+    ],
+    "limitations": [
+      "No verified CSA slenderness exemption, no sway magnification, no enhanced spiral resistance, no detailing or load combinations.",
+      "No professional design verdict; CSA edition and local adoption not verified."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13 (numerical tests only)",
+    "evidence": {
+      "testCount": 8,
+      "source": "Eight candidate regression cases; independent hand-calculation expectations",
+      "expected": "Default Pr0=3808.81 kN, provisional cap=3047.048 kN.",
+      "actual": "8/8 local Node tests passed, including independent hand calculations and regression guards.",
+      "tolerance": "Test-specific relative tolerances; independent benchmark pending.",
+      "engineBlobSha": "c33b46b4886e20331a8581f697ae13e65048cf24",
+      "status": "8/8 local Node tests passed; strict engine TypeScript passed; exact Git blobs matched; CSA licensed text, independent Canadian benchmark and browser review pending",
+      "untested": "Licensed CSA clauses, independent Canadian design benchmark, final build and browser.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-column-csa-a23-3-19.md"
+    }
+  }
+},
+  {
+  "slug": "general-footing",
+  "title": "General Footing — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore service soil pressure and separate concentric flexure, one-way shear and punching shear for a rectangular spread footing.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/general_footing.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited concentric concrete; independent service bearing)",
+    "clauses": "Source cites 22.2, 13.2.7.1, 22.5.5.1, 22.6.4.1, 22.6.5.2 and 7.6.1.1/24.4.3.2; IBC 1806 / ASCE 7-22 2.4 service bearing. Applicability unreviewed.",
+    "units": "SI: m, mm, MPa, kPa, kN, kN·m; empirical psi coefficients converted.",
+    "assumptions": [
+      "Centered rectangular isolated footing, normal-weight concrete, interior punching perimeter. Gross service bearing with full contact or uniaxial partial contact.",
+      "Independent concentric net factored column load for structural calculation; user confirms applicability. Manual material values and reinforcement areas."
+    ],
+    "limitations": [
+      "No biaxial partial contact, eccentric factored design, settlement, sliding, uplift, development, detailing, edge punching, load combinations or complete engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_general_footing.py concentric, biaxial kern and uniaxial partial contact; independent hand calculations",
+      "expected": "Source Mu=126.75 kip-ft, contact 75%; independent qmax=100 kPa and Mu=96 kN·m.",
+      "actual": "8/8 matched source conversions, independent calculations, boundary and invalid cases.",
+      "tolerance": "1e-9 relative-scaled",
+      "engineBlobSha": "8229b1ca237d1ff630f03d819709a77764da9e37",
+      "status": "8/8 local Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Full repository typecheck, Build, hosted browser, full upstream solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/general-footing.md"
+    }
+  }
+},
+  {
+  "slug": "combined-footing",
+  "title": "Combined Footing — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore two-column longitudinal soil bearing, shear and moment diagrams and limited longitudinal reinforced concrete arithmetic.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/combined_footing.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 (limited longitudinal combined footing)",
+    "clauses": "Source cites 22.2, 22.5.5.1, 21.2.2; IBC 1806 / ASCE 7-22 2.4 for service bearing; applicability unreviewed.",
+    "units": "SI: m, mm, kPa, MPa, kN, kN·m; source psi coefficients converted.",
+    "assumptions": [
+      "Two centered columns along rectangular footing length. Service full or uniaxial partial contact, gross bearing.",
+      "Separate full-contact factored net compression case with no applied moments, lateral loads or uncanceled uniform weight; tension-controlled flexure."
+    ],
+    "limitations": [
+      "Longitudinal analysis only; no punching, transverse strip design, local bearing, minimum steel, detailing, settlement, factored moments or partial contact. No PASS/FAIL."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_combined_footing.py service bearing, negative moment and closure; independent symmetric and pressure benchmarks",
+      "expected": "Independent q=100 kPa service, 150 kPa factored, Mnegative=450 kN·m, Mpositive=96 kN·m.",
+      "actual": "8/8 tests passed including source unit conversions and boundary/invalid inputs.",
+      "tolerance": "1e-9 relative-scaled; source moment 1e-8.",
+      "engineBlobSha": "8b6dcf09879d189f1917c47ac189cffa78760f17",
+      "status": "8/8 Node v22.16.0 tests and strict engine TypeScript 5.8.3 check passed; exact local blob verified.",
+      "untested": "Full repository typecheck, Build, hosted browser, full source solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/combined-footing.md"
+    }
+  }
+},
+  {
+  "slug": "cantilever-retaining-wall",
+  "title": "Cantilever Retaining Wall — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore dry static earth pressure, friction sliding, overturning, bearing and stem resistance.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/retaining_wall.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 / IBC 2024 (limited dry static retaining wall)",
+    "clauses": "Source cites IBC 1807.2.3, 1806, ACI 22.2, 13.3.6, 22.5.5.1 and ASCE 7-22 2.3.1; applicability unreviewed.",
+    "units": "SI per metre of wall: m, mm, kPa, MPa, kN/m, kN·m/m.",
+    "assumptions": [
+      "Dry level backfill; Rankine active or user-supplied equivalent fluid. Uniform stem; no passive resistance or stabilizing surcharge credit in FS.",
+      "Gross service bearing includes surcharge weight; separate stem factored lateral load. Normal-weight, tension-controlled singly reinforced stem."
+    ],
+    "limitations": [
+      "No water, seismic, global stability, settlement, toe/heel design, minimum reinforcement, load combinations or detailing. No PASS/FAIL."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_retaining_wall.py Rankine, static stability and stem moment; independent hand checks",
+      "expected": "Pa=2.42 kip/ft; Mr=31.425 kip-ft/ft; source FS and stem moment, equivalent fluid and partial contact equilibrium.",
+      "actual": "8/8 local cases matched expected source conversions, independent and invalid cases.",
+      "tolerance": "1e-9 relative-scaled",
+      "engineBlobSha": "9b2ff5ef533b14cd5265fa688256307692b380da",
+      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 check passed.",
+      "untested": "Full repository typecheck/build, hosted browser, full upstream solver and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/cantilever-retaining-wall.md"
+    }
+  }
+},
+  {
+  "slug": "wood-shear-wall-sdpws-2021",
+  "title": "Wood Shear Wall — SDPWS 2021",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore segmented blocked panel shear capacity, chord couple and three-term seismic drift with user-supplied properties.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/wood_shear_wall.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "SDPWS 2021 / ASCE 7-22; NDS 2024 context only",
+    "clauses": "Source cites 4.1.4, 4.3.3.2, 4.3.5.5.1, 4.3.5.4.1, Table 4.3A note 3, Eq. 4.3-1, ASCE 7-22 12.8.6/12.12; applicability unreviewed.",
+    "units": "SI: m, mm, kN, kN/m, kN/mm, MPa",
+    "assumptions": [
+      "Blocked segmented WSP, user-entered nominal panel capacity and stiffness; no table copied. Identical eligible sides, capacity-proportional distribution and user-selected aspect reduction.",
+      "Manual strength-level wind/seismic load. Seismic drift optionally uses user-entered E, A, anchorage elongation and drift factors."
+    ],
+    "limitations": [
+      "No NDS chord sizing/bearing, hold-down verification, gravity effects on chord forces, detailing, perforated wall, collector or load combination checks. Product metadata unverified; no code verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned tests/test_wood.py shear capacity and published drift example; independent LRFD benchmark",
+      "expected": "Drift terms .021/.137/.168 in; independent capacity 38.4 kN and chord 27 kN.",
+      "actual": "8/8 passed after correcting bending unit conversion; all reference and independent checks matched.",
+      "tolerance": "1e-9 scaled, drift terms ±.001 in",
+      "engineBlobSha": "f66643415f5356e17c8acf6f1bc403bc9b9408dc",
+      "status": "Node v22.16.0 8/8 passed; strict engine TypeScript 5.8.3 passed",
+      "untested": "Full repository build/typecheck, browser, product data and engineering review",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-shear-wall-sdpws-2021.md"
+    }
+  }
+},
+  {
+  "slug": "wood-bolted-connection-nds-2024",
+  "title": "Bolted Wood Connection — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore wood and steel side-member bolt yield modes in single and symmetric double shear, with user-entered adjustment factors.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/wood_conn.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 Chapter 12 (limited lateral yield equations)",
+    "clauses": "Source cites 12.3.3, Tables 12.3.1A/B, Eq. 12.3-11, 12.3.6, 12.5.1 and Chapter 11; applicability unreviewed.",
+    "units": "SI: mm, MPa, kN; empirical psi/in coefficients converted.",
+    "assumptions": [
+      "Main wood; wood or steel sides, single or symmetric double shear, concentric lateral loading.",
+      "User supplied bearing values, fastener grade, geometry and group adjustment factors; no code table database."
+    ],
+    "limitations": [
+      "No automatic group/geometry calculation, spacing or edge/end checks, splitting, net section, tearout, withdrawal, combined loads or steel plate design.",
+      "Evidence user asserted only; no engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_bolt_connection.py; Caltrans D-13 as reproduced by upstream; independent steel and factor calculations",
+      "expected": "Single shear II ≈483 lb; double shear IIIs ≈1389 lb; adjusted D-13 total ≈13201 lb.",
+      "actual": "8/8 passed; source rounded benchmarks and independent cases matched.",
+      "tolerance": "1e-9 relative-scaled; rounded reference values 1–10 lb absolute as documented.",
+      "engineBlobSha": "692677a6e749518ccf7384606af483bb761a0508",
+      "status": "8/8 Node v22.16.0 tests passed; strict engine TypeScript 5.8.3 passed; exact engine/test blobs verified.",
+      "untested": "Repository-wide typecheck/build, browser, full geometry and group design, engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-bolted-connection-nds-2024.md"
+    }
+  }
+},
+  {
+  "slug": "wood-nailed-connection-nds-2024",
+  "title": "Nailed / Screw Wood Connection — NDS 2024",
+  "category": "Wood",
+  "sourceWorkbook": "Structural Calculations (MIT)",
+  "summary": "Explore single-shear smooth nail and conventional screw lateral, withdrawal and combined resistance with user-entered product data.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "andrewcoul/structural-calculations",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/calcs/nail_connection.py",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "NDS 2024 Chapter 12 (limited small-diameter single shear)",
+    "clauses": "Source cites 12.1.6, 12.2-2/3, Table 12.3.1A/B, 12.3.3, 12.4-1/2, 12.5.2; applicability unreviewed.",
+    "units": "SI mm, MPa, kN; empirical inch/psi coefficients converted.",
+    "assumptions": [
+      "Smooth nail or conventional wood screw in two wood members; user supplies effective diameter, penetration, yield strength and factors."
+    ],
+    "limitations": [
+      "No toe-nail, diaphragm factors, proprietary or ring-shank fasteners, splitting, head pull-through, spacing, steel sides, tensile failure or complete design.",
+      "No independently verified product data or engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned test_nail_connection.py and independent interaction checks",
+      "expected": "16d mode IV ≈141 lb; withdrawal ≈39.5 lb/in; #10 screw withdrawal expression.",
+      "actual": "8/8 passed source values, independent interaction, invalid and boundary cases.",
+      "tolerance": "1e-9 scaled except rounded references as documented.",
+      "engineBlobSha": "ebe105d11ef036e3bc38348e2b0e1e2e0d9e9055",
+      "status": "8/8 Node v22.16.0; strict engine TypeScript 5.8.3 passed; exact blobs matched.",
+      "untested": "Full repo build, browser, toe-nail, connection detailing and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/wood-nailed-connection-nds-2024.md"
+    }
+  }
+},
+  {
+  "slug": "one-way-slab-aci-318-19",
+  "title": "One-Way Slab — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Mento (MIT)",
+  "summary": "Explore one-way slab strip flexure, concrete shear, minimum tension reinforcement and spacing for direct demands or uniform simple span loading.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "mento-calc/mento",
+    "sourceUrl": "https://github.com/mento-calc/mento",
+    "referenceUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/docs/source/theory/one_way_slab.rst",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/LICENSE",
+    "standard": "ACI 318-19 (limited one-way slab strip)",
+    "clauses": "7.6.1.1, 7.7.2.2/3, 24.3.2, 21.2.2, 22.2, 22.5.5.1(c), 22.5.5.1.3 and 22.5.3.1; applicability unreviewed.",
+    "units": "SI inputs mm, MPa, kN, kPa, kN·m; selectable SI or converted US equation coefficients.",
+    "assumptions": [
+      "Normal weight nonprestressed solid one-way strip; single tension reinforcement layer, no axial force or stirrups.",
+      "Direct factored forces or simple span uniform total factored loading; full support reaction used for shear."
+    ],
+    "limitations": [
+      "No continuous span analysis, deflection, punching, distribution reinforcement, anchorage, shear reinforcement, load combinations or complete detailing.",
+      "No engineering approval."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned Mento tests/elements/test_slab.py, corrected US fractional bar count and independent calculations",
+      "expected": "Metric flexure ratios 0.573/1.431; minimum steel 360 mm²; US shear 18.04 kN.",
+      "actual": "8/8 passed; actual ratios 0.5725755/1.4314388; source rounded benchmark and independent calculations matched.",
+      "tolerance": "1e-9 scaled except rounded references as documented.",
+      "engineBlobSha": "e69a9b22bc14b2416d3546ec29b94cea2d315611",
+      "status": "8/8 Node v22.16.0; strict engine TypeScript 5.8.3 passed; exact engine and test blobs matched.",
+      "untested": "Full repo build, browser, continuous slabs, deflection, complete detailing and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/one-way-slab-aci-318-19.md"
+    }
+  }
+},
+  {
+  "slug": "concrete-shear-wall-aci-318-19",
+  "title": "Concrete Shear Wall — ACI 318-19",
+  "category": "Concrete",
+  "sourceWorkbook": "Mento (MIT)",
+  "summary": "Explore ordinary wall shear and candidate in-plane flexural design, seismic boundary screening, and out-of-plane bending, stability and shear.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "mento-calc/mento",
+    "sourceUrl": "https://github.com/mento-calc/mento",
+    "referenceUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/docs/source/theory/shear_wall_aci_318_19.rst",
+    "version": "Pinned 2026 source; no release tag",
+    "sourceCommit": "4d33f7dba6108dac8d6c9562172e8f1e9697b763",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mento-calc/mento/blob/4d33f7dba6108dac8d6c9562172e8f1e9697b763/LICENSE",
+    "standard": "ACI 318-19 (ordinary shear plus unverified wall extension)",
+    "clauses": "Original shear cites Chapter 11; candidate extension targets Chapters 18 and 22, licensed text/applicability not verified.",
+    "units": "SI mm, MPa, kN, kN·m; out-of-plane forces per metre.",
+    "assumptions": [
+      "Normal-weight solid rectangular wall, two identical mesh curtains and symmetric added end steel.",
+      "Concurrent factored in-plane forces; separate amplified seismic shear and out-of-plane strip forces; explicit second-order basis."
+    ],
+    "limitations": [
+      "Candidate flexure, boundary screen, and out-of-plane strip calculations are unverified; no confinement cage, full seismic detailing, biaxial combination, slender-wall deflection, openings, coupling or anchorage.",
+      "No engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 20,
+      "source": "Pinned Mento ordinary-wall tests, independent Python/SciPy event-split equilibrium, boundary and strip hand calculations",
+      "expected": "Vc 1250 kN; design resistance approx 2362.5 kN; cap 2475 kN; rhoVmin .003373.",
+      "actual": "20/20 current tests passed; 504 independent Python section comparisons, maximum relative discrepancy 9.481e-12 after root-sampling correction.",
+      "tolerance": "1e-9 scaled except rounded reference values as documented.",
+      "engineBlobSha": "4efe5be55f9daba32e75885d7b92a02a74fa9a6f",
+      "status": "20/20 current Node tests passed; strict engine TypeScript passed; 252 combinations / 504 flexural reference comparisons; numeric Cross-Checked only; licensed ACI, detailing and browser review pending",
+      "untested": "Licensed ACI clauses, independent seismic and external design benchmarks, final build/browser, full confinement, combined bending, slender-wall deflection and engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-shear-wall-aci-318-19.md"
+    }
+  }
+},
+  {
+  "slug": "steel-base-plate",
+  "title": "Steel Base Plate — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Explore concentric compression bearing and conservative W-section base plate bending thickness with optional verified confinement.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/base_plate.py",
+    "version": "Pinned 2026 source; DG1 3rd edition",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 J8 / AISC Design Guide 1 (3rd ed.), limited LRFD",
+    "clauses": "J8; source cites DG1 §3.3.4; conservative lambda=1; normative applicability unreviewed.",
+    "units": "SI mm, MPa, kN",
+    "assumptions": [
+      "Centered W-section, rectangular unstiffened plate, positive concentric compression and uniform bearing.",
+      "Confinement default none; user confirms eligible centered similar support for credit."
+    ],
+    "limitations": [
+      "No moment, shear, uplift, anchors, welds, grout, pedestal design, stiffeners, seismic, detailing or engineering verdict."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned concentric axial example plus independent area, bending and scaling calculations",
+      "expected": "450 mm square: fp=9.87654 MPa, phiFp=15.47 MPa, m=77.75 mm, n=103 mm.",
+      "actual": "8/8 passed; example and independent calculations matched.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "3ca49ce5ca97bdae1725ff7fe02dab7c1bf08fd5",
+      "status": "8/8 Node v22.16.0; strict engine TypeScript 5.8.3 passed; exact engine and test blobs matched.",
+      "untested": "Full repository build, browser, complete base and anchorage design, engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-base-plate.md"
+    }
+  }
+},
+  {
+  "slug": "steel-bolt-group",
+  "title": "Steel Bolt Group — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Explore elastic bolt group shear with candidate tension-shear interaction, slip-critical resistance and connected-plate checks.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/bolts.py",
+    "version": "Pinned 2026 source; AISC Manual 15th edition Part 7",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 candidate extended bolt and plate checks",
+    "clauses": "Original J3.6/Table J3.2 elastic model; candidate Chapters D/J and RCSC slip provisions, normative applicability unverified.",
+    "units": "SI mm, MPa, kN, kN·m",
+    "assumptions": [
+      "Identical bearing-type bolts, equal stiffness, in-plane elastic group, one or symmetric two shear planes.",
+      "User verifies Fnv/Fnt, tensile demands, slip parameters and critical plate path areas/demands."
+    ],
+    "limitations": [
+      "No ICR, automatic prying, out-of-plane force distribution, critical path search, code spacing compliance, slotted-hole bearing or complete connection checks.",
+      "No engineering verdict; no unlicensed CSA source used."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 16,
+      "source": "Historical pinned steeljoints reference; current isolated JS harness with hand-calculated extension checks",
+      "expected": "A325-N example R≈79.5 kN; J=30937.5 mm²; force/moment equilibrium.",
+      "actual": "16/16 JS harness cases passed; native current tests and strict TypeScript pending.",
+      "tolerance": "1e-9 scaled except rounded R 0.1%.",
+      "engineBlobSha": "fb17db5e736397d10290d6df73c9bf87b0f84223",
+      "status": "Extended slip, combined tension-shear, local bearing/tearout and external-path plate checks; 16/16 isolated JS harness cases passed; native Node/TS, code review and independent benchmarks pending",
+      "untested": "Native Node and strict TS, licensed AISC/RCSC, external benchmarks, final build/browser and full engineering review.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-bolt-group.md"
+    }
+  }
+},
+{
+  "slug": "concrete-shear-wall-csa-a23-3-19",
+  "title": "Concrete Shear Wall — CSA A23.3:19",
+  "category": "Concrete",
+  "sourceWorkbook": "Independent Linkoteq candidate",
+  "summary": "Canadian candidate wall flexure, sectional shear, seismic boundary review and out-of-plane strip calculations.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq independent candidate",
+    "sourceUrl": "https://github.com/dehghoon/Main-website",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/4d332ed7746d89517cd1b03f27a901e2c2bfc359/lib/linkoteq-modules/concrete-shear-wall-csa-2019.ts",
+    "version": "2019 target; edition and adoption unverified",
+    "sourceCommit": "4d332ed7746d89517cd1b03f27a901e2c2bfc359",
+    "license": "Linkoteq project code; no GPL imported",
+    "licenseUrl": "https://github.com/dehghoon/Main-website",
+    "standard": "CSA A23.3:19 candidate",
+    "clauses": "Licensed text unavailable; wall-specific shear, stability and seismic provisions require independent review.",
+    "units": "SI mm, MPa, kN, kN·m; strip forces per metre.",
+    "assumptions": [
+      "Normal-weight rectangular wall, Grade 400 steel, symmetric two-face mesh and additive end groups.",
+      "External beta/theta and seismic strain, confinement and dimensional criteria required."
+    ],
+    "limitations": [
+      "No automatic CSA seismic boundary or confinement design, wall-specific shear rules, MCFT or minimum mesh/spacing.",
+      "No combined bending, slender-wall deflection, anchorage or code verdict."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13 (JS arithmetic harness only)",
+    "evidence": {
+      "testCount": 8,
+      "source": "Eight candidate tests executed in a JS harness after removing type-only syntax; native runner pending",
+      "expected": "Hand-calculated factored section equilibrium, shear, strain and Euler relationships.",
+      "actual": "8/8 JS harness cases passed; default flexural resistance 7467.890934 kN·m.",
+      "tolerance": "1e-8 scaled unless explicitly stated in tests.",
+      "engineBlobSha": "472e09699cddce17e6ab09de50d05733f4dcfc67",
+      "status": "Canadian candidate built; 8/8 cases passed in JS harness after type-only syntax stripping; native Node/TypeScript, licensed CSA, independent benchmark and browser pending",
+      "untested": "Native Node/TypeScript, licensed code and independent Canadian benchmark, final build/browser, complete detailing.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-shear-wall-csa-a23-3-19.md"
+    }
+  }
+},
+{
+  "slug": "steel-bolt-group-csa-s16",
+  "title": "Steel Bolt Group — CSA S16:19",
+  "category": "Steel",
+  "sourceWorkbook": "Independent Linkoteq candidate",
+  "summary": "Canadian candidate bolt shear and tension interaction, slip and plate limit states.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq independent candidate",
+    "sourceUrl": "https://github.com/dehghoon/Main-website",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/0cffdffe9f993d8f5502f4eab0d8a3fb9490fc39/lib/linkoteq-modules/steel-bolt-group-csa-s16.ts",
+    "version": "2019 target; edition/adoption unverified",
+    "sourceCommit": "0cffdffe9f993d8f5502f4eab0d8a3fb9490fc39",
+    "license": "Linkoteq project code; no unlicensed source imported",
+    "licenseUrl": "https://github.com/dehghoon/Main-website",
+    "standard": "CSA S16:19 candidate",
+    "clauses": "Licensed text unavailable; all factors and applicability require review.",
+    "units": "SI mm, MPa, kN, kN·m",
+    "assumptions": [
+      "Identical bolts, elastic in-plane loads, external tension and slip correction factors.",
+      "External critical plate paths and verified tearout coefficient."
+    ],
+    "limitations": [
+      "No automatic CSA slip factors, prying, critical path search, spacing compliance or seismic checks.",
+      "No professional design verdict."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13 (JS harness only)",
+    "evidence": {
+      "testCount": 8,
+      "source": "Eight arithmetic regression cases in isolated JS harness",
+      "expected": "Independent hand calculations for resistance, equilibrium, slip and plate checks.",
+      "actual": "8/8 JS harness cases passed.",
+      "tolerance": "1e-9 scaled",
+      "engineBlobSha": "32ba6c57c27df56f2066cc053cf5dcd0df5ef4b7",
+      "status": "Independent CSA S16:19 candidate; 8/8 JS harness cases passed; licensed CSA, native Node/TS, benchmarks and deployment pending",
+      "untested": "Native Node/TS, official CSA clauses, independent benchmark, build/browser.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-bolt-group-csa-s16.md"
+    }
+  }
+},
+  {
+  "slug": "steel-weld-group",
+  "title": "Steel Weld Group — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Elastic, pre-peak and first-ultimate ICR candidates weld group analysis with connected base-metal checks and external engineering review handoff.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/weld_group.py",
+    "version": "Pinned 2026 source; manual edition for line method not independently verified",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 candidate, elastic plus two ICR branches and base metal",
+    "clauses": "Original J2.4/Manual Part 8 per source; candidate ICR law and Chapters D/J base metal, licensed applicability unverified.",
+    "units": "SI mm, MPa, kN, kN·m, N/mm",
+    "assumptions": [
+      "Uniform equal-leg fillet welds, effective straight segments in one plane.",
+      "User-entered electrode strength, effective lengths, external base-metal paths/demands; optional directional strength off by default."
+    ],
+    "limitations": [
+      "Pre-peak and first-ultimate endpoints only, no post-fracture redistribution, full continuation or certified AISC ICR tables; no unequal sizes, out-of-plane loads, automatic base-metal paths, combined stress, fatigue, effective-length reductions or full detailing.",
+      "External engineering evidence handoff only; no professional approval."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 25,
+      "source": "Pinned elastic C-bracket; independent SciPy adaptive integration/Brent ICR reference, Simpson torsion and base-metal hand checks",
+      "expected": "L=400 mm; cx=25 mm; J=3083333.333 mm³; M=-41.25 kN·m; peak=1920.868823 N/mm; required leg=12.508720 mm.",
+      "actual": "25/25 native tests passed; first-ultimate independent C-bracket ratios 1.148081 vs 1.147835 and .906218 vs .905863; 96/96 sweep converged.",
+      "tolerance": "1e-9 scaled except ICR numerical integration tolerances in tests.",
+      "engineBlobSha": "41b883cd5cb508d68847539b5f1d258a77d8f538",
+      "status": "25/25 native Node tests passed; strict engine TypeScript passed; first-ultimate C bracket independent numerical discrepancy <0.04%; 96/96 sweep converged; engineering review pending",
+      "untested": "Licensed AISC, published independent design benchmark, build/browser, full detailing, professional review and signed record.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group.md"
+    }
+  }
+},
+  {
+  "slug": "steel-connection-checks",
+  "title": "Steel Connection Checks — AISC 360-22",
+  "category": "Steel",
+  "sourceWorkbook": "steeljoints (MIT)",
+  "summary": "Selected shear and moment connections with candidate section, uniform weld, local column, panel-zone and end-plate strip screens.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "GitHub",
+    "sourceName": "jmurgass99/steeljoints",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/steeljoints/shear_tab.py",
+    "version": "Pinned 2026 source",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 selected shear and candidate moment connection checks",
+    "clauses": "Source cites J3.6, J3.10, J4.2, J4.3; official text not independently accessed.",
+    "units": "SI mm, MPa, kN, kN·m",
+    "assumptions": [
+      "Single row, single shear plane, equal direct shear, symmetric ends, standard round holes; one selected block path.",
+      "User-supplied material and fastener properties; moment model assumes fixed compression resultant and externally verified prying and load paths."
+    ],
+    "limitations": [
+      "Selected local yielding and low-axial panel screens only; no complete connection design, yield lines or prying, buckling/crippling, reinforcement design, CJP, slip, stiffness, fatigue or seismic qualification.",
+      "Normative and engineering review pending; Preview only."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 43,
+      "source": "Pinned block-shear example and independent analytic shear/bearing calculations",
+      "expected": "Source example Agv=1800, Anv=1250, Ant=290 mm²; block resistance=316.275 kN.",
+      "actual": "35/35 native moment tests and 8 historical shear tests; named family screening only.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "21f0285089af2dbea05b858be34348edc334e0d4",
+      "status": "35/35 native moment tests (9 new family screens, 26 prior), strict engine TS passed; 8 historical shear tests; six named family candidates, no AISC 358 prequalification; normative/full UI/engineering review pending; build deferred",
+      "untested": "Official AISC text, engineering approval, full repository typecheck/integration, browser and hosted build (deferred).",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-connection-checks.md"
+    }
+  }
+},
+{
+  "slug": "steel-weld-group-csa-s16",
+  "title": "Steel Weld Group — CSA S16:19",
+  "category": "Steel",
+  "sourceWorkbook": "Independent Linkoteq Canadian strength profile; shared MIT-referenced geometry",
+  "summary": "Canadian candidate elastic weld group, research ICR and connected base-metal review.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq Canadian strength profile",
+    "sourceUrl": "https://github.com/dehghoon/Main-website",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group-csa-s16.md",
+    "version": "2019 candidate; adoption and S16:24 unverified",
+    "sourceCommit": "5baac5b354aa477876a39f905020e97bbc01c147",
+    "license": "Linkoteq project code; shared MIT attribution in US weld documentation",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "CSA S16:19 candidate",
+    "clauses": "Licensed text unavailable; weld and base-metal factors and applicability require review.",
+    "units": "SI mm, MPa, kN, kN·m, N/mm",
+    "assumptions": [
+      "Uniform equal-leg straight effective fillets; external material factors and base-metal failure paths.",
+      "Shared dimensionless ICR is research-only, no directional strength by default."
+    ],
+    "limitations": [
+      "No certified CSA ICR method, code detailing, automatic paths, post-fracture redistribution or professional sign-off.",
+      "No unequal weld sizes, out-of-plane or fatigue checks."
+    ],
+    "validation": "Proposal",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 9,
+      "source": "Native Node tests; hand calculations and scaled shared independent SciPy reference",
+      "expected": "C bracket geometry, Canadian candidate resistance, ICR scaling and base-metal limit states.",
+      "actual": "9/9 passed; elastic ratio 1.543750222; research ICR 1.171107675 and 1.133513166.",
+      "tolerance": "1e-9 scaled except reference integration tolerance in tests",
+      "engineBlobSha": "20509c3d22bf040ff6132197611c40a2b4e95138",
+      "status": "9/9 native Node tests passed; strict engine TypeScript passed; shared ICR scaled reference within 0.1%; licensed CSA, external Canadian benchmark, full UI/build and engineering review pending",
+      "untested": "Licensed CSA, independent Canadian benchmark, full UI/build and engineer sign-off.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/steel-weld-group-csa-s16.md"
+    }
+  }
+},
+  {
+  "slug": "multi-span-beam-analysis",
+  "title": "Multi-Span Beam Analysis",
+  "category": "Analysis",
+  "sourceWorkbook": "Multi-Span Beam Analysis (related workbook; equivalence unverified)",
+  "summary": "Explore continuous beam support reactions, shear, moment and sampled deflection for variable spans and stiffness, point and distributed loads.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Euler–Bernoulli beam mechanics; IndeterminateBeam benchmark (MIT)",
+    "sourceUrl": "https://github.com/JesseBonanno/IndeterminateBeam",
+    "referenceUrl": "https://github.com/JesseBonanno/IndeterminateBeam/blob/4d504dff96b3855ef2bf37412de7dab3b37f69f9/tests/test_indeterminatebeam.py",
+    "version": "Pinned numerical benchmark; independent implementation",
+    "sourceCommit": "4d504dff96b3855ef2bf37412de7dab3b37f69f9",
+    "license": "MIT benchmark reference; independent engine",
+    "licenseUrl": "https://github.com/JesseBonanno/IndeterminateBeam/blob/4d504dff96b3855ef2bf37412de7dab3b37f69f9/LICENSE.txt",
+    "standard": "Linear elastic structural mechanics; no code edition",
+    "clauses": "Rotational stiffness, equilibrium, integration of curvature; no code design.",
+    "units": "m, kN, kN/m, kN·m, kN·m², mm, rad",
+    "assumptions": [
+      "1–12 continuous spans, constant EI per span, restrained vertical support translations, simple or fixed ends.",
+      "Signed full-span linear distributed loads and one interior point load per span."
+    ],
+    "limitations": [
+      "No overhang, internal hinge, settlement, springs, shear deformation, axial or second-order effects, contact uplift or design checks.",
+      "Sampled peak deflection; original workbook parity and engineering review pending."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned propped-cantilever upstream test and independent analytic mechanics examples",
+      "expected": "Reactions 10.3125/4.6875 kN; moments -16.875/+14.0625 kN·m; two-span reactions 18.75/62.5/18.75 kN.",
+      "actual": "8/8 native Node tests passed after correcting erroneous independent deflection expectation; results matched, deflection at x=3 m -16.3156077 mm.",
+      "tolerance": "1e-9 scaled; upstream rounded deflection consistent.",
+      "engineBlobSha": "4398fda4405ffcaa77acc3db5900c59ba4e9f9d9",
+      "status": "Node 22.16.0; 8/8 passed; strict engine TypeScript 5.8.3 exit 0; exact engine/test blobs matched.",
+      "untested": "Workbook parity, engineering approval, full repo build/typecheck/integration/browser; hosted build deferred.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/multi-span-beam-analysis.md"
+    }
+  }
+},
+  {
+  "slug": "single-plate-shear-connection",
+  "title": "Single-Plate Shear Connection — AISC 360-22 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Single-Plate Shear Connection (AISC 360-16 workbook; equivalence unverified)",
+  "summary": "Integrated selected bolt, plate, beam web bearing and eccentric double-fillet-weld screens for a single-row shear connection.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Linkoteq shared US plate engine; steeljoints MIT references",
+    "sourceUrl": "https://github.com/jmurgass99/steeljoints",
+    "referenceUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/examples/shear_tab_single_plate_two_to_six_bolts_all_limit_states_governing_check_and_capacity.py",
+    "version": "Independent 360-22 candidate; original workbook 360-16",
+    "sourceCommit": "bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d",
+    "license": "MIT reference; Linkoteq independent integration",
+    "licenseUrl": "https://github.com/jmurgass99/steeljoints/blob/bdc1a5d998cce43c3a35a2b8d0a0bd46b81e087d/LICENSE",
+    "standard": "AISC 360-22 selected LRFD single-plate checks",
+    "clauses": "Source J3, J4.2, J4.3 and elastic line weld method; official text not independently accessed.",
+    "units": "SI mm, MPa, kN, kN·m, N/mm",
+    "assumptions": [
+      "Single row, single shear, equal bolt forces, full eccentric moment at two identical centered fillet weld lines.",
+      "Verified user input for bolt, web, effective net deduction and weld properties."
+    ],
+    "limitations": [
+      "No bolt eccentricity, plate flexure/buckling, web block shear, supporting member/base-metal weld checks, slip, tension, fatigue or complete detailing.",
+      "Original 360-16 workbook parity unverified; preview only."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Pinned four-bolt geometry and independent bolt, plate, web and double-weld analytic checks",
+      "expected": "H=301 mm; bolt capacity 318.085620 kN; gross plate shear 591.9165 kN; weld moment 10.36 kN·m.",
+      "actual": "8/8 native Node tests; weld demand 577.937158 N/mm; required leg 3.763533 mm.",
+      "tolerance": "1e-9 scaled.",
+      "engineBlobSha": "52c4057d04139e140cf48087919b9241a9a10d2d",
+      "status": "Node 22.16.0; strict engine TypeScript 5.8.3 exit 0; exact engine/test and reused dependency hashes checked.",
+      "untested": "Full build/typecheck/browser, licensed AISC review, engineering and original workbook parity; hosted build deferred.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/single-plate-shear-connection.md"
+    }
+  }
+},
+  {
+  "slug": "concrete-interface-shear",
+  "title": "Concrete Interface Shear — ACI 318-19 Candidate",
+  "category": "Concrete",
+  "sourceWorkbook": "Concrete Interface Shear (related workbook; equivalence unverified)",
+  "summary": "Explore preliminary shear-friction resistance, interface cap and required crossing reinforcement for three concrete surface conditions.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Independent shear-friction candidate; ACI 318-19 section 22.9 unverified",
+    "sourceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-interface-shear.md",
+    "referenceUrl": "https://www.concrete.org/",
+    "version": "Candidate coefficients; licensed standard not independently accessed",
+    "sourceCommit": "Independent implementation; no upstream code used",
+    "license": "Linkoteq independent engine; workbook redistribution unverified",
+    "licenseUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-interface-shear.md",
+    "standard": "ACI 318-19 section 22.9 candidate; US customary coefficient basis converted to SI",
+    "clauses": "Section 22.9 candidate; exact table and applicability unverified.",
+    "units": "SI mm, mm², MPa, kN, kN/m",
+    "assumptions": [
+      "Normal-weight concrete, perpendicular crossing bars, zero external normal force, verified anchorage and surface condition.",
+      "Direct factored shear or uniform externally supplied shear flow; no cohesion/compression credit."
+    ],
+    "limitations": [
+      "No steel interface, inclined reinforcement, lightweight concrete, axial force, anchorage, composite beam-specific provisions or complete detailing.",
+      "No licensed-code verification, independent published benchmark or workbook parity; candidate only."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent arithmetic examples and US customary conversion; no external source benchmark verified",
+      "expected": "US customary 12x24 in, 4 ksi, 4×0.79 in², 60 ksi: steel 142.2 kip, cap 172.8 kip.",
+      "actual": "8/8 native Node tests matched; surface coefficients, concrete cap branches, unit conversion, boundary and invalid inputs.",
+      "tolerance": "1e-9 scaled; conversion 1e-8.",
+      "engineBlobSha": "eb530fbb47197ac298428eefe6531256338b2cf6",
+      "status": "Node 22.16.0: 8/8; strict engine TypeScript 5.8.3 exit 0; exact engine/test blobs matched.",
+      "untested": "Licensed ACI, external benchmark, workbook parity, engineering approval, full UI/browser/build; hosted build deferred.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/concrete-interface-shear.md"
+    }
+  }
+},
+  {
+  "slug": "masonry-pier-checks",
+  "title": "Masonry Pier Checks — Mechanics Preview",
+  "category": "Masonry",
+  "sourceWorkbook": "Masonry Pier Checks (related workbook; equivalence unverified)",
+  "summary": "Explore entered-stress masonry shear, friction-only sliding and compression-only base contact equilibrium for a rectangular pier.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Independent equilibrium and compression-only contact mechanics",
+    "sourceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md",
+    "referenceUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md",
+    "version": "Independent mechanics preview, 2026-12-13",
+    "sourceCommit": "Independent implementation; no upstream code used",
+    "license": "Linkoteq independent engine; workbook redistribution unverified",
+    "licenseUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md",
+    "standard": "No verified masonry code edition; externally verified design resistance inputs",
+    "clauses": "No TMS 402 or CSA S304 normative resistance equations implemented.",
+    "units": "SI mm, mm², MPa, kN, kN·m",
+    "assumptions": [
+      "Rectangular effective solid base contact, simultaneous net compression and shear, linear no-tension bearing; no anchors or cohesion.",
+      "Externally verified effective masonry section area, design shear and contact stress and friction coefficient."
+    ],
+    "limitations": [
+      "No masonry axial/flexural strength, slenderness, second-order effects, reinforcement/grout, out-of-plane action, anchorage or complete stability/design checks.",
+      "No verified masonry code, external published benchmark or original workbook parity."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent statics and integration of triangular contact pressure",
+      "expected": "L1200 mm, N180 kN, V45 kN, M72 kN·m: contact length 600 mm, peak 3 MPa; M108 kN·m reaches overturning boundary.",
+      "actual": "8/8 native Node tests passed including integrated pressure resultant and moment, kern continuity, sign reversal and invalid conditions.",
+      "tolerance": "1e-9 scaled; kern continuity 1e-7.",
+      "engineBlobSha": "7dec6a12339ede4eefa2bbbb8f2ffa00726f611f",
+      "status": "Node 22.16.0: 8/8; strict TypeScript 5.8.3 exit 0; exact local/remote hashes matched.",
+      "untested": "Masonry normative verification, external benchmark, engineering review, original workbook parity, full UI/browser/build.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/masonry-pier-checks.md"
+    }
+  }
+},
+  {
+  "slug": "slab-punching-shear",
+  "title": "Slab Punching Shear — ACI 318-19 Candidate",
+  "category": "Concrete",
+  "sourceWorkbook": "Slab Punching Shear and Reinforcement (ACI 318M-11 workbook; equivalence unverified)",
+  "summary": "Direct punching, advanced moment/opening screens, external CSA/steel checks, US interior product-aware stud search, and extended edge/corner/opening/biaxial layout screening using independent entered ACI or CSA evidence, plus a separate CSA research preview with secondary 2024 concrete-only resistance and two-end anchorage evidence.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Independent slab geometry; Structural Calculations MIT concrete helper and footing stress reference",
+    "sourceUrl": "https://github.com/andrewcoul/structural-calculations",
+    "referenceUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/lib/structcalc/concrete.py",
+    "version": "Pinned source; ACI 318-19 candidate; original workbook ACI 318M-11",
+    "sourceCommit": "199eb4ee9d41f4cfe804a9f973d06ede95829899",
+    "license": "MIT reference; independent slab implementation",
+    "licenseUrl": "https://github.com/andrewcoul/structural-calculations/blob/199eb4ee9d41f4cfe804a9f973d06ede95829899/LICENSE",
+    "standard": "ACI 318-19 concrete-only direct punching candidate",
+    "clauses": "Table 22.6.5.2 candidate; size effect applied to all three terms unlike source helper; official text not independently reviewed.",
+    "units": "mm, MPa, kN",
+    "assumptions": [
+      "Normal-weight concrete, rectangular column, interior or flush free edge/corner; no openings or other nearby discontinuities.",
+      "Net direct shear supplied, no unbalanced moment transfer; user independently verifies applicability."
+    ],
+    "limitations": [
+      "Original direct check unchanged; advanced thin-line stress model is not code-specific Jc; opening proximity and shear fractions externally verified.",
+      "Stud/stirrup arithmetic and CSA external design stress only; no complete code-specific reinforcement or CSA resistance design, product qualification, workbook parity or engineering approval.",
+      "Product-aware search limited to interior direct shear; external design values and lower-bound hull screen only. No automatic CSA search, code-specific outer section or construction layout approval.",
+      "Extended mode adds edge/corner and opening-aware layout search, thin-line moment demand and entered component anchorage resistance screening. CSA edition input wrappers share geometry only; no verified CSA resistance formula or full anchorage derivation."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent geometry/capacity arithmetic; pinned general footing stress benchmark (geometry/stress only)",
+      "expected": "400x400 mm, d200: interior bo2400, edge1600, corner1000 mm; interior demand 1.0416667 MPa at Vu500 kN.",
+      "actual": "Historical 8 direct, 11 advanced, 10 interior stud tests; 11/11 new extended layout tests passed.",
+      "tolerance": "1e-9 scaled; US conversion 1e-8.",
+      "engineBlobSha": "85faf321e4e812ccd5e86c3ce9f112e3a1b52487",
+      "status": "New extended engine and ACI/CSA wrappers: Node 22.16.0 11/11 and strict TS 5.8.3 exit 0; old workflows retained.",
+      "untested": "Official ACI/CSA, full anchorage derivation, actual outer section and code-specific stress model, current product scope, published slab examples, complete UI/browser/build and engineering approval.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/slab-punching-shear.md"
+    }
+  }
+},
+  {
+  "slug": "beam-ledge",
+  "applicationImage": {"src":"/images/linkoteq-modules/beam-ledge-application.svg","alt":"Isometric concrete beam ledge supporting a precast floor member on a bearing pad, with a local schematic of tie and hanger reinforcement and the compression load path.","caption":"Typical application: precast floor bearing on a one-sided concrete beam ledge. Original conceptual illustration, not a construction detail.","width":1200,"height":675},
+  "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Reinforced Concrete Beam Ledge (ACI 318M-11; equivalence unverified)",
+  "summary": "Independent single-reaction ledge mechanics, bearing, direct shear, entered punching perimeter, local strut-and-tie, hanger reinforcement, global torsion and four anchorage-length comparisons with separate external ACI/CSA evidence. Independent Canadian research route includes simultaneous load envelopes and metric reinforcement area/fit screening.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Independent",
+    "sourceName": "Original static equilibrium and stress arithmetic",
+    "sourceUrl": "/learning/workbooks/beam-ledge",
+    "referenceUrl": "/learning/workbooks/beam-ledge",
+    "version": "Independent mechanics preview; historical workbook not reproduced",
+    "sourceCommit": "",
+    "license": "Independent implementation; private workbook rights not verified",
+    "licenseUrl": "",
+    "standard": "External evidence: ACI 318-19/-25 or CSA A23.3-19/-24",
+    "clauses": "No licensed clause verification; no normative equations implemented.",
+    "units": "mm, MPa, kN, kN·m",
+    "assumptions": [
+      "Single downward load and outward horizontal load at the idealized upper tie node; rectangular one-sided ledge.",
+      "All design resistances, effective areas, punching perimeter and development requirements independently supplied."
+    ],
+    "limitations": [
+      "Not a complete code design; no automatic critical section, torsion-shear interaction, strut/node factors, full beam design, development derivation or bar detailing.",
+      "No workbook parity, independent published benchmark, professional approval or construction use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-13",
+    "evidence": {
+      "testCount": 8,
+      "source": "Independent 3:4:5 static equilibrium and stress hand check",
+      "expected": "V120/H12 kN, a180/z240 mm: strut150 kN, tie102 kN, M21.6 kN·m, torque30 kN·m, bearing4 MPa.",
+      "actual": "All hand values reproduced; 8/8 native tests passed.",
+      "tolerance": "1e-9 scaled",
+      "engineBlobSha": "5bfaea4bb1375d3488708b121cacbc8117d52847",
+      "status": "Node 22.16.0: 8/8; TypeScript 5.8.3 strict engine exit 0.",
+      "untested": "Licensed ACI/CSA, independent published benchmarks, full repo TS/SEO, UI/browser/build, engineering approval.",
+      "contractUrl": "https://github.com/dehghoon/Main-website/blob/feature/linkoteq-modules-prototypes/docs/learning/linkoteq-modules/beam-ledge.md"
+    }
+  }
+},
+];
+
+export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
+
+export function getLinkoteqModuleProposal(slug: string) {
+  return LINKOTEQ_MODULE_PROPOSALS.find((module) => module.slug === slug);
+}

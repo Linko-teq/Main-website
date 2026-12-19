@@ -1,0 +1,37 @@
+"use client";
+import { useState } from "react";
+import { calculateWind722Proposal, DEFAULT_WIND_INPUTS, type WindInputs } from "@/lib/linkoteq-modules/wind-722-proposal";
+import styles from "../modules.module.css";
+const fields: ReadonlyArray<[keyof WindInputs,string,string]> = [["speedMs","Basic wind speed V","m/s"],["heightM","Wall / roof height h","m"],["widthM","Projected wall width B","m"],["sampleZM","Sample elevation z","m"],["alpha","Exposure exponent α","—"],["zgM","Gradient height zg","m"],["kzt","Topographic factor Kzt","—"],["ke","Ground elevation factor Ke","—"],["kd","Directionality factor Kd","—"],["gust","Gust factor G","—"],["cpWind","Windward coefficient Cp,w","—"],["cpLee","Leeward coefficient Cp,l","—"],["gcpi","Internal coefficient magnitude GCpi","—"]];
+const example=()=>Object.fromEntries(fields.map(([key])=>[key,String(DEFAULT_WIND_INPUTS[key])])) as Record<keyof WindInputs,string>;
+const fmt=(n:number,d=3)=>n.toLocaleString("en-CA",{maximumFractionDigits:d});
+type Result=ReturnType<typeof calculateWind722Proposal>;
+function Diagram({i,r}:{i:WindInputs;r:Result}){
+  const sample=218-130*i.sampleZM/i.heightM;
+  const path=r.profile.map((p,n)=>(n?"L":"M")+(324+78*p.qKpa/r.qh)+" "+(218-130*p.zM/i.heightM)).join(" ");
+  return <figure style={{margin:0}}><svg className={styles.moduleDiagram} viewBox="0 0 450 390" role="img" aria-label="Original wind wall diagram: flat roof, wind direction V, wall height h, sample elevation z, width B perpendicular to wind in plan, external wall pressures, velocity pressure profile and axes.">
+    <title>Flat wall wind pressure and sample elevation</title><defs><marker id="w722-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1769a6"/></marker></defs>
+    <text x="16" y="20">Elevation / section (schematic)</text>
+    <path d="M85 218V88H235V218M60 218H260" fill="#edf4f7" stroke="#254b61" strokeWidth="2"/>
+    <path d="M18 55H100" stroke="#1769a6" strokeWidth="2" markerEnd="url(#w722-arrow)"/><text x="18" y="45">V = {fmt(i.speedMs)} m/s</text>
+    <g stroke="#60758a" fill="none"><path d="M69 88V218M63 88H75M63 218H75M47 218V88"/><path d={`M47 ${sample}H235`} strokeDasharray="4 4"/></g>
+    <text x="65" y="82">h = {fmt(i.heightM)} m</text><text x="9" y={sample-5}>z</text><text x="92" y={sample-5}>z = {fmt(i.sampleZM)} m</text>
+    {Array.from({length:4},(_,n)=>{const y=105+n*30;return <g key={n}><path d={`M30 ${y}H81`} stroke="#1769a6" strokeWidth="2" markerEnd="url(#w722-arrow)"/>{i.cpLee<0&&<path d={`M237 ${y}H281`} stroke="#1769a6" strokeWidth="2" markerEnd="url(#w722-arrow)"/>}</g>})}
+    <text x="85" y="242">Cp,w = {fmt(i.cpWind)} · Cp,l = {fmt(i.cpLee)}</text>
+    <text x="85" y="258">GCpi = ±{fmt(i.gcpi)} (net cases below)</text>
+    <path d="M324 88V218H410" stroke="#60758a" fill="none"/><path d={path} stroke="#1769a6" strokeWidth="2" fill="none"/>
+    <text x="314" y="79">qz (kPa)</text><text x="323" y="235">0</text><text x="382" y="235">{fmt(r.qh)}</text>
+    <text x="16" y="284">Plan</text><rect x="85" y="285" width="150" height="65" fill="#edf4f7" stroke="#254b61" strokeWidth="2"/><path d="M30 317H80" stroke="#1769a6" strokeWidth="2" markerEnd="url(#w722-arrow)"/>
+    <path d="M250 285V350" stroke="#1769a6" markerStart="url(#w722-arrow)" markerEnd="url(#w722-arrow)"/><text x="260" y="321">B = {fmt(i.widthM)} m</text>
+    <path d="M345 355H377M345 355V327" stroke="#1769a6" fill="none" markerEnd="url(#w722-arrow)"/><text x="381" y="360">x</text><text x="335" y="321">y</text><text x="84" y="371">Ground datum / wind direction x</text>
+  </svg><figcaption>Original Linkoteq schematic. External windward pressure acts inward; leeward suction outward when Cp,l is negative. h and z are vertical; B is perpendicular to wind. Net pressure cases include both signs of GCpi.</figcaption></figure>;
+}
+export default function Wind722Proposal(){
+ const [draft,setDraft]=useState(example); let i:WindInputs|undefined,r:Result|undefined,error="";
+ try{if(fields.some(([k])=>!draft[k].trim()))throw Error("Enter a value in every input.");i=Object.fromEntries(fields.map(([k])=>[k,Number(draft[k])])) as WindInputs;r=calculateWind722Proposal(i);}catch(e){error=e instanceof Error?e.message:"Invalid inputs";}
+ return <><section className={styles.workspace} aria-label="Wind ASCE 7-22 preview">
+  <form className={styles.panel} onSubmit={e=>e.preventDefault()}><h2>Inputs</h2><p className={styles.panelIntro}>One wind direction, flat roof, rectangular walls only. All factors and coefficients must be selected independently. SI units; updates live.</p><div className={styles.inputGrid}>{fields.map(([k,name,unit])=><label key={k}><span>{name} ({unit})</span><input type="number" step="any" required value={draft[k]} onChange={e=>setDraft(s=>({...s,[k]:e.target.value}))}/></label>)}</div><div className={styles.actions}><button type="button" onClick={()=>setDraft(example())}>Reset source example</button></div>{error&&<p role="alert" className={styles.notice}>{error}</p>}</form>
+  <section className={styles.panel} aria-live="polite"><h2>Results</h2><p className={styles.panelIntro}>Strength-level wall demand only; minimum design loads excluded.</p><span className={styles.badge}>Formula preview</span>
+  {r&&i?<><div className={styles.resultGrid}>{[["Velocity pressure at z",r.qz,"kPa"],["Velocity pressure at h",r.qh,"kPa"],["Wall-only shear F",r.wallShearKn,"kN"],["Wall-only overturning M",r.wallMomentKnm,"kN·m"]].map(([label,value,unit])=><div className={styles.resultCard} key={String(label)}><span>{label}</span><strong>{fmt(Number(value))} {unit}</strong></div>)}</div><Diagram i={i} r={r}/><h3>Net pressure cases (kPa)</h3><div className={styles.moduleTable} tabIndex={0} aria-label="Scrollable net pressure cases"><table><thead><tr><th scope="col">Wall</th><th scope="col">External</th><th scope="col">+GCpi</th><th scope="col">−GCpi</th></tr></thead><tbody><tr><th scope="row">Windward at z</th><td>{fmt(r.extWind)}</td><td>{fmt(r.windPlus)}</td><td>{fmt(r.windMinus)}</td></tr><tr><th scope="row">Leeward</th><td>{fmt(r.extLee)}</td><td>{fmt(r.leePlus)}</td><td>{fmt(r.leeMinus)}</td></tr></tbody></table></div><p>Positive = toward surface; negative = suction.</p><h3>Velocity pressure profile</h3><div className={styles.moduleTable} tabIndex={0} aria-label="Scrollable velocity pressure profile"><table><thead><tr><th scope="col">z (m)</th><th scope="col">qz (kPa)</th></tr></thead><tbody>{r.profile.map(p=><tr key={p.zM}><td>{fmt(p.zM)}</td><td>{fmt(p.qKpa)}</td></tr>)}</tbody></table></div></>:<p className={styles.notice}>Results and diagram unavailable until inputs are valid.</p>}</section>
+ </section>{r&&<section className={styles.identityPanel}><h2>Calculation Trace</h2><p>Kz = 2.41 × (max(z, 4.572 m)/zg)^(2/α) = {fmt(r.kzSample,5)}; Kh = {fmt(r.kh,5)}. qz = 0.00256 Kz Kzt Ke V(mph)² × psf-to-kPa conversion. Kd is not in qz.</p><p>p = q Kd G Cp ∓ qh Kd GCpi. Wall-only force: Fw = {fmt(r.windForceKn)} kN; Fl = {fmt(r.leeForceKn)} kN. Windward profile integrated analytically; leeward pressure uniform. Opposing equal-wall internal pressures cancel. Iq = {fmt(r.integratedQ)} kPa·m; Iqz = {fmt(r.integratedQz)} kPa·m².</p></section>}<p className={styles.notice}><strong>Not approved for professional engineering use.</strong> No roof, side-wall, C&amp;C, minimum design pressure, coefficient selection, hazard, tornado, torsion or code applicability checks. No PASS/FAIL verdict.</p></>;
+}

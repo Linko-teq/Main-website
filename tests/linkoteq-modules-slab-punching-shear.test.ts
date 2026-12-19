@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {slabPunch as run,punchDefault as d} from '../lib/linkoteq-modules/slab-punching-shear.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const psi=.006894757293168;
+test('interior independent hand check',()=>{const r=run(d);near(r.d,200);near(r.bo,2400);near(r.capacity,.75*4*Math.sqrt(30/psi)*psi*2400*200/1000);near(r.stress,500000/480000);});
+test('flush edge and corner geometry',()=>{near(run({...d,position:'edge'}).bo,1600);near(run({...d,position:'corner'}).bo,1000);});
+test('rectangular beta branch',()=>{const r=run({...d,cx:1600,cy:400});near(r.beta,4);near(r.vc,.75*3*Math.sqrt(30/psi)*psi);assert.equal(r.governing,2);});
+test('perimeter ratio branch',()=>{const r=run({...d,cx:4000,cy:4000});near(r.vc,.75*(2+40*200/16800)*Math.sqrt(30/psi)*psi);assert.equal(r.governing,3);});
+test('size effect applies to every candidate branch',()=>{const r=run({...d,h:700,dx:600,dy:600,cx:2400,cy:400});near(r.ls,Math.sqrt(2/(1+600/254)));near(r.stresses[1],.75*r.ls*(2+4/6)*Math.sqrt(30/psi)*psi);});
+test('US customary source footing geometry and stress reproduction',()=>{const inch=25.4,kip=4.4482216152605,dx=24-3-.625/2,dy=24-3-.625-.3125,avg=(dx+dy)/2,Vu=192-3*((18+avg)/12)**2;const r=run({...d,cx:18*inch,cy:18*inch,h:24*inch,dx:dx*inch,dy:dy*inch,fc:4000*psi,Vu:Vu*kip});near(r.stress/psi,Vu*1000/(4*(18+avg)*avg),1e-8);});
+test('zero demand and strength boundary',()=>{const r=run(d);near(run({...d,Vu:0}).ratio,0);near(run({...d,Vu:r.capacity}).ratio,1);near(run({...d,Vu:r.capacity+10}).shortfall,10);});
+test('invalid dimensions and load',()=>{for(const p of [{dx:250},{cy:0},{fc:70},{Vu:-1},{dy:NaN},{position:'other'}])assert.throws(()=>run({...d,...p} as typeof d));});

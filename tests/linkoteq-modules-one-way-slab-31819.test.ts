@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {slab31819 as run,slabDefault as d} from '../lib/linkoteq-modules/one-way-slab-31819.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const inch=25.4,psi=.006894757293168,kip=4.4482216152605;
+test('pinned Mento metric slab flexure at 20 and 50 kNm',()=>{const r=run(d);near(r.As,565.486677646,1e-9);near(r.Asmin,360);near(r.flexRatio,.573,.0005);near(run({...d,Mu:50}).flexRatio,1.431,0.001);});
+test('pinned Mento US slab shear corrected fractional bar count',()=>{const r=run({...d,profile:'US',b:12*inch,h:7*inch,cover:.75*inch,db:.5*inch,s:10*inch,fc:4000*psi,fy:60000*psi,Vu:1.52*kip});near(r.d,6*inch);near(r.phiVc,18.04,.001);near(r.shearRatio,.375,.01);near(r.lambdaS,1);});
+test('independent metric shear expression',()=>{const r=run(d);near(r.phiVc,.75*.66*Math.cbrt(r.As/(1000*169))*5*1000*169/1000);});
+test('size effect cap and deep slab',()=>{near(run(d).lambdaS,1);const r=run({...d,h:600});near(r.lambdaS,Math.sqrt(2/(1+.004*r.d)));});
+test('strip width scales capacity, not rounded bar count',()=>{const a=run(d),b=run({...d,b:1250});near(b.As/a.As,1.25);near(b.phiMn/a.phiMn,1.25);near(b.phiVc/a.phiVc,1.25);});
+test('independent simple span demand uses full support reaction',()=>{const r=run({...d,mode:'span',L:4,wu:12,b:1500,Mu:NaN,Vu:NaN});near(r.moment,36);near(r.shear,36);});
+test('spacing and zero demand',()=>{const r=run({...d,Mu:0,Vu:0});near(r.smax,300);near(r.spacingRatio,2/3);near(r.flexRatio,0);near(r.shearRatio,0);});
+test('invalid inputs and inactive fields',()=>{for(const p of [{s:0},{db:0},{cover:199},{fc:NaN},{fy:500},{Mu:-1},{s:12},{db:40,s:50},{mode:'span',L:0}])assert.throws(()=>run({...d,...p} as typeof d));assert.doesNotThrow(()=>run({...d,L:NaN,wu:NaN}));});

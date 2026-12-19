@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {footing31819 as run,footingDefault as d} from '../lib/linkoteq-modules/general-footing-31819.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const ft=.3048,kip=4.4482216152605,inch=25.4,psi=.006894757293168;
+const base={...d,Lx:8*ft,Ly:8*ft,h:24*inch,cx:18*inch,cy:18*inch,dx:(24-3-.625/2)*inch,dy:(24-3-.625-.625/2)*inch,Ps:140*kip,Pu:192*kip,gammaC:.150*kip/ft**3,gammaS:.110*kip/ft**3,soil:ft,fc:3000*psi,fy:60000*psi,Asx:.31*8*inch**2,Asy:.31*8*inch**2};
+test('source concentric footing converted SI',()=>{const r=run(base);near(r.qmax,(140+19.2+7.04)/64*kip/ft**2);near(r.x.Mu,3*8*3.25**2/2*kip*ft);near(r.x.Vu,3*8*(3.25-base.dx/12/inch)*kip);const dd=(base.dx+base.dy)/2;near(r.punchStress,(192-3*((18+dd/inch)/12)**2)*1000/(4*(18+dd/inch)*(dd/inch))*psi);near(r.x.Asmin,.0018*96*24*inch**2);});
+test('source biaxial kern',()=>{const r=run({...base,Lx:8*ft,Ly:6*ft,Ps:100*kip,Mys:50*kip*ft,Mxs:30*kip*ft,gammaC:0,gammaS:0});near(r.qmax,100/48*(1+6*.5/8+6*.3/6)*kip/ft**2);near(r.qmin,100/48*(1-6*.5/8-6*.3/6)*kip/ft**2);});
+test('source one-way partial contact',()=>{const r=run({...base,Lx:8*ft,Ly:6*ft,Ps:100*kip,Mys:200*kip*ft,gammaC:0,gammaS:0});near(r.qmax,2*100/(3*6*2)*kip/ft**2);near(r.contact,.75);near(r.qmin,0);});
+test('independent uniform pressures and moment',()=>{const r=run({...d,Lx:2,Ly:2,Ps:400,Pu:600,cx:400,cy:400,gammaC:0,gammaS:0});near(r.qmax,100);near(r.qu,150);near(r.x.Mu,96);near(r.x.Vu,150*2*(.8-.51));});
+test('independent punching resistance and flexure',()=>{const r=run(d);near(r.punchVu,d.Pu-r.qu*(d.cx+r.d)*(d.cy+r.d)/1e6);near(r.x.phiMn,.9*d.Asx*d.fy*(d.dx-d.Asx*d.fy/(2*.85*d.fc*d.Ly*1000))/1e6);near(r.punchCapacity,.75*Math.min(1,Math.sqrt(2/(1+r.d/254)))*Math.sqrt(d.fc/psi)*psi*4);});
+test('kern boundary and reverse eccentricity',()=>{const i={...d,gammaC:0,gammaS:0,Mys:d.Ps*d.Lx/6};near(run(i).contact,1);near(run(i).qmin,0);near(run({...i,Mys:-i.Mys}).qmax,run(i).qmax);});
+test('zero structural demand',()=>{const r=run({...d,Pu:0});near(r.x.flexRatio,0);near(r.punchRatio,0);});
+test('reject invalid, instability, unsupported contact or strain',()=>{for(const p of [{Lx:0},{Ps:-1},{qa:NaN},{fc:Infinity},{dx:600},{dy:550},{cx:2400},{Mys:1e6},{Mys:700,Mxs:700},{Asx:100000},{fy:500}])assert.throws(()=>run({...d,...p}));});

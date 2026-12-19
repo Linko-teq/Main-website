@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {steelColumn722 as run,columnDefault as d} from "../lib/linkoteq-modules/steel-column-722.ts";
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test("source E3 hand-check structure with synthetic radius",()=>{const i={...d,H:14*.3048,E:29000*6.894757293168,Fy:50*6.894757293168,Kz:.01,J:1e9};const o=run(i),ry=Math.sqrt(i.Iy/i.A),Fe=Math.PI**2*i.E/(i.H*1000/ry)**2;near(o.Fe,Fe);near(o.Fcr,0.658**(i.Fy/Fe)*i.Fy);});
+test("independent Euler and resistance hand check",()=>{const o=run(d),Fe=Math.PI**2*200000/(4000/Math.sqrt(5000))**2;near(o.Fey,Fe);const ft=(Math.PI**2*200000*1500000000000/4000**2+77000*500000)/250000000;near(o.Fez,ft);near(o.Fe,Math.min(Fe,ft));near(o.phiPn,.9*.658**(345/o.Fe)*345*10);});
+test("both flexural axes and torsional mode can govern",()=>{assert.equal(run({...d,Kx:4,Kz:.01}).mode,"Flexural x");assert.equal(run({...d,Kz:.01}).mode,"Flexural y");assert.equal(run({...d,Kz:10,J:1}).mode,"Torsional z");});
+test("elastic branch and boundary",()=>{const x={...d,Kz:.001,J:1e9},h=Math.PI*Math.sqrt(x.E*2.25/x.Fy)*Math.sqrt(x.Iy/x.A)/1000;const lo=run({...x,H:h*.99999}),hi=run({...x,H:h*1.00001});assert.equal(lo.branch,"Inelastic");assert.equal(hi.branch,"Elastic");near(hi.Fcr,.877*hi.Fe);assert.ok(Math.abs(lo.Fcr-hi.Fcr)/lo.Fcr<.002);});
+test("zero demand and utilization boundary",()=>{const a=run({...d,P:0});near(a.ratio,0);for(const r of [.999,1,1.001])near(run({...d,P:a.phiPn*r}).ratio,r);});
+test("short column approaches yield",()=>{const a=run({...d,H:.001});near(a.Fcr,d.Fy,1e-6);});
+test("invalid and slender inputs rejected",()=>{for(const p of [{P:-1},{H:0},{Kx:0},{G:NaN},{A:Infinity},{Ix:1},{tf:1},{tw:1},{h:340},{Fy:0},{H:Number.MAX_VALUE}])assert.throws(()=>run({...d,...p}));});

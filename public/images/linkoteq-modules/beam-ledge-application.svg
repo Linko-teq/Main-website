@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Concrete beam ledge supporting a precast floor member</title>
+<desc id="description">Original isometric illustration of a one-sided reinforced concrete L-beam ledge with a bearing pad supporting a precast floor unit. Inset shows schematic tie reinforcement, hanger reinforcement and diagonal compression load path. Not a construction drawing.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4f8f9"/><stop offset="1" stop-color="#dfeaec"/></linearGradient>
+ <linearGradient id="face" x2="1" y2="1"><stop stop-color="#b7c6c9"/><stop offset="1" stop-color="#83999f"/></linearGradient>
+ <linearGradient id="side" x2="0" y2="1"><stop stop-color="#8da4a9"/><stop offset="1" stop-color="#617b82"/></linearGradient>
+ <pattern id="grain" width="31" height="23" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#526970" opacity=".20"/><circle cx="25" cy="17" r=".8" fill="#526970" opacity=".16"/><path d="M16 4l3 1" stroke="#fff" opacity=".30"/></pattern>
+ <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44d38"/></marker>
+</defs>
+<rect width="1200" height="675" rx="22" fill="url(#bg)"/>
+<text x="44" y="49" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#18756a">LINKOTEQ  /  CONCRETE  /  MODULE 34</text>
+<text x="44" y="94" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#143b47">Reinforced concrete beam ledge</text>
+<text x="44" y="125" font-family="Arial,sans-serif" font-size="19" fill="#48646c">Typical application: a precast floor member resting on a one-sided beam ledge</text>
+<!-- Isometric L-beam extends toward the upper right. Local front section at left. -->
+<g stroke="#536c73" stroke-width="2.4" stroke-linejoin="round">
+ <path d="M82 545L570 357L782 427L293 618Z" fill="#adbec2" stroke="none" opacity=".28"/>
+ <path d="M150 270L618 112L712 150L244 308Z" fill="#e2e9e8"/>
+ <path d="M244 308L712 150L712 344L244 502Z" fill="url(#side)"/>
+ <path d="M244 428L712 270L784 306L316 464Z" fill="#e3ebea"/>
+ <path d="M316 464L784 306L784 418L316 576Z" fill="url(#side)"/>
+ <path d="M150 270L244 308L244 428L316 464L316 576L150 505Z" fill="url(#face)"/>
+ <path d="M150 270L244 308L244 428L316 464L316 576L150 505Z" fill="url(#grain)" stroke="none"/>
+ <path d="M316 464L784 306L784 418L316 576Z" fill="url(#grain)" stroke="none"/>
+ <!-- Bearing pad; top lies on ledge, floor element spans away from web. -->
+ <path d="M363 389L484 348L532 372L411 413Z" fill="#24474f"/>
+ <path d="M411 413L532 372L532 381L411 422Z" fill="#152f35"/>
+ <!-- Floor unit over pad: span projects outwards, beyond ledge. -->
+ <path d="M363 301L484 260L681 355L560 396Z" fill="#e8eeed"/>
+ <path d="M363 301L560 396L560 484L363 389Z" fill="#bdcacc"/>
+ <path d="M560 396L681 355L681 443L560 484Z" fill="#91a5aa"/>
+ <path d="M363 301L560 396L560 484L363 389Z" fill="url(#grain)" stroke="none"/>
+ <path d="M385 317L534 389M410 309L559 381M435 300L584 372" fill="none" stroke="#aebfc0" stroke-width="1.5"/>
+</g>
+<!-- Application labels -->
+<g font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#173e49" stroke="#385b63" stroke-width="1.5">
+ <path d="M96 196H201L210 278" fill="none"/><text x="56" y="184" stroke="none">Beam web</text>
+ <path d="M604 220H690L584 318" fill="none"/><text x="546" y="207" stroke="none">Precast floor unit</text>
+ <path d="M562 515H689L703 412" fill="none"/><text x="548" y="536" stroke="none">Continuous ledge</text>
+ <path d="M405 472L393 424L413 414" fill="none"/><text x="340" y="491" stroke="none">Bearing pad</text>
+</g>
+<path d="M516 263V310" stroke="#b44d38" stroke-width="5" marker-end="url(#arr)" fill="none"/>
+<text x="526" y="280" fill="#a03e2e" font-family="Arial,sans-serif" font-weight="700" font-size="18">Reaction V</text>
+<!-- Cross-section inset -->
+<rect x="813" y="163" width="343" height="407" rx="17" fill="#fff" stroke="#b6c9cc" stroke-width="2"/>
+<text x="834" y="197" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#173e49">LOCAL LOAD PATH</text>
+<g stroke="#657d83" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M859 235H934V350H1089V449H859Z" fill="#d3dfe0"/>
+ <path d="M969 338H1059V350H969Z" fill="#304d54"/>
+ <path d="M969 282H1134V338H969Z" fill="#b7c7ca"/>
+</g>
+<path d="M1014 245V279" stroke="#b44d38" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+<text x="1025" y="266" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#a03e2e">V</text>
+<path d="M1014 363L928 426" stroke="#287aa0" stroke-width="10" opacity=".65" stroke-linecap="round"/>
+<path d="M878 361H1014" stroke="#14796c" stroke-width="6" stroke-linecap="round"/>
+<path d="M881 261V429Q881 438 891 438H903V261" fill="none" stroke="#a76d35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Arial,sans-serif" font-size="15" fill="#173e49">
+ <path d="M839 477H861" stroke="#14796c" stroke-width="5"/><text x="871" y="482">Tie reinforcement (schematic)</text>
+ <path d="M839 501H861" stroke="#287aa0" stroke-width="6"/><text x="871" y="506">Diagonal compression path</text>
+ <path d="M839 525H861" stroke="#a76d35" stroke-width="5"/><text x="871" y="530">Hanger reinforcement (schematic)</text>
+</g>
+<path d="M44 628H1156" stroke="#b3c6ca"/>
+<text x="44" y="653" font-family="Arial,sans-serif" font-size="16" fill="#48646c">Original engineering illustration · Concept only · Not to scale or for construction</text>
+</svg>
