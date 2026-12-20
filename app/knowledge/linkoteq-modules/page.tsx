@@ -25,10 +25,10 @@ export const metadata: Metadata = {
 
 export const revalidate = 900;
 
-function readinessBadgeClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
-  if (readiness === "VALIDATED") return styles.readinessValidated;
-  if (readiness === "BETA") return styles.readinessBeta;
-  return styles.readinessIncomplete;
+function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
+  if (readiness === "VALIDATED") return styles.pillValidated;
+  if (readiness === "BETA") return styles.pillBeta;
+  return styles.pillIncomplete;
 }
 
 export default async function LinkoteqModulesPage() {
@@ -71,9 +71,11 @@ export default async function LinkoteqModulesPage() {
             or <strong>INCOMPLETE</strong>). No module in this collection is approved for
             unrestricted professional structural design or search indexing.
           </p>
-          <p>
-            <a href="/learning/workbooks">Explore Excel Calculators</a>
-          </p>
+          <div className={styles.heroLinks}>
+            <a className={styles.secondaryLink} href="/learning/workbooks">
+              Explore Excel Calculators
+            </a>
+          </div>
         </div>
         <aside className={styles.heroAside}>
           <strong>Non-indexed engineering previews</strong>
@@ -85,15 +87,31 @@ export default async function LinkoteqModulesPage() {
       </header>
 
       <div className={styles.summaryBar} aria-label="Module engineering readiness summary">
-        <span className={styles.summaryChip}>Total routes: {counts.total}</span>
-        <span className={styles.summaryChip}>Validated (limited scope): {counts.validated}</span>
-        <span className={styles.summaryChip}>Beta: {counts.beta}</span>
-        <span className={styles.summaryChip}>Incomplete (disabled): {counts.incomplete}</span>
+        <div className={styles.summaryChip}>
+          <span>Total routes</span>
+          <strong>{counts.total}</strong>
+        </div>
+        <div className={styles.summaryChip}>
+          <span>Validated (limited scope)</span>
+          <strong>{counts.validated}</strong>
+        </div>
+        <div className={styles.summaryChip}>
+          <span>Beta</span>
+          <strong>{counts.beta}</strong>
+        </div>
+        <div className={styles.summaryChip}>
+          <span>Incomplete (disabled)</span>
+          <strong>{counts.incomplete}</strong>
+        </div>
       </div>
 
       {categories.map((category) => (
-        <section key={category} aria-label={`${category} engineering modules`}>
-          <h2>{category}</h2>
+        <section
+          key={category}
+          className={styles.categorySection}
+          aria-label={`${category} engineering modules`}
+        >
+          <h2 className={styles.categoryHeading}>{category}</h2>
           <div className={styles.catalog}>
             {mergedModules
               .filter((m) => m.category === category)
@@ -102,32 +120,36 @@ export default async function LinkoteqModulesPage() {
                 const enabled = isCalculationEnabled(m.slug, record);
                 return (
                   <article
-                    className={`${styles.moduleCard} ${readinessBadgeClass(record.engineeringReadiness)}`}
+                    className={styles.moduleCard}
                     key={m.slug}
                     data-engineering-readiness={record.engineeringReadiness}
                     data-lifecycle-status={record.lifecycleStatus}
                   >
                     <div className={styles.readinessBadges}>
-                      <span className={styles.readinessPill}>{record.engineeringReadiness}</span>
+                      <span className={`${styles.readinessPill} ${readinessPillClass(record.engineeringReadiness)}`}>
+                        {record.engineeringReadiness}
+                      </span>
                       <span className={styles.lifecyclePill}>{record.lifecycleStatus}</span>
                     </div>
                     <h3>{m.title}</h3>
-                    <p className={styles.cardMeta}>
+                    <p className={styles.cardEdition}>
                       <strong>{record.jurisdiction}</strong> · {record.codeEdition}
                     </p>
-                    <p className={styles.cardMeta}>{record.supportedScope}</p>
+                    <p className={styles.cardScope}>{record.supportedScope}</p>
                     <div className={styles.cardActions}>
                       {enabled ? (
                         <a className={styles.cardLink} href={record.route}>
                           Open module ({record.engineeringReadiness})
                         </a>
                       ) : (
-                        <span className={styles.cardLinkDisabled}>
-                          Calculations disabled (Incomplete)
-                        </span>
-                      )}
-                      {!enabled && (
-                        <a href={record.route}>View defect &amp; scope record</a>
+                        <>
+                          <span className={styles.cardLinkDisabled}>
+                            Calculations disabled (Incomplete)
+                          </span>
+                          <a className={styles.secondaryLink} href={record.route}>
+                            View defect &amp; scope record
+                          </a>
+                        </>
                       )}
                     </div>
                     <Report slug={m.slug} />

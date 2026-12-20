@@ -7,10 +7,16 @@ import {
 } from "@/lib/linkoteq-modules/readiness";
 import styles from "./modules.module.css";
 
-function badgeClass(readiness: ModuleReadinessRecord["engineeringReadiness"]) {
+function bannerClass(readiness: ModuleReadinessRecord["engineeringReadiness"]) {
   if (readiness === "VALIDATED") return styles.readinessValidated;
   if (readiness === "BETA") return styles.readinessBeta;
   return styles.readinessIncomplete;
+}
+
+function pillClass(readiness: ModuleReadinessRecord["engineeringReadiness"]) {
+  if (readiness === "VALIDATED") return styles.pillValidated;
+  if (readiness === "BETA") return styles.pillBeta;
+  return styles.pillIncomplete;
 }
 
 export function ModuleReadinessBanner({
@@ -27,14 +33,16 @@ export function ModuleReadinessBanner({
 
   return (
     <section
-      className={`${styles.readinessBanner} ${badgeClass(record.engineeringReadiness)}`}
+      className={`${styles.readinessBanner} ${bannerClass(record.engineeringReadiness)}`}
       aria-label="Engineering readiness classification and scope"
       data-engineering-readiness={record.engineeringReadiness}
       data-lifecycle-status={record.lifecycleStatus}
       data-calculations-enabled={enabled ? "true" : "false"}
     >
       <div className={styles.readinessBadges}>
-        <span className={styles.readinessPill}>Engineering readiness: {copy.label}</span>
+        <span className={`${styles.readinessPill} ${pillClass(record.engineeringReadiness)}`}>
+          Engineering readiness: {copy.label}
+        </span>
         <span className={styles.lifecyclePill}>Product lifecycle: {record.lifecycleStatus}</span>
         <span className={styles.lifecyclePill}>
           Calculations: {enabled ? "Enabled (review scope)" : "Disabled"}
