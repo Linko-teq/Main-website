@@ -25,7 +25,7 @@ test("classifies upstream errors without returning credentials or raw responses"
 test("direct reads stay isolated and check canonical repository",async()=>{
   const env={LINKOTEQ_ORG_GITHUB_TOKEN:"test",SUPABASE_SERVICE_ROLE_KEY:"test",NEXT_PUBLIC_SUPABASE_URL:"https://example.org"};
   const read=async url=>{
-    if(url==="https://api.github.com/repos/Linko-teq/Main-website") return Response.json({full_name:"Linko-teq/Main-website",permissions:{pull:true}});
+    if(url==="https://api.github.com/repos/Linko-teq/Main-website") return Response.json({id:1325830788,default_branch:"main",archived:false,full_name:"Linko-teq/Main-website",permissions:{pull:true}});
     if(url.endsWith("?service=GA4")) return Response.json({status:429});
     throw Error("unavailable");
   };
@@ -54,4 +54,26 @@ test("Edge rejects unverified, wrong-project and user credentials",async()=>{
   assert.equal(await check("authenticated","example"),403);
   assert.equal(await check("service_role","other"),403);
   assert.equal(await check("service_role","example"),200);
+});
+
+test("provider identity drift cannot pass a successful HTTP read",async()=>{
+  const env={LINKOTEQ_ORG_GITHUB_TOKEN:"test",VERCEL_TOKEN:"test"};
+  const check=(service,payload)=>probe(service,env,async(_url,init)=>{
+    assert.equal(init.cache,"no-store");
+    assert.equal(init.redirect,"error");
+    return Response.json(payload);
+  });
+  const repo={id:1325830788,full_name:"Linko-teq/Main-website",archived:false,default_branch:"main",permissions:{pull:true}};
+  for(const delta of [{id:1},{archived:true},{default_branch:"preview"},{full_name:"other/Main-website"}])
+    assert.equal(await check("GitHub",{...repo,...delta}),409);
+  assert.equal(await check("GitHub",{...repo,permissions:{}}),403);
+  const link={type:"github",org:"Linko-teq",repo:"Main-website",repoId:repo.id,productionBranch:"main"};
+  const project={id:"prj_qLUl4n2dzoBVfGlUxTbDn1FL4YoI",accountId:"team_bV90SLU0vv6rMFv3oM5KitHb",link};
+  assert.equal(await check("Vercel",project),200);
+  assert.equal(await check("Vercel",{...project,accountId:"other"}),409);
+  for(const delta of [{org:"other"},{repo:"fork"},{repoId:1},{productionBranch:"dev"},{type:"gitlab"}])
+    assert.equal(await check("Vercel",{...project,link:{...link,...delta}}),409);
+});
+test("knowledge workflow image uses the deployed site asset",()=>{
+  assert.ok(readFileSync("app/knowledge/[slug]/page.tsx","utf8").includes('src="/marketing/Nov26/Linkoteq_Collage.jpg"'));
 });
