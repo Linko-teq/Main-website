@@ -4,7 +4,7 @@ export function relevantPath(path) {
 }
 export function changeKey(kind, id, sha) { return `command-center:core:${kind}:${id}:${sha}`; }
 export async function discoverCoreChanges(github) {
- const repo={owner:'dehghoon',repo:'linkoteq-structural-core'};
+ const repo={owner:'Linko-teq',repo:'linkoteq-structural-core'};
  const [releases,tags,head,prs]=await Promise.all([
   github.paginate(github.rest.repos.listReleases,{...repo,per_page:100}),
   github.paginate(github.rest.repos.listTags,{...repo,per_page:100}),
@@ -13,7 +13,7 @@ export async function discoverCoreChanges(github) {
  ]);
  const changes=[{kind:'source',id:'main',sha:head.data.sha,url:head.data.html_url}];
  for(const r of releases.filter(r=>!r.draft))changes.push({kind:'release',id:String(r.id),sha:r.tag_name,url:r.html_url});
- for(const t of tags)changes.push({kind:'tag',id:t.name,sha:t.commit.sha,url:`https://github.com/dehghoon/linkoteq-structural-core/tree/${t.commit.sha}`});
+ for(const t of tags)changes.push({kind:'tag',id:t.name,sha:t.commit.sha,url:`https://github.com/Linko-teq/linkoteq-structural-core/tree/${t.commit.sha}`});
  for(const pr of prs){
   const files=await github.paginate(github.rest.pulls.listFiles,{...repo,pull_number:pr.number,per_page:100});
   if(files.some(f=>relevantPath(f.filename)))changes.push({kind:'interface-pr',id:String(pr.number),sha:pr.head.sha,url:pr.html_url});

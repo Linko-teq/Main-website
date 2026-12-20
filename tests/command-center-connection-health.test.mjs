@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import ts from "typescript";
+
+function load(path){
+  const exports={};
+  const {outputText}=ts.transpileModule(readFileSync(path,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
+  new Function("exports",outputText)(exports);
+  return exports;
+}
+const {probe}=load("lib/command-center/probe.ts");
+const {services,result}=load("lib/command-center/health.ts");
+test("independent checks fail closed on missing configuration",async()=>{
+  assert.equal(services.length,11);
+  assert.deepEqual(await Promise.all(services.map(s=>probe(s,{}))),services.map(()=>424));
+});
+test("classifies upstream errors without returning credentials or raw responses",async()=>{
+  for(const [status,name] of [[401,"Authentication"],[403,"Permission"],[429,"Quota"],[504,"Timeout"],[500,"Server Error"]]){
+    const code=await probe("GitHub",{LINKOTEQ_ORG_GITHUB_TOKEN:"secret"},async()=>new Response("secret",{status}));
+    assert.equal(result(code).status,name);
+    assert.ok(!JSON.stringify(result(code)).includes("secret"));
+  }
+});
+test("direct reads stay isolated and check canonical repository",async()=>{
+  const env={LINKOTEQ_ORG_GITHUB_TOKEN:"test",SUPABASE_SERVICE_ROLE_KEY:"test",NEXT_PUBLIC_SUPABASE_URL:"https://example.org"};
+  const read=async url=>{
+    if(url==="https://api.github.com/repos/Linko-teq/Main-website") return Response.json({full_name:"Linko-teq/Main-website",permissions:{pull:true}});
+    if(url.endsWith("?service=GA4")) return Response.json({status:429});
+    throw Error("unavailable");
+  };
+  assert.deepEqual(await Promise.all(["GitHub","GA4","Supabase"].map(id=>probe(id,env,read))),[200,429,503]);
+});
+test("operational integrations stay canonical",()=>{
+  for(const path of ["scripts/command-center-core-monitor.mjs","lib/command-center/development-tools.ts","lib/command-center/github-maintenance.ts","app/admin/access-manager/SeoWorkspace.tsx","app/admin/access-manager/NewsWorkspace.tsx","app/admin/access-manager/CompetitorWorkspace.tsx","lib/structural-labeling/gpt7-handoff-server.ts","app/admin/access-manager/OperationsWorkspace.tsx","lib/command-center/repository-snapshot.json","contracts/command-center/core-integration-v1.json"]) assert.doesNotMatch(readFileSync(path,"utf8"),/dehghoon\//i);
+});

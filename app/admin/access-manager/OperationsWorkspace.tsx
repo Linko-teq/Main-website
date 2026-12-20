@@ -279,7 +279,7 @@ const toolEvidence: Record<string, { stage: number; observation: string; next: s
   "Concrete Beam": { stage: -1, observation: "شاهدی از کد یا تست در مرور مخزن در دسترس نبود.", next: "دسترسی خواندن مخزن و شواهد مراحل را بررسی کن.", owner: "GPT-4" },
 };
 
-const core = "https://github.com/dehghoon/linkoteq-structural-core";
+const core = "https://github.com/Linko-teq/linkoteq-structural-core";
 const canonical = `${core}/blob/c628d25982760936ff0e652047d0c1440d5a004b`;
 const tabs = [
   { id: "coordination", label: "هماهنگی GPTها", icon: Network },
@@ -368,7 +368,7 @@ export default function OperationsWorkspace({ token, employee = false, previewSn
       <div className={styles.panel}>
         <div className={styles.title}><GitPullRequest aria-hidden="true" /><h2>پیگیری هماهنگی از روی شواهد</h2></div>
         <div className={styles.aux}>
-          <div><b>Importer · تحویل مشخصات</b><p>تحویل GPT-1 به GPT-2 مستند شده. شاهد قدیمی است و از آن وضعیت اجرای فعلی استنباط نمی‌شود.</p><a href="https://github.com/dehghoon/linkoteq-structural-importer/blob/main/handoffs/gpt1-to-gpt2.md">پروندهٔ تحویل در GitHub</a></div>
+          <div><b>Importer · تحویل مشخصات</b><p>تحویل GPT-1 به GPT-2 مستند شده. شاهد قدیمی است و از آن وضعیت اجرای فعلی استنباط نمی‌شود.</p><a href="https://github.com/Linko-teq/linkoteq-structural-importer/blob/main/handoffs/gpt1-to-gpt2.md">پروندهٔ تحویل در GitHub</a></div>
           <div><b>Core · تطبیق نسخه</b><p>{snapshot ? <span dir="ltr">{snapshot.latestAvailableVersion}</span> : "نسخه از سوابق Core خوانده می‌شود."} · ماتریس مهاجرت و موانع هر ابزار</p><a href={`${canonical}/orchestration/core-v06-migration/matrix-2026-11-13.md`}>ماتریس مهاجرت</a></div>
           <div><b>پروندهٔ هر ابزار</b><p>شاهد ثبت‌شده، بازبینی بعدی و نقش مسئول را در نمای توسعه ببینید.</p><button type="button" onClick={() => setView("tools")}>باز کردن توسعهٔ ابزارها</button></div>
         </div>

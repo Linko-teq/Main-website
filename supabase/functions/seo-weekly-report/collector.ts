@@ -23,7 +23,7 @@ export class Collector {
   if(!r.ok||data?.error)throw Error(r.status===401?'google_reconnect_required':r.status===403?'google_permission_or_api_disabled':r.status===429?'google_quota_exceeded':'google_request_failed');
   return data;
  }
- private async token(business=false){
+ async token(business=false){
   const refresh=business?this.c.businessRefreshToken:this.c.refreshToken;
   let body:URLSearchParams;
   if(!business&&this.c.serviceAccount){
