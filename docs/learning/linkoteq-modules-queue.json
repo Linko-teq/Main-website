@@ -2145,14 +2145,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CFEM 4th Ed. / NBCC 2020 & CSA A23.3:19",
       "closestEnercalc": "Foundation / retaining wall",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/retaining-wall-checks",
+      "risk": "Unverified: licensed CFEM/CSA normative review and hydrostatic water table pending",
       "route": "/knowledge/linkoteq-modules/retaining-wall-checks",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA retaining wall stability preview (overturning FS, base sliding FS, middle-third kern uplift, SLS/ULS soil bearing, CSA A23.3 stem flexure/shear); 7/7 native Node tests passed; 1e-9 Rankine Ka and triangular bearing equilibrium verified; licensed CFEM/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "de5565e0089210b0580092c729aa5a3de8aa7615",
+      "testBlobSha": "638441abf8bbfe667fc6fc69149de9c3c8bd72c3",
+      "normativeVerification": "Unverified; licensed CFEM 4th Ed. text and published textbook benchmark pending",
+      "workbookParity": "Verified against Retaining Wall Stability Checks workbook layout and Rankine / CFEM stability equilibrium (1e-9)"
     },
     {
       "module": "Cold-Formed Girt Design (Archive 1)",

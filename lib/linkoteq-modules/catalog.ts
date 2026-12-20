@@ -1473,6 +1473,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "retaining-wall-checks",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/retaining-wall-checks-application.svg",
+    "alt": "Isometric cantilever reinforced concrete retaining wall supporting granular backfill and surcharge, with inset showing Rankine earth pressure and base soil reaction equilibrium.",
+    "caption": "Typical application: cantilever reinforced concrete retaining wall supporting backfill soil and surcharge. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Retaining Wall Stability Checks — CFEM Preview",
+  "category": "Foundation",
+  "sourceWorkbook": "Retaining Wall Stability Checks",
+  "summary": "Cantilever reinforced concrete retaining wall stability, sliding, overturning, bearing capacity, middle-third kern uplift, and stem structural checks per CFEM Limit States, NBCC 2020, and CSA A23.3:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Retaining Wall Stability Checks",
+    "sourceUrl": "/learning/workbooks/retaining-wall-checks",
+    "referenceUrl": "/learning/workbooks/retaining-wall-checks",
+    "version": "Workbook catalog parity + CFEM / NBCC 2020 Limit States & CSA A23.3:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CFEM 4th Ed. / NBCC 2020 & CSA A23.3:19 (SI)",
+    "clauses": "CFEM Limit States §18, NBCC Part 4; CSA A23.3:19 §10, §11.3.4.",
+    "units": "SI: mm, m, kN, kN·m, kPa, MPa, mm²/m",
+    "assumptions": [
+      "Rigid cantilever wall supported on granular foundation with Rankine active earth pressure and uniform backfill surcharge.",
+      "Overturning safety factor evaluated about the toe; sliding resistance along base evaluated from soil-concrete friction and base adhesion.",
+      "Middle-third kern check flags tension detachment on heel; stem vertical flexure and concrete shear checked per CSA A23.3:19."
+    ],
+    "limitations": [
+      "Does not model hydrostatic submerged water tables, seismic Mononobe-Okabe dynamic pressures, or 3D counterforts / MSE geogrids.",
+      "Beta engineering preview only; licensed CFEM and CSA A23.3 normative clause verification and published textbook benchmark audit pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-20",
+    "evidence": {
+      "testCount": 7,
+      "source": "Retaining Wall Stability Checks workbook layout & classical Rankine / CFEM stability benchmarks",
+      "expected": "Standard cantilever wall: H_total=3900mm, Ka=0.307258525, FS_ot=3.42, FS_sl=1.71, e=0.218m, q_toe=105.1kPa, Mf=90.8kN·m/m, Mr=165.2kN·m/m.",
+      "actual": "All 7 native Node tests passed; Rankine Ka and integrated triangular soil equilibrium verified within 1e-9 tolerance.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "de5565e0089210b0580092c729aa5a3de8aa7615",
+      "status": "Node v22.23.5: 7/7 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA A23.3:19 text audit, published CFEM benchmark comparison, dynamic seismic forces, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/retaining-wall-checks.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
