@@ -1,3 +1,4 @@
+import { canonicalCover } from "@/lib/editorial-cover";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ async function publishedPosts(): Promise<Post[]> {
   try {
     const response = await fetch(`${base}/rest/v1/blog_posts?${query}`, {headers:{apikey:key,Authorization:`Bearer ${key}`},cache:"no-store"});
     if (!response.ok) return [];
-    return await response.json() as Post[];
+    return (await response.json() as Post[]).map(post => canonicalCover(post));
   } catch { return []; }
 }
 

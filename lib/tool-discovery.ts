@@ -18,7 +18,7 @@ const publicDetails = {
       resultLabel: "Specified roof snow load",
       result: "2.32 kPa",
       detail: "NBCC 2020 uniform roof example from the Snow Load calculator.",
-      source: "https://github.com/dehghoon/Snow-Calculator/blob/cad57dd5cc8cb8f942b238285f1f1d04b2227bdc/packages/nbcc2020_roof_snow_engine/examples/basic_usage.py",
+      source: "https://github.com/Linko-teq/Snow-Calculator/blob/cad57dd5cc8cb8f942b238285f1f1d04b2227bdc/packages/nbcc2020_roof_snow_engine/examples/basic_usage.py",
     },
   },
   w_section: {
@@ -38,7 +38,7 @@ const publicDetails = {
       resultLabel: "Maximum ULS utilization",
       result: "44.31%",
       detail: "Biaxial bending governed this CSA S16:2019 benchmark. The sample flags a non-coincident load envelope and does not include a lateral-torsional buckling check.",
-      source: "https://github.com/dehghoon/steel-verification/blob/31de9e870612b206a0f8fee44e55465b18850e99/backend/tests/test_api.py",
+      source: "https://github.com/Linko-teq/steel-verification/blob/31de9e870612b206a0f8fee44e55465b18850e99/backend/tests/test_api.py",
     },
   },
   "3d_model": {
