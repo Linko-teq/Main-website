@@ -19,7 +19,7 @@ export async function github(path:string, method='GET',body?:unknown) {
  const tokens=[process.env.COMMAND_CENTER_GITHUB_WRITE_TOKEN,process.env.GPT7_GITHUB_TOKEN,process.env.WORKBOOK_GITHUB_TOKEN].map(v=>v?.trim()).filter((v):v is string=>!!v);
  if(!tokens.length)throw Error('github_media_token_missing');
  for(const token of [...new Set(tokens)]){
-  const r=await fetch('https://api.github.com/repos/dehghoon/Main-website'+path,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(90000)});
+  const r=await fetch('https://api.github.com/repos/Linko-teq/Main-website'+path,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(90000)});
   if([401,403,404].includes(r.status))continue;
   if(!r.ok)throw Error('github_media_request_failed');
   return r.status===204?{}:r.json();

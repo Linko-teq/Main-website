@@ -7,7 +7,7 @@ try {
     const token=env[name], credential={name};
     result.credentials.push(credential);
     const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
-    const base = 'https://api.github.com/repos/dehghoon/Main-website';
+    const base = 'https://api.github.com/repos/Linko-teq/Main-website';
     const head = await fetch(`${base}/git/ref/heads/main`, { headers });
     credential.read = head.status;
     if (head.ok) {

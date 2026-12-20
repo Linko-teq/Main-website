@@ -37,7 +37,8 @@ export function parseNewsCard(data: unknown) {
   const storageImage = image.hostname === storageHost && image.pathname.startsWith("/storage/v1/object/public/blog-media/");
   // Public, repo-scoped editorial assets are also valid News cover images.
   const githubImage = image.hostname === "raw.githubusercontent.com" &&
-    image.pathname.startsWith("/dehghoon/Main-website/main/public/marketing/");
+    (image.pathname.startsWith("/Linko-teq/Main-website/main/public/marketing/") ||
+    image.pathname.startsWith("/dehghoon/Main-website/main/public/marketing/"));
   if (!websiteImage && !storageImage && !githubImage) return null;
 
   const social = row.social_links;
