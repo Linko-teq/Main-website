@@ -2089,14 +2089,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "ACI 318M-11",
+      "standard": "ACI 318M-11 §11.8 / ACI 318-19 §16.5 candidate",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/bracket-corbel",
+      "risk": "Unverified: licensed ACI normative review and STM scope pending",
       "route": "/knowledge/linkoteq-modules/bracket-corbel",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA shear-friction preview (Avf, Af exact Whitney & 0.9d, An, Asc, Ah, phiVn,max, phiPnb); 9/9 native Node tests and strict engine TypeScript passed; workbook v0.03 cached parity verified within 1e-9; licensed ACI normative review and STM pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "72e300a738cd9b4318f178183fd489f2ba386eee",
+      "testBlobSha": "d8139fc2791f626d02f2d6302bec209153deaf91",
+      "normativeVerification": "Unverified; licensed ACI 318-19 / 318M-11 text and published PCA benchmark pending",
+      "workbookParity": "Verified against ACI 318M-11 RC Bracket and Corbel Design_v0.03_2017-04-10.xlsx (1e-9)"
     },
     {
       "module": "Footing with Pier",

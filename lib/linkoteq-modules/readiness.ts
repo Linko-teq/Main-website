@@ -862,6 +862,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Complete licensed CSA A23.3:19 / :24 normative audit and add independent Canadian concrete design benchmarks.",
     ],
   },
+  {
+    slug: "bracket-corbel",
+    title: "Reinforced Concrete Bracket and Corbel — ACI 318 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States / SI Metric",
+    codeEdition: "ACI 318M-11 §11.8 workbook parity / ACI 318-19 §16.5 & §22.9 shear-friction candidate",
+    supportedScope:
+      "Shear-friction bracket and corbel reinforcement (Avf, Af exact Whitney & 0.9d comparison, An, Asc, Ah), maximum shear-friction cap φVn,max, and unconfined concrete bearing φPnb for av/d <= 1.0 and Nuc <= Vu.",
+    engineFiles: ["lib/linkoteq-modules/bracket-corbel.ts"],
+    engineBlobSha: "72e300a738cd9b4318f178183fd489f2ba386eee",
+    testSuite: "tests/linkoteq-modules-bracket-corbel.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-20); strict TypeScript passed; exact 1e-9 parity with ACI 318M-11 workbook v0.03 cached values and independent Whitney flexural equilibrium verified; licensed ACI normative review pending.",
+    limitations: [
+      "Shear-friction scope only (av/d <= 1.0, Nuc <= Vu, h1 >= 0.5d); does not solve Strut-and-Tie Method (1.0 < av/d <= 2.0) or cantilever beams (av/d > 2.0).",
+      "Does not verify bar anchorage/welded cross-bar detailing (§11.8.6 / §16.5.6), column-face development length, bearing confinement √(A2/A1) > 1.0, or Canadian CSA A23.3 corbel provisions.",
+      "Licensed ACI 318-19 / 318M-11 normative text audit and independent published PCA Notes Example 15.1 textbook verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete licensed ACI 318-19 §16.5 normative clause audit and verify against published PCA/PCI corbel worked examples.",
+      "Add optional Strut-and-Tie solver for 1.0 < av/d <= 2.0 and primary bar anchorage detailing checks.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

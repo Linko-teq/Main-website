@@ -1373,6 +1373,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+  "slug": "bracket-corbel",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/bracket-corbel-application.svg",
+    "alt": "Isometric reinforced concrete column corbel supporting a precast girder on a bearing plate, with inset showing primary tension steel Asc, closed horizontal stirrups Ah, and compression load path.",
+    "caption": "Typical application: precast girder end bearing on a reinforced concrete column corbel. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Reinforced Concrete Bracket and Corbel — ACI 318 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Reinforced Concrete Bracket and Corbel (ACI 318M-11 v0.03)",
+  "summary": "Shear-friction bracket and corbel reinforcement (Avf, Af exact Whitney & 0.9d comparison, An, Asc, Ah), maximum shear-friction capacity φVn,max, and concrete bearing strength φPnb aligned with ACI 318M-11 §11.8 / ACI 318-19 §16.5.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "ACI 318M-11 RC Bracket and Corbel Design_v0.03_2017-04-10.xlsx",
+    "sourceUrl": "/learning/workbooks/bracket-corbel",
+    "referenceUrl": "/learning/workbooks/bracket-corbel",
+    "version": "Workbook rev 0.03 parity + ACI 318-19 §16.5 / §22.9 shear-friction alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318M-11 §11.8 / ACI 318-19 §16.5 shear-friction candidate (SI)",
+    "clauses": "ACI 318M-11 §11.8.1–11.8.5, §11.6.4, §10.14.1 / ACI 318-19 §16.5, §22.9, §22.8.3.2; licensed code text not directly retrieved.",
+    "units": "SI: mm, MPa, kN, kN·m, mm²",
+    "assumptions": [
+      "Shear-friction corbel method applies only when av/d <= 1.0, Nuc <= Vu, and outer depth h1 >= 0.5·d.",
+      "Minimum horizontal tension Nuc >= 0.2·Vu enforced by default unless special tension-avoidance detailing is independently verified.",
+      "Shear-friction steel yield fyt capped at 420 MPa; bearing resistance uses conservative unconfined factor √(A2/A1) = 1.0."
+    ],
+    "limitations": [
+      "Does not execute Strut-and-Tie Method (1.0 < av/d <= 2.0 or Nuc > Vu), cantilever beam design (av/d > 2.0), bar anchorage/welded cross-bar detailing (§11.8.6 / §16.5.6), or CSA A23.3 corbel rules.",
+      "Beta engineering preview only; licensed ACI normative review and independent published PCA/PCI benchmark audit pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-20",
+    "evidence": {
+      "testCount": 9,
+      "source": "ACI 318M-11 workbook rev 0.03 cached outputs + independent monolithic column corbel Whitney equilibrium check",
+      "expected": "Workbook v0.03: d=90 mm, Mu=12.818 kN·m, φVn,max=465.75 kN, Avf=444.444 mm², Af(0.9d)=502.371 mm², Af(Whitney)=465.344 mm², Asc=603.958 mm² (8-Ø10), Ah=251.186 mm² (2 sets), φPnb=149.175 kN.",
+      "actual": "All 9 native Node tests passed; workbook v0.03 outputs and independent Whitney equilibrium (φMn == Mu, C == T) reproduced within 1e-9.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "72e300a738cd9b4318f178183fd489f2ba386eee",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 / 318M-11 text audit, independent published PCA Notes Example 15.1 textbook verification, Strut-and-Tie mode, anchorage detailing, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/bracket-corbel.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

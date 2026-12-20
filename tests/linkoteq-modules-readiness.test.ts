@@ -21,10 +21,10 @@ import { answer } from "../lib/catalog-chat.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
-test("readiness registry covers all 37 catalog modules plus beam-ledge/csa with unique slugs", () => {
+test("readiness registry covers all 38 catalog modules plus beam-ledge/csa with unique slugs", () => {
   const slugs = MODULE_READINESS_RECORDS.map((r) => r.slug);
   assert.equal(new Set(slugs).size, slugs.length, "Duplicate module readiness slugs");
-  assert.equal(MODULE_READINESS_RECORDS.length, 38);
+  assert.equal(MODULE_READINESS_RECORDS.length, 39);
 
   for (const proposal of LINKOTEQ_MODULE_PROPOSALS) {
     const record = getModuleReadiness(proposal.slug);
@@ -56,7 +56,7 @@ test("engineering readiness stays strictly separate from canonical six-state pro
   }
 
   const counts = summarizeReadinessCounts();
-  assert.deepEqual(counts, { total: 38, validated: 21, beta: 17, incomplete: 0 });
+  assert.deepEqual(counts, { total: 39, validated: 21, beta: 18, incomplete: 0 });
 });
 
 test("every registered module route exists, enforces noindex, and mounts ModuleReadinessGuard", () => {

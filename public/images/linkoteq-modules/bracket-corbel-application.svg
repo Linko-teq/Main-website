@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Reinforced concrete column corbel supporting a precast girder</title>
+<desc id="description">Original isometric illustration of a reinforced concrete column bracket/corbel with a bearing plate supporting a precast beam end. Inset shows schematic primary tension reinforcement Asc, closed horizontal stirrups Ah within two-thirds effective depth, vertical shear Vu, and horizontal tension Nuc. Conceptual illustration only; not a construction detail.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4f8f9"/><stop offset="1" stop-color="#dfeaec"/></linearGradient>
+ <linearGradient id="colFace" x2="1" y2="1"><stop stop-color="#b7c6c9"/><stop offset="1" stop-color="#83999f"/></linearGradient>
+ <linearGradient id="colSide" x2="0" y2="1"><stop stop-color="#8da4a9"/><stop offset="1" stop-color="#617b82"/></linearGradient>
+ <pattern id="grain" width="31" height="23" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#526970" opacity=".20"/><circle cx="25" cy="17" r=".8" fill="#526970" opacity=".16"/><path d="M16 4l3 1" stroke="#fff" opacity=".30"/></pattern>
+ <marker id="arrV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44d38"/></marker>
+ <marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a76d35"/></marker>
+</defs>
+<rect width="1200" height="675" rx="22" fill="url(#bg)"/>
+<text x="44" y="49" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#18756a">LINKOTEQ  /  CONCRETE  /  MODULE 39</text>
+<text x="44" y="94" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#143b47">Reinforced concrete bracket &amp; corbel</text>
+<text x="44" y="125" font-family="Arial,sans-serif" font-size="19" fill="#48646c">Typical application: precast girder end bearing on a monolithic or roughened column corbel</text>
+<!-- Isometric concrete column + projecting haunched corbel -->
+<g stroke="#536c73" stroke-width="2.4" stroke-linejoin="round">
+ <!-- Ground shadow -->
+ <path d="M128 575L320 510L475 562L280 622Z" fill="#adbec2" stroke="none" opacity=".26"/>
+ <!-- Column top -->
+ <path d="M170 185L295 142L395 178L270 221Z" fill="#e2e9e8"/>
+ <!-- Column left face -->
+ <path d="M170 185L270 221L270 590L170 554Z" fill="url(#colFace)"/>
+ <path d="M170 185L270 221L270 590L170 554Z" fill="url(#grain)" stroke="none"/>
+ <!-- Column right face -->
+ <path d="M270 221L395 178L395 546L270 590Z" fill="url(#colSide)"/>
+ <path d="M270 221L395 178L395 546L270 590Z" fill="url(#grain)" stroke="none"/>
+ <!-- Projecting haunched corbel -->
+ <!-- Corbel top face -->
+ <path d="M395 340L545 394L450 427L300 373Z" fill="#e5edec"/>
+ <!-- Corbel front/outer vertical face (h1) -->
+ <path d="M450 427L545 394L545 452L450 485Z" fill="#7c969c"/>
+ <!-- Corbel sloped soffit + side cheek -->
+ <path d="M300 373L450 427L450 485L300 520Z" fill="url(#colFace)"/>
+ <path d="M300 373L450 427L450 485L300 520Z" fill="url(#grain)" stroke="none"/>
+ <!-- Bearing pad/plate on corbel -->
+ <path d="M392 367L482 336L524 352L434 383Z" fill="#24474f"/>
+ <path d="M434 383L524 352L524 363L434 394Z" fill="#152f35"/>
+ <!-- Precast girder resting on bearing pad -->
+ <path d="M412 246L675 156L755 186L492 276Z" fill="#e8eeed"/>
+ <path d="M412 246L492 276L492 374L412 344Z" fill="#bdcacc"/>
+ <path d="M492 276L755 186L755 284L492 374Z" fill="#91a5aa"/>
+ <path d="M492 276L755 186L755 284L492 374Z" fill="url(#grain)" stroke="none"/>
+</g>
+<!-- Callouts & Forces -->
+<g font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#173e49" stroke="#385b63" stroke-width="1.5">
+ <path d="M84 260H188" fill="none"/><text x="48" y="250" stroke="none">Column</text>
+ <path d="M565 162H640L605 210" fill="none"/><text x="530" y="150" stroke="none">Precast girder</text>
+ <path d="M535 470H615L505 436" fill="none"/><text x="535" y="492" stroke="none">Haunched corbel</text>
+ <path d="M418 532L442 400" fill="none"/><text x="358" y="553" stroke="none">Bearing plate</text>
+</g>
+<path d="M462 292V345" stroke="#b44d38" stroke-width="5" marker-end="url(#arrV)" fill="none"/>
+<text x="474" y="314" fill="#a03e2e" font-family="Arial,sans-serif" font-weight="700" font-size="18">Vu</text>
+<path d="M470 364L532 387" stroke="#a76d35" stroke-width="4.5" marker-end="url(#arrH)" fill="none"/>
+<text x="542" y="395" fill="#8b5926" font-family="Arial,sans-serif" font-weight="700" font-size="18">Nuc</text>
+<!-- Cross-section inset -->
+<rect x="813" y="163" width="343" height="407" rx="17" fill="#fff" stroke="#b6c9cc" stroke-width="2"/>
+<text x="834" y="197" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#173e49">CORBEL MECHANICS</text>
+<g stroke="#657d83" stroke-width="2.5" stroke-linejoin="round">
+ <!-- Column + sloped corbel section -->
+ <path d="M852 225H930V295H1095V355L930 432V462H852Z" fill="#d3dfe0"/>
+ <!-- Bearing plate -->
+ <path d="M980 282H1064V295H980Z" fill="#304d54"/>
+</g>
+<!-- Loads in inset -->
+<path d="M1022 232V277" stroke="#b44d38" stroke-width="4" fill="none" marker-end="url(#arrV)"/>
+<text x="1032" y="253" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#a03e2e">Vu</text>
+<path d="M1052 288H1112" stroke="#a76d35" stroke-width="3.5" fill="none" marker-end="url(#arrH)"/>
+<text x="1080" y="278" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#8b5926">Nuc</text>
+<!-- Primary tension reinforcement Asc -->
+<path d="M868 314H1075V332" fill="none" stroke="#14796c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Closed horizontal ties Ah in (2/3)d -->
+<path d="M884 340H1058M884 362H1026" fill="none" stroke="#a76d35" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/>
+<!-- Compression strut schematic -->
+<path d="M1022 308L932 414" stroke="#287aa0" stroke-width="9" opacity=".6" stroke-linecap="round"/>
+<!-- Legend -->
+<g font-family="Arial,sans-serif" font-size="15" fill="#173e49">
+ <path d="M839 484H861" stroke="#14796c" stroke-width="5"/><text x="871" y="489">Primary tension steel Asc</text>
+ <path d="M839 509H861" stroke="#a76d35" stroke-width="4" stroke-dasharray="6 3"/><text x="871" y="514">Horizontal ties Ah in (2/3)d</text>
+ <path d="M839 534H861" stroke="#287aa0" stroke-width="6"/><text x="871" y="539">Diagonal compression zone</text>
+</g>
+<path d="M44 628H1156" stroke="#b3c6ca"/>
+<text x="44" y="653" font-family="Arial,sans-serif" font-size="16" fill="#48646c">Original engineering illustration · Concept only · Not to scale or for construction</text>
+</svg>

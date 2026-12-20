@@ -183,6 +183,11 @@ export const modules = [
     "slug": "beam-ledge",
     "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "bracket-corbel",
+    "title": "Reinforced Concrete Bracket and Corbel — ACI 318 Preview",
+    "category": "Concrete"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
