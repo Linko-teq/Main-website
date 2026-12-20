@@ -34,3 +34,24 @@ test("direct reads stay isolated and check canonical repository",async()=>{
 test("operational integrations stay canonical",()=>{
   for(const path of ["scripts/command-center-core-monitor.mjs","lib/command-center/development-tools.ts","lib/command-center/github-maintenance.ts","app/admin/access-manager/SeoWorkspace.tsx","app/admin/access-manager/NewsWorkspace.tsx","app/admin/access-manager/CompetitorWorkspace.tsx","lib/structural-labeling/gpt7-handoff-server.ts","app/admin/access-manager/OperationsWorkspace.tsx","lib/command-center/repository-snapshot.json","contracts/command-center/core-integration-v1.json"]) assert.doesNotMatch(readFileSync(path,"utf8"),/dehghoon\//i);
 });
+
+test("Edge rejects unverified, wrong-project and user credentials",async()=>{
+  let handler;
+  const root="https://example.supabase.co";
+  const Deno={serve:fn=>{handler=fn},env:{get:key=>({SUPABASE_URL:root,SUPABASE_SERVICE_ROLE_KEY:"current"})[key]}};
+  const {outputText}=ts.transpileModule(readFileSync("supabase/functions/connection-health/index.ts","utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
+  let verified=false;
+  new Function("exports","require","Deno","fetch",outputText)({},()=>({}),Deno,async(url,init)=>{
+    assert.equal(init.method,"HEAD");
+    return new Response(null,{status:verified?200:401});
+  });
+  const check=async(role,ref)=>{
+    const token="test."+Buffer.from(JSON.stringify({role,ref})).toString("base64url")+".test";
+    return (await handler(new Request(root,{headers:{authorization:"Bearer "+token}}))).status;
+  };
+  assert.equal(await check("service_role","example"),403);
+  verified=true;
+  assert.equal(await check("authenticated","example"),403);
+  assert.equal(await check("service_role","other"),403);
+  assert.equal(await check("service_role","example"),200);
+});

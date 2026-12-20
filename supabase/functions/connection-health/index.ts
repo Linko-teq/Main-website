@@ -54,7 +54,7 @@ async function check(service:string){
     else if(service!=="Windsor.ai") return 424;
     const response=await send(url,{...init,headers});
     const raw=await response.text();
-    if(service==="Windsor.ai" && (response.status===402 || /reads are paused|your free plan|upgrade your plan|quota exceeded|account limit/i.test(raw))) return 429;
+    if(service==="Windsor.ai" && (response.status===402 || /reads are paused|your free plan|upgrade your plan|quota exceeded|account limit|not your real numbers|dummy data|sample data|mock data/i.test(raw))) return 429;
     let data;
     try {data=JSON.parse(raw);} catch {return response.ok?502:response.status;}
     if(data?.error?.code===190) return 401;
@@ -62,7 +62,10 @@ async function check(service:string){
     if([10,200].includes(data?.error?.code)||data?.permissionLevel==="siteUnverifiedUser") return 403;
     if(!response.ok) return response.status;
     if(!data||data.error||typeof data!=="object") return 502;
-    if(service==="Windsor.ai"&&!Array.isArray(data)&&!Array.isArray(data.data)) return 502;
+    if(service==="Windsor.ai"){
+      const rows=Array.isArray(data)?data:data.data;
+      if(!Array.isArray(rows)||!rows.some(row=>row?.date && row.sessions!=null)) return 502;
+    }
     return 200;
   }catch(error){
     if(signal.aborted) return 408;
@@ -70,9 +73,25 @@ async function check(service:string){
     return status===400?401:status>=400?status:502;
   }
 }
+// Keep gateway JWT verification enabled. Rotated service JWTs must also pass
+// project-local PostgREST signature and expiry validation before any probe.
+async function authorized(request:Request){
+  const auth=request.headers.get("authorization");
+  const key=get("SUPABASE_SERVICE_ROLE_KEY"), root=get("SUPABASE_URL");
+  if(!key || !root || !auth?.startsWith("Bearer ")) return false;
+  if(auth==="Bearer "+key) return true;
+  try {
+    const payload=auth.slice(7).split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+    const claims=JSON.parse(atob(payload));
+    if(claims.role!=="service_role" || claims.ref!==new URL(root).hostname.split(".")[0]) return false;
+    const r=await fetch(root+"/rest/v1/seo_weekly_reports?select=period_start&limit=0",{
+      method:"HEAD",headers:{apikey:key,Authorization:auth},redirect:"error",signal:AbortSignal.timeout(3000)
+    });
+    return r.ok;
+  }catch{return false;}
+}
 Deno.serve(async request=>{
-  const key=get("SUPABASE_SERVICE_ROLE_KEY");
-  if(!key||request.headers.get("authorization")!=="Bearer "+key) return new Response(null,{status:403});
+  if(!await authorized(request)) return new Response(null,{status:403});
   if(request.method!=="GET") return new Response(null,{status:405});
   return Response.json({status:await check(new URL(request.url).searchParams.get("service")||"")},{headers:{"Cache-Control":"no-store"}});
 });
