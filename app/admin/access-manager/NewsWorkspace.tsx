@@ -167,7 +167,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {safeUrl(imageUrls[slot])?<img src={safeUrl(imageUrls[slot])} alt={slot===5?'کلاژ خبر':brief.slides?.[slot]?.headline||`اسلاید ${slot+1}`} style={{width:'100%',height:'auto',borderRadius:6}}/>:<div style={{padding:24,background:'#e4efeb',textAlign:'center'}}>رسانه هنوز بارگذاری نشده</div>}
  <figcaption>{slot===5?'۶. کلاژ نهایی':`${slot+1}. ${brief.slides?.[slot]?.headline||'اسلاید'}`}</figcaption>
  {slot<5&&<><p dir="auto">{brief.slides?.[slot]?.detail}</p>{brief.slides?.[slot]?.visual&&<details><summary>طرح تصویر</summary><p dir="auto">{brief.slides[slot].visual}</p></details>}</>}
- {latest('image',slot)?.github_path&&<a href={`https://github.com/dehghoon/Main-website/blob/main/${latest('image',slot)?.github_path}`} target="_blank" rel="noreferrer">ثبت‌شده در GitHub</a>}
+ {latest('image',slot)?.github_path&&<a href={`https://github.com/Linko-teq/Main-website/blob/main/${latest('image',slot)?.github_path}`} target="_blank" rel="noreferrer">ثبت‌شده در GitHub</a>}
  </figure>)}</div>
  <p>فایل ZIP باید شامل پنج اسلاید برای Instagram و یک کلاژ برای Facebook و LinkedIn باشد. نام فایل‌ها ترتیب اسلایدها را مشخص می‌کند.</p>
  <h4>ویدیو</h4>
@@ -176,7 +176,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {videoPreview&&<video key={videoPreview} controls preload="metadata" src={videoPreview} style={{width:'100%',maxHeight:400}}/>}
   {(selectedVideo||latestVideo)&&<p dir="auto">{selectedVideo?.filename||latestVideo?.filename} · {videoId?'آمادهٔ تأیید انتشار':'بارگذاری تکمیل نشده؛ انتشار ویدیو مسدود است'}</p>}
  <label>MP4 · حداکثر ۸۰ مگابایت<input type="file" accept="video/mp4" aria-label="بارگذاری ویدیو" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void uploadVideo(f);e.target.value='';}}/></label>
- {currentVideo?.github_path&&<p><a href={`https://github.com/dehghoon/Main-website/blob/main/${currentVideo?.github_path}`} target="_blank" rel="noreferrer">ویدیو در GitHub</a></p>}
+ {currentVideo?.github_path&&<p><a href={`https://github.com/Linko-teq/Main-website/blob/main/${currentVideo?.github_path}`} target="_blank" rel="noreferrer">ویدیو در GitHub</a></p>}
  {report.media?.filter(m=>!m.github_path&&(m.kind!=='video'||(!videoCleared&&m.status!=='failed'&&m.id===(selectedVideo?selectedVideo.id:latestVideo?.id)))).map(m=><p key={m.id}>{m.filename} · ثبت در GitHub تکمیل نشده <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:m.id});if(m.kind==='video'){setApproved(false);setApprovedVideoId(null);if(result.media?.id!==m.id||result.media.status!=='ready')throw Error('media_video_selection_required');if(selectedVideo)setSelectedVideo({...selectedVideo,media:result.media});}setMessage('ثبت در GitHub تکمیل شد.');onRefresh();})}>تکمیل ثبت</button></p>)}
  </section>
  <section aria-label="انتشار جداگانه شبکه‌ها" style={{paddingTop:20}}><h4>توضیح، هشتگ و انتشار هر شبکه</h4>

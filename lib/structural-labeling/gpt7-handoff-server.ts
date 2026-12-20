@@ -361,7 +361,7 @@ export async function prepareGpt7Handoff(
   const manifest = {
     handoff_version: "github-manual-labeling-v2",
     export_path_scheme: "drawing-page-candidate-v1",
-    source_repository: "dehghoon/Main-website",
+    source_repository: "Linko-teq/Main-website",
     destination_repository: repository,
     candidate_id: pkg.candidate_id,
     source_id: pkg.source_id,
