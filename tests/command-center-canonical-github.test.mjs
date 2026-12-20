@@ -23,3 +23,11 @@ test('News image allowlist accepts canonical repository and preserves legacy ass
   assert.ok(content.includes('/Linko-teq/Main-website/main/public/marketing/'));
   assert.ok(content.includes('/dehghoon/Main-website/main/public/marketing/'));
 });
+
+test('tool citations use transferred repos with immutable revisions',()=>{
+  const source=readFileSync('lib/tool-discovery.ts','utf8');
+  for(const repo of ['Snow-Calculator','steel-verification']){
+    assert.ok(source.includes('https://github.com/Linko-teq/'+repo+'/blob/'));
+  }
+  assert.doesNotMatch(source,/github\.com\/dehghoon\//i);
+});

@@ -1,3 +1,4 @@
+import { canonicalCover } from "@/lib/editorial-cover";
 import type { Metadata } from "next";
 import ArticleClient, { type Article } from "./article-client";
 import SeoSocialLinks from "@/app/components/SeoSocialLinks";
@@ -20,7 +21,7 @@ async function getArticle(slug:string):Promise<MetaArticle|null>{
   });
   if(!r.ok)return null;
   const rows=await r.json();
-  return rows?.[0]||null;
+  return rows?.[0] ? canonicalCover(rows[0]) : null;
  }catch{return null;}
 }
 
@@ -73,7 +74,7 @@ async function getFullArticle(slug:string):Promise<Article|null>{
   const response=await fetch(`${base}/rest/v1/blog_posts?${query.toString()}`,{headers:{apikey:anon,Authorization:`Bearer ${anon}`},cache:"no-store"});
   if(!response.ok)return null;
   const rows=await response.json();
-  return rows?.[0]||null;
+  return rows?.[0] ? canonicalCover(rows[0]) : null;
  }catch{return null;}
 }
 

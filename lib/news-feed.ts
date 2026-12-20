@@ -62,7 +62,9 @@ export function parseNewsCard(data: unknown) {
       ? [{ platform, url: url.href }] : [];
   });
 
-  return { slug, title, summary, imageAlt, date, sourceUrl: source.href, imageUrl: image.href, links, videoLinks };
+  return { slug, title, summary, imageAlt, date, sourceUrl: source.href, imageUrl: githubImage && image.pathname.endsWith("/marketing/Nov26/Linkoteq_Collage.jpg")
+    ? "https://www.linkoteq.com/marketing/Nov26/Linkoteq_Collage.jpg"
+    : githubImage ? image.href.replace('/dehghoon/Main-website/', '/Linko-teq/Main-website/') : image.href, links, videoLinks };
 }
 
 export async function getNewsFeed() {

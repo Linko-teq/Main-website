@@ -1,5 +1,6 @@
 "use client";
 
+import { canonicalCover } from "@/lib/editorial-cover";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabase-browser";
@@ -16,7 +17,7 @@ const DESTINATION_LABELS:Record<DestinationKind,string>={
 
 export default function ArticleClient({initialArticle}:{initialArticle:Article|null}){
  const params=useParams<{slug:string}>(); const [article,setArticle]=useState<Article|null>(initialArticle); const [status,setStatus]=useState(initialArticle?"":"Loading article…"); const [copied,setCopied]=useState("");
- useEffect(()=>{if(initialArticle)return;const s=getSupabase();if(!s)return setStatus("Article service is unavailable.");void s.from("blog_posts").select("title,excerpt,body,author_name,show_author_name,published_at,created_at,cover_image_url,video_url,cover_image_alt,cover_image_title,cover_image_caption,cover_image_meta,cover_image_position,cover_image_size,video_title,video_caption,video_thumbnail_url,video_meta,tags,calculator_name,calculator_url,seo_title,seo_description,linkedin_copy").eq("slug",params.slug).eq("status","published").single().then(({data,error})=>{if(error||!data)setStatus("Article not found.");else{setArticle(data as Article);setStatus("");}});},[params.slug,initialArticle]);
+ useEffect(()=>{if(initialArticle)return;const s=getSupabase();if(!s)return setStatus("Article service is unavailable.");void s.from("blog_posts").select("title,excerpt,body,author_name,show_author_name,published_at,created_at,cover_image_url,video_url,cover_image_alt,cover_image_title,cover_image_caption,cover_image_meta,cover_image_position,cover_image_size,video_title,video_caption,video_thumbnail_url,video_meta,tags,calculator_name,calculator_url,seo_title,seo_description,linkedin_copy").eq("slug",params.slug).eq("status","published").single().then(({data,error})=>{if(error||!data)setStatus("Article not found.");else{setArticle(canonicalCover(data as Article));setStatus("");}});},[params.slug,initialArticle]);
  if(!article)return <main className="publicArticle"><p>{status}</p></main>;
  const canonicalUrl=`https://www.linkoteq.com/blog/${params.slug}`;
  const shareVersion=encodeURIComponent(article.published_at||article.created_at);
