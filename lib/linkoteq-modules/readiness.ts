@@ -887,6 +887,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add optional Strut-and-Tie solver for 1.0 < av/d <= 2.0 and primary bar anchorage detailing checks.",
     ],
   },
+  {
+    slug: "footing-with-pier",
+    title: "Footing with Pier — CSA A23.3 Preview",
+    category: "Foundations",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada / SI Metric",
+    codeEdition: "CSA A23.3:19 / CSA A23.3-14 & Canadian Geotechnical Limit States",
+    supportedScope:
+      "Concentric isolated spread footing with rectangular pier under axial compression, two-way punching shear per CSA A23.3 §13.3.4, one-way trapezoidal flexure per §10, and ULS/SLS gross soil bearing checks.",
+    engineFiles: ["lib/linkoteq-modules/footing-with-pier.ts"],
+    engineBlobSha: "0e01607e516fff9a13ae094f81b82af65618b296",
+    testSuite: "tests/linkoteq-modules-footing-with-pier.test.ts",
+    testEvidence:
+      "6/6 native Node tests passed (2026-12-20); strict TypeScript passed; exact 1e-9 parity with Dmitri workbook rev A32MAX cached values and presets A33MAX/B32MAX verified; licensed CSA normative review pending.",
+    limitations: [
+      "Concentric vertical column load only; does not model biaxial overturning moments, uplift, or partial contact detachment.",
+      "Does not evaluate one-way beam shear across the full footing width per CSA A23.3 §11 or pier vertical column reinforcement and dowel splice detailing.",
+      "Licensed CSA A23.3:19 normative text audit and published CFEM benchmark comparison pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete licensed CSA A23.3:19 normative clause audit and verify against published Canadian foundation worked examples.",
+      "Add biaxial overturning moment equilibrium and one-way beam shear checks.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

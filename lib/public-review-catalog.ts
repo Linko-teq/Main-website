@@ -188,6 +188,11 @@ export const modules = [
     "slug": "bracket-corbel",
     "title": "Reinforced Concrete Bracket and Corbel — ACI 318 Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "footing-with-pier",
+    "title": "Footing with Pier — CSA A23.3 Preview",
+    "category": "Foundations"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

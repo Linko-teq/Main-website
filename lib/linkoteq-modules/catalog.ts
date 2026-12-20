@@ -1423,6 +1423,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "footing-with-pier",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/footing-with-pier-application.svg",
+    "alt": "Isometric reinforced concrete spread footing with pier supporting structural column, with inset showing two-way punching perimeter and trapezoidal flexural tributary area.",
+    "caption": "Typical application: isolated reinforced concrete spread footing with pier supporting a superstructure column. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Footing with Pier — CSA A23.3 Preview",
+  "category": "Foundations",
+  "sourceWorkbook": "Footing with Pier (Footing with Pier calculator .xlsm)",
+  "summary": "Isolated reinforced concrete spread footing supporting an integral column pier/pedestal per CSA A23.3:19 §13.3.4 (two-way punching shear), §10 (trapezoidal flexure), and Canadian Geotechnical Limit States.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Footing with Pier calculator .xlsm",
+    "sourceUrl": "/learning/workbooks/footing-with-pier",
+    "referenceUrl": "/learning/workbooks/footing-with-pier",
+    "version": "Workbook rev A32MAX parity + CSA A23.3:19 / CFEM limit states alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CSA A23.3:19 / CSA A23.3-14 & CFEM Limit States (SI)",
+    "clauses": "CSA A23.3:19 §13.3.4, §10, §7.8, §10.5.1; CFEM Limit States Design.",
+    "units": "SI: mm, m, kN, kN·m, kPa, MPa, mm²/m",
+    "assumptions": [
+      "Concentric vertical column load with uniform gross soil bearing reaction; biaxial overturning moment and partial contact detachment are not modeled in this preview.",
+      "Two-way punching shear evaluated at d/2 critical perimeter with size effect factor s = 1300 / (1000 + d).",
+      "One-way bottom flexure evaluated across trapezoidal tributary cantilever area with minimum steel 0.002·Ft·1000 mm²/m."
+    ],
+    "limitations": [
+      "Does not model biaxial overturning moments, uplift/partial contact detachment, one-way beam shear across full footing width, or column vertical bar dowel splice detailing.",
+      "Beta engineering preview only; licensed CSA A23.3 normative clause verification and published textbook benchmark audit pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-20",
+    "evidence": {
+      "testCount": 6,
+      "source": "Footing with Pier calculator .xlsm rev A32MAX cached outputs + presets A33MAX and B32MAX",
+      "expected": "Workbook A32MAX: Pl=2050 mm, d=695 mm, Area=14.4 m², w2_ULS=63 kPa, w3_ULS=24 kPa, wf_ULS=111.144 kPa, Pf_ULS=709.343 kN, qTotal_ULS=160.404 kPa, b0=6812 mm, vr=1.300 MPa, Mf_x=140.379 kN·m, As_req=1600 mm²/m.",
+      "actual": "All 6 native Node tests passed; workbook A32MAX outputs reproduced within 1e-9 tolerance.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "0e01607e516fff9a13ae094f81b82af65618b296",
+      "status": "Node v22.23.5: 6/6 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA A23.3:19 text audit, published CFEM benchmark comparison, one-way beam shear, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/footing-with-pier.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
@@ -1430,3 +1480,4 @@ export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules
 export function getLinkoteqModuleProposal(slug: string) {
   return LINKOTEQ_MODULE_PROPOSALS.find((module) => module.slug === slug);
 }
+
