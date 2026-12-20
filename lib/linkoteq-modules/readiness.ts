@@ -890,7 +890,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
   {
     slug: "footing-with-pier",
     title: "Footing with Pier — CSA A23.3 Preview",
-    category: "Foundations",
+    category: "Foundation",
     engineeringReadiness: "BETA",
     jurisdiction: "Canada / SI Metric",
     codeEdition: "CSA A23.3:19 / CSA A23.3-14 & Canadian Geotechnical Limit States",

@@ -192,7 +192,7 @@ export const modules = [
   {
     "slug": "footing-with-pier",
     "title": "Footing with Pier — CSA A23.3 Preview",
-    "category": "Foundations"
+    "category": "Foundation"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

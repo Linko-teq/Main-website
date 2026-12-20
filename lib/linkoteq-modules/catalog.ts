@@ -1433,7 +1433,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     "height": 675
   },
   "title": "Footing with Pier — CSA A23.3 Preview",
-  "category": "Foundations",
+  "category": "Foundation",
   "sourceWorkbook": "Footing with Pier (Footing with Pier calculator .xlsm)",
   "summary": "Isolated reinforced concrete spread footing supporting an integral column pier/pedestal per CSA A23.3:19 §13.3.4 (two-way punching shear), §10 (trapezoidal flexure), and Canadian Geotechnical Limit States.",
   "readiness": "Page proposal",
