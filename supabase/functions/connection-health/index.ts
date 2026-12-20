@@ -48,18 +48,21 @@ async function check(service:string){
     } else if(service==="Windsor.ai"){
       const key=get("WINDSOR_API_KEY");
       if(!key) return 424;
-      url="https://connectors.windsor.ai/all/accounts?api_key="+encodeURIComponent(key);
+      url="https://connectors.windsor.ai/googleanalytics4?fields=date,sessions&date_preset=last_1d&api_key="+encodeURIComponent(key);
     } else return 400;
     if(token) headers.Authorization="Bearer "+token;
     else if(service!=="Windsor.ai") return 424;
     const response=await send(url,{...init,headers});
-    const data=await response.json().catch(()=>null);
+    const raw=await response.text();
+    if(service==="Windsor.ai" && (response.status===402 || /reads are paused|your free plan|upgrade your plan|quota exceeded|account limit/i.test(raw))) return 429;
+    let data;
+    try {data=JSON.parse(raw);} catch {return response.ok?502:response.status;}
     if(data?.error?.code===190) return 401;
     if([4,17,32,613].includes(data?.error?.code)||data?.error?.status==="RESOURCE_EXHAUSTED") return 429;
     if([10,200].includes(data?.error?.code)||data?.permissionLevel==="siteUnverifiedUser") return 403;
     if(!response.ok) return response.status;
     if(!data||data.error||typeof data!=="object") return 502;
-    if(service==="Windsor.ai"&&!Array.isArray(data)&&!Array.isArray(data.data)&&!Array.isArray(data.accounts)) return 502;
+    if(service==="Windsor.ai"&&!Array.isArray(data)&&!Array.isArray(data.data)) return 502;
     return 200;
   }catch(error){
     if(signal.aborted) return 408;

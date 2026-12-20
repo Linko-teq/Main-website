@@ -36,7 +36,7 @@ export default function ConnectionHealth({token}:{token:string}){
   const busy=services.some(id=>rows[id]?.busy);
   return <section aria-label="Connection Health" dir="ltr" style={{padding:16,border:"1px solid #cadbe4",borderRadius:12,marginBottom:16,background:"white",color:"#17334b"}}>
     <h2>Connection Health</h2>
-    <p>Read checks only · Last success on this browser · Windsor.ai is backup only.</p>
+    <p>Read checks only · Last success on this browser · Windsor.ai checks backup GA4 reads only.</p>
     <button type="button" disabled={busy} onClick={()=>services.forEach(id=>void test(id))}>Test all connections</button>
     <div style={{overflowX:"auto"}}><table style={{width:"100%",textAlign:"left",borderSpacing:"10px"}}>
       <thead><tr>{["Service","Status","Permission","Last success","Checked","Error","Action"].map(h=><th key={h}>{h}</th>)}</tr></thead>
