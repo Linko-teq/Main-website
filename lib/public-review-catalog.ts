@@ -213,6 +213,11 @@ export const modules = [
     "slug": "live-loads-on-buried-structures",
     "title": "Live Loads on Buried Structures — AASHTO LRFD & CSA S6 Preview",
     "category": "Loads"
+  },
+  {
+    "slug": "composite-section-moment-curvature",
+    "title": "Composite Section Moment–Curvature — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Composite Section Moment-Curvature Application Artwork</title>
+  <desc id="description">Engineering illustration of composite prestressed and reinforced concrete cross-section under flexure showing layered fiber strain compatibility, concrete topping slab, rebar, tendons, and nonlinear moment-curvature response per ACI 318 and CSA A23.3.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="slabGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="girderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Header Banner -->
+  <g transform="translate(44, 45)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="2">LINKOTEQ  /  CONCRETE &amp; PRESTRESSED MECHANICS  /  MODULE 46</text>
+    <text x="0" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f8fafc">Composite Section Moment–Curvature</text>
+    <text x="0" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#94a3b8">Nonlinear fiber strain compatibility, cracking, yield, and ductility per ACI 318 &amp; CSA A23.3</text>
+  </g>
+
+  <!-- Left Main Card: Cross-Section & Fiber Strain Diagram -->
+  <g transform="translate(44, 145)">
+    <rect width="536" height="470" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Composite Section &amp; Strain Profile</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Layered fiber cross-section with cast-in-place slab and precast stem</text>
+
+    <!-- Structural Section Drawing -->
+    <g transform="translate(40, 85)">
+      <!-- Dimension Callouts -->
+      <line x1="30" y1="20" x2="230" y2="20" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="130" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Slab Width bf = 1000 mm</text>
+
+      <!-- Composite Cast-in-Place Topping Slab -->
+      <rect x="30" y="25" width="200" height="50" rx="4" fill="url(#slabGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="130" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#bae6fd" text-anchor="middle">CIP Slab f&apos;c = 30 MPa</text>
+
+      <!-- Precast Girder Stem -->
+      <rect x="80" y="75" width="100" height="230" rx="4" fill="url(#girderGrad)" stroke="#64748b" stroke-width="1.5"/>
+      <text x="130" y="180" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#94a3b8" text-anchor="middle">Precast Stem</text>
+      <text x="130" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">f&apos;c = 45 MPa</text>
+
+      <!-- Compression Rebar -->
+      <circle cx="100" cy="50" r="5" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+      <circle cx="160" cy="50" r="5" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+
+      <!-- Prestress Tendons -->
+      <circle cx="110" cy="265" r="5.5" fill="#ec4899" stroke="#db2777" stroke-width="1.5"/>
+      <circle cx="130" cy="265" r="5.5" fill="#ec4899" stroke="#db2777" stroke-width="1.5"/>
+      <circle cx="150" cy="265" r="5.5" fill="#ec4899" stroke="#db2777" stroke-width="1.5"/>
+
+      <!-- Mild Tension Rebar -->
+      <circle cx="100" cy="285" r="6" fill="#3b82f6" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="130" cy="285" r="6" fill="#3b82f6" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="160" cy="285" r="6" fill="#3b82f6" stroke="#2563eb" stroke-width="1.5"/>
+
+      <!-- Strain Diagram -->
+      <line x1="310" y1="25" x2="310" y2="305" stroke="#475569" stroke-width="1.5"/>
+      <line x1="260" y1="25" x2="360" y2="305" stroke="#10b981" stroke-width="2.5"/>
+
+      <!-- Neutral axis dash -->
+      <line x1="240" y1="130" x2="380" y2="130" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <text x="390" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#f43f5e">Neutral Axis c</text>
+
+      <text x="245" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#10b981">εtop ≤ εcu</text>
+      <text x="365" y="300" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#3b82f6">εs &gt; εy</text>
+    </g>
+
+    <!-- Legend bar at bottom of card -->
+    <g transform="translate(24, 415)">
+      <circle cx="10" cy="15" r="5" fill="#38bdf8"/>
+      <text x="22" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">CIP Topping</text>
+      <circle cx="120" cy="15" r="5" fill="#f59e0b"/>
+      <text x="132" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">Comp Rebar</text>
+      <circle cx="230" cy="15" r="5" fill="#ec4899"/>
+      <text x="242" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">Strand (Ap)</text>
+      <circle cx="340" cy="15" r="5" fill="#3b82f6"/>
+      <text x="352" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">Tension Rebar</text>
+    </g>
+  </g>
+
+  <!-- Right Top Card: Moment-Curvature Curve -->
+  <g transform="translate(604, 145)">
+    <rect width="552" height="230" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+
+    <text x="24" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Moment–Curvature (M–φ) Curve</text>
+    <text x="24" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Cracking, steel yielding, nominal capacity, and curvature ductility</text>
+
+    <!-- Graph Plot -->
+    <g transform="translate(30, 60)">
+      <!-- Axes -->
+      <line x1="50" y1="130" x2="480" y2="130" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="50" y1="130" x2="50" y2="15" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Light Grid Lines -->
+      <line x1="50" y1="90" x2="480" y2="90" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="50" y1="50" x2="480" y2="50" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- Moment-Curvature Curve Path -->
+      <path d="M 50 130 L 75 95 Q 120 60 190 35 T 350 25 L 440 28" fill="none" stroke="url(#curveGrad)" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Milestone Markers -->
+      <circle cx="75" cy="95" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="85" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#38bdf8">Mcr</text>
+
+      <circle cx="190" cy="35" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="175" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f59e0b">My</text>
+
+      <circle cx="350" cy="25" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="340" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#10b981">Mn</text>
+
+      <circle cx="440" cy="28" r="4.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="415" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f43f5e">Mu</text>
+
+      <!-- Axis Labels -->
+      <text x="260" y="150" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Curvature φ (rad/m)</text>
+      <text x="40" y="10" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">M (kN·m)</text>
+    </g>
+  </g>
+
+  <!-- Right Bottom Card: Milestone Data & Code Compliance -->
+  <g transform="translate(604, 390)">
+    <rect width="552" height="225" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Engineering Milestones &amp; Ductility</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Verified sectional response under ACI 318 and CSA A23.3</text>
+
+    <!-- Content Rows -->
+    <g transform="translate(24, 75)">
+      <!-- Row 1: Cracking Moment -->
+      <rect x="0" y="0" width="504" height="38" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="14" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Cracking Stage</text>
+      <text x="150" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#38bdf8">Mcr = Sbot * (fr + fc,bot); tension cracking</text>
+
+      <!-- Row 2: Steel Yield & Nominal Capacity -->
+      <rect x="0" y="46" width="504" height="38" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="14" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Yield &amp; Nominal</text>
+      <text x="150" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#10b981">Rebar yields; nominal moment Mn reached</text>
+
+      <!-- Row 3: Curvature Ductility -->
+      <rect x="0" y="92" width="504" height="38" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="14" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Curvature Ductility</text>
+      <text x="150" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#f59e0b">μ = φu / φy ≥ 3.0 (Ductile section)</text>
+    </g>
+  </g>
+</svg>

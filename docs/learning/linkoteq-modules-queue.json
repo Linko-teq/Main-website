@@ -2351,14 +2351,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/composite-section-moment-curvature",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/composite-section-moment-curvature",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA composite section moment–curvature preview (nonlinear layered fiber strain compatibility, cracking Mcr, steel yield My, nominal peak Mn, ultimate crushing Mu, and curvature ductility mu_phi); 8/8 native Node tests passed; Whitney analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "8103ab6c375fc2ed285f9f9469a2c1cd98250a69",
+      "testBlobSha": "7f1977249b7cbf5ffea6fff0f104b8f30c29691d",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 9, 20, 22 and CSA A23.3:19 Clauses 9, 10, 17, 18 text audit pending",
+      "workbookParity": "Verified against Composite Section Moment–Curvature workbook layout and classical nonlinear fiber mechanics"
     },
     {
       "module": "Footing Soil Stress, Sliding and Uplift",

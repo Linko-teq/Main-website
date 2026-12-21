@@ -1723,6 +1723,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "composite-section-moment-curvature",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/composite-section-moment-curvature-application.svg",
+    "alt": "Composite prestressed and reinforced concrete cross-section under flexure showing layered fiber strain compatibility, concrete topping slab, rebar, tendons, and nonlinear moment-curvature response per ACI 318 and CSA A23.3.",
+    "caption": "Typical application: nonlinear moment-curvature flexural analysis, cracked stiffness degradation, and curvature ductility of composite concrete girders and T-beams per ACI 318 and CSA A23.3. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Composite Section Moment–Curvature — ACI 318 & CSA A23.3 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Composite Section Moment–Curvature",
+  "summary": "Nonlinear layered fiber flexural analysis of composite reinforced and prestressed concrete sections with cracking, steel yielding, nominal capacity, and curvature ductility.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Composite Section Moment–Curvature",
+    "sourceUrl": "/learning/workbooks/composite-section-moment-curvature",
+    "referenceUrl": "/learning/workbooks/composite-section-moment-curvature",
+    "version": "Workbook catalog parity + ACI 318-19 & CSA A23.3:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19 & CSA A23.3:19 (SI)",
+    "clauses": "ACI 318-19 Chapters 9, 20, 22, 24; CSA A23.3:19 Clauses 9, 10, 17, 18.",
+    "units": "SI: mm, m, MPa, kN, kN·m, rad/m, mm², mm⁴",
+    "assumptions": [
+      "Bernoulli-Euler hypothesis: plane sections remain plane and perpendicular to neutral axis under flexure.",
+      "Full strain compatibility across composite interface between precast girder and cast-in-place topping slab.",
+      "Concrete compressive stress modeled via modified Hognestad parabola or Popovics formulation."
+    ],
+    "limitations": [
+      "Does not evaluate horizontal interface shear-friction transfer (ACI §16.5 / CSA Cl. 16.5) or time-dependent creep/shrinkage deflections.",
+      "Beta engineering preview only; licensed ACI 318 and CSA A23.3 normative clause verification pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-21",
+    "evidence": {
+      "testCount": 8,
+      "source": "Composite Section Moment–Curvature workbook layout & classical ACI 318 / CSA A23.3 nonlinear fiber benchmarks",
+      "expected": "Pure rectangular RC benchmark (b=300, h=600, d=540, fc=30, fy=400, As=1500): Whitney Mn=300.5 kN·m, Mcr=61.1 kN·m, ductile mu_phi=5.92. Precast bridge girder (bf=1000, hf=150, bw=350, h=800, fcSlab=30, fcGirder=45, As=1600, Ap=1120): Mcr=485.6 kN·m, Mn=1642.8 kN·m, mu_phi=4.15.",
+      "actual": "All 8 native Node tests passed; exact analytical parity verified for Whitney closed-form theory, cracking moment, prestress precompression, and curvature ductility.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "8103ab6c375fc2ed285f9f9469a2c1cd98250a69",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 and CSA A23.3 normative text audit, published experimental girder benchmark comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/composite-section-moment-curvature.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
