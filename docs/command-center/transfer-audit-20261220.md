@@ -109,3 +109,7 @@ This supersedes the previous checkout failure. The owner confirmed secret setup.
 - Linko-teq/steel-verification #10 head 1ece6e172351079349460cc5eff389de753ca9c7 · merged 30d4e7dddce3d7ac6a091ed035cc0ee5e0148876 · dpl_CJNQaGDawiLfadh6rCrCDLppQkr9 · wsection.linkoteq.com HTTP 200 · push checks Canonical Core compatibility success, SEO and social baseline success, ci success.
 
 For rollback, revert the affected squash commit via a tested PR. Reverting the checkout restores a known failure. For an urgent site regression, verify and promote the previous working deployment in the same project. Keep the shared credential in place for unaffected consumers. 2D #5 remains separate pending local test and lint access.
+
+## Command Center interface · 21 December 2026
+
+PR #205, head 3554aecfda0670bf126fa4d40602c7cb73f18261, merged cf94f7420d95bfaf0b5e2f7897850c4a296f5343. Git deployment dpl_CQ4v65sNjPybWgJaKEWPJACk1zod reached READY with the production alias. The admin route and updated shared chunk returned 200. Preview and production served the same disclosure chunk. PR checks passed. Local regression suite passed 13 tests. Simulated UI checks covered five independent disclosures, retained failed results and employee and preview restrictions. Owner-only end-to-end verification remains pending. This UI change does not resolve provider configuration or quota issues. Revert the squash via a checked PR if needed.
