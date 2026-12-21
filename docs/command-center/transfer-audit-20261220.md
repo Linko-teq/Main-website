@@ -75,13 +75,17 @@ For a regression, revert the affected squash commit in a new branch, run the sam
 
 This checkpoint supersedes the earlier pending list.
 
-- Linko-teq/customer-discovery-platform #8 head a7934d83ea7f1715266176a60315dfaa800b2c9f merged 654247165dcb5b19d49e017c11dfd86d2e6b9351 · production dpl_ExHGZXxN4yxXhA1jx8i1WGpPPDwm BUILDING.
+- Linko-teq/customer-discovery-platform #8 head a7934d83ea7f1715266176a60315dfaa800b2c9f merged 654247165dcb5b19d49e017c11dfd86d2e6b9351 · production dpl_ExHGZXxN4yxXhA1jx8i1WGpPPDwm READY HTTP 200 alias confirmed discovery.linkoteq.com.
 - Linko-teq/Snow-Calculator #18 head ac2fd6fb5fbe23c94905746a6a877af6f94a54f2 open · preview dpl_7gzTZuAfZ8U3rjznz1jHWpRMzYCZ READY HTTP 200.
 - Linko-teq/steel-verification #10 head 2fc4bf4e7c516a76106bd5bec786ae89f4982bea open · preview dpl_AXoVf4RKn8sXwZYKuGRGd4a76v3e READY HTTP 200.
-- Linko-teq/wind-calculator #7 head e3ce5afe53b7e71c62643f795a6a01e764594a44 merged 7b6bf794d8c6903dd534b8bfc36d12ac1fd12948 · production dpl_9R2fsqkw5Tiny27p9Gw5uVVtr5in QUEUED.
-- Linko-teq/2D-Analysis #5 head 4901a4a1276061e7c2873ef2474f78fb5741568a open · preview dpl_739AsNtvj4zPBsU8nf7hYFZxcwfy QUEUED.
-- Linko-teq/timesheet #8 head d9f0be0c183d76f01b93ef6eecff49271fabd3bb open · preview dpl_D4z5hJQuvGS477F3fVG81GkAeWin QUEUED.
+- Linko-teq/wind-calculator #7 head e3ce5afe53b7e71c62643f795a6a01e764594a44 merged 7b6bf794d8c6903dd534b8bfc36d12ac1fd12948 · production dpl_9R2fsqkw5Tiny27p9Gw5uVVtr5in READY HTTP 200 alias confirmed wind.linkoteq.com.
+- Linko-teq/2D-Analysis #5 head 4901a4a1276061e7c2873ef2474f78fb5741568a open · preview dpl_739AsNtvj4zPBsU8nf7hYFZxcwfy READY HTTP 200.
+- Linko-teq/timesheet #8 head d9f0be0c183d76f01b93ef6eecff49271fabd3bb merged 7dce898c32f162861acb58ce5424e6b71eb6d242 · production dpl_BSNVkR8b2yW534MdDa77CyUeVPch READY HTTP 200 alias confirmed timesheet.linkoteq.com.
 
 Discovery #8 now requires successful storage before confirmation. Seven local synthetic checks passed. Dashboard metadata confirmed RLS, anonymous INSERT and the required JSONB response field. No live submissions or customer records read. The existing patch-survey-submit.yml push workflow fails parsing. Do not activate its direct push. The production storage path still needs an approved end-to-end test.
 
-Snow and Steel failed Actions runs 50733290961 and 50733297661 at the second checkout in .github/workflows/core-compatibility.yml. Both use the former personal owner and lack an explicit cross-repository credential. Target Linko-teq/linkoteq-structural-core on main. Verify least privilege before retry. Wind and Timesheet also triggered auxiliary builds. No settings changed. Local Command Center regression suite passed 13/13. Local 2D lint and tests unavailable due to Git transport certificate failure. Follow the rollback procedure above.
+Snow and Steel failed Actions runs 50733290961 and 50733297661 at the second checkout in .github/workflows/core-compatibility.yml. Both use the former personal owner and lack an explicit cross-repository credential. Target Linko-teq/linkoteq-structural-core on main. Verify least privilege before retry. Wind and Timesheet also triggered auxiliary builds. No settings changed. Local Command Center regression suite passed 13/13. Local 2D lint and tests unavailable because the Git mirror required authentication after the trust chain was resolved. Follow the rollback procedure above.
+
+Discovery /survey returned 200 and its deployed script includes the submit control and /api/survey. GET /api/survey returned 405 as expected for POST only. Push workflow run 50733764831 failed independently of the successful Git deployment. Roll back to the prior Discovery deployment listed above only if necessary, as it lacks working form submission.
+
+Wind #7 passed all five preview statuses. Timesheet #8 passed both preview statuses. 2D #5 passed Vercel preview but remains open pending project-required Vitest and ESLint. No change to release classifications, engineering code or automation settings in these PRs.
