@@ -77,3 +77,44 @@ test("provider identity drift cannot pass a successful HTTP read",async()=>{
 test("knowledge workflow image uses the deployed site asset",()=>{
   assert.ok(readFileSync("app/knowledge/[slug]/page.tsx","utf8").includes('src="/marketing/Nov26/Linkoteq_Collage.jpg"'));
 });
+
+test("publisher health is read-only and keeps direct and Windsor evidence separate",async()=>{
+  const {checkPublisher}=load("lib/command-center/probe.ts");
+  const env={NEXT_PUBLIC_SUPABASE_URL:"https://example.org",SUPABASE_SERVICE_ROLE_KEY:"private-marker"};
+  const direct={configured:true,verified:true,missing:[],windsor_configured:true,windsor_action_available:true};
+  const alternate={...direct,configured:false,verified:false,missing:["LINKEDIN_ACCESS_TOKEN"]};
+  const check=async linkedin=>{
+    let sent;
+    const reply=await checkPublisher(env,async(url,init)=>{
+      sent={url,init};
+      return Response.json({provider:"direct-with-windsor-fallback",connections:{
+        linkedin,instagram:direct,facebook:null},extra:"private-marker"});
+    });
+    assert.equal(sent.url,"https://example.org/functions/v1/news-manual-publish");
+    assert.deepEqual(JSON.parse(sent.init.body),{health:true,verify:true});
+    assert.equal(sent.init.redirect,"error");
+    assert.equal(sent.init.cache,"no-store");
+    assert.ok(!JSON.stringify(reply).includes("private-marker"));
+    assert.equal(reply.accounts.Instagram.direct,"Account verified");
+    assert.equal(reply.accounts.Facebook,null);
+    return reply.accounts.LinkedIn;
+  };
+  assert.equal((await check(alternate)).route,"Windsor");
+  assert.equal((await check({...alternate,missing:["NEWS_DIRECT_PUBLISH_ENABLED"]})).route,"Disabled");
+  assert.equal((await check({...alternate,windsor_action_available:false})).route,"Windsor unverified");
+  assert.equal((await check({...direct,verified:false,error:"timeout"})).route,"Direct unverified");
+  assert.equal((await check({...direct,verified:false,error:"publish_permission_denied"})).route,"Windsor fallback possible");
+  assert.equal(await check({...alternate,verified:true}),null);
+  assert.equal((await checkPublisher({})).status,424);
+  assert.equal((await checkPublisher(env,async()=>Response.json({}))).status,502);
+  assert.equal((await checkPublisher(env,async()=>new Response(null,{status:429}))).status,429);
+});
+test("build origin is distinct from a Vercel API read",()=>{
+  const {deploymentSource}=load("lib/command-center/probe.ts");
+  const env={VERCEL_ENV:"production",VERCEL_GIT_REPO_OWNER:"Linko-teq",VERCEL_GIT_REPO_SLUG:"Main-website",
+    VERCEL_GIT_REPO_ID:"1325830788",VERCEL_GIT_COMMIT_REF:"main",VERCEL_GIT_COMMIT_SHA:"abc"};
+  assert.match(deploymentSource(env),/matches main/);
+  assert.match(deploymentSource({...env,VERCEL_ENV:"preview"}),/Non-production/);
+  assert.match(deploymentSource({...env,VERCEL_GIT_REPO_ID:"1"}),/mismatch/);
+  assert.match(deploymentSource({}),/unavailable/);
+});

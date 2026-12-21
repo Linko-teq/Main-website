@@ -40,3 +40,57 @@ export async function probe(service:Service, env:NodeJS.ProcessEnv=process.env, 
     return await read(root+path,key,{apikey:key});
   } catch { return signal.aborted?408:503; }
 }
+
+type AccountCheck = {
+  configured?: unknown; verified?: unknown; missing?: unknown; error?: unknown;
+  windsor_configured?: unknown; windsor_action_available?: unknown;
+};
+
+function describeAccount(account:AccountCheck | undefined) {
+  if(!account || !Array.isArray(account.missing) || !account.missing.every(x=>typeof x==="string") ||
+    typeof account.configured!=="boolean" || typeof account.verified!=="boolean" ||
+    typeof account.windsor_configured!=="boolean" || typeof account.windsor_action_available!=="boolean" ||
+    account.configured !== (account.missing.length===0) || (!account.configured && account.verified) ||
+    (!account.windsor_configured && account.windsor_action_available)) return null;
+  const disabled=account.missing.includes("NEWS_DIRECT_PUBLISH_ENABLED");
+  const action=account.windsor_action_available;
+  const direct=disabled?"Publisher disabled":!account.configured?"Not configured":
+    account.verified?"Account verified":"Verification failed";
+  const windsor=!account.windsor_configured?"Not configured":action?"Image action listed":"Image action unverified";
+  // Match news-manual-publish. Failed reads alone never authorize a retry through Windsor.
+  const route=disabled?"Disabled":!account.configured?
+    (action?"Windsor":account.windsor_configured?"Windsor unverified":"No route configured"):
+    account.verified?(action?"Direct · Windsor on permission denial":"Direct"):
+    account.error==="publish_permission_denied" && action?"Windsor fallback possible":"Direct unverified";
+  return {direct,windsor,route};
+}
+
+export async function checkPublisher(env:NodeJS.ProcessEnv=process.env, request=fetch) {
+  const root=env.NEXT_PUBLIC_SUPABASE_URL, key=env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!root || !key) return {status:424};
+  const signal=AbortSignal.timeout(24000);
+  try {
+    const response=await request(root+"/functions/v1/news-manual-publish",{
+      method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},
+      body:JSON.stringify({health:true,verify:true}),cache:"no-store",redirect:"error",signal
+    });
+    if(!response.ok) return {status:response.status};
+    const body=await response.json().catch(()=>null);
+    if(body?.provider!=="direct-with-windsor-fallback" || !body.connections) return {status:502};
+    const accounts={
+      LinkedIn:describeAccount(body.connections.linkedin),
+      Facebook:describeAccount(body.connections.facebook),
+      Instagram:describeAccount(body.connections.instagram)
+    };
+    return {status:200,accounts};
+  } catch {return {status:signal.aborted?408:503};}
+}
+
+export function deploymentSource(env:NodeJS.ProcessEnv=process.env) {
+  if(!env.VERCEL_GIT_REPO_OWNER || !env.VERCEL_GIT_REPO_SLUG || !env.VERCEL_GIT_COMMIT_REF ||
+     !env.VERCEL_GIT_REPO_ID || !env.VERCEL_GIT_COMMIT_SHA) return "Git metadata unavailable";
+  if(env.VERCEL_ENV!=="production") return "Non-production build";
+  return env.VERCEL_GIT_REPO_OWNER===site.owner && env.VERCEL_GIT_REPO_SLUG===site.repo &&
+    env.VERCEL_GIT_REPO_ID===String(site.repoId) && env.VERCEL_GIT_COMMIT_REF===site.branch ?
+    "Production build source matches main" : "Production build source mismatch";
+}
