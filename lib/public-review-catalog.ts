@@ -1,3 +1,5 @@
+import type { LinkoteqModuleCategory } from "./linkoteq-modules/catalog.ts";
+
 export const modules = [
   {
     "slug": "wind-asce-7-10",
@@ -190,6 +192,11 @@ export const modules = [
     "category": "Concrete"
   },
   {
+    "slug": "concrete-beam-selection-table",
+    "title": "Concrete Beam Selection Table — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
+  },
+  {
     "slug": "footing-with-pier",
     "title": "Footing with Pier — CSA A23.3 Preview",
     "category": "Foundation"
@@ -219,6 +226,6 @@ export const modules = [
     "title": "Composite Section Moment–Curvature — ACI 318 & CSA A23.3 Preview",
     "category": "Concrete"
   }
-] as const;
+] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
 export const route = "/knowledge/linkoteq-modules";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { route } from "@/lib/public-review-catalog";
 import { moduleRows } from "@/lib/module-registry";
+import { isLinkoteqModuleCategory } from "@/lib/linkoteq-modules/catalog";
 import {
   getModuleReadiness,
   isCalculationEnabled,
@@ -41,7 +42,8 @@ export default async function LinkoteqModulesPage() {
     return {
       ...record,
       title: upstream?.title || record.title,
-      category: upstream?.category || record.category,
+      // Upstream registry rows are untyped runtime data; only canonical categories may override.
+      category: isLinkoteqModuleCategory(upstream?.category) ? upstream.category : record.category,
     };
   });
 
