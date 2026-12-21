@@ -195,7 +195,7 @@ export default function ConcreteBeamSelectionTableWorkspace() {
   }, [calculationResult.output, selectedCandidateId]);
 
   return (
-    <div className={styles.workspace}>
+    <div className={styles.container}>
       {/* Preset bar */}
       <div className={styles.presetBar}>
         <span className={styles.presetLabel}>Engineering Scheme Presets:</span>
