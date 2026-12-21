@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Retaining Wall Stability Checks — Geotechnical Limit States and Earth Pressure Equilibrium</title>
+<desc id="description">Original structural and geotechnical illustration of a reinforced concrete cantilever retaining wall with heel, stem, and toe, resisting active earth pressure, surface surcharge, and hydrostatic water head. Inset details overturning moment equilibrium, trapezoidal base bearing pressure distribution, and base shear sliding friction. Conceptual engineering illustration only; not a fabrication detail.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f6f9fa"/><stop offset="1" stop-color="#e2ebed"/></linearGradient>
+ <linearGradient id="soilBackfill" x2="0" y2="1"><stop stop-color="#cfb89d"/><stop offset="1" stop-color="#b69877"/></linearGradient>
+ <linearGradient id="soilCut" x2="1" y2="0"><stop stop-color="#a48463"/><stop offset="1" stop-color="#8a6c4c"/></linearGradient>
+ <linearGradient id="soilPassive" x2="0" y2="1"><stop stop-color="#d6c6b2"/><stop offset="1" stop-color="#bfac95"/></linearGradient>
+ <linearGradient id="waterTable" x2="0" y2="1"><stop stop-color="#6baecb" stop-opacity=".75"/><stop offset="1" stop-color="#3b7d9b" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="concreteTop" x2="1" y2="1"><stop stop-color="#e8efee"/><stop offset="1" stop-color="#d3dedd"/></linearGradient>
+ <linearGradient id="concreteFront" x2="0" y2="1"><stop stop-color="#b8c7ca"/><stop offset="1" stop-color="#889da3"/></linearGradient>
+ <linearGradient id="concreteSide" x2="0" y2="1"><stop stop-color="#92a8ad"/><stop offset="1" stop-color="#667e85"/></linearGradient>
+ <pattern id="soilHatch" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12h8M16 20h8M8 4h8" stroke="#7d6044" stroke-width="1.2" opacity=".45"/></pattern>
+ <pattern id="waterHatch" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 6q5-4 10 0t10 0" fill="none" stroke="#256b85" stroke-width="1.2" opacity=".4"/></pattern>
+ <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44d38"/></marker>
+ <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#18756a"/></marker>
+ <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#246a8a"/></marker>
+ <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c26e1a"/></marker>
+</defs>
+<rect width="1200" height="675" rx="22" fill="url(#bg)"/>
+
+<!-- Header -->
+<text x="44" y="49" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#18756a">LINKOTEQ  /  FOUNDATIONS  /  MODULE 41</text>
+<text x="44" y="94" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#143b47">Retaining Wall Stability Checks</text>
+<text x="44" y="125" font-family="Arial,sans-serif" font-size="19" fill="#48646c">Cantilever retaining wall geotechnical stability: Overturning, Base Bearing Pressure &amp; Sliding Resistance</text>
+
+<!-- Main Diagram Area (Left Side: Isometric Section, Right Side: Limit States Equilibrium Inset) -->
+
+<!-- Left: Retaining Wall Isometric Cutaway -->
+<g transform="translate(40, 160)">
+  <!-- Ground Stratum & Backfill Soil Volume -->
+  <!-- Retaining backfill prism -->
+  <path d="M280 40L500 40L560 380L340 380Z" fill="url(#soilBackfill)" stroke="#8c7052" stroke-width="1.5" opacity=".7"/>
+  <path d="M280 40L500 40L560 380L340 380Z" fill="url(#soilHatch)" stroke="none"/>
+
+  <!-- Water saturation table in backfill -->
+  <path d="M305 180L525 180L560 380L340 380Z" fill="url(#waterTable)" stroke="#2b6b88" stroke-width="1.2" opacity=".6"/>
+  <path d="M305 180L525 180L560 380L340 380Z" fill="url(#waterHatch)" stroke="none"/>
+
+  <!-- Passive toe backfill wedge -->
+  <path d="M70 320L190 320L230 400L110 400Z" fill="url(#soilPassive)" stroke="#8c7052" stroke-width="1.2" opacity=".6"/>
+  <path d="M70 320L190 320L230 400L110 400Z" fill="url(#soilHatch)" stroke="none"/>
+
+  <!-- Wall Concrete Geometry: Stem + Footing Base -->
+  <!-- Footing Base Slab (tb thick, B wide) -->
+  <!-- Top of Footing Base -->
+  <path d="M110 400L330 400L370 420L150 420Z" fill="url(#concreteTop)" stroke="#4f6870" stroke-width="2"/>
+  <!-- Front Face of Base -->
+  <path d="M110 400L150 420L150 450L110 430Z" fill="url(#concreteFront)" stroke="#4f6870" stroke-width="2"/>
+  <!-- Side Face of Base -->
+  <path d="M150 420L370 420L370 450L150 450Z" fill="url(#concreteSide)" stroke="#4f6870" stroke-width="2"/>
+
+  <!-- Wall Stem (tw thick, H-tb high) -->
+  <!-- Stem Left/Back Face (Facing Backfill) -->
+  <path d="M260 40L300 60L340 400L300 380Z" fill="url(#concreteSide)" stroke="#4f6870" stroke-width="2"/>
+  <!-- Stem Top Face -->
+  <path d="M220 40L260 40L300 60L260 60Z" fill="url(#concreteTop)" stroke="#4f6870" stroke-width="2"/>
+  <!-- Stem Front Face (Facing Toe) -->
+  <path d="M220 40L260 60L300 400L260 380Z" fill="url(#concreteFront)" stroke="#4f6870" stroke-width="2"/>
+
+  <!-- Surface Surcharge Load on Backfill -->
+  <g stroke="#b44d38" stroke-width="2">
+    <line x1="330" y1="10" x2="330" y2="35" marker-end="url(#arrRed)"/>
+    <line x1="380" y1="10" x2="380" y2="35" marker-end="url(#arrRed)"/>
+    <line x1="430" y1="10" x2="430" y2="35" marker-end="url(#arrRed)"/>
+    <line x1="480" y1="10" x2="480" y2="35" marker-end="url(#arrRed)"/>
+    <line x1="310" y1="10" x2="500" y2="10"/>
+  </g>
+  <text x="390" y="0" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#b44d38" text-anchor="middle">Surcharge q</text>
+
+  <!-- Lateral Earth & Water Pressure Diagrams on Stem -->
+  <!-- Active Earth Pressure Triangle (Ka · γ · H) -->
+  <polygon points="340,40 340,380 430,380" fill="#e76f51" fill-opacity=".35" stroke="#b44d38" stroke-width="1.8"/>
+  <line x1="390" y1="267" x2="345" y2="267" stroke="#b44d38" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="400" y="272" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#b44d38">P1 (Active Earth)</text>
+
+  <!-- Hydrostatic Pressure Triangle (γw · hw) -->
+  <polygon points="340,180 340,380 395,380" fill="#2a9d8f" fill-opacity=".4" stroke="#246a8a" stroke-width="1.8"/>
+  <line x1="375" y1="313" x2="345" y2="313" stroke="#246a8a" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="382" y="328" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#246a8a">W1 (Water Head)</text>
+
+  <!-- Passive Earth Pressure on Toe Side (Kp · γ · D) -->
+  <polygon points="260,320 260,380 205,380" fill="#2a9d8f" fill-opacity=".35" stroke="#18756a" stroke-width="1.8"/>
+  <line x1="210" y1="360" x2="255" y2="360" stroke="#18756a" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <text x="145" y="365" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#18756a">P2p (Passive)</text>
+
+  <!-- Dimension Lines & Annotations -->
+  <!-- Total Height H -->
+  <g stroke="#4f6870" stroke-width="1.2">
+    <line x1="190" y1="40" x2="190" y2="430"/>
+    <line x1="185" y1="40" x2="195" y2="40"/>
+    <line x1="185" y1="430" x2="195" y2="430"/>
+  </g>
+  <text x="180" y="240" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#32505a" text-anchor="end">Height H</text>
+
+  <!-- Base Width B -->
+  <g stroke="#4f6870" stroke-width="1.2">
+    <line x1="110" y1="470" x2="370" y2="470"/>
+    <line x1="110" y1="465" x2="110" y2="475"/>
+    <line x1="370" y1="465" x2="370" y2="475"/>
+  </g>
+  <text x="240" y="490" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#32505a" text-anchor="middle">Base Width B (Toe + Stem + Heel)</text>
+</g>
+
+<!-- Right Side: Three Stability Checks Inset Cards -->
+<g transform="translate(620, 160)">
+  <!-- Outer Container Card -->
+  <rect width="536" height="470" rx="14" fill="#ffffff" stroke="#c0d1d6" stroke-width="1.5" filter="drop-shadow(0 4px 12px rgba(20,59,71,0.08))"/>
+  <text x="24" y="36" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#143b47">Geotechnical Stability Limit States</text>
+  <text x="24" y="58" font-family="Arial,sans-serif" font-size="13" fill="#627a81">Equilibrium conditions evaluated under service gravity and lateral forces</text>
+
+  <!-- Panel 1: Overturning Stability Check -->
+  <g transform="translate(24, 75)">
+    <rect width="488" height="110" rx="10" fill="#f4f8f9" stroke="#d5e2e5"/>
+    <circle cx="28" cy="28" r="14" fill="#18756a"/>
+    <text x="28" y="33" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="52" y="32" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#143b47">Overturning Stability (FS_ot ≥ 1.5)</text>
+
+    <!-- Schematic Lever Arm Balance -->
+    <path d="M52 65L170 65" stroke="#4f6870" stroke-width="2.5"/>
+    <polygon points="111,65 106,75 116,75" fill="#32505a"/>
+    <circle cx="65" cy="55" r="7" fill="#b44d38"/>
+    <text x="65" y="44" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#b44d38" text-anchor="middle">Mot</text>
+    <circle cx="155" cy="55" r="7" fill="#18756a"/>
+    <text x="155" y="44" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#18756a" text-anchor="middle">Mr</text>
+
+    <text x="195" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#246a8a">FS_ot = |Mr| / max(Mot, 1.0)</text>
+    <text x="195" y="82" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Driving: active soil, surcharge, water heads</text>
+    <text x="195" y="98" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Resisting: passive earth pressure &amp; dead weights</text>
+  </g>
+
+  <!-- Panel 2: Base Bearing Pressure Distribution -->
+  <g transform="translate(24, 200)">
+    <rect width="488" height="120" rx="10" fill="#f4f8f9" stroke="#d5e2e5"/>
+    <circle cx="28" cy="28" r="14" fill="#18756a"/>
+    <text x="28" y="33" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="52" y="32" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#143b47">Base Soil Bearing Pressure (qmax ≤ qa)</text>
+
+    <!-- Trapezoidal Pressure Profile -->
+    <g transform="translate(52, 50)">
+      <line x1="0" y1="45" x2="120" y2="45" stroke="#32505a" stroke-width="2"/>
+      <polygon points="0,45 120,45 120,15 0,35" fill="#f19066" fill-opacity=".4" stroke="#c26e1a" stroke-width="1.5"/>
+      <line x1="120" y1="15" x2="120" y2="45" stroke="#c26e1a" stroke-width="1.8"/>
+      <line x1="0" y1="35" x2="0" y2="45" stroke="#c26e1a" stroke-width="1.8"/>
+      <text x="120" y="10" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#c26e1a" text-anchor="middle">q_max (Toe)</text>
+      <text x="0" y="28" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#c26e1a" text-anchor="start">q_min (Heel)</text>
+    </g>
+
+    <text x="195" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#c26e1a">q = (R / B) ± (M_center / S_mod)</text>
+    <text x="195" y="82" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Elastic section modulus: S_mod = B² / 6</text>
+    <text x="195" y="98" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Utilization ratio: qmax / qa ≤ 1.0 (Compression contact)</text>
+  </g>
+
+  <!-- Panel 3: Sliding Resistance along Base -->
+  <g transform="translate(24, 335)">
+    <rect width="488" height="115" rx="10" fill="#f4f8f9" stroke="#d5e2e5"/>
+    <circle cx="28" cy="28" r="14" fill="#18756a"/>
+    <text x="28" y="33" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="52" y="32" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#143b47">Sliding Resistance (FS_slide ≥ 1.5)</text>
+
+    <!-- Sliding Arrows -->
+    <g transform="translate(52, 60)">
+      <line x1="0" y1="15" x2="55" y2="15" stroke="#b44d38" stroke-width="3" marker-end="url(#arrRed)"/>
+      <text x="25" y="5" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#b44d38" text-anchor="middle">P_drive</text>
+      <line x1="120" y1="15" x2="65" y2="15" stroke="#18756a" stroke-width="3" marker-end="url(#arrGreen)"/>
+      <text x="95" y="5" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#18756a" text-anchor="middle">F_fric + P2</text>
+    </g>
+
+    <text x="195" y="60" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#18756a">FS_slide = (F_friction + P2p) / P_drive</text>
+    <text x="195" y="80" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Base friction: F_friction = 0.9 · μ · (Σ Dead Loads)</text>
+    <text x="195" y="96" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Passive soil capacity utilization check on toe depth D</text>
+  </g>
+</g>
+
+<!-- Footer Banner -->
+<g transform="translate(44, 638)">
+  <rect width="1112" height="24" rx="6" fill="#eaf1f3"/>
+  <text x="12" y="16" font-family="Arial,sans-serif" font-size="12" fill="#526b72">Linkoteq Engineering Knowledge Platform · Retaining Wall Stability Checks Preview · Classical Soil Mechanics &amp; Limit States Design · Not for Construction</text>
+</g>
+</svg>

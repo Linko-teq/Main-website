@@ -193,6 +193,11 @@ export const modules = [
     "slug": "footing-with-pier",
     "title": "Footing with Pier — CSA A23.3 Preview",
     "category": "Foundation"
+  },
+  {
+    "slug": "retaining-wall-checks",
+    "title": "Retaining Wall Stability Checks — Geotechnical Preview",
+    "category": "Foundation"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

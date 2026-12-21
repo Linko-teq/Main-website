@@ -1473,6 +1473,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "retaining-wall-checks",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/retaining-wall-checks-application.svg",
+    "alt": "Isometric reinforced concrete cantilever retaining wall with heel, stem, and toe, resisting active earth pressure, surface surcharge, and hydrostatic water head.",
+    "caption": "Typical application: cantilever retaining wall stability analysis under service earth, water, and surcharge pressures. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Retaining Wall Stability Checks — Geotechnical Preview",
+  "category": "Foundation",
+  "sourceWorkbook": "Retaining Wall Stability Checks (retaining_wall.xls)",
+  "summary": "Geotechnical limit equilibrium checks for cantilever and gravity retaining walls on spread footings or pile bents: overturning, base bearing pressure distribution, and base sliding resistance.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "retaining_wall.xls",
+    "sourceUrl": "/learning/workbooks/retaining-wall-checks",
+    "referenceUrl": "/learning/workbooks/retaining-wall-checks",
+    "version": "Workbook parity + Classical Soil Mechanics / CFEM Limit States alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "Classical Soil Mechanics / CFEM Limit States (SI)",
+    "clauses": "Rankine / Coulomb lateral earth pressure, CFEM Limit States, elastic foundation contact theory.",
+    "units": "SI: m, kN, kN·m, kPa, kN/m³",
+    "assumptions": [
+      "Planar Rankine active and passive lateral earth pressure distributions on vertical back face.",
+      "Coupled hydrostatic head with soil saturation moisture fraction.",
+      "Elastic foundation contact pressure distribution with reduced dead load friction factor 0.9."
+    ],
+    "limitations": [
+      "Linear contact stress distribution; does not perform nonlinear detachment redistribution when resultant is outside kern.",
+      "Beta engineering preview only; licensed normative text audit and published geotechnical benchmark audit pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-20",
+    "evidence": {
+      "testCount": 6,
+      "source": "retaining_wall.xls Sheet1 cached outputs (Columns 6 through 12) + Sheet1 (2) pile bents",
+      "expected": "Workbook Col 6: Mot=2707.247 kN·m/m, Mr=-887.333 kN·m/m, SF_ot=0.328, R=422.4 kN/m, q_max=408.179 kPa, SF_bearing=2.041, SF_slide_active=1.005, SF_slide_passive=3.580.",
+      "actual": "All 6 native Node tests passed; workbook Sheet1 outputs reproduced within 1e-9 tolerance.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "10032c55e43d34a1b9b66b01b791747bdd1daacd",
+      "status": "Node v22.23.5: 6/6 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CFEM normative text audit, published geotechnical textbook benchmark comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/retaining-wall-checks.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

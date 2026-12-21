@@ -912,6 +912,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add biaxial overturning moment equilibrium and one-way beam shear checks.",
     ],
   },
+  {
+    slug: "retaining-wall-checks",
+    title: "Retaining Wall Stability Checks — Geotechnical Preview",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada & US / SI Metric",
+    codeEdition: "Classical Soil Mechanics / CFEM Limit States & Rankine Earth Pressure",
+    supportedScope:
+      "Cantilever and gravity retaining wall geotechnical stability on spread footings or pile bents: overturning moment equilibrium, base soil bearing pressure distribution, and base sliding resistance.",
+    engineFiles: ["lib/linkoteq-modules/retaining-wall-checks.ts"],
+    engineBlobSha: "10032c55e43d34a1b9b66b01b791747bdd1daacd",
+    testSuite: "tests/linkoteq-modules-retaining-wall-checks.test.ts",
+    testEvidence:
+      "6/6 native Node tests passed (2026-12-20); strict TypeScript passed; exact 1e-9 parity with Andrew workbook retaining_wall.xls cached values (Columns 6 through 12) verified; licensed CFEM normative review pending.",
+    limitations: [
+      "Linear elastic foundation contact assumption; does not perform nonlinear detachment redistribution when resultant lies outside kern.",
+      "Planar Rankine active and passive lateral earth pressure approximations; does not model wall friction angle δ or sloping backfill geometry.",
+      "Licensed CFEM normative text audit and published geotechnical textbook benchmark comparison pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete licensed CFEM normative clause audit and verify against published geotechnical retaining wall worked examples.",
+      "Add nonlinear base detachment contact stress integration for large overturning eccentricities.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
