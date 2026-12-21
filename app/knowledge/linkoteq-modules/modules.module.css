@@ -180,10 +180,10 @@
 /* Classic two-column workspace used across modules 1–39 */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: 20px;
-  align-items: flex-start;
-  margin-top: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
   min-width: 0;
   max-width: 100%;
 }
@@ -194,14 +194,16 @@
 }
 
 .panel {
-  padding: clamp(18px, 2.8vw, 30px);
+  padding: clamp(20px, 2.6vw, 28px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgb(22 58 50 / 5%);
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .panel > * {
@@ -211,14 +213,14 @@
 
 .panel h2 {
   margin: 0 0 10px;
-  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  font-size: clamp(1.18rem, 1.9vw, 1.38rem);
   line-height: 1.28;
   color: var(--ink);
 }
 
 .panel h3 {
   margin: 20px 0 10px;
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   line-height: 1.35;
   color: var(--ink);
 }
@@ -227,7 +229,8 @@
 .panel li,
 .panel figcaption {
   line-height: 1.58;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .panel figure {
@@ -243,29 +246,35 @@
 }
 
 .panelIntro {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   color: var(--muted);
+  font-size: .94rem;
   line-height: 1.55;
 }
 
 /* Direct & fieldset form controls inside .panel (fixes unstyled labels/inputs/selects in older modules) */
 .panel label,
 .storyFields label {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   gap: 6px;
   min-width: 0;
   max-width: 100%;
   margin-bottom: 10px;
   color: var(--ink-soft);
-  font-size: .88rem;
+  font-size: .86rem;
   font-weight: 650;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  line-height: 1.38;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .panel label:has(> input[type="checkbox"]),
 .storyFields label:has(> input[type="checkbox"]) {
   display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   gap: 8px;
   cursor: pointer;
@@ -281,7 +290,7 @@
   max-width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 9px 11px;
+  padding: 9px 12px;
   border: 1px solid #cfd8d3;
   border-radius: 9px;
   color: var(--ink);
@@ -289,35 +298,40 @@
   font: inherit;
   font-weight: 500;
   line-height: 1.35;
+  box-sizing: border-box;
   font-variant-numeric: tabular-nums;
 }
 
 .panel textarea,
 .storyFields textarea {
-  min-height: 82px;
+  min-height: 84px;
   resize: vertical;
   font-weight: 400;
 }
 
 .inputGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px 16px;
+  align-items: stretch;
   min-width: 0;
   max-width: 100%;
 }
 
 .inputGrid label {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 6px;
+  height: 100%;
   margin-bottom: 0;
-  align-content: end;
   color: var(--ink-soft);
-  font-size: .88rem;
+  font-size: .86rem;
   font-weight: 660;
   line-height: 1.38;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .inputGrid input,
@@ -327,7 +341,7 @@
   max-width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 9px 11px;
+  padding: 9px 12px;
   border: 1px solid #cfd8d3;
   border-radius: 9px;
   color: var(--ink);
@@ -335,6 +349,7 @@
   font: inherit;
   font-weight: 500;
   line-height: 1.35;
+  box-sizing: border-box;
   font-variant-numeric: tabular-nums;
 }
 
@@ -375,19 +390,24 @@
 
 .resultGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 16px;
   min-width: 0;
 }
 
 .resultCard {
-  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px 17px;
   border-radius: 14px;
+  border: 1px solid #dce6de;
   background: #eef3ed;
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .resultCard span, .resultCard strong {
@@ -396,16 +416,16 @@
 
 .resultCard span {
   color: var(--muted);
-  font-size: .85rem;
-  line-height: 1.4;
+  font-size: .84rem;
+  line-height: 1.38;
 }
 
 .resultCard strong {
   margin-top: 6px;
-  font-size: clamp(1.15rem, 2.4vw, 1.72rem);
+  font-size: clamp(1.12rem, 2vw, 1.56rem);
   line-height: 1.24;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .statusPass, .statusReview, .statusWarn, .statusFail {
@@ -712,6 +732,7 @@ table.moduleTable {
   width: 100%;
   max-width: 100%;
   height: auto;
+  max-height: 360px;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   border-radius: 10px;
@@ -722,7 +743,8 @@ table.moduleTable {
   color: #38565d;
   font-size: .9rem;
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .moduleCardImage {
@@ -1056,9 +1078,9 @@ table.moduleTable {
 .twoColumn,
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  gap: 20px;
-  align-items: flex-start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 22px;
+  align-items: start;
   min-width: 0;
   max-width: 100%;
 }
@@ -1084,21 +1106,23 @@ table.moduleTable {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: clamp(18px, 2.6vw, 26px);
+  padding: clamp(20px, 2.6vw, 28px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgb(22 58 50 / 5%);
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .cardHighlight {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: clamp(18px, 2.6vw, 26px);
+  padding: clamp(20px, 2.6vw, 28px);
   border: 1px solid #b8d5db;
   border-left: 4px solid #18756a;
   border-radius: 18px;
@@ -1106,7 +1130,9 @@ table.moduleTable {
   box-shadow: 0 8px 24px rgb(20 77 90 / 7%);
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .panelTitle,
@@ -1117,7 +1143,8 @@ table.moduleTable {
   font-size: clamp(1.12rem, 1.9vw, 1.32rem);
   line-height: 1.28;
   color: var(--ink);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .cardTitleHighlight {
@@ -1136,13 +1163,14 @@ table.moduleTable {
 .groupBlock {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fafcfb;
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
 }
 
 .groupTitle,
@@ -1157,8 +1185,9 @@ table.moduleTable {
 
 .fieldGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px 16px;
+  align-items: stretch;
   min-width: 0;
   max-width: 100%;
 }
@@ -1167,6 +1196,7 @@ table.moduleTable {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  height: 100%;
   min-width: 0;
   max-width: 100%;
 }
@@ -1175,6 +1205,7 @@ table.moduleTable {
 .label {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 6px;
   min-width: 0;
   max-width: 100%;
@@ -1182,7 +1213,8 @@ table.moduleTable {
   font-size: .84rem;
   font-weight: 650;
   line-height: 1.38;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .fieldRow > .fieldLabel {
@@ -1191,6 +1223,7 @@ table.moduleTable {
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 8px;
+  margin-bottom: auto;
 }
 
 .labelText {
@@ -1216,8 +1249,8 @@ table.moduleTable {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  min-height: 42px;
-  padding: 8px 11px;
+  min-height: 44px;
+  padding: 9px 12px;
   border: 1px solid #c9d4d0;
   border-radius: 9px;
   background: #fff;
@@ -1226,6 +1259,7 @@ table.moduleTable {
   font-size: .92rem;
   font-weight: 500;
   line-height: 1.35;
+  box-sizing: border-box;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1320,7 +1354,7 @@ table.moduleTable {
 .metricGrid,
 .metricsGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
   gap: 12px;
   min-width: 0;
 }
@@ -1329,13 +1363,15 @@ table.moduleTable {
 .metricBox {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 4px;
   padding: 14px 16px;
   border: 1px solid #dfe8e4;
   border-radius: 12px;
   background: #f3f7f5;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .metricLabel {
@@ -1350,12 +1386,12 @@ table.moduleTable {
 .metricValPass,
 .metricValWarn {
   font-family: var(--font-heading);
-  font-size: clamp(1.08rem, 2vw, 1.38rem);
+  font-size: clamp(1.06rem, 1.8vw, 1.34rem);
   font-weight: 750;
   line-height: 1.25;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .metricValPass { color: #17633d; }
@@ -1375,7 +1411,7 @@ table.moduleTable {
 
 .modifiersGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
   gap: 10px;
   min-width: 0;
 }
@@ -1582,15 +1618,454 @@ table.moduleTable {
 }
 
 /* ==========================================================================
- * Responsive Breakpoints (Tablet & Mobile Hardening)
+ * Universal Tabbed Workspace Shell & GPT-1/2/3 Engineering Report Tab
+ * Matches snow.linkoteq.com & section.linkoteq.com across ALL current & future modules.
  * ========================================================================== */
 
-@media (max-width: 960px) {
+.workspaceShell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.toolTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #d5e2ea;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgb(20 53 76 / 6%);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.toolTab,
+.toolTabActive {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 780;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+  text-align: center;
+}
+
+.toolTab {
+  background: transparent;
+  color: #4b6175;
+}
+
+.toolTab:hover {
+  background: #f1f6fa;
+  color: #173b5d;
+}
+
+.toolTabActive {
+  background: #125a88;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgb(18 90 136 / 24%);
+}
+
+.toolTab:focus-visible,
+.toolTabActive:focus-visible,
+.calcReportPdfBtn:focus-visible,
+.calcReportWordBtn:focus-visible {
+  outline: 3px solid #1769a6;
+  outline-offset: 2px;
+}
+
+.workspaceLivePane {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspaceLivePane > .workspace,
+.workspaceLivePane > .container {
+  margin-top: 0;
+}
+
+.workspaceHiddenPane {
+  display: none !important;
+}
+
+/* Split-tab visibility & full-width expansion (preserves live React state without unmounting) */
+.workspaceShell[data-lq-active-tab="inputs"] [data-lq-role="results"] {
+  display: none !important;
+}
+
+.workspaceShell[data-lq-active-tab="results"] [data-lq-role="inputs"] {
+  display: none !important;
+}
+
+.workspaceShell[data-lq-active-tab="inputs"] [data-lq-grid="true"],
+.workspaceShell[data-lq-active-tab="results"] [data-lq-grid="true"] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.workspaceShell[data-lq-active-tab="inputs"] .inputGrid,
+.workspaceShell[data-lq-active-tab="inputs"] .fieldGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.workspaceFooterBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 4px 2px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+/* GPT-1 / GPT-2 / GPT-3 Engineering Calculation Report Panel */
+.calcReportPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(20px, 2.8vw, 30px);
+  border: 1px solid #d5e2ea;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgb(20 53 76 / 6%);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.calcReportHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.calcReportHeader h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.calcReportActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.calcReportPdfBtn,
+.calcReportWordBtn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 780;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: filter .15s ease, transform .1s ease;
+}
+
+.calcReportPdfBtn {
+  background: #125a88;
+}
+
+.calcReportWordBtn {
+  background: #1f6b48;
+}
+
+.calcReportPdfBtn:hover:not(:disabled),
+.calcReportWordBtn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.calcReportPdfBtn:disabled,
+.calcReportWordBtn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.calcReportStatus {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #c6e0d2;
+  border-radius: 10px;
+  background: #effaf3;
+  color: #175c39;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.calcReportMetaDrawer {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fbfd;
+}
+
+.calcReportMetaDrawer summary {
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 720;
+  color: #173b5d;
+  line-height: 1.4;
+}
+
+.calcReportMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px 14px;
+  margin-top: 14px;
+}
+
+.calcReportSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(18px, 2.8vw, 28px);
+  border: 1px solid #cdd8e0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #182633;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.calcDocHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 24px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid #173b5d;
+}
+
+.calcDocHeader > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calcDocHeader strong {
+  color: #173b5d;
+  font-size: 1.08rem;
+  letter-spacing: .015em;
+}
+
+.calcDocHeader span {
+  font-size: .88rem;
+  color: #3d5265;
+  line-height: 1.45;
+}
+
+.calcDocHeaderRight {
+  text-align: right;
+}
+
+.calcDocHeaderRight code {
+  font-size: .82em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #edf3f8;
+  color: #173b5d;
+  overflow-wrap: anywhere;
+}
+
+.calcReportSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.calcReportSection h3 {
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #c9ddeb;
+  background: #eaf3fa;
+  color: #173b5d;
+  font-size: .96rem;
+  font-weight: 780;
+  line-height: 1.35;
+}
+
+.calcReportSection h4 {
+  margin: 8px 0 4px;
+  color: #1f4e78;
+  font-size: .9rem;
+  font-weight: 740;
+}
+
+.calcReportTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .84rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.calcReportTable th,
+.calcReportTable td {
+  padding: 8px 10px;
+  border: 1px solid #c9d4dd;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.calcReportTable th {
+  background: #d9eaf7;
+  color: #173b5d;
+  font-weight: 750;
+}
+
+.calcReportTable tbody tr:nth-child(even) td {
+  background: #f8fbfd;
+}
+
+.calcReportSubTable {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calcReportFigures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 14px;
+}
+
+.calcReportFigure {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #cfd8df;
+  border-radius: 10px;
+  background: #fbfdff;
+}
+
+.calcReportFigureTitle {
+  margin-bottom: 10px;
+  color: #173b5d;
+  font-size: .88rem;
+  font-weight: 740;
+}
+
+.calcReportFigureCanvas svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 360px;
+  margin: 0 auto;
+}
+
+.calcReportFigure figcaption {
+  margin-top: 8px;
+  color: #53677a;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.calcReportList,
+.calcReportTraceList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: .87rem;
+  line-height: 1.56;
+  color: #1f2f3d;
+}
+
+.calcReportList li + li,
+.calcReportTraceList li + li {
+  margin-top: 4px;
+}
+
+.calcReportTraceList {
+  padding: 12px 16px 12px 30px;
+  border-radius: 10px;
+  border: 1px solid #dce6ee;
+  background: #f6f9fc;
+  color: #2f4356;
+  font-size: .83rem;
+}
+
+.calcReportEmptyNote {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f6f9fc;
+  color: #5a6d7e;
+  font-size: .9rem;
+}
+
+.calcReportDisclaimer {
+  padding: 14px 16px;
+  border: 1px solid #e3b25c;
+  border-left: 4px solid #c98a1e;
+  border-radius: 10px;
+  background: #fff8e8;
+  color: #684c14;
+  font-size: .84rem;
+  line-height: 1.52;
+}
+
+.calcReportDisclaimer strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #7a4d00;
+}
+
+.calcReportDisclaimer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+ * Responsive Breakpoints (Desktop-Mode Mobile, Tablet & Mobile Hardening)
+ * ========================================================================== */
+
+@media (max-width: 1080px) {
   .workspace,
   .workspaceGrid,
   .twoColumn,
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .calcReportHeader {
+    flex-direction: column;
+  }
+  .calcReportActions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .calcReportPdfBtn,
+  .calcReportWordBtn {
+    width: 100%;
+  }
+  .calcDocHeaderRight {
+    text-align: left;
   }
 }
 
@@ -1615,6 +2090,15 @@ table.moduleTable {
     padding: 8px;
     border-radius: 14px;
   }
+  .toolTabs {
+    gap: 4px;
+    padding: 5px;
+  }
+  .toolTab,
+  .toolTabActive {
+    padding: 9px 8px;
+    font-size: .84rem;
+  }
   .modifiersGrid,
   .metricGrid,
   .metricsGrid {
@@ -1637,7 +2121,9 @@ table.moduleTable {
   .cardHighlight,
   .header,
   .workspaceHeader,
-  .identityPanel {
+  .identityPanel,
+  .calcReportPanel,
+  .calcReportSheet {
     padding: 16px 14px;
     border-radius: 14px;
   }
@@ -1656,3 +2142,24 @@ table.moduleTable {
     width: 100%;
   }
 }
+
+@media print {
+  .toolTabs,
+  .calcReportActions,
+  .calcReportMetaDrawer,
+  .workspaceFooterBar {
+    display: none !important;
+  }
+  .calcReportPanel,
+  .calcReportSheet {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .calcReportSection,
+  .calcReportDisclaimer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getLinkoteqModuleProposal } from "@/lib/linkoteq-modules/catalog";
 import {
   getModuleReadiness,
   isCalculationEnabled,
@@ -6,6 +7,7 @@ import {
   type ModuleReadinessRecord,
 } from "@/lib/linkoteq-modules/readiness";
 import { InternalReadinessVerification } from "./internal-verification";
+import ModuleWorkspaceShell from "./module-workspace-shell";
 import styles from "./modules.module.css";
 
 function bannerClass(readiness: ModuleReadinessRecord["engineeringReadiness"]) {
@@ -87,8 +89,30 @@ export function ModuleReadinessGuard({
   children: ReactNode;
 }) {
   const record = recordOverride ?? getModuleReadiness(slug);
-  if (isCalculationEnabled(slug, record)) {
-    return <>{children}</>;
+  if (isCalculationEnabled(slug, record) && record) {
+    const catalog = getLinkoteqModuleProposal(slug) ?? getLinkoteqModuleProposal(slug.split("/")[0]);
+    const moduleMeta = {
+      slug: record.slug,
+      title: catalog?.title ?? record.title,
+      category: catalog?.category ?? record.category,
+      summary: catalog?.summary ?? record.supportedScope,
+      jurisdiction: record.jurisdiction,
+      codeEdition: record.codeEdition,
+      supportedScope: record.supportedScope,
+      engineeringReadiness: record.engineeringReadiness,
+      lifecycleStatus: record.lifecycleStatus,
+      standard: catalog?.identity?.standard ?? record.codeEdition,
+      clauses: catalog?.identity?.clauses,
+      units: catalog?.identity?.units ?? "Explicit units displayed per parameter",
+      sourceWorkbook: catalog?.sourceWorkbook ?? "Linkoteq Engineering Module Specification",
+      license: catalog?.identity?.license,
+      assumptions: catalog?.identity?.assumptions ?? [],
+      limitations:
+        record.limitations.length > 0
+          ? record.limitations
+          : (catalog?.identity?.limitations ?? []),
+    };
+    return <ModuleWorkspaceShell moduleMeta={moduleMeta}>{children}</ModuleWorkspaceShell>;
   }
 
   return (
