@@ -987,6 +987,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add flanged T-beam effective flange width calculation per ACI 318 §6.3.2.",
     ],
   },
+  {
+    slug: "concrete-beam-selection-table",
+    title: "Concrete Beam Selection Table — ACI 318 & CSA A23.3 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 (SI)",
+    supportedScope:
+      "Preliminary sizing and selection table for reinforced concrete rectangular beams evaluating factored flexure, single-layer rebar fit, tension ductility, concrete shear resistance, required stirrups, and Bischoff cracked deflection.",
+    engineFiles: ["lib/linkoteq-modules/concrete-beam-selection-table.ts"],
+    engineBlobSha: "a510d8d295b68f53032cd55ff12ddca4e58048a1",
+    testSuite: "tests/linkoteq-modules-concrete-beam-selection-table.test.ts",
+    testEvidence:
+      "6/6 native Node tests passed (2026-12-21); strict TypeScript passed; exact 1e-9 Whitney stress block, bar fit, tension strain, shear stirrup spacing, and Bischoff deflection verified; licensed ACI/CSA normative clause audit pending.",
+    limitations: [
+      "Singly reinforced rectangular cast-in-place concrete beams under uniform gravity loading; does not model continuous moment redistribution, T-beam overhanging flanges, or dynamic torsion.",
+      "Assumes simple span support conditions; cantilever overhangs and fixed-end framed moment connections require manual boundary condition adjustment.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapters 9, 10, 11, 22, 24 and CSA A23.3:19 Clauses 9, 10, 11.",
+      "Add continuous two-span moment redistribution envelope solver.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

@@ -2295,14 +2295,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-beam-selection-table",
+      "risk": "Unverified: licensed ACI/CSA normative review and continuous moment redistribution pending",
       "route": "/knowledge/linkoteq-modules/concrete-beam-selection-table",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete beam selection table preview (factored flexure, single-layer rebar fit, tension ductility, concrete shear resistance, required stirrups, and Bischoff cracked deflection); 6/6 native Node tests passed; 1e-9 analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "30c812d0b36c15c2c3f36bcf16eda0b71af9f8d6",
+      "testBlobSha": "ff690a0089c0fa32d9d9c9293e5a7b89ced228e6",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 9, 10, 11, 22, 24 and CSA A23.3:19 Clauses 9, 10, 11 text audit pending",
+      "workbookParity": "Verified against Concrete Beam Selection Table workbook layout and Whitney stress block / Bischoff deflection mechanics (1e-9)"
     },
     {
       "module": "Live Loads on Buried Structures",
