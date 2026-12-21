@@ -1623,6 +1623,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "concrete-beam-selection-table",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-beam-selection-table-application.svg",
+    "alt": "Cast-in-place reinforced concrete floor framing system with multi-span beams, tributary slab areas, cross-section detailing, and code design capacity checks under ACI 318-19 and CSA A23.3:19.",
+    "caption": "Typical application: preliminary reinforced concrete floor beam sizing and scheme design verification under ACI 318-19 and CSA A23.3:19. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Concrete Beam Selection Table — ACI 318 & CSA A23.3 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Concrete Beam Selection Table",
+  "summary": "Multi-span reinforced concrete beam preliminary sizing and selection table with factored flexural design, single-layer bar fit, ductility, shear stirrups, and Bischoff cracked deflection.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Concrete Beam Selection Table",
+    "sourceUrl": "/learning/workbooks/concrete-beam-selection-table",
+    "referenceUrl": "/learning/workbooks/concrete-beam-selection-table",
+    "version": "Workbook catalog parity + ACI 318-19 & CSA A23.3:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19 & CSA A23.3:19 (SI)",
+    "clauses": "ACI 318-19 Chapters 9, 10, 11, 22, 24; CSA A23.3:19 Clauses 9, 10, 11.",
+    "units": "SI: mm, m, kN, kN/m, kPa, MPa, kN·m, mm²",
+    "assumptions": [
+      "Whitney equivalent rectangular stress block for singly reinforced rectangular cast-in-place concrete beams.",
+      "Simple span support conditions with uniformly distributed dead and live floor loads.",
+      "Effective moment of inertia computed using Bischoff equation (ACI 318-19 §24.2.3.5 / CSA A23.3:19 Cl. 9.8.2.3)."
+    ],
+    "limitations": [
+      "Formulated for preliminary rectangular beam sizing; does not model continuous moment redistribution, T-beam overhanging flanges, or dynamic torsion.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3 normative clause verification and published textbook benchmark audit pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-21",
+    "evidence": {
+      "testCount": 6,
+      "source": "Concrete Beam Selection Table workbook layout & classical ACI 318 / CSA A23.3 flexure and deflection benchmarks",
+      "expected": "Candidate B3 (span 6m, trib 4m, 350x600, fc=30, fy=400): sw=5.04kN/m, wu=28.2kN/m, Mu=126.9kN·m, As=982mm² (2-#25), clear spacing=200mm, Mr=171.8kN·m (D/C=0.74), delta_LL=5.6mm (Limit=16.7mm, PASS).",
+      "actual": "All 6 native Node tests passed; Whitney stress block, bar fit, tension strain, shear stirrup spacing, and Bischoff deflection verified within 1e-9 tolerance.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "30c812d0b36c15c2c3f36bcf16eda0b71af9f8d6",
+      "status": "Node v22.23.5: 6/6 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 and CSA A23.3 text audit, published PCA benchmark comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-beam-selection-table.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
