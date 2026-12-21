@@ -11,11 +11,11 @@
 | Command Center | PARTIAL PASS | Scanned 165 website files for owner and deployment references, including 37 admin UI files, 51 admin routes, 32 Command Center library files and 30 workflows. Checked owner guard, no-store reads and identity validation. The live admin shell returned 200 but denied the current session. Dashboard buttons, forms, CRM, media changes and authenticated probes still require role-authorized testing. |
 | Main website | PASS for release checks below | Existing Next.js project, GitHub repository ID 1325830788, branch main. Initial production commit 6d5db42359bf9bd97904dc12de950c011f88e004 matched GitHub. |
 | Public routes | PARTIAL PASS | Homepage and 251 additional sitemap routes returned 200 via provider fetch. Sitemap and robots returned 200. Apex redirected to www with 308. Wood and beamconcrete redirected with 307 to working tool pages. www, discovery, timesheet, 3dmodel, wind, seismic, wsection, snow and steel returned 200. Status checks do not demonstrate interactive behavior, external link integrity or anonymous access. |
-| Vercel | PARTIAL PASS | 22 projects and latest production records checked. 21 commits resolved against the corresponding current repositories. At intake there were three canonical owner records, 18 historical personal owner records and one without a repository name. Git settings confirmed the canonical main website link. Discovery and Timesheet still displayed the personal owner despite canonical production commits. No disconnections. Current Git settings, authorization, env scope, webhooks and build triggers were not visible for all projects. |
+| Vercel | PARTIAL PASS | 22 projects and latest production records checked. 21 commits resolved against the corresponding current repositories. At intake there were three canonical owner records, 18 historical personal owner records and one without a repository name. Git settings confirmed the canonical main website link. Discovery and Timesheet still displayed the personal owner despite canonical production commits. The 3D Model link was later refreshed with owner approval. Current Git settings, authorization, env scope, webhooks and build triggers were not visible for all projects. |
 | Render | PASS for mapping | All three services use organization sources. Preview importer fcd658e2, importer 6654d7c2 and steel 0f519f62 reported live. Existing non-main importer branches retained. |
 | Supabase | PARTIAL PASS | Both projects reported healthy. One project had zero old owner paths in public function bodies, views, defaults or two active cron definitions. Connection Health function active. Second project SQL and table reads failed. Storage contents, auth settings and row data were not certified. |
 | Security and automation | PARTIAL PASS | No grants, credentials, schedules or database state changed. GitHub connector selection covered both accounts. Independent PAT, OAuth, webhook signing, other app installations and actual factory scheduling remain unverified. |
-| Other product sources | FAIL | Two detection workflows and a pinned 3D dependency with lockfile still reference the former owner. The existing pinned revision resolves at the organization. These require separate repository write scope. Historical articles and active factory files remain unchanged. |
+| Other product sources | PASS for the identified paths | The two detection workflows and the pinned 3D dependency and lockfile now use the organization. Historical article citations and factory files were preserved. |
 
 ## Release evidence
 
@@ -30,6 +30,22 @@
 - https://www.linkoteq.com/blog/seven-checks-before-trusting-a-converted-structural-model
 
 Seven historical article pages with source citations were retained. 
+
+## Follow-up after the 3D Model reconnect
+
+- Detection PR #3 merged at 176cb2081e8afd60a7d2086474fd745732403cd6. Trigger 50696397925 and downstream queue 50696416131 succeeded. The manual preparation workflow received static checks only.
+- 3D Model #19 restored the pinned private dependency build. After reconnecting the existing project, #20 produced an automatic preview and a Git production deployment at 359b3122ca2863bb6c7152982826e0057455b019. The domain and client script returned 200. All 244 PR tests passed.
+- Vercel reported 17 Git-linked projects out of 22. Two links were canonical, two mapped to repositories still on the personal account, and 13 used the prior owner for six transferred repositories. The remaining five did not appear in the Git-linked list. A missing link alone does not show a deployment fault.
+- The six primary targets below matched GitHub repository IDs, app selection and current main commits. HTTP checks validate page availability only. The seven additional projects for Discovery, Timesheet and Wind require separate usage review. Do not assume they are redundant.
+
+| Primary target | Canonical repository | Production commit | HTTP |
+| --- | --- | --- | --- |
+| discovery.linkoteq.com | Linko-teq/customer-discovery-platform | d85cccc51965070402e17935ff187da1aef37075 | 200 |
+| timesheet.linkoteq.com | Linko-teq/timesheet | d95567c2198eb9b7dc4bf91689ef05d3fd579822 | 200 |
+| linkoteq-2d-analysis.vercel.app | Linko-teq/2D-Analysis | f132384b561fde1272eb47ad6e12e8222dd6d092 | 200 |
+| wind.linkoteq.com | Linko-teq/wind-calculator | 142cc13e91d1b2096b24898e8471f81284224c42 | 200 |
+| wsection.linkoteq.com | Linko-teq/steel-verification | 0f519f62e01aaeb73430686b0e1ce260ac5f6bdf | 200 |
+| snow.linkoteq.com | Linko-teq/Snow-Calculator | 7fa9316615192c2369ef504485066dfb4f1d6713 | 200 |
 
 ## Resume and rollback
 
