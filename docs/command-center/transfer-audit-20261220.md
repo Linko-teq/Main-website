@@ -47,6 +47,12 @@ Seven historical article pages with source citations were retained.
 | wsection.linkoteq.com | Linko-teq/steel-verification | 0f519f62e01aaeb73430686b0e1ce260ac5f6bdf | 200 |
 | snow.linkoteq.com | Linko-teq/Snow-Calculator | 7fa9316615192c2369ef504485066dfb4f1d6713 | 200 |
 
+### Alternate deployments
+
+The four alternate Wind projects and the alternate Timesheet project returned 200 at their default aliases. For the two alternate Discovery projects, all six aliases returned 404 at the root despite READY status. The primary Discovery domain returned 200. All three target the same revision, but only the primary project reported the Next.js framework and a Next.js build. The indexed website search found no references to the six failing aliases. This does not establish whether external clients use them. No alternate project was repointed or removed.
+
+The six primary projects are already selected by the existing Vercel GitHub App. Reconnecting their Git links does not require distributing a private dependency credential. Retain project-specific secret scope.
+
 ## Resume and rollback
 
 Recheck current main, active branches and factory ownership before any further work. Keep CAT-001 #188 separate and preserve MODULE_PRODUCTION_HOLD, beta classification and indexing gates. Verify the owner-only connection panel, review provider Git settings and run a complete checkout scan with trusted transport. Confirm project identity and branch before considering reconnection. Require owner approval for any access changes.
