@@ -95,8 +95,8 @@ export default function EffectiveConcreteStiffnessWorkspace() {
   }, [inputs]);
 
   return (
-    <div className={styles.workspace}>
-      <header className={styles.hero}>
+    <div className={styles.container}>
+      <header className={styles.header}>
         <div className={styles.presetBar}>
           <span className={styles.presetLabel}>Engineering Benchmarks:</span>
           {(Object.keys(EFFECTIVE_STIFFNESS_PRESETS) as EffectiveStiffnessPreset[]).map(
@@ -246,7 +246,7 @@ export default function EffectiveConcreteStiffnessWorkspace() {
 
                 <div className={styles.comparisonCallout}>
                   <div className={styles.compRow}>
-                    <span>Rigorous Analysis Effective Ratio ($I_e / I_g$):</span>
+                    <span>Rigorous Analysis Effective Ratio (Ie / Ig):</span>
                     <strong>{(output.effectiveStiffnessRatio_Ie_over_Ig * 100).toFixed(1)}%</strong>
                   </div>
                   <div className={styles.compRow}>
@@ -395,7 +395,7 @@ function DynamicSectionSvg({
 
   return (
     <svg
-      viewBox="0 0 460 250"
+      viewBox="0 0 490 260"
       className={styles.diagramSvg}
       role="img"
       aria-label="Cross-section diagram illustrating elastic cracked neutral axis and strain distribution"
@@ -528,7 +528,7 @@ function DynamicSectionSvg({
       </text>
 
       {/* Right Side: Strain Distribution Profile */}
-      <g transform="translate(320, 30)">
+      <g transform="translate(335, 30)">
         <text x="0" y="-6" fontFamily="sans-serif" fontSize="11" fontWeight="bold" fill="#143b47">
           Strain Profile
         </text>

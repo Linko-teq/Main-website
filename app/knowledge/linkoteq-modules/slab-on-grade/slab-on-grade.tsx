@@ -186,7 +186,7 @@ export default function SlabOnGradeWorkspace() {
   };
 
   return (
-    <div className={styles.workspace}>
+    <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.headerLeft}>
           <h2 className={styles.headerTitle}>Slab-on-Grade Analysis Workspace</h2>
