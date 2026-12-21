@@ -19,7 +19,7 @@
 <rect width="1200" height="675" rx="22" fill="url(#bg)"/>
 <text x="44" y="49" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#18756a">LINKOTEQ  /  FOUNDATIONS  /  MODULE 41</text>
 <text x="44" y="94" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#143b47">Retaining Wall Stability Checks</text>
-<text x="44" y="125" font-family="Arial,sans-serif" font-size="19" fill="#48646c">Cantilever reinforced concrete retaining wall stability, sliding, overturning &amp; bearing checks per CFEM &amp; NBCC</text>
+<text x="44" y="125" font-family="Arial,sans-serif" font-size="17" fill="#48646c">Cantilever reinforced concrete retaining wall stability, sliding, overturning &amp; bearing checks per CFEM &amp; NBCC</text>
 
 <!-- Foundation Soil Cutaway & Ground Plane -->
 <g stroke="#6e5741" stroke-width="1.8" stroke-linejoin="round">
@@ -146,10 +146,10 @@
   <text x="10" y="232" font-size="11" font-weight="700" fill="#0f172a">Stem Base Resistance:</text>
   <text x="10" y="252" font-size="12" font-family="monospace" fill="#475569">Mf ≤ φs·As·fy·(d - a/2)</text>
 
-  <text x="0" y="295" font-size="11" font-weight="700" fill="#18756a">✓ Canadian CFEM &amp; NBCC 2020 Limit States</text>
-  <text x="0" y="315" font-size="11" font-weight="700" fill="#18756a">✓ CSA A23.3:19 Stem Flexure &amp; Shear</text>
-  <text x="0" y="335" font-size="11" fill="#64748b">Verified against classical Rankine earth pressure</text>
-  <text x="0" y="352" font-size="11" fill="#64748b">and geotechnical bearing equilibrium models.</text>
+  <text x="0" y="292" font-size="10" font-weight="700" fill="#18756a">✓ Canadian CFEM &amp; NBCC 2020 Limit States</text>
+  <text x="0" y="310" font-size="10" font-weight="700" fill="#18756a">✓ CSA A23.3:19 Stem Flexure &amp; Shear</text>
+  <text x="0" y="330" font-size="9.5" fill="#64748b">Rankine earth pressure &amp; bearing</text>
+  <text x="0" y="345" font-size="9.5" fill="#64748b">equilibrium model (preview only).</text>
  </g>
 
  <text x="272" y="455" font-family="Arial,sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#627a81">

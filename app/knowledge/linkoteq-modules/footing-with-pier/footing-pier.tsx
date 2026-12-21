@@ -218,7 +218,7 @@ export default function FootingWithPierWorkspace() {
   }, [result, draft]);
 
   return (
-    <div className={styles.workspace}>
+    <div className={styles.container}>
       <header className={styles.workspaceHeader}>
         <div className={styles.titleRow}>
           <h2>Footing with Pier Workspace</h2>

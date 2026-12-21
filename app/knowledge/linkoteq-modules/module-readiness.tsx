@@ -5,6 +5,7 @@ import {
   readinessWarningCopy,
   type ModuleReadinessRecord,
 } from "@/lib/linkoteq-modules/readiness";
+import { InternalReadinessVerification } from "./internal-verification";
 import styles from "./modules.module.css";
 
 function bannerClass(readiness: ModuleReadinessRecord["engineeringReadiness"]) {
@@ -60,12 +61,7 @@ export function ModuleReadinessBanner({
           <dt>Supported scope</dt>
           <dd>{record.supportedScope}</dd>
         </div>
-        <div>
-          <dt>Engine revision &amp; tests</dt>
-          <dd>
-            <code>{record.engineBlobSha.slice(0, 12)}</code> · {record.testEvidence}
-          </dd>
-        </div>
+        <InternalReadinessVerification slug={slug} />
       </dl>
       {record.limitations.length > 0 && (
         <details className={styles.readinessDetails}>
