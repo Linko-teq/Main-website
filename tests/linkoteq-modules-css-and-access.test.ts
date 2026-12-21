@@ -9,6 +9,10 @@ import {
   isValidModuleSlugParam,
   resolveInternalModuleViewer,
 } from "../lib/linkoteq-modules/internal-access.ts";
+import {
+  normalizeNumericDraft,
+  parseNumericDraftRecord,
+} from "../lib/linkoteq-modules/numeric-input.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -309,3 +313,51 @@ test("buildInternalVerificationPayload validates slugs and builds complete inter
 
   assert.equal(buildInternalVerificationPayload("nonexistent-slug", "owner", null), null);
 });
+
+test("normalizeNumericDraft cleanly edits 0 to 100, negatives, decimals, and empty drafts", () => {
+  assert.equal(normalizeNumericDraft(""), "");
+  assert.equal(normalizeNumericDraft("-"), "-");
+  assert.equal(normalizeNumericDraft("0"), "0");
+  assert.equal(normalizeNumericDraft("0."), "0.");
+  assert.equal(normalizeNumericDraft("0.35"), "0.35");
+  assert.equal(normalizeNumericDraft("-0.5"), "-0.5");
+  assert.equal(normalizeNumericDraft("01"), "1");
+  assert.equal(normalizeNumericDraft("0100"), "100");
+  assert.equal(normalizeNumericDraft("000100"), "100");
+  assert.equal(normalizeNumericDraft("-050"), "-50");
+  assert.equal(normalizeNumericDraft("100"), "100");
+  assert.equal(normalizeNumericDraft("100.0"), "100.0");
+
+  assert.deepEqual(parseNumericDraftRecord({ a: "100", b: "-25.5" }, ["a", "b"]), {
+    a: 100,
+    b: -25.5,
+  });
+  assert.throws(() => parseNumericDraftRecord({ a: "" }, ["a"]));
+  assert.throws(() => parseNumericDraftRecord({ a: "-" }, ["a"]));
+});
+
+test("no module <input type=number> coerces onChange directly to Number/parseFloat (prevents 0->0100 editing bug)", () => {
+  const modulesDir = join(root, "app/knowledge/linkoteq-modules");
+  const tsxFiles = walk(modulesDir).filter((file) => file.endsWith(".tsx"));
+  const offenders: string[] = [];
+
+  for (const file of tsxFiles) {
+    const src = readFileSync(file, "utf8");
+    const inputs = [...src.matchAll(/<input\b[\s\S]*?\/>/g)];
+    for (const m of inputs) {
+      const tag = m[0];
+      if (/type=["']checkbox["']/.test(tag)) continue;
+      if (/(Number|parseFloat|parseInt)\s*\(/.test(tag) || /handleNumberChange/.test(tag)) {
+        offenders.push(file.replace(root, ""));
+        break;
+      }
+    }
+  }
+
+  assert.deepEqual(
+    offenders,
+    [],
+    `Found numeric <input> tags coercing directly to Number/parseFloat onChange (use string draft + normalizeNumericDraft):\n${offenders.join("\n")}`,
+  );
+});
+

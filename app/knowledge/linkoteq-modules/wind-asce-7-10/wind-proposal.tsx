@@ -6,6 +6,7 @@ import {
   DEFAULT_WIND_PROPOSAL_INPUTS,
   type WindProposalInputs,
 } from "@/lib/linkoteq-modules/wind-proposal";
+import { normalizeNumericDraft, parseNumericDraftRecord } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 const fields: ReadonlyArray<[keyof WindProposalInputs, string, string]> = [
@@ -20,17 +21,25 @@ const fields: ReadonlyArray<[keyof WindProposalInputs, string, string]> = [
   ["buildingHeight", "Mean roof height", "m"],
 ];
 
+const fieldKeys = fields.map(([key]) => key);
+const toDraft = (src: WindProposalInputs) =>
+  Object.fromEntries(fieldKeys.map((key) => [key, String(src[key])])) as Record<
+    keyof WindProposalInputs,
+    string
+  >;
+
 const format = (value: number, digits = 3) => value.toLocaleString("en-CA", { maximumFractionDigits: digits });
 
 export default function WindProposal() {
-  const [inputs, setInputs] = useState(DEFAULT_WIND_PROPOSAL_INPUTS);
+  const [draft, setDraft] = useState(() => toDraft(DEFAULT_WIND_PROPOSAL_INPUTS));
   const [results, setResults] = useState(() => calculateWindProposal(DEFAULT_WIND_PROPOSAL_INPUTS));
   const [error, setError] = useState("");
 
   function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      setResults(calculateWindProposal(inputs));
+      const parsed = parseNumericDraftRecord(draft, fieldKeys) as WindProposalInputs;
+      setResults(calculateWindProposal(parsed));
       setError("");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The preview calculation could not be completed.");
@@ -38,7 +47,7 @@ export default function WindProposal() {
   }
 
   function reset() {
-    setInputs(DEFAULT_WIND_PROPOSAL_INPUTS);
+    setDraft(toDraft(DEFAULT_WIND_PROPOSAL_INPUTS));
     setResults(calculateWindProposal(DEFAULT_WIND_PROPOSAL_INPUTS));
     setError("");
   }
@@ -53,9 +62,9 @@ export default function WindProposal() {
             <span>{label} ({unit})</span>
             <input
               type="number"
-              value={inputs[key]}
+              value={draft[key]}
               step="any"
-              onChange={(event) => setInputs((current) => ({ ...current, [key]: Number(event.target.value) }))}
+              onChange={(event) => setDraft((current) => ({ ...current, [key]: normalizeNumericDraft(event.target.value) }))}
               required
             />
           </label>)}

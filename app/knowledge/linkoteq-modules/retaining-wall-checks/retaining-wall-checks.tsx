@@ -9,6 +9,7 @@ import {
   type CanadianBarSize,
   type RetainingWallInput,
 } from "@/lib/linkoteq-modules/retaining-wall-checks";
+import { normalizeNumericDraft } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 type NumericKey = Exclude<keyof RetainingWallInput, "barSizeStem" | "includePassive">;
@@ -255,7 +256,7 @@ export default function RetainingWallWorkspace() {
                       value={draft[key]}
                       onChange={(e) => {
                         setActivePreset("custom");
-                        setDraft((prev) => ({ ...prev, [key]: e.target.value }));
+                        setDraft((prev) => ({ ...prev, [key]: normalizeNumericDraft(e.target.value) }));
                       }}
                     />
                   </label>
