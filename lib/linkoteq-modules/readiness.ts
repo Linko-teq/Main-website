@@ -1037,6 +1037,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add multi-layer soil stratification and pavement structure stiffness equivalent thickness models.",
     ],
   },
+  {
+    slug: "composite-section-moment-curvature",
+    title: "Composite Section Moment–Curvature — ACI 318 & CSA A23.3 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 (SI)",
+    supportedScope:
+      "Nonlinear layered fiber moment-curvature (M-phi) analysis of composite reinforced and prestressed concrete sections, cracked stiffness degradation, yielding, peak capacity, and curvature ductility.",
+    engineFiles: ["lib/linkoteq-modules/composite-section-moment-curvature.ts"],
+    engineBlobSha: "8103ab6c375fc2ed285f9f9469a2c1cd98250a69",
+    testSuite: "tests/linkoteq-modules-composite-section-moment-curvature.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-21); exact analytical parity verified for Whitney closed-form theory, cracking moment, prestress precompression, and curvature ductility; licensed code text audit pending.",
+    limitations: [
+      "Does not evaluate horizontal interface shear-friction transfer (ACI §16.5 / CSA Cl. 16.5) or time-dependent creep/shrinkage deflections.",
+      "Assumes Bernoulli-Euler plane sections remain plane and bonded tendon strain compatibility.",
+      "Beta engineering preview only; licensed ACI 318 and CSA A23.3 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapters 9, 20, 22 and CSA A23.3:19 Clauses 9, 10, 17, 18.",
+      "Add horizontal interface shear detailing and long-term creep/shrinkage curvature loss integration.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
