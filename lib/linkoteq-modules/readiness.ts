@@ -962,6 +962,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add differential shrinkage curling and thermal gradient stress superposition.",
     ],
   },
+  {
+    slug: "effective-concrete-stiffness-for-sap",
+    title: "Effective Concrete Stiffness for SAP — ACI 318 & CSA A23.3 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 (SI)",
+    supportedScope:
+      "Transformed cracked section mechanics, Bischoff and Branson effective moment of inertia formulations, and CSI SAP2000 / ETABS frame property modification factors for beams, columns, walls, and slabs.",
+    engineFiles: ["lib/linkoteq-modules/effective-concrete-stiffness-for-sap.ts"],
+    engineBlobSha: "a6fcc5f3fa08905ea608ed9b6321dc8cf2c8fdc0",
+    testSuite: "tests/linkoteq-modules-effective-concrete-stiffness-for-sap.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-21); strict TypeScript passed; exact 1e-9 transformed uncracked Aut/Iut, elastic cracked neutral axis c, Icr, and Bischoff/Branson Ie verified; licensed ACI/CSA normative clause audit pending.",
+    limitations: [
+      "Linear elastic frame analysis assumption; does not model non-linear fiber hinges or dynamic pushover curves.",
+      "Rectangular cross-section geometry; flanged T-beams with slab contribution and circular columns require manual transformed equivalent web entry.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Table 6.6.3.1.1(a) and CSA A23.3:19 Cl. 10.14.",
+      "Add flanged T-beam effective flange width calculation per ACI 318 §6.3.2.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
