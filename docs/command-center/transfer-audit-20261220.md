@@ -70,3 +70,18 @@ Discovery PR #7 added deployment guidance only. Vercel generated preview dpl_2pT
 Recheck current main, active branches and factory ownership before any further work. Keep CAT-001 #188 separate and preserve MODULE_PRODUCTION_HOLD, beta classification and indexing gates. Verify the owner-only connection panel, review provider Git settings and run a complete checkout scan with trusted transport. Confirm project identity and branch before considering reconnection. Require owner approval for any access changes.
 
 For a regression, revert the affected squash commit in a new branch, run the same checks and merge via PR. Verify the production alias and corresponding pages. For urgent rollback use the previous verified deployment only after checking for intervening releases. No database rollback is required.
+
+## Git verification · 21 December 2026
+
+This checkpoint supersedes the earlier pending list.
+
+- Linko-teq/customer-discovery-platform #8 head a7934d83ea7f1715266176a60315dfaa800b2c9f merged 654247165dcb5b19d49e017c11dfd86d2e6b9351 · production dpl_ExHGZXxN4yxXhA1jx8i1WGpPPDwm BUILDING.
+- Linko-teq/Snow-Calculator #18 head ac2fd6fb5fbe23c94905746a6a877af6f94a54f2 open · preview dpl_7gzTZuAfZ8U3rjznz1jHWpRMzYCZ READY HTTP 200.
+- Linko-teq/steel-verification #10 head 2fc4bf4e7c516a76106bd5bec786ae89f4982bea open · preview dpl_AXoVf4RKn8sXwZYKuGRGd4a76v3e READY HTTP 200.
+- Linko-teq/wind-calculator #7 head e3ce5afe53b7e71c62643f795a6a01e764594a44 merged 7b6bf794d8c6903dd534b8bfc36d12ac1fd12948 · production dpl_9R2fsqkw5Tiny27p9Gw5uVVtr5in QUEUED.
+- Linko-teq/2D-Analysis #5 head 4901a4a1276061e7c2873ef2474f78fb5741568a open · preview dpl_739AsNtvj4zPBsU8nf7hYFZxcwfy QUEUED.
+- Linko-teq/timesheet #8 head d9f0be0c183d76f01b93ef6eecff49271fabd3bb open · preview dpl_D4z5hJQuvGS477F3fVG81GkAeWin QUEUED.
+
+Discovery #8 now requires successful storage before confirmation. Seven local synthetic checks passed. Dashboard metadata confirmed RLS, anonymous INSERT and the required JSONB response field. No live submissions or customer records read. The existing patch-survey-submit.yml push workflow fails parsing. Do not activate its direct push. The production storage path still needs an approved end-to-end test.
+
+Snow and Steel failed Actions runs 50733290961 and 50733297661 at the second checkout in .github/workflows/core-compatibility.yml. Both use the former personal owner and lack an explicit cross-repository credential. Target Linko-teq/linkoteq-structural-core on main. Verify least privilege before retry. Wind and Timesheet also triggered auxiliary builds. No settings changed. Local Command Center regression suite passed 13/13. Local 2D lint and tests unavailable due to Git transport certificate failure. Follow the rollback procedure above.
