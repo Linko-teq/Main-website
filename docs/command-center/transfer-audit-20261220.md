@@ -89,3 +89,12 @@ Snow and Steel failed Actions runs 50733290961 and 50733297661 at the second che
 Discovery /survey returned 200 and its deployed script includes the submit control and /api/survey. GET /api/survey returned 405 as expected for POST only. Push workflow run 50733764831 failed independently of the successful Git deployment. Roll back to the prior Discovery deployment listed above only if necessary, as it lacks working form submission.
 
 Wind #7 passed all five preview statuses. Timesheet #8 passed both preview statuses. 2D #5 passed Vercel preview but remains open pending project-required Vitest and ESLint. No change to release classifications, engineering code or automation settings in these PRs.
+
+## Core checkout follow-up · 21 December 2026
+
+**FAIL for compatibility, PASS for preview delivery.** Each draft changes only the checkout owner in `.github/workflows/core-compatibility.yml`. The workflow schedule and permissions are unchanged.
+
+- Linko-teq/Snow-Calculator #19 at 033afeda485511aaa629bd78fbaf19445268c4be. Run 50735156840. Git preview dpl_3sQ1C1BcmrrAAee3GbudKqyjGdxH HTTP 200.
+- Linko-teq/steel-verification #11 at e36d37bf3bd8243127fb2836db4eab66e0f6a5f4. Run 50735158376. Git preview dpl_HFLciGQUNUVebGHMpnDfJPrCTcZq HTTP 200.
+
+Both runs checked out the application and then reported Repository not found at the canonical Core checkout. The target main branch was independently readable by the audit account. The compatibility script did not run. Other PR workflows passed. No production change. Both documentation PRs remain blocked too. Obtain owner approval before providing read access, then verify both PR heads and refresh the documentation branches after the fix lands. To abandon the change, close the drafts. No production rollback required.
