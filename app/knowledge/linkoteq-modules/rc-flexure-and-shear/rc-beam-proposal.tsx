@@ -6,6 +6,7 @@ import {
   DEFAULT_RC_BEAM_PROPOSAL_INPUTS,
   type RcBeamProposalInputs,
 } from "@/lib/linkoteq-modules/rc-beam-proposal";
+import { normalizeNumericDraft, parseNumericDraftRecord } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 const fields: ReadonlyArray<[keyof RcBeamProposalInputs, string, string, string?]> = [
@@ -24,17 +25,25 @@ const fields: ReadonlyArray<[keyof RcBeamProposalInputs, string, string, string?
   ["shearResistanceFactor", "Shear resistance factor", "—"],
 ];
 
+const fieldKeys = fields.map(([key]) => key);
+const toDraft = (src: RcBeamProposalInputs) =>
+  Object.fromEntries(fieldKeys.map((key) => [key, String(src[key])])) as Record<
+    keyof RcBeamProposalInputs,
+    string
+  >;
+
 const format = (value: number, digits = 2) => value.toLocaleString("en-CA", { maximumFractionDigits: digits });
 
 export default function RcBeamProposal() {
-  const [inputs, setInputs] = useState(DEFAULT_RC_BEAM_PROPOSAL_INPUTS);
+  const [draft, setDraft] = useState(() => toDraft(DEFAULT_RC_BEAM_PROPOSAL_INPUTS));
   const [results, setResults] = useState(() => calculateRcBeamProposal(DEFAULT_RC_BEAM_PROPOSAL_INPUTS));
   const [error, setError] = useState("");
 
   function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      setResults(calculateRcBeamProposal(inputs));
+      const parsed = parseNumericDraftRecord(draft, fieldKeys) as RcBeamProposalInputs;
+      setResults(calculateRcBeamProposal(parsed));
       setError("");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The preview calculation could not be completed.");
@@ -42,7 +51,7 @@ export default function RcBeamProposal() {
   }
 
   function reset() {
-    setInputs(DEFAULT_RC_BEAM_PROPOSAL_INPUTS);
+    setDraft(toDraft(DEFAULT_RC_BEAM_PROPOSAL_INPUTS));
     setResults(calculateRcBeamProposal(DEFAULT_RC_BEAM_PROPOSAL_INPUTS));
     setError("");
   }
@@ -55,8 +64,8 @@ export default function RcBeamProposal() {
         <div className={styles.inputGrid}>
           {fields.map(([key, label, unit, step]) => <label key={key}>
             <span>{label} ({unit})</span>
-            <input type="number" value={inputs[key]} min="0" step={step ?? "any"}
-              onChange={(event) => setInputs((current) => ({ ...current, [key]: Number(event.target.value) }))} required />
+            <input type="number" value={draft[key]} min="0" step={step ?? "any"}
+              onChange={(event) => setDraft((current) => ({ ...current, [key]: normalizeNumericDraft(event.target.value) }))} required />
           </label>)}
         </div>
         <div className={styles.actions}>

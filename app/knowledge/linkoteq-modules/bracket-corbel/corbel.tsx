@@ -10,6 +10,7 @@ import {
   type CorbelInput,
   type CorbelSurface,
 } from "@/lib/linkoteq-modules/bracket-corbel";
+import { normalizeNumericDraft } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 type NumericKey = Exclude<keyof CorbelInput, "surface" | "flexureMethod" | "enforceMinNuc">;
@@ -249,7 +250,7 @@ export default function BracketCorbelWorkspace() {
                       step="any"
                       value={draft[key]}
                       onChange={(e) => {
-                        setDraft((prev) => ({ ...prev, [key]: e.target.value }));
+                        setDraft((prev) => ({ ...prev, [key]: normalizeNumericDraft(e.target.value) }));
                         setActivePreset("custom");
                       }}
                     />

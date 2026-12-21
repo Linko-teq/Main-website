@@ -6,6 +6,7 @@ import {
   DEFAULT_SNOW_PROPOSAL_INPUTS,
   type SnowProposalInputs,
 } from "@/lib/linkoteq-modules/snow-proposal";
+import { normalizeNumericDraft, parseNumericDraftRecord } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 const fields: ReadonlyArray<[keyof SnowProposalInputs, string, string]> = [
@@ -19,10 +20,17 @@ const fields: ReadonlyArray<[keyof SnowProposalInputs, string, string]> = [
   ["tributaryWidthM", "Tributary width", "m"],
 ];
 
+const fieldKeys = fields.map(([key]) => key);
+const toDraft = (src: SnowProposalInputs) =>
+  Object.fromEntries(fieldKeys.map((key) => [key, String(src[key])])) as Record<
+    keyof SnowProposalInputs,
+    string
+  >;
+
 const format = (value: number, digits = 3) => value.toLocaleString("en-CA", { maximumFractionDigits: digits });
 
 export default function SnowProposal() {
-  const [inputs, setInputs] = useState(DEFAULT_SNOW_PROPOSAL_INPUTS);
+  const [draft, setDraft] = useState(() => toDraft(DEFAULT_SNOW_PROPOSAL_INPUTS));
   const [results, setResults] = useState(() => calculateSnowProposal(DEFAULT_SNOW_PROPOSAL_INPUTS));
   const [condition, setCondition] = useState("Uniform roof");
   const [error, setError] = useState("");
@@ -30,7 +38,8 @@ export default function SnowProposal() {
   function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      setResults(calculateSnowProposal(inputs));
+      const parsed = parseNumericDraftRecord(draft, fieldKeys) as SnowProposalInputs;
+      setResults(calculateSnowProposal(parsed));
       setError("");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The preview calculation could not be completed.");
@@ -38,7 +47,7 @@ export default function SnowProposal() {
   }
 
   function reset() {
-    setInputs(DEFAULT_SNOW_PROPOSAL_INPUTS);
+    setDraft(toDraft(DEFAULT_SNOW_PROPOSAL_INPUTS));
     setCondition("Uniform roof");
     setResults(calculateSnowProposal(DEFAULT_SNOW_PROPOSAL_INPUTS));
     setError("");
@@ -55,8 +64,8 @@ export default function SnowProposal() {
           </select></label>
           {fields.map(([key, label, unit]) => <label key={key}>
             <span>{label} ({unit})</span>
-            <input type="number" value={inputs[key]} min="0" step="any"
-              onChange={(event) => setInputs((current) => ({ ...current, [key]: Number(event.target.value) }))} required />
+            <input type="number" value={draft[key]} min="0" step="any"
+              onChange={(event) => setDraft((current) => ({ ...current, [key]: normalizeNumericDraft(event.target.value) }))} required />
           </label>)}
         </div>
         <div className={styles.actions}>

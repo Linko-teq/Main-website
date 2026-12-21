@@ -11,6 +11,7 @@ import {
   type MemberType,
   type StandardCode,
 } from "@/lib/linkoteq-modules/effective-concrete-stiffness-for-sap";
+import { normalizeNumericDraft } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 type NumericKey =
@@ -26,6 +27,38 @@ type NumericKey =
   | "dPrime"
   | "Ma"
   | "P";
+
+const NUMERIC_KEYS: readonly NumericKey[] = [
+  "b",
+  "h",
+  "fc",
+  "fy",
+  "Es",
+  "lambda",
+  "As",
+  "d",
+  "AsPrime",
+  "dPrime",
+  "Ma",
+  "P",
+];
+
+function toDraft(src: EffectiveStiffnessInput): Record<NumericKey, string> {
+  return {
+    b: String(src.b),
+    h: String(src.h),
+    fc: String(src.fc),
+    fy: String(src.fy),
+    Es: String(src.Es ?? 200000),
+    lambda: String(src.lambda ?? 1.0),
+    As: String(src.As),
+    d: String(src.d),
+    AsPrime: String(src.AsPrime ?? 0),
+    dPrime: String(src.dPrime ?? 60),
+    Ma: String(src.Ma),
+    P: String(src.P ?? 0),
+  };
+}
 
 const NUMERIC_GROUPS: { title: string; fields: [NumericKey, string, string][] }[] = [
   {
@@ -58,41 +91,65 @@ const NUMERIC_GROUPS: { title: string; fields: [NumericKey, string, string][] }[
 ];
 
 export default function EffectiveConcreteStiffnessWorkspace() {
-  const [activePreset, setActivePreset] = useState<EffectiveStiffnessPreset>("typical-beam");
-  const [inputs, setInputs] = useState<EffectiveStiffnessInput>(
-    EFFECTIVE_STIFFNESS_PRESETS["typical-beam"],
+  const [activePreset, setActivePreset] = useState<EffectiveStiffnessPreset | "custom">("typical-beam");
+  const [draft, setDraft] = useState<Record<NumericKey, string>>(() =>
+    toDraft(EFFECTIVE_STIFFNESS_PRESETS["typical-beam"]),
+  );
+  const [standard, setStandard] = useState<StandardCode>(
+    EFFECTIVE_STIFFNESS_PRESETS["typical-beam"].standard ?? "ACI-318-19",
+  );
+  const [memberType, setMemberType] = useState<MemberType>(
+    EFFECTIVE_STIFFNESS_PRESETS["typical-beam"].memberType ?? "beam",
+  );
+  const [method, setMethod] = useState<EffectiveInertiaMethod>(
+    EFFECTIVE_STIFFNESS_PRESETS["typical-beam"].method ?? "bischoff",
   );
 
   const handlePresetChange = (preset: EffectiveStiffnessPreset) => {
+    const src = EFFECTIVE_STIFFNESS_PRESETS[preset];
     setActivePreset(preset);
-    setInputs(EFFECTIVE_STIFFNESS_PRESETS[preset]);
+    setDraft(toDraft(src));
+    setStandard(src.standard ?? "ACI-318-19");
+    setMemberType(src.memberType ?? "beam");
+    setMethod(src.method ?? "bischoff");
   };
 
-  const handleNumberChange = (key: NumericKey, valueStr: string) => {
-    const val = parseFloat(valueStr);
-    setInputs((prev) => ({
+  const handleDraftChange = (key: NumericKey, raw: string) => {
+    setActivePreset("custom");
+    setDraft((prev) => ({
       ...prev,
-      [key]: isNaN(val) ? 0 : val,
+      [key]: normalizeNumericDraft(raw),
     }));
   };
 
-  const handleSelectChange = (
-    key: "standard" | "memberType" | "method",
-    val: string,
-  ) => {
-    setInputs((prev) => ({
-      ...prev,
-      [key]: val,
-    }));
-  };
+  const evaluation: { inputs: EffectiveStiffnessInput; output: EffectiveStiffnessOutput } | { error: string } =
+    useMemo(() => {
+      try {
+        const nums = {} as Record<NumericKey, number>;
+        for (const k of NUMERIC_KEYS) {
+          const trimmed = draft[k].trim();
+          if (!trimmed || trimmed === "-" || trimmed === "." || trimmed === "-.") {
+            return { error: "Enter valid numeric values for all fields." };
+          }
+          const parsed = Number(trimmed);
+          if (!Number.isFinite(parsed)) {
+            return { error: `Invalid numeric value for ${k}.` };
+          }
+          nums[k] = parsed;
+        }
+        const parsedInputs: EffectiveStiffnessInput = {
+          ...nums,
+          standard,
+          memberType,
+          method,
+        };
+        return { inputs: parsedInputs, output: calculateEffectiveStiffness(parsedInputs) };
+      } catch (err: unknown) {
+        return { error: err instanceof Error ? err.message : "Calculation failed" };
+      }
+    }, [draft, standard, memberType, method]);
 
-  const output: EffectiveStiffnessOutput | { error: string } = useMemo(() => {
-    try {
-      return calculateEffectiveStiffness(inputs);
-    } catch (err: unknown) {
-      return { error: err instanceof Error ? err.message : "Calculation failed" };
-    }
-  }, [inputs]);
+  const output = "error" in evaluation ? evaluation : evaluation.output;
 
   return (
     <div className={styles.container}>
@@ -128,8 +185,11 @@ export default function EffectiveConcreteStiffnessWorkspace() {
               Governing Design Standard
               <select
                 className={styles.select}
-                value={inputs.standard ?? "ACI-318-19"}
-                onChange={(e) => handleSelectChange("standard", e.target.value)}
+                value={standard}
+                onChange={(e) => {
+                  setActivePreset("custom");
+                  setStandard(e.target.value as StandardCode);
+                }}
               >
                 <option value="ACI-318-19">ACI 318-19 (US / General)</option>
                 <option value="CSA-A23.3-19">CSA A23.3:19 (Canada)</option>
@@ -140,8 +200,11 @@ export default function EffectiveConcreteStiffnessWorkspace() {
               Structural Member Type
               <select
                 className={styles.select}
-                value={inputs.memberType ?? "beam"}
-                onChange={(e) => handleSelectChange("memberType", e.target.value)}
+                value={memberType}
+                onChange={(e) => {
+                  setActivePreset("custom");
+                  setMemberType(e.target.value as MemberType);
+                }}
               >
                 <option value="beam">Beam (Table: 0.35 Ig)</option>
                 <option value="column">Column (Table: 0.70 Ig / alpha_c)</option>
@@ -154,8 +217,11 @@ export default function EffectiveConcreteStiffnessWorkspace() {
               Effective Inertia Formulation
               <select
                 className={styles.select}
-                value={inputs.method ?? "bischoff"}
-                onChange={(e) => handleSelectChange("method", e.target.value)}
+                value={method}
+                onChange={(e) => {
+                  setActivePreset("custom");
+                  setMethod(e.target.value as EffectiveInertiaMethod);
+                }}
               >
                 <option value="bischoff">Bischoff Formula (ACI 318-19 §24.2.3.5 / CSA A23.3-19)</option>
                 <option value="branson">Branson Formula (Traditional ACI (Mcr/Ma)³)</option>
@@ -177,8 +243,8 @@ export default function EffectiveConcreteStiffnessWorkspace() {
                       id={`input-${k}`}
                       type="number"
                       className={styles.input}
-                      value={(inputs[k] as number) ?? 0}
-                      onChange={(e) => handleNumberChange(k, e.target.value)}
+                      value={draft[k]}
+                      onChange={(e) => handleDraftChange(k, e.target.value)}
                       step="any"
                     />
                   </div>
@@ -193,10 +259,10 @@ export default function EffectiveConcreteStiffnessWorkspace() {
           {/* Dynamic SVG Cross-Section Diagram */}
           <section className={styles.card}>
             <h2 className={styles.cardTitle}>Elastic Cracked Section Mechanics Diagram</h2>
-            {"error" in output ? (
-              <div className={styles.errorAlert}>Error: {output.error}</div>
+            {"error" in evaluation ? (
+              <div className={styles.errorAlert}>Error: {evaluation.error}</div>
             ) : (
-              <DynamicSectionSvg input={inputs} output={output} />
+              <DynamicSectionSvg input={evaluation.inputs} output={evaluation.output} />
             )}
           </section>
 

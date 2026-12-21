@@ -9,6 +9,7 @@ import {
   type SlabOnGradeOutput,
   type SlabOnGradePreset,
 } from "@/lib/linkoteq-modules/slab-on-grade";
+import { normalizeNumericDraft } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 type NumericKey =
@@ -251,7 +252,7 @@ export default function SlabOnGradeWorkspace() {
                       value={draft[key]}
                       onChange={(e) => {
                         setActivePreset("custom");
-                        setDraft((prev) => ({ ...prev, [key]: e.target.value }));
+                        setDraft((prev) => ({ ...prev, [key]: normalizeNumericDraft(e.target.value) }));
                       }}
                     />
                   </label>

@@ -6,6 +6,7 @@ import {
   DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS,
   type SteelBeamProposalInputs,
 } from "@/lib/linkoteq-modules/steel-beam-proposal";
+import { normalizeNumericDraft, parseNumericDraftRecord } from "@/lib/linkoteq-modules/numeric-input";
 import styles from "../modules.module.css";
 
 const fields: ReadonlyArray<[keyof SteelBeamProposalInputs, string, string]> = [
@@ -20,18 +21,26 @@ const fields: ReadonlyArray<[keyof SteelBeamProposalInputs, string, string]> = [
   ["deflectionLimitRatio", "Deflection limit denominator", "L / n"],
 ];
 
+const fieldKeys = fields.map(([key]) => key);
+const toDraft = (src: SteelBeamProposalInputs) =>
+  Object.fromEntries(fieldKeys.map((key) => [key, String(src[key])])) as Record<
+    keyof SteelBeamProposalInputs,
+    string
+  >;
+
 const format = (value: number, digits = 2) => value.toLocaleString("en-CA", { maximumFractionDigits: digits });
 
 export default function SteelBeamProposal() {
   const [section, setSection] = useState("W310×60 · review example");
-  const [inputs, setInputs] = useState(DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS);
+  const [draft, setDraft] = useState(() => toDraft(DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS));
   const [results, setResults] = useState(() => calculateSteelBeamProposal(DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS));
   const [error, setError] = useState("");
 
   function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      setResults(calculateSteelBeamProposal(inputs));
+      const parsed = parseNumericDraftRecord(draft, fieldKeys) as SteelBeamProposalInputs;
+      setResults(calculateSteelBeamProposal(parsed));
       setError("");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The preview calculation could not be completed.");
@@ -40,7 +49,7 @@ export default function SteelBeamProposal() {
 
   function reset() {
     setSection("W310×60 · review example");
-    setInputs(DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS);
+    setDraft(toDraft(DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS));
     setResults(calculateSteelBeamProposal(DEFAULT_STEEL_BEAM_PROPOSAL_INPUTS));
     setError("");
   }
@@ -54,8 +63,8 @@ export default function SteelBeamProposal() {
           <label><span>Section label</span><input value={section} onChange={(event) => setSection(event.target.value)} /></label>
           {fields.map(([key, label, unit]) => <label key={key}>
             <span>{label} ({unit})</span>
-            <input type="number" value={inputs[key]} min="0" step="any"
-              onChange={(event) => setInputs((current) => ({ ...current, [key]: Number(event.target.value) }))} required />
+            <input type="number" value={draft[key]} min="0" step="any"
+              onChange={(event) => setDraft((current) => ({ ...current, [key]: normalizeNumericDraft(event.target.value) }))} required />
           </label>)}
         </div>
         <div className={styles.actions}>
