@@ -11,6 +11,11 @@ on:
       - 'tests/linkoteq-modules*'
       - 'tests/retaining-wall.test.ts'
       - 'scripts/test-linkoteq-modules.mjs'
+      - 'scripts/prepush-validate.mjs'
+      - 'docs/learning/linkoteq-modules-queue.json'
+      - 'docs/learning/linkoteq-modules-queue.md'
+      - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/linkoteq-modules-batch-validation.yml'
   push:
     branches: [main]
@@ -20,6 +25,8 @@ on:
       - 'tests/linkoteq-modules*'
       - 'tests/retaining-wall.test.ts'
       - 'scripts/test-linkoteq-modules.mjs'
+      - 'lib/public-review-catalog.ts'
+      - 'docs/learning/linkoteq-modules-queue.json'
   workflow_dispatch:
 permissions:
   contents: read

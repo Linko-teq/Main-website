@@ -1,10 +1,48 @@
+/**
+ * CANONICAL MODULE SCHEMA — single source of truth.
+ *
+ * Every module category, identity source type and validation state used anywhere
+ * (catalog, readiness records, public review catalog, generators, tests) MUST be
+ * taken from these runtime constants. Never type a category literal that is not
+ * listed here (e.g. "Foundations" is invalid; the canonical value is "Foundation").
+ * Generators and validators must import these arrays instead of duplicating them,
+ * so future schema changes propagate automatically.
+ */
+export const LINKOTEQ_MODULE_CATEGORIES = [
+  "Loads",
+  "Steel",
+  "Concrete",
+  "Wood",
+  "Masonry",
+  "Foundation",
+  "Geotechnical",
+  "Analysis",
+] as const;
+export type LinkoteqModuleCategory = (typeof LINKOTEQ_MODULE_CATEGORIES)[number];
+
+export const LINKOTEQ_MODULE_SOURCE_TYPES = ["Excel", "GitHub", "Independent"] as const;
+export type LinkoteqModuleSourceType = (typeof LINKOTEQ_MODULE_SOURCE_TYPES)[number];
+
+export const LINKOTEQ_MODULE_VALIDATION_STATES = [
+  "Proposal",
+  "Formula Reproduced",
+  "Cross-Checked",
+  "Benchmark-Validated",
+  "Engineering-Reviewed",
+] as const;
+export type LinkoteqModuleValidationState = (typeof LINKOTEQ_MODULE_VALIDATION_STATES)[number];
+
+export function isLinkoteqModuleCategory(value: unknown): value is LinkoteqModuleCategory {
+  return typeof value === "string" && (LINKOTEQ_MODULE_CATEGORIES as readonly string[]).includes(value);
+}
+
 export type ModuleIdentity = {
-  sourceType: "Excel" | "GitHub" | "Independent";
+  sourceType: LinkoteqModuleSourceType;
   sourceName: string; sourceUrl: string; referenceUrl: string;
   version: string; sourceCommit: string; license: string; licenseUrl: string;
   standard: string; clauses: string; units: string; assumptions: readonly string[];
   limitations: readonly string[];
-  validation: "Proposal" | "Formula Reproduced" | "Cross-Checked" | "Benchmark-Validated" | "Engineering-Reviewed";
+  validation: LinkoteqModuleValidationState;
   lastValidation: string;
   evidence: { testCount: number; source: string; expected: string; actual: string; tolerance: string; engineBlobSha: string; status: string; untested: string; contractUrl: string };
 };
@@ -12,7 +50,7 @@ export type ModuleIdentity = {
 export type LinkoteqModuleProposal = {
   slug: string;
   title: string;
-  category: "Loads" | "Steel" | "Concrete" | "Wood" | "Masonry" | "Foundation" | "Geotechnical" | "Analysis";
+  category: LinkoteqModuleCategory;
   sourceWorkbook: string;
   summary: string;
   readiness: "Page proposal";

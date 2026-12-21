@@ -1,3 +1,5 @@
+import type { LinkoteqModuleCategory } from "./catalog.ts";
+
 export type EngineeringReadiness = "VALIDATED" | "BETA" | "INCOMPLETE";
 
 export type CanonicalLifecycleStatus =
@@ -11,7 +13,8 @@ export type CanonicalLifecycleStatus =
 export type ModuleReadinessRecord = {
   slug: string;
   title: string;
-  category: string;
+  /** Must be a canonical category from LINKOTEQ_MODULE_CATEGORIES (lib/linkoteq-modules/catalog.ts). */
+  category: LinkoteqModuleCategory;
   route: string;
   /** Canonical six-state product lifecycle; strictly independent from engineeringReadiness. */
   lifecycleStatus: CanonicalLifecycleStatus;
@@ -914,7 +917,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
   },
   {
     slug: "retaining-wall-checks",
-    title: "Retaining Wall Stability Checks",
+    title: "Retaining Wall Stability Checks — CFEM Preview",
     category: "Foundation",
     engineeringReadiness: "BETA",
     jurisdiction: "Canada / General Mechanics",
