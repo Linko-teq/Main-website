@@ -9,6 +9,7 @@ import {
   validateConcreteBeamSelectionInputs,
   type ConcreteBeamCandidateInput,
   type ConcreteBeamSelectionTableInputs,
+  type ConcreteStandard,
 } from "../lib/linkoteq-modules/concrete-beam-selection-table.ts";
 
 test("Concrete Beam Selection Table: validates default CSA A23.3:19 candidate B3 within 1e-9 tolerance", () => {
@@ -187,8 +188,7 @@ test("Concrete Beam Selection Table: rejects invalid or out-of-range inputs with
     () =>
       validateConcreteBeamSelectionInputs({
         ...DEFAULT_CONCRETE_BEAM_SELECTION_TABLE_INPUTS,
-        // @ts-expect-error test invalid standard
-        standard: "INVALID_CODE",
+        standard: "INVALID_CODE" as unknown as ConcreteStandard,
       }),
     /Unsupported standard/
   );

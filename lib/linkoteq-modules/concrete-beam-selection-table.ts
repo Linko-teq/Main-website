@@ -56,6 +56,7 @@ export interface ConcreteBeamCandidateResult {
   designSteelAreaMm2: number;
   numberOfBars: number;
   barDiameterMm: number;
+  stirrupDiameterMm: number;
   providedSteelAreaMm2: number;
   clearBarSpacingMm: number;
   minClearSpacingMm: number;
@@ -455,6 +456,7 @@ export function calculateConcreteBeamCandidate(
     designSteelAreaMm2,
     numberOfBars,
     barDiameterMm,
+    stirrupDiameterMm,
     providedSteelAreaMm2,
     clearBarSpacingMm,
     minClearSpacingMm,

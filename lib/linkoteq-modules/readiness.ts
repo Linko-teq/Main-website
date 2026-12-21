@@ -997,7 +997,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
     supportedScope:
       "Preliminary sizing and selection table for reinforced concrete rectangular beams evaluating factored flexure, single-layer rebar fit, tension ductility, concrete shear resistance, required stirrups, and Bischoff cracked deflection.",
     engineFiles: ["lib/linkoteq-modules/concrete-beam-selection-table.ts"],
-    engineBlobSha: "30c812d0b36c15c2c3f36bcf16eda0b71af9f8d6",
+    engineBlobSha: "a510d8d295b68f53032cd55ff12ddca4e58048a1",
     testSuite: "tests/linkoteq-modules-concrete-beam-selection-table.test.ts",
     testEvidence:
       "6/6 native Node tests passed (2026-12-21); strict TypeScript passed; exact 1e-9 Whitney stress block, bar fit, tension strain, shear stirrup spacing, and Bischoff deflection verified; licensed ACI/CSA normative clause audit pending.",
