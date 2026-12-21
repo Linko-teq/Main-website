@@ -53,6 +53,14 @@ The four alternate Wind projects and the alternate Timesheet project returned 20
 
 The six primary projects are already selected by the existing Vercel GitHub App. Reconnecting their Git links does not require distributing a private dependency credential. Retain project-specific secret scope.
 
+## Six authorized production Git connections · 2026-12-20
+
+**PASS for configuration and availability.** Vercel Git settings and deployment context now agree on Linko-teq for all six primary projects listed above. Each Production environment tracks main. The existing GitHub App was used without new grants or tokens. All six existing production deployments remained READY with unchanged IDs and matched the respective GitHub main revisions. Each primary URL returned HTTP 200 with the expected page title.
+
+Project IDs, teams, domain lists, frameworks, Node settings and metadata for 12 environment variable records matched the pre-change snapshot. No secret values were decrypted or compared. No production release or new Git event was initiated to test these six links. Verify automatic deployment on the next authorized change by matching the Git-triggered deployment SHA to the merged revision and checking the production alias.
+
+The updated inventory has eight canonical links including the main website and 3D Model, seven alternate projects with former owner links and two personal repository links. Five projects were absent from the Git-linked list. No alternate project was changed.
+
 ## Resume and rollback
 
 Recheck current main, active branches and factory ownership before any further work. Keep CAT-001 #188 separate and preserve MODULE_PRODUCTION_HOLD, beta classification and indexing gates. Verify the owner-only connection panel, review provider Git settings and run a complete checkout scan with trusted transport. Confirm project identity and branch before considering reconnection. Require owner approval for any access changes.
