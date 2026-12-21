@@ -98,3 +98,14 @@ Wind #7 passed all five preview statuses. Timesheet #8 passed both preview statu
 - Linko-teq/steel-verification #11 at e36d37bf3bd8243127fb2836db4eab66e0f6a5f4. Run 50735158376. Git preview dpl_HFLciGQUNUVebGHMpnDfJPrCTcZq HTTP 200.
 
 Both runs checked out the application and then reported Repository not found at the canonical Core checkout. The target main branch was independently readable by the audit account. The compatibility script did not run. Other PR workflows passed. No production change. Both documentation PRs remain blocked too. Obtain owner approval before providing read access, then verify both PR heads and refresh the documentation branches after the fix lands. To abandon the change, close the drafts. No production rollback required.
+
+## Verified Core access after remediation · 21 December 2026
+
+This supersedes the previous checkout failure. The owner confirmed secret setup. Only the second checkout uses the read credential, with persistence disabled. Runs 50736173340 and 50736174189 passed on retry. Successful checkout proves read access. It does not independently certify token scope or expiry. No engineering code or schedules changed. The documentation branches were refreshed with the corresponding main commit.
+
+- Linko-teq/Snow-Calculator #19 head 46f75f983a00ca1faab6e641e097379c22369142 · merged 6138fc522f4b43b74b15c3c0480b9d9815ab0e8d · dpl_Fs88ZV52ZxS9bLseTAgYHNYJUdYb · snow.linkoteq.com HTTP 200 · push checks SEO and social baseline success, Canonical Core compatibility success, Production Quality Gate success.
+- Linko-teq/Snow-Calculator #18 head ae7c39e5b027d1123436d17c18f837ea4a416116 · open · pending verification · snow.linkoteq.com HTTP pending · push checks pending.
+- Linko-teq/steel-verification #11 head bdf3e1ca438496295cbef4c82ad98ffc57cffc05 · merged a0ec64b6f2f31c7eac4cab2b75aa7940eb1cf05a · dpl_C5txKzjwdaGAoaEAmP9QgNpsHuyB · wsection.linkoteq.com HTTP 200 · push checks SEO and social baseline success, Canonical Core compatibility success, ci success.
+- Linko-teq/steel-verification #10 head 1ece6e172351079349460cc5eff389de753ca9c7 · open · pending verification · wsection.linkoteq.com HTTP pending · push checks pending.
+
+For rollback, revert the affected squash commit via a tested PR. Reverting the checkout restores a known failure. For an urgent site regression, verify and promote the previous working deployment in the same project. Keep the shared credential in place for unaffected consumers. 2D #5 remains separate pending local test and lint access.
