@@ -2184,7 +2184,7 @@
     },
     {
       "module": "Slab-on-Grade Analysis (Archive 1)",
-      "slug": "slab-on-grade-analysis-archive-1",
+      "slug": "slab-on-grade",
       "sourceType": "Excel",
       "sources": [
         "slab-on-grade-analysis-archive-1"
@@ -2195,14 +2195,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 360R-10 & PCA Concrete Floors on Ground (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
-      "route": "/knowledge/linkoteq-modules/slab-on-grade-analysis-archive-1",
+      "existingPage": "/knowledge/linkoteq-modules/slab-on-grade",
+      "risk": "Unverified: licensed ACI normative review and shrinkage curling pending",
+      "route": "/knowledge/linkoteq-modules/slab-on-grade",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA slab-on-grade preview (Westergaard wheel interior/edge/corner flexure, warehouse rack post punching shear, aisle storage moment, subgrade soil pressure, subgrade drag crack-control steel, and contraction joint spacing); 6/6 native Node tests passed; 1e-9 analytical Westergaard and subgrade drag parity verified; licensed ACI normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "6d6911edd5fc0b4edca0598ff53d9e7760178c7b",
+      "testBlobSha": "4e7b98560f124ff07929c8ae44cd560c3ea65001",
+      "normativeVerification": "Unverified; licensed ACI 360R-10 text and published PCA textbook benchmark pending",
+      "workbookParity": "Verified against Slab-on-Grade Analysis (Archive 1) / GRDSLAB workbook layout and Westergaard foundation equilibrium (1e-9)"
     },
     {
       "module": "Effective Concrete Stiffness for SAP",

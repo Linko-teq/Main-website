@@ -937,6 +937,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Complete normative audit against licensed CFEM 4th Edition and NBCC 2020 Part 4.",
     ],
   },
+  {
+    slug: "slab-on-grade",
+    title: "Slab-on-Grade Analysis — ACI 360R Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States / General Mechanics",
+    codeEdition: "ACI 360R-10 & PCA Concrete Floors on Ground (SI)",
+    supportedScope:
+      "Industrial concrete slab-on-ground checks for concentrated wheel loads (interior, edge, corner), warehouse rack posts, two-way punching shear, storage aisle flexure, and subgrade drag reinforcement preview.",
+    engineFiles: ["lib/linkoteq-modules/slab-on-grade.ts"],
+    engineBlobSha: "6d6911edd5fc0b4edca0598ff53d9e7760178c7b",
+    testSuite: "tests/linkoteq-modules-slab-on-grade.test.ts",
+    testEvidence:
+      "6/6 native Node tests passed (2026-12-21); strict TypeScript passed; exact 1e-9 Westergaard b0, interior/edge flexural tension, and subgrade drag steel verified; licensed ACI normative clause audit pending.",
+    limitations: [
+      "Plain concrete elastic flexural stress assumption; does not perform yield-line plastic analysis or fiber residual strength checks.",
+      "Uniform Winkler subgrade reaction modulus k assumption; localized subgrade pumping or differential shrinkage curling omitted.",
+      "Beta engineering preview only; licensed ACI 360R-10 normative clause audit and published PCA textbook comparison pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 360R-10 and published PCA worked examples.",
+      "Add differential shrinkage curling and thermal gradient stress superposition.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

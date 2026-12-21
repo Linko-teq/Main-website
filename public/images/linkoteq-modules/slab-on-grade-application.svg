@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Industrial Concrete Slab-on-Grade Analysis and Design Application</title>
+<desc id="description">Original structural engineering illustration of an industrial concrete slab-on-ground supported on an elastic subbase with sawcut contraction joint, doweled load transfer, forklift wheel loading, and heavy warehouse rack post base plate. Inset illustrates Westergaard deflection basin, radius of relative stiffness, punching shear perimeter, and subgrade drag crack-control mechanics. Conceptual engineering illustration only; not a construction or fabrication detail.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f5f8f9"/><stop offset="1" stop-color="#e0e9eb"/></linearGradient>
+ <linearGradient id="subgradeSoil" x2="0" y2="1"><stop stop-color="#cfb99b"/><stop offset="1" stop-color="#b89d79"/></linearGradient>
+ <linearGradient id="gravelSubbase" x2="0" y2="1"><stop stop-color="#9eb3b9"/><stop offset="1" stop-color="#8099a0"/></linearGradient>
+ <linearGradient id="concreteTop" x2="1" y2="1"><stop stop-color="#ebf1f2"/><stop offset="1" stop-color="#d4dfdf"/></linearGradient>
+ <linearGradient id="concreteFront" x2="0" y2="1"><stop stop-color="#bac9cc"/><stop offset="1" stop-color="#8ba1a7"/></linearGradient>
+ <linearGradient id="concreteSide" x2="0" y2="1"><stop stop-color="#98adb3"/><stop offset="1" stop-color="#6e868e"/></linearGradient>
+ <linearGradient id="steelDowel" x2="1" y2="0"><stop stop-color="#18756a"/><stop offset="1" stop-color="#2a9d8f"/></linearGradient>
+ <pattern id="soilHatch" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12h8M16 20h8M8 4h8" stroke="#7d6044" stroke-width="1.2" opacity=".45"/></pattern>
+ <pattern id="gravelHatch" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#4d656c" opacity=".4"/><circle cx="12" cy="12" r="1.8" fill="#4d656c" opacity=".4"/><circle cx="12" cy="4" r="1.2" fill="#4d656c" opacity=".35"/></pattern>
+ <pattern id="concGrain" width="31" height="23" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#4d656c" opacity=".22"/><circle cx="25" cy="17" r=".8" fill="#4d656c" opacity=".18"/><path d="M16 4l3 1" stroke="#fff" opacity=".35"/></pattern>
+ <marker id="arrV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44d38"/></marker>
+ <marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#18756a"/></marker>
+ <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2b6b88"/></marker>
+</defs>
+<rect width="1200" height="675" rx="22" fill="url(#bg)"/>
+<text x="44" y="49" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#18756a">LINKOTEQ  /  CONCRETE  /  MODULE 42</text>
+<text x="44" y="94" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#143b47">Slab-on-Grade Analysis &amp; Design</text>
+<text x="44" y="125" font-family="Arial,sans-serif" font-size="19" fill="#48646c">Industrial floor slab checks for concentrated wheel loads, rack posts, aisle storage &amp; joint load transfer per ACI 360R &amp; PCA</text>
+
+<!-- Subgrade Soil & Base Layer Cutaway -->
+<g stroke="#6e5741" stroke-width="1.8" stroke-linejoin="round">
+ <!-- Subgrade natural soil -->
+ <path d="M60 520L620 520L620 620L60 620Z" fill="url(#subgradeSoil)" opacity=".35"/>
+ <path d="M60 520L620 520L620 620L60 620Z" fill="url(#soilHatch)" stroke="none"/>
+ <!-- Compacted granular crushed stone subbase -->
+ <path d="M60 470L620 470L620 520L60 520Z" fill="url(#gravelSubbase)" opacity=".45"/>
+ <path d="M60 470L620 470L620 520L60 520Z" fill="url(#gravelHatch)" stroke="none"/>
+</g>
+
+<!-- Polyethylene Vapor Retarder / Slip Sheet -->
+<line x1="60" y1="470" x2="620" y2="470" stroke="#18756a" stroke-width="3" stroke-dasharray="6 3"/>
+<text x="75" y="462" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#18756a">15-mil Vapor Barrier / Slip Retarder (μ = 1.0)</text>
+<text x="75" y="500" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#527079">Compacted Crushed Stone Subbase (k = 30–60 MPa/m)</text>
+
+<!-- Isometric Concrete Slab Assembly -->
+<g stroke="#4f6870" stroke-width="2.2" stroke-linejoin="round">
+ <!-- Slab Left Panel Top -->
+ <path d="M70 410L220 340L350 340L200 410Z" fill="url(#concreteTop)"/>
+ <path d="M70 410L220 340L350 340L200 410Z" fill="url(#concGrain)" stroke="none"/>
+ <!-- Slab Left Panel Front -->
+ <path d="M70 410L200 410L200 470L70 470Z" fill="url(#concreteFront)"/>
+ <path d="M70 410L200 410L200 470L70 470Z" fill="url(#concGrain)" stroke="none"/>
+
+ <!-- Sawcut Contraction Joint Gap -->
+ <line x1="200" y1="410" x2="350" y2="340" stroke="#b44d38" stroke-width="3"/>
+ <polygon points="200,410 203,410 201,425" fill="#b44d38"/>
+
+ <!-- Steel Dowel Bars Embedded in Joint -->
+ <path d="M180 435L230 412" stroke="#18756a" stroke-width="6" stroke-linecap="round"/>
+ <path d="M230 410L280 387" stroke="#18756a" stroke-width="6" stroke-linecap="round"/>
+ <path d="M280 385L330 362" stroke="#18756a" stroke-width="6" stroke-linecap="round"/>
+
+ <!-- Slab Right Panel Top -->
+ <path d="M205 410L355 340L590 340L440 410Z" fill="url(#concreteTop)"/>
+ <path d="M205 410L355 340L590 340L440 410Z" fill="url(#concGrain)" stroke="none"/>
+ <!-- Slab Right Panel Front -->
+ <path d="M205 410L440 410L440 470L205 470Z" fill="url(#concreteFront)"/>
+ <path d="M205 410L440 410L440 470L205 470Z" fill="url(#concGrain)" stroke="none"/>
+ <!-- Slab Right Edge Face -->
+ <path d="M440 410L590 340L590 400L440 470Z" fill="url(#concreteSide)"/>
+ <path d="M440 410L590 340L590 400L440 470Z" fill="url(#concGrain)" stroke="none"/>
+</g>
+
+<!-- Forklift Wheel Loading Graphic (Left Panel) -->
+<g stroke="#b44d38" stroke-width="2.2" stroke-linejoin="round">
+ <!-- Tire contact ellipse footprint -->
+ <ellipse cx="140" cy="380" rx="35" ry="16" fill="#d95d39" opacity=".4"/>
+ <ellipse cx="140" cy="380" rx="35" ry="16" fill="none" stroke="#b44d38" stroke-width="2"/>
+ <!-- Wheel downward load vector -->
+ <line x1="140" y1="240" x2="140" y2="365" stroke="#b44d38" stroke-width="4.5" marker-end="url(#arrV)"/>
+ <rect x="80" y="220" width="120" height="26" rx="5" fill="#fff" stroke="#b44d38" stroke-width="1.5"/>
+ <text x="140" y="238" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#b44d38" text-anchor="middle">P_wheel = 50 kN</text>
+ <text x="140" y="405" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#143b47" text-anchor="middle">Tire Footprint (bw × Lw)</text>
+</g>
+
+<!-- Warehouse Storage Rack Upright Post & Base Plate (Right Panel) -->
+<g stroke="#143b47" stroke-width="2" stroke-linejoin="round">
+ <!-- Steel Base Plate -->
+ <polygon points="340,380 375,365 410,380 375,395" fill="#18756a" stroke="#143b47" stroke-width="2"/>
+ <!-- Punching Shear Perimeter (Dashed d/2) -->
+ <polygon points="320,380 375,355 430,380 375,405" fill="none" stroke="#d95d39" stroke-width="1.8" stroke-dasharray="4 3"/>
+ <!-- Steel Column Post -->
+ <path d="M365 240L385 240L385 375L365 375Z" fill="#143b47"/>
+ <!-- Post Downward Load Vector -->
+ <line x1="375" y1="180" x2="375" y2="230" stroke="#143b47" stroke-width="4" marker-end="url(#arrBlue)"/>
+ <rect x="315" y="155" width="120" height="26" rx="5" fill="#fff" stroke="#143b47" stroke-width="1.5"/>
+ <text x="375" y="173" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#143b47" text-anchor="middle">P_post = 65 kN</text>
+ <text x="375" y="420" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#18756a" text-anchor="middle">Base Plate (Bp × Lp)</text>
+ <text x="375" y="435" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#b44d38" text-anchor="middle">Critical Punching Perimeter b0</text>
+</g>
+
+<!-- Inset Engineering Mechanics Card (Right Side) -->
+<g transform="translate(670, 160)">
+ <rect width="490" height="460" rx="14" fill="#ffffff" stroke="#c0d1d6" stroke-width="1.8" filter="drop-shadow(0 4px 12px rgba(0,0,0,0.06))"/>
+ 
+ <!-- Inset Header -->
+ <rect width="490" height="42" rx="14" fill="#143b47"/>
+ <text x="20" y="27" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="1">WESTERGAARD &amp; ACI 360R-10 FOUNDATION MECHANICS</text>
+
+ <!-- Deflection Basin Diagram -->
+ <g transform="translate(30, 65)">
+   <text x="0" y="15" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#143b47">1. Elastic Subgrade Deflection Basin w(r)</text>
+   <!-- Ground line -->
+   <line x1="0" y1="60" x2="430" y2="60" stroke="#8ba4ac" stroke-width="1.2" stroke-dasharray="3 2"/>
+   <!-- Deflection curve -->
+   <path d="M0 60 Q120 60 170 70 Q215 95 215 95 Q215 95 260 70 Q310 60 430 60" fill="none" stroke="#2b6b88" stroke-width="3"/>
+   <!-- Centerline load -->
+   <line x1="215" y1="30" x2="215" y2="85" stroke="#b44d38" stroke-width="3" marker-end="url(#arrV)"/>
+   <text x="225" y="45" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#b44d38">P</text>
+   <!-- Deflection w_i callout -->
+   <text x="225" y="105" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#2b6b88">w_i = P / (8 k ℓ²)</text>
+   <!-- Relative stiffness radius dimension -->
+   <line x1="215" y1="115" x2="310" y2="115" stroke="#18756a" stroke-width="1.5"/>
+   <circle cx="215" cy="115" r="2.5" fill="#18756a"/>
+   <circle cx="310" cy="115" r="2.5" fill="#18756a"/>
+   <text x="262" y="128" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#18756a" text-anchor="middle">ℓ = [Ec h³ / (12(1-ν²)k)]^(1/4)</text>
+ </g>
+
+ <!-- Governing Formulations Box -->
+ <g transform="translate(30, 210)">
+   <text x="0" y="15" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#143b47">2. Governing Formulations &amp; Safety Checks</text>
+
+   <!-- Interior Stress -->
+   <rect x="0" y="26" width="430" height="44" rx="6" fill="#f0f5f7" stroke="#d5e2e5" stroke-width="1"/>
+   <text x="14" y="45" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#143b47">Westergaard Interior:</text>
+   <text x="14" y="60" font-family="Arial,sans-serif" font-size="11" fill="#4d656c">σ_i = [3(1+ν)P / (2π h²)] · [ln(2ℓ/b₀) + 0.6159] ≤ fr / FS</text>
+
+   <!-- Doweled Edge Stress -->
+   <rect x="0" y="78" width="430" height="44" rx="6" fill="#f0f5f7" stroke="#d5e2e5" stroke-width="1"/>
+   <text x="14" y="97" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#143b47">Doweled Joint Edge:</text>
+   <text x="14" y="112" font-family="Arial,sans-serif" font-size="11" fill="#4d656c">σ_e,trans = σ_e,free · (1 - η)  where η ≈ 0.25 (doweled)</text>
+
+   <!-- Punching Shear -->
+   <rect x="0" y="130" width="430" height="44" rx="6" fill="#f0f5f7" stroke="#d5e2e5" stroke-width="1"/>
+   <text x="14" y="149" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#143b47">Two-Way Punching Shear:</text>
+   <text x="14" y="164" font-family="Arial,sans-serif" font-size="11" fill="#4d656c">vp = P_post / (b₀ · d) ≤ 0.17·√(f'c) MPa</text>
+
+   <!-- Subgrade Drag -->
+   <rect x="0" y="182" width="430" height="44" rx="6" fill="#f0f5f7" stroke="#d5e2e5" stroke-width="1"/>
+   <text x="14" y="201" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#143b47">Subgrade Drag Rebar (ACI 360R §6.5):</text>
+   <text x="14" y="216" font-family="Arial,sans-serif" font-size="11" fill="#4d656c">As = (μ · w · L) / (2 · 0.67·fy)  |  S_joint ≤ 30·h (max 5.5 m)</text>
+ </g>
+</g>
+
+<!-- Footer Disclaimer -->
+<text x="44" y="650" font-family="Arial,sans-serif" font-size="12" fill="#7a979f">Original conceptual engineering illustration only; not a construction or fabrication detail. Linkoteq Engineering Platform.</text>
+</svg>

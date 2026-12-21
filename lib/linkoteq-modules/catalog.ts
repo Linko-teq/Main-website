@@ -1523,6 +1523,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "slab-on-grade",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/slab-on-grade-application.svg",
+    "alt": "Isometric concrete slab-on-ground assembly on elastic subgrade with sawcut contraction joint, doweled load transfer, forklift wheel loading, and warehouse rack post footprint.",
+    "caption": "Typical application: industrial concrete floor slab on elastic ground subbase under forklift wheel, rack post, and aisle loading. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Slab-on-Grade Analysis — ACI 360R Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Slab-on-Grade Analysis (Archive 1)",
+  "summary": "Industrial concrete slab-on-ground checks for concentrated wheel loads, warehouse rack posts, two-way punching shear, storage aisle flexure, subgrade contact bearing, and subgrade drag reinforcement per ACI 360R-10 and PCA methods.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Slab-on-Grade Analysis (Archive 1)",
+    "sourceUrl": "/learning/workbooks/slab-on-grade-analysis-archive-1",
+    "referenceUrl": "/learning/workbooks/slab-on-grade-analysis-archive-1",
+    "version": "Workbook catalog parity + ACI 360R-10 & PCA Westergaard alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 360R-10 & PCA Concrete Floors on Ground (SI)",
+    "clauses": "ACI 360R-10 §6.3, §6.5; PCA EB075 Westergaard formulations; Hetenyi elastic foundation.",
+    "units": "SI: mm, m, kN, kN/m, kPa, MPa, N/mm, mm²/m",
+    "assumptions": [
+      "Unreinforced or crack-control reinforced slab on Winkler elastic subgrade modeled with modulus of subgrade reaction k.",
+      "Service limit state flexural design governed by allowable tensile stress fr / FS to prevent cracking under repeated traffic.",
+      "Subgrade drag equation per ACI 360R-10 §6.5 provides minimum crack control steel across contraction joint spacing."
+    ],
+    "limitations": [
+      "Does not perform yield-line post-cracking plastic analysis or fiber-reinforced residual flexural strength calculations.",
+      "Beta engineering preview only; licensed ACI normative clause audit and published textbook benchmark comparison pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-21",
+    "evidence": {
+      "testCount": 6,
+      "source": "Slab-on-Grade Analysis (Archive 1) GRDSLAB workbook layout & classical Westergaard / ACI 360R-10 benchmarks",
+      "expected": "Standard industrial slab: h=220mm, fc=32MPa, k=45MPa/m, P_wheel=38kN, P_post=45kN, ell=948mm, sigma_i=1.63MPa (vs 2.06MPa), sigma_e=1.60MPa, vp=0.20MPa, q_soil=5.2kPa, As=66.5mm²/m.",
+      "actual": "All 6 native Node tests passed; Westergaard b0, interior/edge flexural tension, and subgrade drag steel verified within 1e-9 tolerance.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "6d6911edd5fc0b4edca0598ff53d9e7760178c7b",
+      "status": "Node v22.23.5: 6/6 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 360R-10 text audit, published PCA benchmark comparison, differential shrinkage curling, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/slab-on-grade.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
