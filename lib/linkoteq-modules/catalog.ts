@@ -1773,6 +1773,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "footing-soil-stress-sliding-and-uplift",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/footing-soil-stress-sliding-and-uplift-application.svg",
+    "alt": "Reinforced concrete spread footing with pedestal under axial, shear, and moment actions showing soil bearing pressure distribution, middle-third kern eccentricity, base sliding friction, and uplift ballast stability per ACI 318, CSA A23.3, and CFEM.",
+    "caption": "Typical application: shallow spread footing stability, biaxial kern eccentricity, partial contact tension detachment, base sliding resistance, and overturning/uplift verification per ACI 318, CSA A23.3, and CFEM. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Footing Soil Stress, Sliding and Uplift — ACI 318, CSA A23.3 & CFEM Preview",
+  "category": "Foundation",
+  "sourceWorkbook": "Footing Soil Stress, Sliding and Uplift",
+  "summary": "Shallow spread footing geotechnical stability, soil bearing pressure distribution, middle-third kern eccentricity, base sliding friction, overturning, and tension uplift ballast verification.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Footing Soil Stress, Sliding and Uplift",
+    "sourceUrl": "/learning/workbooks/footing-soil-stress-sliding-and-uplift",
+    "referenceUrl": "/learning/workbooks/footing-soil-stress-sliding-and-uplift",
+    "version": "Workbook catalog parity + ACI 318-19, CSA A23.3:19 & CFEM alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19, CSA A23.3:19 & CFEM (SI)",
+    "clauses": "ACI 318-19 Chapters 13, 22, 24; CSA A23.3:19 Clauses 10, 13, 15; CFEM 4th Ed. / IBC 2024 §1806, §1807, §1809.",
+    "units": "SI: mm, m, kPa, MPa, kN, kN·m, mm²",
+    "assumptions": [
+      "Rigid footing assumption on homogeneous subgrade.",
+      "Soil cannot sustain tensile adhesion; outside middle-third kern, compression-only triangular contact stress is enforced.",
+      "Stabilizing dead ballast includes footing slab, pier, and soil overburden; transient surface surcharge is conservatively excluded for uplift checks."
+    ],
+    "limitations": [
+      "Does not model flexible subgrade soil-structure interaction settlement profiles or deep foundation pile groups.",
+      "Beta engineering preview only; licensed ACI 318, CSA A23.3, and CFEM normative clause verification pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-21",
+    "evidence": {
+      "testCount": 8,
+      "source": "Footing Soil Stress, Sliding and Uplift workbook layout & classical ACI 318 / CSA A23.3 / CFEM foundation stability benchmarks",
+      "expected": "Standard concentric spread footing (L=2.8m, B=2.4m, H=600mm, Df=1.5m, P=750kN, Hx=60kN, Hy=40kN, Mx=50kNm, My=80kNm): W_dead=275.8 kN, Rv=1025.8 kN, in-kern contact 100%, FS_slide=6.40 >= 1.5, FS_ot=6.60 >= 1.5. Tension uplift anchor footing (L=3.6m, B=3.6m, H=900mm, P=-320kN): W_ballast=594.3 kN, FS_uplift=1.86 >= 1.5.",
+      "actual": "All 8 native Node tests passed; exact analytical parity verified for dead ballast, middle-third kern eccentricity, partial contact tension detachment, sliding resistance, and uplift ballast.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "7bae42fb8eebb5befa6264a02c5ffd6220e50440",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19, CSA A23.3:19, and CFEM normative text audit, published geotechnical field benchmark comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/footing-soil-stress-sliding-and-uplift.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

@@ -218,6 +218,11 @@ export const modules = [
     "slug": "composite-section-moment-curvature",
     "title": "Composite Section Moment–Curvature — ACI 318 & CSA A23.3 Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "footing-soil-stress-sliding-and-uplift",
+    "title": "Footing Soil Stress, Sliding and Uplift — ACI 318, CSA A23.3 & CFEM Preview",
+    "category": "Foundation"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
