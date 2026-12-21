@@ -61,6 +61,10 @@ Project IDs, teams, domain lists, frameworks, Node settings and metadata for 12 
 
 The updated inventory has eight canonical links including the main website and 3D Model, seven alternate projects with former owner links and two personal repository links. Five projects were absent from the Git-linked list. No alternate project was changed.
 
+## Discovery automatic deployment verification
+
+Discovery PR #7 added deployment guidance only. Vercel generated preview dpl_2pTp5ZH9LKXiek2zMRaj2UfLVfJS and Git production deployment dpl_66yAXjMcMwCcw6XQ6oGEuhQsVCnB at da0accd8a9e79bf7cae2f84321e08f631f1977cc. The primary alias matched. The homepage and survey returned 200. The production Git trigger passed. A separate pre-existing workflow failed on push. Survey persistence is tracked separately in Discovery draft #8. HTTP checks do not certify response storage. No live survey records were created. The other five primary connections still require a new Git event for end-to-end verification.
+
 ## Resume and rollback
 
 Recheck current main, active branches and factory ownership before any further work. Keep CAT-001 #188 separate and preserve MODULE_PRODUCTION_HOLD, beta classification and indexing gates. Verify the owner-only connection panel, review provider Git settings and run a complete checkout scan with trusted transport. Confirm project identity and branch before considering reconnection. Require owner approval for any access changes.
