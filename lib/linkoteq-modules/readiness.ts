@@ -912,6 +912,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add biaxial overturning moment equilibrium and one-way beam shear checks.",
     ],
   },
+  {
+    slug: "retaining-wall-checks",
+    title: "Retaining Wall Stability Checks",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada / General Mechanics",
+    codeEdition: "CFEM 4th Edition / NBCC 2020 & CSA A23.3:19 (SI)",
+    supportedScope:
+      "Cantilever reinforced concrete retaining wall overturning stability (FS_ot), base sliding safety (FS_sl), middle-third kern uplift, SLS/ULS soil bearing, and stem flexure/shear preview.",
+    engineFiles: ["lib/linkoteq-modules/retaining-wall-checks.ts"],
+    engineBlobSha: "de5565e0089210b0580092c729aa5a3de8aa7615",
+    testSuite: "tests/linkoteq-modules-retaining-wall-checks.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-20); strict TypeScript passed; exact 1e-9 Rankine Ka and integrated triangular bearing equilibrium verified; licensed CSA/CFEM normative clause audit pending.",
+    limitations: [
+      "Dry/drained granular backfill with Rankine active pressure; buoyant submerged groundwater tables and dynamic seismic Mononobe-Okabe forces omitted.",
+      "Unit 1-meter strip plane strain assumption; 3D counterfort wall buttresses and MSE geogrids not modeled.",
+      "Beta engineering preview only; licensed CFEM and CSA A23.3 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add hydrostatic groundwater table pressure and buoyant uplift checks.",
+      "Complete normative audit against licensed CFEM 4th Edition and NBCC 2020 Part 4.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
