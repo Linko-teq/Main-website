@@ -198,6 +198,11 @@ export const modules = [
     "slug": "retaining-wall-checks",
     "title": "Retaining Wall Stability Checks — CFEM Preview",
     "category": "Foundation"
+  },
+  {
+    "slug": "slab-on-grade",
+    "title": "Slab-on-Grade Analysis — ACI 360R Preview",
+    "category": "Concrete"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
