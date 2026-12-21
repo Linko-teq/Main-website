@@ -208,6 +208,11 @@ export const modules = [
     "slug": "effective-concrete-stiffness-for-sap",
     "title": "Effective Concrete Stiffness for SAP — ACI 318 & CSA A23.3 Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "live-loads-on-buried-structures",
+    "title": "Live Loads on Buried Structures — AASHTO LRFD & CSA S6 Preview",
+    "category": "Loads"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
