@@ -1012,6 +1012,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add continuous two-span moment redistribution envelope solver.",
     ],
   },
+  {
+    slug: "live-loads-on-buried-structures",
+    title: "Live Loads on Buried Structures — AASHTO LRFD & CSA S6 Preview",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "AASHTO LRFD (9th Ed. 2020) & CSA S6:19 (SI)",
+    supportedScope:
+      "Wheel load dispersion through earth fills onto buried structures evaluating single wheel, dual wheel axle overlap, four-load tandem axle overlap, dynamic load allowance, and soil overburden surcharge.",
+    engineFiles: ["lib/linkoteq-modules/live-loads-on-buried-structures.ts"],
+    engineBlobSha: "dbb19de4a0e1e7cd772a81b6583a9eed839da94a",
+    testSuite: "tests/linkoteq-modules-live-loads-on-buried-structures.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-21); exact analytical parity verified for single patch, dual axle overlap, 4-load biaxial overlap, AASHTO/CSA DLA attenuation, and depth sweep; licensed code text audit pending.",
+    limitations: [
+      "Shallow fill depths H < 0.60m require concrete slab flexural strip width provisions rather than pyramidal soil dispersion per AASHTO §3.6.1.2.6.",
+      "Assumes uniform backfill soil density and constant spread slope factor k; layered heterogeneous soil strata requires multi-layer integration.",
+      "Beta engineering preview only; licensed AASHTO and CSA S6 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed AASHTO LRFD 9th Edition §3.6.1.2.5/2.6 and CSA S6:19 Clauses 3.8.3.2/3.8.4.5.",
+      "Add multi-layer soil stratification and pavement structure stiffness equivalent thickness models.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

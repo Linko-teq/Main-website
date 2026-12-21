@@ -1673,6 +1673,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "live-loads-on-buried-structures",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/live-loads-on-buried-structures-application.svg",
+    "alt": "Heavy highway vehicle wheel load distribution through earth fill onto buried structures showing single wheel, dual wheel axle overlap, and four-load tandem arrangements per AASHTO LRFD and CSA S6.",
+    "caption": "Typical application: wheel load dispersion, dynamic load allowance attenuation, and earth pressure through fill onto buried box culverts and pipes per AASHTO LRFD and CSA S6. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Live Loads on Buried Structures — AASHTO LRFD & CSA S6 Preview",
+  "category": "Loads",
+  "sourceWorkbook": "Live Loads on Buried Structures",
+  "summary": "Wheel load dispersion, dynamic load allowance, transverse and longitudinal overlap mechanics, and earth pressure through fill onto buried structures.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Live Loads on Buried Structures",
+    "sourceUrl": "/learning/workbooks/live-loads-on-buried-structures",
+    "referenceUrl": "/learning/workbooks/live-loads-on-buried-structures",
+    "version": "Workbook catalog parity + AASHTO LRFD 9th & CSA S6:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "AASHTO LRFD (9th Ed. 2020) & CSA S6:19 (SI)",
+    "clauses": "AASHTO LRFD §3.6.1.2.5, §3.6.1.2.6, §3.6.2.2; CSA S6:19 Clauses 3.8.3.2, 3.8.4.5, 3.8.7.",
+    "units": "SI: mm, m, kN, kPa, m²",
+    "assumptions": [
+      "Truncated pyramidal wheel load dispersion through compacted backfill soil.",
+      "AASHTO select granular fill factor k = 1.15 or classical 2:1 distribution slope k = 1.00.",
+      "Dynamic load allowance decreases with depth per code specifications, reaching minimum at deep fill."
+    ],
+    "limitations": [
+      "Shallow fill depths H < 0.60m require top slab flexural strip width provisions rather than pyramidal earth dispersion per AASHTO §3.6.1.2.6.",
+      "Beta engineering preview only; licensed AASHTO and CSA S6 normative clause verification pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-21",
+    "evidence": {
+      "testCount": 8,
+      "source": "Live Loads on Buried Structures workbook layout & AASHTO LRFD / CSA S6 wheel load dispersion benchmarks",
+      "expected": "AASHTO HL-93 truck drive wheel at H=1.20m (P=72.5kN, w0=0.51m, l0=0.25m, Sx=1.80m, k=1.15): W1=1.89m > Sx (transverse overlap confirmed), W2=3.69m, A2=6.015m², q2=28.15 kPa, DLA=+16.8%.",
+      "actual": "All 8 native Node tests passed; exact analytical parity verified for single patch, dual axle overlap, 4-load biaxial overlap, DLA attenuation, and depth sweep.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "dbb19de4a0e1e7cd772a81b6583a9eed839da94a",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed AASHTO LRFD and CSA S6 code text audit, published bridge agency benchmark comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/live-loads-on-buried-structures.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

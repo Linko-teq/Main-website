@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Live Loads on Buried Structures Application Artwork</title>
+  <desc id="description">Engineering illustration of heavy highway vehicle wheel load distribution through earth fill onto buried structures showing single wheel, dual wheel, and four-load tandem arrangements per AASHTO LRFD and CSA S6.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="soilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="pressureGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Header Banner -->
+  <g transform="translate(44, 45)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="2">LINKOTEQ  /  INFRASTRUCTURE &amp; FOUNDATIONS  /  MODULE 45</text>
+    <text x="0" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f8fafc">Live Loads on Buried Structures</text>
+    <text x="0" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#94a3b8">AASHTO LRFD &amp; CSA S6 wheel load spread, overlap mechanics, and earth pressure through fill</text>
+  </g>
+
+  <!-- Left Main Card: Cross-Section Diagram -->
+  <g transform="translate(44, 145)">
+    <rect width="536" height="470" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+    
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Wheel Load Soil Dispersion Cross-Section</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Truncated pyramidal spread through compacted fill onto buried box culvert</text>
+
+    <!-- Structural Cross-Section Drawing -->
+    <g transform="translate(24, 95)">
+      <!-- Surface Ground Line & Asphalt -->
+      <rect x="10" y="25" width="468" height="12" fill="#334155" stroke="#475569" stroke-width="1"/>
+      <line x1="10" y1="25" x2="478" y2="25" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Highway Dual Wheels (Vehicle Axle) -->
+      <!-- Left Wheel -->
+      <rect x="110" y="5" width="30" height="20" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M 125 -10 L 125 5" stroke="#38bdf8" stroke-width="2"/>
+      <polygon points="125,5 121,-2 129,-2" fill="#38bdf8"/>
+      
+      <!-- Right Wheel -->
+      <rect x="290" y="5" width="30" height="20" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M 305 -10 L 305 5" stroke="#38bdf8" stroke-width="2"/>
+      <polygon points="305,5 301,-2 309,-2" fill="#38bdf8"/>
+
+      <!-- Wheel spacing line Sx = 1.80m -->
+      <line x1="125" y1="-8" x2="305" y2="-8" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- Soil Fill Zone -->
+      <rect x="10" y="37" width="468" height="190" fill="url(#soilGrad)" stroke="#451a03" stroke-width="1"/>
+
+      <!-- Spread Envelope: Truncated Pyramidal Spread Pyramids -->
+      <!-- Left dispersion cone -->
+      <polygon points="110,37 140,37 205,227 45,227" fill="url(#pressureGrad)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Right dispersion cone -->
+      <polygon points="290,37 320,37 385,227 225,227" fill="url(#pressureGrad)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <!-- Overlap Zone Highlight in Center -->
+      <polygon points="205,227 225,227 215,165" fill="#f59e0b" opacity="0.4"/>
+
+      <!-- Buried Concrete Box Culvert Structure at Depth H -->
+      <!-- Top Slab -->
+      <rect x="60" y="227" width="360" height="25" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- Left Wall -->
+      <rect x="60" y="252" width="25" height="95" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- Right Wall -->
+      <rect x="395" y="252" width="25" height="95" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- Bottom Slab -->
+      <rect x="60" y="347" width="360" height="25" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <!-- Culvert Opening Interior -->
+      <rect x="85" y="252" width="310" height="95" fill="#0b1120" stroke="#334155" stroke-width="1"/>
+
+      <!-- Depth H Dimension Line -->
+      <line x1="450" y1="25" x2="450" y2="227" stroke="#38bdf8" stroke-width="1.5"/>
+      <polygon points="450,25 447,33 453,33" fill="#38bdf8"/>
+      <polygon points="450,227 447,219 453,219" fill="#38bdf8"/>
+
+      <!-- Dimension and Annotation Labels -->
+      <text x="215" y="-14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#f59e0b">Transverse Spacing Sx</text>
+      <text x="440" y="130" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">Depth of Fill H</text>
+      <text x="240" y="244" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Buried Structure Crown Slab</text>
+      <text x="240" y="305" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#64748b">Clear Opening S</text>
+      <text x="20" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#d97706">Backfill Soil (gamma)</text>
+      <text x="215" y="218" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f59e0b">Overlap Zone</text>
+    </g>
+  </g>
+
+  <!-- Right Top Card: Three Load Arrangements & Overlap Mechanics -->
+  <g transform="translate(604, 145)">
+    <rect width="552" height="225" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+    
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Three Structural Load Arrangements</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Workbook methodology comparing patch geometry, overlap states, and pressures</text>
+
+    <!-- Mini Arrangement Badges/Cards -->
+    <!-- Arrangement 1: Single Wheel -->
+    <g transform="translate(24, 72)">
+      <rect width="156" height="128" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Single Wheel</text>
+      <text x="14" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Load: P * (1 + IM)</text>
+      <text x="14" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Width: w0 + k*H</text>
+      <text x="14" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Length: l0 + k*H</text>
+      <text x="14" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">Area: W1 x L1</text>
+    </g>
+
+    <!-- Arrangement 2: Dual Wheels -->
+    <g transform="translate(198, 72)">
+      <rect width="156" height="128" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">2. Dual Wheels</text>
+      <text x="14" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Axle: 2 * P * (1+IM)</text>
+      <text x="14" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Spacing: Sx = 1.80m</text>
+      <text x="14" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#f59e0b">Overlap: W1 &gt; Sx</text>
+      <text x="14" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">Width: Sx + W1</text>
+    </g>
+
+    <!-- Arrangement 3: Four Wheels -->
+    <g transform="translate(372, 72)">
+      <rect width="156" height="128" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">3. Four-Load</text>
+      <text x="14" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Tandem: 4 * P</text>
+      <text x="14" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Axle Spacing: Sy</text>
+      <text x="14" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#f59e0b">Biaxial Overlap</text>
+      <text x="14" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">Area: W4 x L4</text>
+    </g>
+  </g>
+
+  <!-- Right Bottom Card: Normative Standards & Depth Attenuation -->
+  <g transform="translate(604, 390)">
+    <rect width="552" height="225" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+    
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Governing Standards &amp; Soil Pressure</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Dynamic load attenuation and soil dead load interaction</text>
+
+    <!-- Content Rows -->
+    <g transform="translate(24, 75)">
+      <!-- Row 1: AASHTO -->
+      <rect x="0" y="0" width="504" height="38" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="14" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">AASHTO LRFD 9th</text>
+      <text x="160" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Spread 1.15; IM = 33%*(1-0.41H) &gt;= 0%</text>
+
+      <!-- Row 2: CSA S6 -->
+      <rect x="0" y="46" width="504" height="38" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="14" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">CSA S6:19 (CHBDC)</text>
+      <text x="160" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">CL-625; DLA = 40%*(1-0.41H) &gt;= 10%</text>
+
+      <!-- Row 3: Soil Overburden -->
+      <rect x="0" y="92" width="504" height="38" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="14" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Soil Dead Load</text>
+      <text x="160" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#38bdf8">sigma_v = gamma * H; Surcharge = K * q_v</text>
+    </g>
+  </g>
+</svg>
