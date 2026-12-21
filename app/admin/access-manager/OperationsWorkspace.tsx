@@ -5,6 +5,7 @@ import { ArrowUpRight, Boxes, GitPullRequest, Layers3, Megaphone, Network } from
 import GitHubProgress from "./GitHubProgress";
 import Gpt7IntegrationHealth from "./Gpt7IntegrationHealth";
 import GitHubMaintenance from "./GitHubMaintenance";
+import ConnectionHealth from "./ConnectionHealth";
 import { additionalDevelopmentTools } from "@/lib/command-center/development-tools";
 import BlogReports from "./BlogReports";
 import NewsReports from "./NewsReports";
@@ -351,8 +352,8 @@ export default function OperationsWorkspace({ token, employee = false, previewSn
     </nav>
 
     {view === "coordination" && <>
-      <div className={styles.panel}>
-        <div className={styles.title}><Network aria-hidden="true" /><h2>نقشهٔ تحویل کار بین GPTها</h2></div>
+      <details className={styles.fold}>
+        <summary><Network aria-hidden="true" /><span>نقشهٔ تحویل کار بین GPTها</span></summary>
         <div className={styles.orchestrator}><b dir="ltr">GPT-4</b><div><strong>هماهنگ‌کننده</strong>
           <p>وابستگی‌ها و نسخهٔ Core را تطبیق می‌دهد، مسئول مرحلهٔ بعد را مشخص می‌کند و شواهد تست، امنیت و استقرار را جداگانه بررسی می‌کند.</p></div></div>
         <ol className={styles.flow}>{steps.map(([agent, name, output]) => <li key={name}>
@@ -364,19 +365,19 @@ export default function OperationsWorkspace({ token, employee = false, previewSn
           <p><b dir="ltr">GPT-4 → GPT-8</b><br />شواهد قابلیت و نسخهٔ تأییدشده برای تهیهٔ محتوا</p>
         </div>
         <a href={`${canonical}/orchestration/AGENT_HANDOFF_WORKFLOW.md`}>قرارداد تحویل کار در GitHub <ArrowUpRight size={15} /></a>
-      </div>
-      <div className={styles.panel}>
-        <div className={styles.title}><GitPullRequest aria-hidden="true" /><h2>پیگیری هماهنگی از روی شواهد</h2></div>
+      </details>
+      <details className={styles.fold}>
+        <summary><GitPullRequest aria-hidden="true" /><span>پیگیری هماهنگی از روی شواهد</span></summary>
         <div className={styles.aux}>
           <div><b>Importer · تحویل مشخصات</b><p>تحویل GPT-1 به GPT-2 مستند شده. شاهد قدیمی است و از آن وضعیت اجرای فعلی استنباط نمی‌شود.</p><a href="https://github.com/Linko-teq/linkoteq-structural-importer/blob/main/handoffs/gpt1-to-gpt2.md">پروندهٔ تحویل در GitHub</a></div>
           <div><b>Core · تطبیق نسخه</b><p>{snapshot ? <span dir="ltr">{snapshot.latestAvailableVersion}</span> : "نسخه از سوابق Core خوانده می‌شود."} · ماتریس مهاجرت و موانع هر ابزار</p><a href={`${canonical}/orchestration/core-v06-migration/matrix-2026-11-13.md`}>ماتریس مهاجرت</a></div>
           <div><b>پروندهٔ هر ابزار</b><p>شاهد ثبت‌شده، بازبینی بعدی و نقش مسئول را در نمای توسعه ببینید.</p><button type="button" onClick={() => setView("tools")}>باز کردن توسعهٔ ابزارها</button></div>
         </div>
-      </div>
+      </details>
     </>}
 
-    {view === "tools" && <div className={styles.panel}>
-      <div className={styles.title}><Boxes aria-hidden="true" /><h2>مراحل توسعهٔ ابزارها</h2></div>
+    {view === "tools" && <details className={styles.fold}>
+      <summary><Boxes aria-hidden="true" /><span>مراحل توسعهٔ ابزارها</span></summary>
       {failed ? <p role="alert">سوابق مخزن در دسترس نیست. صفحه را دوباره بارگذاری کنید.</p> : !snapshot ? <p role="status">در حال خواندن سوابق ابزارها…</p> : <>
         {employee && tools.length === 0 && <p>هنوز دسترسی Operations برای ابزاری به شما اختصاص داده نشده است.</p>}
         <p className={styles.muted}>نمای شواهد مخزن تا <bdi>{snapshot.inspectedAt}</bdi>. مرحلهٔ برجسته محل شاهد ثبت‌شده را نشان می‌دهد. نتیجهٔ تست آزمایشی، تأیید مالک و آزمون محیط اصلی جداگانه ثبت می‌شوند.</p>
@@ -429,12 +430,18 @@ export default function OperationsWorkspace({ token, employee = false, previewSn
           </>}
         </article>}
       </>}
-    </div>}
+    </details>}
 
-    {!employee && view === "github" && (previewSnapshot ? <div className={styles.panel}><h2>وضعیت و پاک‌سازی GitHub</h2><p>این بخش و همهٔ دکمه‌های مدیریت آن در نسخهٔ واقعی حفظ شده‌اند. داده‌ها و عملیات واقعی فقط پس از ورود مالک در دسترس‌اند.</p><a href="/admin/access-manager">باز کردن نسخهٔ کامل با ورود مالک</a></div> : <GitHubMaintenance token={token} />)}
+    {!employee && view === "github" && (previewSnapshot ? <div className={styles.panel}><h2>وضعیت و پاک‌سازی GitHub</h2><p>این بخش و همهٔ دکمه‌های مدیریت آن در نسخهٔ واقعی حفظ شده‌اند. داده‌ها و عملیات واقعی فقط پس از ورود مالک در دسترس‌اند.</p><a href="/admin/access-manager">باز کردن نسخهٔ کامل با ورود مالک</a></div> : <>
+      <details className={styles.fold}>
+        <summary>{language === "fa" ? "بررسی سلامت اتصال‌ها" : "Connection Health"}</summary>
+        <ConnectionHealth token={token} />
+      </details>
+      <GitHubMaintenance token={token} />
+    </>)}
 
-    {view === "marketing" && <div className={styles.panel}>
-      <div className={styles.title}><Megaphone aria-hidden="true" /><h2>گردش‌کار بازاریابی <bdi>GPT-8</bdi></h2></div>
+    {view === "marketing" && <details className={styles.fold}>
+      <summary><Megaphone aria-hidden="true" /><span>گردش‌کار بازاریابی <bdi>GPT-8</bdi></span></summary>
       <div className={`${styles.toolPicker} ${styles.marketingTabs}`} aria-label="انتخاب گردش‌کار بازاریابی">
         <button type="button" aria-pressed={marketing === "overview"} onClick={() => setMarketing("overview")}>Overview</button>
         <button type="button" aria-pressed={marketing === "blog"} onClick={() => setMarketing("blog")}>وبلاگ و شبکه‌های اجتماعی</button>
@@ -463,6 +470,6 @@ export default function OperationsWorkspace({ token, employee = false, previewSn
         <button type="button" onClick={() => setMarketing("news")}>نمایش لینک‌های ویدیو در اخبار</button>
       </>}
       <a href={`${canonical}/knowledge/gpt8/SCHEDULE_AND_APPROVALS.md`}>تقویم و قواعد انتشار <ArrowUpRight size={15} /></a>
-    </div>}
+    </details>}
   </section>;
 }

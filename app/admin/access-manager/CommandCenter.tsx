@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import ConnectionHealth from "./ConnectionHealth";
 import ModuleInbox from "./ModuleInbox";
 import OperationsWorkspace from "./OperationsWorkspace";
 import CoreHistory from "./CoreHistory";
@@ -13,7 +12,7 @@ export default function CommandCenter({token,section,onAccess,language,onLanguag
  async function load(){setBusy(true);setError("");try{const r=await fetch("/api/admin/access-manager/core",{headers:{Authorization:`Bearer ${token}`},cache:"no-store"});const b=await r.json();if(!r.ok)throw new Error(b.error);setData(b);}catch(e){setError(e instanceof Error?e.message:"Unable to load Core records");}finally{setBusy(false);}}
  useEffect(()=>{if(section!=="Operations")void load();},[token,section]); // Each request is independently authorized by the server.
  async function review(id:string,decision:string){setBusy(true);setError("");try{const r=await fetch("/api/admin/access-manager/core",{method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify({releaseId:id,decision,reason})});const b=await r.json();if(!r.ok)throw new Error(b.error);setReason("");await load();}catch(e){setError(e instanceof Error?e.message:"Review failed");}finally{setBusy(false);}}
- if(section==="Operations")return <><ConnectionHealth token={token}/><OperationsWorkspace token={token} language={language} onLanguageChange={onLanguageChange}/></>;
+ if(section==="Operations")return <OperationsWorkspace token={token} language={language} onLanguageChange={onLanguageChange}/>;
  return <section aria-label={section} style={{minWidth:0}}><h2>{section}</h2>{error&&<p role="alert">{error}</p>}
  <button type="button" onClick={()=>void load()} disabled={busy}>Refresh release records</button>
  {section==='Owner Approval Inbox'&&<><ModuleInbox token={token}/><p>Access approvals and Core release reviews share this entry point. Existing access review controls remain in Access Manager.</p><div style={{display:'flex',flexWrap:'wrap',gap:10}}>{['Employees','Beta Access','Pro Rewards'].map(s=><button key={s} onClick={()=>onAccess(s)}>{s}</button>)}</div></>}

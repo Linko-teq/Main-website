@@ -113,13 +113,16 @@ export default function GitHubMaintenance({ token, repository }: { token: string
   }
   return <section className={styles.panel} aria-label="وضعیت و پاک‌سازی GitHub">
     <h2>وضعیت و پاک‌سازی GitHub · {repository ? <bdi>{repository.split('/')[1]}</bdi> : 'همهٔ مخزن‌های ثبت‌شده'}</h2>
+    <details className={styles.fold}>
+      <summary>انتخاب مخزن و به‌روزرسانی وضعیت</summary>
     <p>PR باز، برنچ باقی‌مانده و تغییرات نسبت به شاخهٔ اصلی. هیچ موردی خودکار بسته، حذف یا مرج نمی‌شود. قدیمی بودن و CI سبزِ گذشته به معنی بی‌نیازی یا امن بودن مرج نیست.</p>
     <button type="button" disabled={busy} onClick={() => { setMessage(''); setRevision(v => v + 1); }}>{repository ? 'به‌روزرسانی وضعیت این ابزار' : 'خواندن دوبارهٔ همهٔ مخزن‌ها'}</button>
     {!repository && <div className={styles.toolPicker}>{repos.map(repo => <button type="button" key={repo} disabled={busy} aria-pressed={selected === repo} onClick={() => { setSelected(repo); setReview(null); setPendingAction(null); }}><bdi>{repo.split('/')[1]}</bdi> · {records[repo] ? `${records[repo].complete ? '' : 'حداقل '}${records[repo].pullRequests.length} PR / ${records[repo].branches.filter(b => b.name !== records[repo].defaultBranch).length} برنچ فرعی` : errors[repo] ? 'دریافت ناموفق' : 'در حال خواندن…'}</button>)}</div>}
+    </details>
     <div ref={feedback} tabIndex={-1} style={{ scrollMarginTop: 100 }} aria-live="polite">
     {message && <p role="alert">{message}</p>}
     {busy && <p role="status">در حال بررسی وضعیت فعلی GitHub…</p>}
-    {review && <section className={styles.next} aria-label="بازبینی مورد انتخاب‌شده">
+    {review && <details open className={styles.fold}><summary>بازبینی مورد انتخاب‌شده</summary><section className={styles.next} aria-label="بازبینی مورد انتخاب‌شده">
       <h3><bdi>{review.pr ? `PR #${review.pr}` : review.branch}</bdi></h3>
       <p>{recommendations[review.recommendation]}</p>
       <p>{review.evidence.ahead} کامیت اختصاصی · {review.evidence.behind} کامیت عقب از شاخهٔ اصلی · آخرین کامیت {date(review.committedAt)}</p>
@@ -146,28 +149,33 @@ export default function GitHubMaintenance({ token, repository }: { token: string
         <button type="button" disabled={busy} onClick={() => setPendingAction(null)}>انصراف</button>
         <p>قبل از اجرا، سرشاخه و شاخهٔ اصلی دوباره بررسی می‌شوند؛ تغییر نسخه نیازمند بررسی مجدد است. GitHub نیز محدودیت‌های مخزن را اعمال می‌کند.</p>
       </div>}
-    </section>}
+    </section></details>}
     </div>
     {errors[selected] && <p role="alert">{errors[selected]}</p>}
     {current && <>
       <h3><bdi>{selected}</bdi></h3>
+    <details className={styles.fold}><summary>وضعیت مخزن و دسترسی‌ها</summary>
       <p>شاخهٔ اصلی: <bdi>{current.defaultBranch}</bdi> · آخرین دریافت: {date(current.checkedAt)}</p>
       {!current.complete && <p role="alert">فهرست ناقص است؛ تعدادها حداقل هستند و اقدام نیازمند بررسی کامل است.</p>}
       {!current.writesConfigured && <p>دسترسی نوشتن سرور تنظیم نشده؛ بررسی‌ها فعال‌اند. بستن، حذف و مرج از داخل کامند سنتر تا تنظیم دسترسی نوشتن غیرفعال‌اند؛ لینک GitHub در دسترس است.</p>}
       {current.accessLevel === 1 && <p>سطح شما فقط مشاهده است؛ ارزیابی و اقدام نیاز به مجوز بالاتر مالک دارد.</p>}
-      <h4>درخواست‌های ادغام باز · {current.pullRequests.length}</h4>
+    </details>
+      <details className={styles.fold}><summary>درخواست‌های ادغام باز · {current.pullRequests.length}</summary>
       {current.pullRequests.length === 0 && <p>PR بازی در این دریافت نیست.</p>}
       <ul>{current.pullRequests.map(pr => <li key={pr.number}>
         <a href={pr.url}><bdi>#{pr.number} · {pr.title}</bdi></a> · آخرین فعالیت {date(pr.updatedAt)} · {pr.draft ? 'پیش‌نویس' : 'باز'} · <bdi>{pr.head} → {pr.base}</bdi>
         {Date.now() - Date.parse(pr.updatedAt) > 30 * 86400000 && <strong> · بیش از ۳۰ روز بدون فعالیت؛ نیازمند بازبینی</strong>}
         <button type="button" disabled={busy || (current.accessLevel ?? 4) < 2} onClick={() => void examine({ pr: pr.number })}>بررسی نسبت به نسخهٔ فعلی</button>
       </li>)}</ul>
+    </details>
+      <details className={styles.fold}><summary>برنچ‌ها · {current.branches.length}</summary>
       <p>برنچ باقی‌مانده با سرشاخهٔ ثبت‌شده در PR مرج‌شده: {current.mergedCandidatesComplete ? '' : 'حداقل '}{current.branches.filter(b => b.name !== current.defaultBranch && b.mergedHead).length} · کاندید بررسی برای حذف، با کنترل مجدد محافظت و PR باز.</p>
-      <h4>برنچ‌ها · {current.branches.length}</h4>
+
       <ul>{current.branches.map(branch => <li key={branch.name}>
         <a href={`https://github.com/${selected}/tree/${encodeURIComponent(branch.name)}`}><bdi>{branch.name}</bdi></a> · {branch.protected ? 'محافظت‌شده / حذف ممنوع' : branch.openPulls.length ? `${branch.openPulls.length} PR باز` : branch.mergedHead ? 'سرشاخه در PR مرج شده؛ کاندید ارزیابی حذف' : 'بدون PR باز؛ به معنی متروک بودن نیست'}
         <button type="button" disabled={busy || (current.accessLevel ?? 4) < 2} onClick={() => void examine({ branch: branch.name })}>ارزیابی برنچ</button>
       </li>)}</ul>
+    </details>
     </>}
 
   </section>;

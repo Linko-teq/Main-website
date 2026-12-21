@@ -90,3 +90,12 @@
  .accountingNav { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .accountingWorkspace h2 { font-size:24px; }
 }
+
+.fold {margin-block:12px;min-width:0;border:1px solid #cadbe4;border-radius:12px;background:white;color:#17334b;padding-inline:clamp(10px,2vw,20px);overflow-wrap:anywhere}
+.fold[open] {padding-bottom:14px}
+.fold > summary {display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:50px;font-size:1rem;font-weight:700;line-height:1.55;padding-block:8px}
+.fold > summary::-webkit-details-marker {display:none}
+.fold > summary::after {content:"";width:9px;height:9px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline-start:auto;margin-inline-end:5px}
+.fold[open] > summary::after {transform:rotate(225deg)}
+.fold[open] > summary {border-bottom:1px solid #e0eaf0;margin-bottom:12px}
+.fold > summary:hover {color:#145f9e}
