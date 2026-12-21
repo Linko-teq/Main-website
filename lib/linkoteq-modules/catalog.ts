@@ -1573,6 +1573,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "effective-concrete-stiffness-for-sap",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/effective-concrete-stiffness-for-sap-application.svg",
+    "alt": "Multi-story reinforced concrete building frame modeled in SAP2000 and ETABS with cross-section inset showing transformed cracked section analysis and CSI property modification factors.",
+    "caption": "Typical application: structural concrete frame building analysis with cracked section property modification factors in SAP2000 and ETABS. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Effective Concrete Stiffness for SAP — ACI 318 & CSA A23.3 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Effective Concrete Stiffness for SAP",
+  "summary": "Transformed cracked section mechanics, Bischoff and Branson effective moment of inertia formulations, and CSI SAP2000 / ETABS frame property modification factors per ACI 318-19 and CSA A23.3:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Effective Concrete Stiffness for SAP",
+    "sourceUrl": "/learning/workbooks/effective-concrete-stiffness-for-sap",
+    "referenceUrl": "/learning/workbooks/effective-concrete-stiffness-for-sap",
+    "version": "Workbook catalog parity + ACI 318-19 & CSA A23.3:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19 & CSA A23.3:19 (SI)",
+    "clauses": "ACI 318-19 §6.6.3.1.1, §24.2.3.5; CSA A23.3:19 Cl. 10.14.1.2, Cl. 9.8.2.3; CSI SAP2000 Frame Property Modifiers.",
+    "units": "SI: mm, m, kN, kN·m, MPa, mm²",
+    "assumptions": [
+      "Linear elastic cracked reinforced concrete cross-section mechanics with modular ratio n = Es / Ec.",
+      "Effective flexural rigidity Ie computed using Bischoff equation (ACI 318-19 §24.2.3.5 / CSA A23.3-19) and classical Branson equation.",
+      "Frame property modification factors output directly in SAP2000 format (f11, f12, f13, f22, f33, mass, weight)."
+    ],
+    "limitations": [
+      "Formulated for linear elastic frame analysis; does not model non-linear fiber hinges or dynamic pushover curves.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3 normative clause verification and published textbook benchmark audit pending. Not approved for professional engineering use."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-21",
+    "evidence": {
+      "testCount": 7,
+      "source": "Effective Concrete Stiffness for SAP workbook layout & classical ACI 318 / CSA A23.3 cracking benchmarks",
+      "expected": "Typical beam (b=350, h=600, fc=30, As=1500, Ma=150): Ec=25743MPa, Mcr=71.3kN·m, c=155.6mm, Icr=2.19×10⁹mm⁴, Ie=2.56×10⁹mm⁴, f33=0.4071 (vs 0.35 table). Column (P=1500, Ma=120): uncracked, Ie=Ig, f33=1.000 (vs 0.70 table).",
+      "actual": "All 7 native Node tests passed; transformed uncracked Aut/Iut, elastic cracked neutral axis c, Icr, and Bischoff/Branson Ie verified within 1e-9 tolerance.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "a6fcc5f3fa08905ea608ed9b6321dc8cf2c8fdc0",
+      "status": "Node v22.23.5: 7/7 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 and CSA A23.3 text audit, published CSI benchmark comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/effective-concrete-stiffness-for-sap.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

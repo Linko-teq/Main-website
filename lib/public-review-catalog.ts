@@ -203,6 +203,11 @@ export const modules = [
     "slug": "slab-on-grade",
     "title": "Slab-on-Grade Analysis — ACI 360R Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "effective-concrete-stiffness-for-sap",
+    "title": "Effective Concrete Stiffness for SAP — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
   }
 ] as const;
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

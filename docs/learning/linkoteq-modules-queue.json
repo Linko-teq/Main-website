@@ -2223,14 +2223,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 & CSI SAP2000 (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/effective-concrete-stiffness-for-sap",
+      "risk": "Unverified: licensed ACI/CSA normative review and flanged T-beam effective width pending",
       "route": "/knowledge/linkoteq-modules/effective-concrete-stiffness-for-sap",
       "stage": 2,
-      "status": "Not built",
-      "priority": 4
+      "status": "Implemented BETA effective concrete stiffness preview (transformed uncracked Aut/Iut, elastic cracked neutral axis c, Icr, Bischoff and Branson Ie, and CSI SAP2000 / ETABS frame property modifiers); 7/7 native Node tests passed; 1e-9 analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "a6fcc5f3fa08905ea608ed9b6321dc8cf2c8fdc0",
+      "testBlobSha": "b02ec33a1bfa2b2ba8430230d37869684e7d7063",
+      "normativeVerification": "Unverified; licensed ACI 318-19 §6.6.3 and CSA A23.3:19 Cl. 10.14 text audit pending",
+      "workbookParity": "Verified against Effective Concrete Stiffness for SAP workbook layout and transformed cracked section mechanics (1e-9)"
     },
     {
       "module": "AutoCAD Title Block Tags",
