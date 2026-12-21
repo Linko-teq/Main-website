@@ -113,3 +113,7 @@ For rollback, revert the affected squash commit via a tested PR. Reverting the c
 ## Command Center interface · 21 December 2026
 
 PR #205, head 3554aecfda0670bf126fa4d40602c7cb73f18261, merged cf94f7420d95bfaf0b5e2f7897850c4a296f5343. Git deployment dpl_CQ4v65sNjPybWgJaKEWPJACk1zod reached READY with the production alias. The admin route and updated shared chunk returned 200. Preview and production served the same disclosure chunk. PR checks passed. Local regression suite passed 13 tests. Simulated UI checks covered five independent disclosures, retained failed results and employee and preview restrictions. Owner-only end-to-end verification remains pending. This UI change does not resolve provider configuration or quota issues. Revert the squash via a checked PR if needed.
+
+## Provider routing · 21 December 2026
+
+PR #207 head 76ad458b00025e4983a76f68367a4f8023151148 passed Command Center checks and preview. Merge bf6ca31c5bd229e3a156f27e4c205abdc941c377 reached production on dpl_6smvfZfa9sk3WtpeHXWM6yhRfnB1. The admin page and new client chunk returned HTTP 200 on the production alias. Direct API reads, production build metadata, publisher account checks and Windsor image action discovery are separate. No write test. The deployed publisher source matched the code used in the simulated integration test with five mock reads and zero writes. Fifteen local tests passed. Owner-session provider outcomes, posting rights and video delivery remain unverified. No new credentials or permissions. Revert via a tested PR if necessary.
