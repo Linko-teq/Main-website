@@ -38,10 +38,18 @@ export async function POST(request:Request){
  else if(!videoSignature(bytes))throw Error('real_mp4_required');
  const githubPath=`public/marketing/news/${id}/${media.id}.${media.kind==='image'?'jpg':'mp4'}`;
  // Public delivery can work independently while a GitHub credential is repaired.
- const {data:validated,error:validationError}=await db.from('news_workspace_media').update({status:'ready'}).eq('id',media.id).neq('status','failed').select('id').maybeSingle();
+ const {data:validated,error:validationError}=await db.from('news_workspace_media').update({status:'ready'}).eq('id',media.id).neq('status','failed').select().maybeSingle();
  if(validationError)throw Error('upload_validation_save_failed');
  if(!validated)throw Error('media_removed');
- const sha=await commitNewsFiles([{path:githubPath,content:bytes.toString('base64')}]);
+ let sha:string;
+ try{sha=await commitNewsFiles([{path:githubPath,content:bytes.toString('base64')}]);}
+ catch(archiveError){
+  // Validation succeeded; a separate GitHub archive failure must not invalidate real Storage bytes.
+  // Never claim GitHub success, and never initiate an external publication from this route.
+  const message=archiveError instanceof Error?archiveError.message:'';
+  const archive_warning=/^github_[a-z_]+$/.test(message)?message:'github_media_request_failed';
+  return NextResponse.json({media:validated,archive_warning},{headers:newsHeaders});
+ }
  const {data:saved,error:save}=await db.from('news_workspace_media').update({status:'ready',github_path:githubPath,github_commit:sha}).eq('id',media.id).neq('status','failed').select().maybeSingle();if(save)throw Error('github_saved_finalize_again');if(!saved)throw Error('media_removed');
  return NextResponse.json({media:saved},{headers:newsHeaders});
  }catch(error){return newsError(error);}

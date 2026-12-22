@@ -19,7 +19,7 @@ function defaultCopy(report:WorkspaceReport,platform:Platform,kind:MediaKind){
  if(!description.includes(report.source_url))description+=`\n\nSource: ${report.source_url}`;
  return {description,hashtags:tags};
 }
-const errors:Record<string,string>={invalid_news_zip:'فایل ZIP معتبر نیست یا از ۶۰ مگابایت بیشتر است.',zip_requires_six_jpegs:'فایل ZIP باید دقیقاً پنج اسلاید JPEG و یک کلاژ JPEG داشته باشد؛ فایل‌های اضافی را حذف کنید.',zip_invalid_jpeg:'حداقل یکی از فایل‌های داخل ZIP تصویر JPEG معتبر نیست.',zip_image_dimensions_invalid:'پنج تصویر باید ۱۲۰۰×۱۲۰۰ و کلاژ باید ۱۶۰۰×۱۲۰۰ پیکسل باشد.',publish_already_claimed:'این ارسال قبلاً آغاز شده است؛ وضعیت را تازه‌سازی کنید.',existing_publication_requires_reconciliation:'برای این خبر قبلاً ارسال ثبت شده؛ ابتدا نتیجهٔ قبلی را بررسی کنید.',github_media_write_denied:'توکن سرور مجوز نوشتن در مخزن Main-website ندارد. فایل بارگذاری شده و ثبت در GitHub را می‌توانید دوباره امتحان کنید.',image_requires_1200_square_or_1600_collage:'اسلاید باید ۱۲۰۰×۱۲۰۰ و تصویر کلاژ ۱۶۰۰×۱۲۰۰ پیکسل باشد.',media_required_upload_and_finalize:'رسانه‌های لازم و کلاژ را ابتدا بارگذاری کنید.',description_length_invalid:'توضیح حداقل ۴۰ نویسه باشد و از محدودیت شبکه بیشتر نشود.',publish_provider_not_configured:'اتصال انتشار روی سرور پیکربندی نشده است.'};
+const errors:Record<string,string>={invalid_news_zip:'فایل ZIP معتبر نیست یا از ۶۰ مگابایت بیشتر است.',zip_requires_six_jpegs:'فایل ZIP باید دقیقاً پنج اسلاید JPEG و یک کلاژ JPEG داشته باشد؛ فایل‌های اضافی را حذف کنید.',zip_invalid_jpeg:'حداقل یکی از فایل‌های داخل ZIP تصویر JPEG معتبر نیست.',zip_image_dimensions_invalid:'پنج تصویر باید ۱۲۰۰×۱۲۰۰ و کلاژ باید ۱۶۰۰×۱۲۰۰ پیکسل باشد.',publish_already_claimed:'این ارسال قبلاً آغاز شده است؛ وضعیت را تازه‌سازی کنید.',existing_publication_requires_reconciliation:'برای این خبر قبلاً ارسال ثبت شده؛ ابتدا نتیجهٔ قبلی را بررسی کنید.',github_media_write_denied:'توکن‌های سرور مجوز آرشیو در مخزن Main-website ندارند؛ رسانه در Storage محفوظ است.',github_media_result_unknown:'نتیجه ثبت در GitHub نامشخص است؛ پیش از تلاش مجدد مخزن را بررسی کنید.',github_media_rate_limited:'محدودیت درخواست GitHub فعال است؛ نتیجه آرشیو را بررسی کنید.',github_branch_update_rejected:'GitHub به‌روزرسانی مستقیم شاخه main را رد کرد؛ مجوز و قوانین شاخه باید بررسی شوند.',github_branch_advanced_retry_finalize:'شاخه main هم‌زمان تغییر کرد؛ ثبت آرشیو نیازمند بررسی است.',image_requires_1200_square_or_1600_collage:'اسلاید باید ۱۲۰۰×۱۲۰۰ و تصویر کلاژ ۱۶۰۰×۱۲۰۰ پیکسل باشد.',media_required_upload_and_finalize:'رسانه‌های لازم و کلاژ را ابتدا بارگذاری کنید.',description_length_invalid:'توضیح حداقل ۴۰ نویسه باشد و از محدودیت شبکه بیشتر نشود.',publish_provider_not_configured:'اتصال انتشار روی سرور پیکربندی نشده است.'};
 Object.assign(errors,{publish_replacement_unavailable:'قابلیت جایگزینی هنوز روی سرور فعال نیست.',publish_replacement_changed:'وضعیت انتشار تغییر کرده؛ صفحه را تازه‌سازی کنید.',publish_delete_manual_required:'حذف مستقیم برای این پست در دسترس نیست؛ پست را در خود شبکه حذف کنید.',publish_delete_unconfirmed:'حذف مستقیم تأیید نشد. پست را در شبکه بررسی کنید؛ هنوز انتشار مجدد باز نشده است.',publish_replacement_unconfirmed:'ثبت حذف تأیید نشد؛ بعد از بررسی پست، حذف دستی را تأیید کنید.',media_video_remove_failed:'حذف ویدیو انجام نشد؛ دوباره تلاش کنید.',media_removed:'این ویدیو حذف شده است؛ فایل تازه‌ای انتخاب کنید.',media_video_selection_required:'ویدیوی جدید هنوز آماده یا تأیید نشده است. انتشار مسدود شد؛ دوباره فایل را انتخاب کنید.',publish_video_pin_unavailable:'نسخهٔ امن انتشار ویدیو هنوز فعال نیست.',publish_permission_denied:'مجوز انتشار مستقیم این حساب کافی نیست یا اعتبار اتصال تمام شده است.',publish_connection_check_failed:'بررسی اتصال سرور انجام نشد؛ تنظیمات انتشار مستقیم را بررسی کنید.',publish_provider_rejected:'شبکه درخواست را نپذیرفت؛ نتیجهٔ قبلی را پیش از هر ارسال بررسی کنید.',publish_media_processing_failed:'پردازش رسانه در شبکه ناموفق بود؛ نیازمند بررسی است.'});
 export default function NewsWorkspace({report,token,onRefresh}:{report:WorkspaceReport;token:string;onRefresh:()=>void}){
  const brief=briefValue(report.creative_brief),[platform,setPlatform]=useState<Platform>('instagram'),[kind,setKind]=useState<MediaKind>('image');
@@ -105,7 +105,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
    const result=await api('media',{action:'finalize',assetId:report.id,mediaId:init.mediaId});
    if(result.media?.id!==init.mediaId||result.media.status!=='ready')throw Error('media_video_selection_required');
    setSelectedVideo({...selection,id:init.mediaId,media:result.media});
-   setMessage('ویدیوی انتخاب‌شده آماده است؛ پیش از انتشار دوباره تأیید کنید.');onRefresh();
+   setMessage(result.archive_warning?'ویدیوی انتخاب‌شده در Storage معتبر است؛ آرشیو GitHub ناقص: '+(errors[result.archive_warning]||result.archive_warning):'ویدیوی انتخاب‌شده آماده است؛ پیش از انتشار دوباره تأیید کنید.');onRefresh();
   });
  }
  async function removeVideo(){
@@ -121,7 +121,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
   setMessage('در حال بررسی فایل ZIP و ابعاد تصاویر…');
   const files=await newsImagesFromZip(file);
   const failures:string[]=[];
-  let completed=0;
+  let completed=0,archived=0;
   try{
    for(let slot=0;slot<files.length;slot++){
     const image=files[slot];
@@ -131,14 +131,16 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
      const response=await fetch(init.uploadUrl,{method:'PUT',headers:{'Content-Type':image.type,'x-upsert':'false'},body:image});
      if(!response.ok)throw Error('upload_failed');
      setMessage('در حال تأیید و ثبت تصویر '+(slot+1)+' از ۶ در GitHub…');
-     await api('media',{action:'finalize',assetId:report.id,mediaId:init.mediaId});
+     const result=await api('media',{action:'finalize',assetId:report.id,mediaId:init.mediaId});
      completed++;
+     if(result.archive_warning)failures.push((slot+1)+': '+(errors[result.archive_warning]||result.archive_warning));
+     else archived++;
     }catch(error){
      const code=error instanceof Error?error.message:'request_failed';
      failures.push((slot+1)+': '+(errors[code]||code));
     }
    }
-   setMessage(failures.length?'ثبت کامل '+completed+' از ۶؛ خطاهای هر تصویر: '+failures.join(' | '):'هر شش تصویر از ZIP بارگذاری و در GitHub ثبت شدند.');
+   setMessage('تصاویر تأییدشده در Storage: '+completed+' از ۶؛ آرشیو GitHub: '+archived+' از ۶'+(failures.length?'؛ '+failures.join(' | '):''));
   }finally{onRefresh();}
  });}
  async function retryImageArchive(){await run(async()=>{
@@ -148,7 +150,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
    for(let slot=0;slot<6;slot++){
     const media=latest('image',slot);
     if(!media||media.github_path)continue;
-    try{await api('media',{action:'finalize',assetId:report.id,mediaId:media.id});completed++;}
+    try{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:media.id});if(result.archive_warning)failures.push((slot+1)+': '+(errors[result.archive_warning]||result.archive_warning));else completed++;}
     catch(error){const code=error instanceof Error?error.message:'request_failed';failures.push((slot+1)+': '+(errors[code]||code));}
    }
    setMessage('ثبت مجدد در GitHub: '+completed+(failures.length?'؛ '+failures.join(' | '):''));
@@ -201,7 +203,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  <label>MP4 · حداکثر ۸۰ مگابایت<input type="file" accept="video/mp4" aria-label="بارگذاری ویدیو" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void uploadVideo(f);e.target.value='';}}/></label>
  {currentVideo?.status==='ready'&&!currentVideo.github_path&&<p>ویدیو در Storage ذخیره و اعتبارسنجی شده است؛ ثبت آرشیو GitHub هنوز تکمیل نشده است.</p>}
  {currentVideo?.github_path&&<p><a href={`https://github.com/Linko-teq/Main-website/blob/main/${currentVideo?.github_path}`} target="_blank" rel="noreferrer">ویدیو در GitHub</a></p>}
- {report.media?.filter(m=>!m.github_path&&(m.kind!=='video'||(!videoCleared&&m.status!=='failed'&&m.id===(selectedVideo?selectedVideo.id:latestVideo?.id)))).map(m=><p key={m.id}>{m.filename} · ثبت در GitHub تکمیل نشده <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:m.id});if(m.kind==='video'){setApproved(false);setApprovedVideoId(null);if(result.media?.id!==m.id||result.media.status!=='ready')throw Error('media_video_selection_required');if(selectedVideo)setSelectedVideo({...selectedVideo,media:result.media});}setMessage('ثبت در GitHub تکمیل شد.');onRefresh();})}>تکمیل ثبت</button></p>)}
+ {report.media?.filter(m=>!m.github_path&&(m.kind!=='video'||(!videoCleared&&m.status!=='failed'&&m.id===(selectedVideo?selectedVideo.id:latestVideo?.id)))).map(m=><p key={m.id}>{m.filename} · ثبت در GitHub تکمیل نشده <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:m.id});if(m.kind==='video'){setApproved(false);setApprovedVideoId(null);if(result.media?.id!==m.id||result.media.status!=='ready')throw Error('media_video_selection_required');if(selectedVideo)setSelectedVideo({...selectedVideo,media:result.media});}setMessage(result.archive_warning?'رسانه معتبر است؛ آرشیو GitHub ناقص: '+(errors[result.archive_warning]||result.archive_warning):'ثبت در GitHub تکمیل شد.');onRefresh();})}>تکمیل ثبت</button></p>)}
  </section>
  <section aria-label="انتشار جداگانه شبکه‌ها" style={{paddingTop:20}}><h4>توضیح، هشتگ و انتشار هر شبکه</h4>
  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{(['instagram','facebook','linkedin'] as Platform[]).map(p=><button key={p} type="button" aria-pressed={platform===p} disabled={busy} onClick={()=>{setPlatform(p);setApproved(false);setPostUrl('');}}>{p}</button>)}</div>
