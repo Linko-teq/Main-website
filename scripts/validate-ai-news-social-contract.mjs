@@ -40,3 +40,5 @@ validateSharedMarketingPolicy('contracts/marketing/ai-news-social-automation-v1.
 check(c.manual_creative_workflow?.external_publication_via_windsor_ai===true&&c.direct_publication?.windsor_fallback?.enabled===true,'Windsor alternate provider required');
 check(c.direct_publication?.platforms?.join(',')==='instagram,facebook,linkedin','Native publication targets required');
 check(c.manual_creative_workflow?.external_publication_via_direct_platform_apis===true,'Direct platform publication required');
+
+check(c.youtube_copy_policy?.field==='creative_brief.captions.youtube'&&c.youtube_copy_policy?.required_for_new_drafts===true&&c.youtube_copy_policy?.topic_specific_hashtags===true&&c.youtube_copy_policy?.owner_preview_required===true&&c.youtube_copy_policy?.description_max_length===5000&&c.youtube_copy_policy?.no_republish===true,'YouTube copy policy required');
