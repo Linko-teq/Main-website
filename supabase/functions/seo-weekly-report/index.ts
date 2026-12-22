@@ -16,7 +16,7 @@ async function reconcileReviewIntake(){
     const url=new URL(m[1].trim());
     if(url.origin!=='https://www.linkoteq.com'||url.search||url.hash||url.pathname.includes('//')||url.pathname.includes('..'))continue;
     const path=url.pathname.replace(/\/+$/,'')||'/';
-    if(/^\/(?:learning|blog|tools|knowledge|news)(?:\/|$)/.test(path)&&path.length<=300)paths.add(path);
+    if(/^\/(?:learning|blog|tools|knowledge|news|modules)(?:\/|$)/.test(path)&&path.length<=300)paths.add(path);
    }catch{}
   }
   if(!paths.size)throw Error('seo_review_inventory_empty');
