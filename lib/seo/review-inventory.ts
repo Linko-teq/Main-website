@@ -14,7 +14,7 @@ const core:ReadonlyArray<SeoReviewCandidate>=[
  {path:'/blog',title:'Engineering Blog',group:'indexes',source:'catalog'},
  {path:'/news',title:'Engineering News',group:'indexes',source:'catalog'},
 ];
-const approvedSitemapRoute=/^\/(?:learning(?:\/(?:workbooks|guides|resources|tutorials))?|tools(?:\/|$)|blog(?:\/|$)|knowledge(?:\/|$)|news(?:\/|$)|modules(?:\/|$))/;
+const approvedSitemapRoute=/^\/(?:learning(?:\/|$)|tools(?:\/|$)|blog(?:\/|$)|knowledge(?:\/|$)|news(?:\/|$)|modules(?:\/|$))/;
 function groupOf(path:string){
  if(path.startsWith('/learning/workbooks/'))return 'workbooks';
  if(path.startsWith('/learning/'))return 'learning';
@@ -45,9 +45,11 @@ export async function fetchSeoSitemapUrls():Promise<{urls:string[];status:'ready
  try{
   const r=await fetch('https://www.linkoteq.com/sitemap.xml',{next:{revalidate:3600},signal:AbortSignal.timeout(8000)});
   if(!r.ok) return {urls:[],status:'unavailable'};
-  const xml=(await r.text()).slice(0,2_000_000);
-  if(!xml.includes('<urlset')&&!xml.includes('<sitemapindex'))return {urls:[],status:'unavailable'};
-  const urls=[...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(m=>m[1].trim()).slice(0,2000);
+  const xml=await r.text();
+  // A truncated document or an unexpanded sitemap index is not a complete inventory.
+  if(xml.length>2_000_000||!xml.includes('<urlset')||!xml.includes('</urlset>'))return {urls:[],status:'unavailable'};
+  const urls=[...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(m=>m[1].trim());
+  if(!urls.length||urls.length>2000)return {urls:[],status:'unavailable'};
   return {urls,status:'ready'};
  }catch{return {urls:[],status:'unavailable'};}
 }
