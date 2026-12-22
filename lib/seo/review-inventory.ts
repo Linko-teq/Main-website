@@ -14,7 +14,7 @@ const core:ReadonlyArray<SeoReviewCandidate>=[
  {path:'/blog',title:'Engineering Blog',group:'indexes',source:'catalog'},
  {path:'/news',title:'Engineering News',group:'indexes',source:'catalog'},
 ];
-const approvedSitemapRoute=/^\/(?:learning(?:\/(?:workbooks|guides|resources|tutorials))?|tools(?:\/|$)|blog(?:\/|$)|knowledge(?:\/|$)|news(?:\/|$))/;
+const approvedSitemapRoute=/^\/(?:learning(?:\/(?:workbooks|guides|resources|tutorials))?|tools(?:\/|$)|blog(?:\/|$)|knowledge(?:\/|$)|news(?:\/|$)|modules(?:\/|$))/;
 function groupOf(path:string){
  if(path.startsWith('/learning/workbooks/'))return 'workbooks';
  if(path.startsWith('/learning/'))return 'learning';
