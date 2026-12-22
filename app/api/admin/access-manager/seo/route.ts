@@ -21,6 +21,7 @@ export async function GET(request:Request){try{
  const sitemap=await fetchSeoSitemapUrls();
  const reviewInventory=buildSeoReviewInventory(articles.data||[],sitemap.urls);
  const registered=new Set((reviews.data||[]).map((r:any)=>r.website_path));
+ const eligiblePaths=new Set(reviewInventory.map(r=>r.path));
  const articleById=new Map((articles.data||[]).map((a:any)=>[a.id,a]));
  const newsById=new Map((news.data||[]).map((n:any)=>[n.asset_id,n]));
  const socialCandidates:any[]=[];
@@ -32,7 +33,7 @@ export async function GET(request:Request){try{
  }
  return Response.json({reports:reports.data,audits:audits.data,connections:status.connections,
   pageReviews:reviews.data||[],reviewInventory,reviewDiscoveryStatus:sitemap.status,
-  reviewCoverage:{eligible:reviewInventory.length,registered:reviewInventory.filter(r=>registered.has(r.path)).length,approved:(reviews.data||[]).filter((r:any)=>r.review_status==='approved'&&registered.has(r.website_path)).length},
+  reviewCoverage:{eligible:reviewInventory.length,registered:reviewInventory.filter(r=>registered.has(r.path)).length,approved:(reviews.data||[]).filter((r:any)=>r.review_status==='approved'&&eligiblePaths.has(r.website_path)).length},
   socialLinks:links.data||[],actionItems:tasks.data||[],
   articles:articles.data?.map((a:any)=>({slug:a.slug,title:a.title}))||[],
   newsItems:news.data?.map((n:any)=>({slug:n.slug,title:n.title}))||[],
@@ -67,9 +68,12 @@ export async function POST(request:Request){try{
   // ON CONFLICT DO NOTHING: approved or in-progress reviews are never overwritten.
   const saved=await db.from('seo_page_reviews').upsert(paths.map(website_path=>({website_path})),{onConflict:'website_path',ignoreDuplicates:true});
   if(saved.error)throw Error('seo_workflow_save_failed');
-  const verify=await db.from('seo_page_reviews').select('website_path').in('website_path',paths).limit(1000);
-  if(verify.error)throw Error('seo_review_readback_failed');
-  const persisted=new Set((verify.data||[]).map(r=>r.website_path));
+  const persisted=new Set<string>();
+  for(let offset=0;offset<paths.length;offset+=100){
+   const verify=await db.from('seo_page_reviews').select('website_path').in('website_path',paths.slice(offset,offset+100));
+   if(verify.error)throw Error('seo_review_readback_failed');
+   for(const row of verify.data||[])persisted.add(row.website_path);
+  }
   if(paths.some(path=>!persisted.has(path)))throw Error('seo_review_readback_incomplete');
   return Response.json({status:sitemap.status==='ready'?'review_queue_synced':'review_queue_synced_without_sitemap',eligible:paths.length,persisted:persisted.size,sitemapStatus:sitemap.status},{headers:privateHeaders});
  }
