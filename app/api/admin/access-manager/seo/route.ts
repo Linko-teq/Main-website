@@ -43,9 +43,19 @@ export async function GET(request:Request){try{
 export async function POST(request:Request){try{
  const b=await request.json().catch(()=>({}));
  const action=typeof b.action==='string'?b.action:'';
- const editorial=new Set(['sync-review-queue','save-page-review','create-seo-task','update-seo-task','create-social-link','update-social-link']).has(action);
+ const editorial=new Set(['inspect-url','sync-review-queue','save-page-review','create-seo-task','update-seo-task','create-social-link','update-social-link']).has(action);
  const {db,root,key}=await seoContext(request,!editorial);
  const bad=()=>Response.json({error:'seo_invalid_input'},{status:400,headers:privateHeaders});
+ if(action==='inspect-url'){
+  const path=seoPath(b.websitePath);
+  if(!path)return bad();
+  const source=await fetch(root+'/functions/v1/seo-weekly-report',{method:'POST',
+    headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},
+    body:JSON.stringify({inspectUrl:'https://www.linkoteq.com'+path}),cache:'no-store',signal:AbortSignal.timeout(35000)});
+  const result=await source.json().catch(()=>({error:'google_inspection_unavailable'}));
+  if(!source.ok)return Response.json({error:result.error||'google_inspection_unavailable'},{status:source.status,headers:privateHeaders});
+  return Response.json(result,{headers:privateHeaders});
+ }
  if(action==='sync-review-queue'){
   // Only an authenticated owner may persist the review intake. Never promote a page to approved.
   const articles=await db.from('blog_posts').select('slug,title').eq('status','published').limit(500);
