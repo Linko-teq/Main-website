@@ -16,3 +16,8 @@ test('sitemap includes only published valid article slugs and robots points to s
 test('shared SEO contract is mandatory in both content validators',()=>{
  for(const name of ['blog','ai-news-social'])assert.ok(read('scripts/validate-'+name+'-contract.mjs').includes('validateSharedMarketingPolicy'));
 });
+
+test('blog sitemap uses bounded requests, stable pagination and valid dates',()=>{
+ const sitemap=read('app/sitemap.ts');
+ for(const token of ['offset += pageSize','order:"slug.asc"','offset:String(offset)','AbortSignal.timeout(5000)','seen.has(url)','Number.isFinite(Date.parse(post.published_at))','posts.length < pageSize']) assert.ok(sitemap.includes(token),token);
+});
