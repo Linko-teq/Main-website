@@ -293,3 +293,10 @@ test('GitHub 403 and branch protection are not misreported as a concurrent branc
  await assert.rejects(mod.exports.commitNewsFiles([{path:'public/marketing/news/test.jpg',content:'AA=='}]),/github_branch_update_rejected/);
  assert.equal(records.filter(r=>r.method==='PATCH').length,1);
 });
+
+test('YouTube uses dedicated copy or legacy story summary with relevant hashtags and source',()=>{
+ const base={title:'BIM news',subtitle:'Short summary',summary:'Detailed verified story',source:'https://example.com/news',fallback:'Existing caption #BIM #BIM #Shorts'};
+ const old=policy.youtubeNewsCopy(base);assert.equal(old.description,'Detailed verified story\n\nSource: https://example.com/news');assert.equal(old.hashtags,'#Linkoteq #BIM');
+ const fresh=policy.youtubeNewsCopy({...base,youtube:'Dedicated description #AEC #Linkoteq'});assert.equal(fresh.hashtags,'#AEC #Linkoteq');assert.match(fresh.description,/Dedicated description/);
+ assert.match(read('app/admin/access-manager/NewsWorkspace.tsx'),/description:network==='youtube'\?youtubeCaption:videoDescription/);
+});
