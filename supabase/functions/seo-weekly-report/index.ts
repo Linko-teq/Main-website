@@ -12,6 +12,12 @@ Deno.serve(async(req:Request)=>{
   const r=await fetch(root+'/rest/v1/seo_weekly_reports?select=period_start&limit=0',{method:'HEAD',headers:{apikey:key,Authorization:authorization},signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();
  }catch{return Response.json({error:'forbidden'},{status:403});}}
  const b=await req.json().catch(()=>({}));if(b.health===true)return Response.json({connections:connectionStatus(config)});
+ if(typeof b.inspectUrl==='string'){
+  if(b.inspectUrl.length>300||!/^https:\/\/www\.linkoteq\.com\/[a-zA-Z0-9/_-]*$/.test(b.inspectUrl)||b.inspectUrl.includes('//',8)||b.inspectUrl.includes('..'))return Response.json({error:'inspection_url_invalid'},{status:400});
+  try{return Response.json({status:'ready',inspection:await new Collector(config).inspect(b.inspectUrl)},{headers:{'Cache-Control':'no-store'}});}
+  catch(e){return Response.json({error:e instanceof Error&&/^google_[a-z_]+$/.test(e.message)?e.message:'google_inspection_unavailable'},{status:503});}
+ }
+
  const period=periods(),claim=await db.rpc('seo_claim_report',{start_date:period.start,end_date:period.end});
  if(claim.error)return Response.json({error:'report_database_unavailable'},{status:503});
  if(!claim.data)return Response.json({status:'already_running_or_recent'});
