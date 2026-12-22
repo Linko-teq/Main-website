@@ -104,3 +104,29 @@ test('SEO-001 review queue remains owner-only and never marks discoveries approv
  assert(workspace.includes('reviewCoverage'));
  assert(workspace.includes('state.reports.map'));
 });
+
+
+test('SEO-001 server-only GSC inspection validates host and retains Google evidence without inventing statuses',async()=>{
+ const {Collector,configuration}=load('supabase/functions/seo-weekly-report/collector.ts');
+ const requests=[];
+ const request=async (url,init)=>{
+  requests.push({url,body:JSON.parse(init.body)});
+  return Response.json({inspectionResult:{indexStatusResult:{verdict:'PASS',coverageState:'Submitted and indexed',lastCrawlTime:'2026-12-22T09:00:00Z',googleCanonical:'https://www.linkoteq.com/learning/guide-a',userCanonical:'https://www.linkoteq.com/learning/guide-a',robotsTxtState:'ALLOWED',pageFetchState:'SUCCESSFUL'}}});
+ };
+ const collector=new Collector(configuration(()=>undefined),request);
+ collector.token=async()=> 'test-token';
+ const result=await collector.inspect('https://www.linkoteq.com/learning/guide-a');
+ assert.equal(result.verdict,'PASS');
+ assert.equal(result.googleCanonical,result.userCanonical);
+ assert.equal(requests.length,1);
+ assert.equal(requests[0].url,'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect');
+ assert.equal(requests[0].body.siteUrl,'sc-domain:linkoteq.com');
+ await assert.rejects(collector.inspect('https://evil.example/private'),/google_url_invalid/);
+ await assert.rejects(collector.inspect('https://www.linkoteq.com/learning/guide-a?private=true'),/google_url_invalid/);
+ assert.equal(requests.length,1);
+ const edge=fs.readFileSync('supabase/functions/seo-weekly-report/index.ts','utf8');
+ assert(edge.indexOf("authorization!==`Bearer ${key}`")<edge.indexOf("typeof b.inspectUrl==='string'"));
+ const api=fs.readFileSync('app/api/admin/access-manager/seo/route.ts','utf8');
+ assert(api.includes("'inspect-url'"));
+ assert(api.includes("seoContext(request,!editorial)"));
+});
