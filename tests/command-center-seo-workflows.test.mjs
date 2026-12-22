@@ -68,3 +68,39 @@ test('owner-only API separates scheduler refresh from editorial mutations',()=>{
  const ui=fs.readFileSync('app/admin/access-manager/SeoWorkspace.tsx','utf8');
  assert(ui.includes('SeoOperations'));
 });
+
+
+test('SEO-001 inventory deduplicates routes, rejects external sitemap URLs and includes future workbook guides',async()=>{
+ const source=fs.readFileSync('lib/seo/review-inventory.ts','utf8');
+ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ const catalog={workbooks:[{id:'first-workbook',title:'Real Workbook'},{id:'new-workbook',title:'New Workbook'}],workbookPath:(id)=>'/learning/workbooks/'+id};
+ const guides={learningResources:[{title:'Real Guide',guideHref:'/learning/real-guide'},{title:'Private',guideHref:undefined}]};
+ const mocked={ '@/lib/workbooks/catalog':catalog,'@/lib/learning/catalog':guides,'@/lib/seo/workflows':validation };
+ const ctx={exports:{},require:id=>{if(!mocked[id])throw Error(id);return mocked[id];},Map,Set,URL,Date,AbortSignal,fetch:async()=>new Response('<urlset><url><loc>https://www.linkoteq.com/learning/workbooks/new-workbook</loc></url><url><loc>https://www.linkoteq.com/learning/next-guide</loc></url><url><loc>https://evil.example/private</loc></url></urlset>')};
+ vm.runInNewContext(code,ctx);
+ const {buildSeoReviewInventory,fetchSeoSitemapUrls}=ctx.exports;
+ const fetched=await fetchSeoSitemapUrls();
+ assert.equal(fetched.status,'ready');
+ const rows=buildSeoReviewInventory([{slug:'published-article',title:'Published'},{slug:'Invalid URL!',title:'No'}],fetched.urls);
+ const paths=rows.map(x=>x.path);
+ assert(paths.includes('/learning/workbooks/new-workbook'));
+ assert(paths.includes('/learning/real-guide'));
+ assert(paths.includes('/learning/next-guide'));
+ assert(paths.includes('/blog/published-article'));
+ assert(!paths.some(x=>x.includes('evil.example')||x.includes('Invalid')));
+ assert.equal(paths.length,new Set(paths).size);
+});
+
+test('SEO-001 review queue remains owner-only and never marks discoveries approved',()=>{
+ const route=fs.readFileSync('app/api/admin/access-manager/seo/route.ts','utf8');
+ assert(route.includes("'sync-review-queue'"));
+ assert(route.includes("seoContext(request,!editorial)"));
+ assert(route.includes("ignoreDuplicates:true"));
+ assert(route.includes("seo_review_readback_incomplete"));
+ assert(route.includes("({website_path})"));
+ assert(!route.includes("review_status:'approved'"));
+ const workspace=fs.readFileSync('app/admin/access-manager/SeoWorkspace.tsx','utf8');
+ assert(workspace.includes("action:'sync-review-queue'"));
+ assert(workspace.includes('reviewCoverage'));
+ assert(workspace.includes('state.reports.map'));
+});
