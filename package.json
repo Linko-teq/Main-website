@@ -12,7 +12,7 @@
     "import:labeling": "node scripts/import-structural-labeling-candidates.mjs",
     "test:blog-agent": "node --experimental-strip-types --test tests/blog-agent-content.test.ts",
     "test:editorial": "node --test tests/editorial-media.test.mjs",
-    "test:marketing-seo": "node --test tests/marketing-seo-contract.test.mjs && node scripts/validate-blog-contract.mjs && node scripts/validate-ai-news-social-contract.mjs",
+    "test:marketing-seo": "node --experimental-strip-types --test tests/blog-body-format.test.mjs && node --test tests/marketing-seo-contract.test.mjs && node scripts/validate-blog-contract.mjs && node scripts/validate-ai-news-social-contract.mjs",
     "test:legal-pages": "node --test tests/legal-pages.test.mjs",
     "test:command-center": "node --test tests/command-center-*.test.mjs tests/dataforseo-market.test.mjs",
     "test:modules": "node scripts/test-linkoteq-modules.mjs",
