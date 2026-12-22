@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { blogBodyToHtml } from "@/lib/blog-body-format";
 
 export const runtime = "nodejs";
 
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
   if (existing) return NextResponse.json({ id: existing.id, status: existing.status, duplicate: true }, { status: 200 });
   const tags = Array.isArray(input.tags) ? input.tags.filter((x): x is string => typeof x === "string").slice(0, 8).map(x => x.slice(0, 40)) : [];
   const { data, error } = await client.from("blog_posts").insert({
-    title, body, slug, author_id: author, status: "draft", published_at: null,
+    title, body: blogBodyToHtml(body), slug, author_id: author, status: "draft", published_at: null,
     excerpt: clean(input.excerpt, 500) || null,
     seo_title: clean(input.seo_title, 80) || title,
     seo_description: clean(input.seo_description, 180) || null,
