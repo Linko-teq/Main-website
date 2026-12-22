@@ -31,3 +31,13 @@ Daily output: date/time; source revisions and connectivity; eligible/new/stale/m
 ## Dec 22 evidence boundary
 
 A 2026-12-21 GSC export identified 196 formerly discovered/unindexed URLs. GitHub Nov 15 changes enabled Learning indexing and widened sitemap/guide routes, temporally consistent with the Nov 16 change in affected-page counts; independent rollout/crawl causality is **not established**. On Dec 22, 196 separate GSC inspections returned both current indexed and neutral results. The live site review table initially had zero records; source changes preparing an owner intake are **not** proof of live persistence.
+
+## Canonical maintainer patch — SEO-001
+
+Apply in Structural Core through its authorized maintainer, not Role 5:
+- In `knowledge/gpt8/GPT8_MASTER_INSTRUCTIONS.md` and `knowledge/gpt8/SCHEDULE_AND_APPROVALS.md`, replace active repository references `dehghoon/linkoteq-modules`, `dehghoon/Main-website`, and `dehghoon/Linkoteq_Excels` with their exact `Linko-teq/` equivalents. Preserve historical provenance and private-source restrictions.
+- Add a mandatory daily SEO execution section to the master and schedule instructions: update the existing Antigravity SEO task in place, daily America/Toronto; retain existing weekly reporting separately. Reconcile public canonicals and source revisions, inspect eligible pages, resume unfinished evidence-backed reviews, persist and read back each completed batch, implement verified corrections on isolated PRs, and report actual outcomes. Missing evidence remains unknown; pending intake is not a review. No automatic approval or publication.
+- In `knowledge/gpt8/OPERATIONS_AND_HANDOFF.md`, require a durable per-URL checkpoint, actual execution timestamps, source revisions, persistence readback, retry/backoff and quota tracking, and independent verification of the existing scheduler. Never claim operational readiness from a written contract alone.
+- Keep CAT-001 exclusively with Antigravity and consume only verified public release evidence; preserve MODULE_PRODUCTION_HOLD.
+
+Acceptance: maintainer records canonical commit SHA; existing scheduler configuration is read back; two consecutive daily runs demonstrate discovery, substantive review persistence and a verified corrective PR or explicit evidence that no correction is required. No new schedule or paid service.
