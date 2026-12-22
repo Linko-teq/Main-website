@@ -120,17 +120,39 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  async function uploadZip(file:File){await run(async()=>{
   setMessage('در حال بررسی فایل ZIP و ابعاد تصاویر…');
   const files=await newsImagesFromZip(file);
-  for(let slot=0;slot<files.length;slot++){
-   const image=files[slot];
-   setMessage('در حال بارگذاری تصویر '+(slot+1)+' از ۶…');
-   const init=await api('media',{action:'prepare',assetId:report.id,filename:image.name,type:image.type,size:image.size,kind:'image',slot});
-   const response=await fetch(init.uploadUrl,{method:'PUT',headers:{'Content-Type':image.type,'x-upsert':'false'},body:image});
-   if(!response.ok)throw Error('upload_failed');
-   setMessage('در حال تأیید و ثبت تصویر '+(slot+1)+' از ۶ در GitHub…');
-   await api('media',{action:'finalize',assetId:report.id,mediaId:init.mediaId});
-  }
-  setMessage('هر شش تصویر از ZIP بارگذاری و در GitHub ثبت شدند.');
-  onRefresh();
+  const failures:string[]=[];
+  let completed=0;
+  try{
+   for(let slot=0;slot<files.length;slot++){
+    const image=files[slot];
+    try{
+     setMessage('در حال بارگذاری تصویر '+(slot+1)+' از ۶…');
+     const init=await api('media',{action:'prepare',assetId:report.id,filename:image.name,type:image.type,size:image.size,kind:'image',slot});
+     const response=await fetch(init.uploadUrl,{method:'PUT',headers:{'Content-Type':image.type,'x-upsert':'false'},body:image});
+     if(!response.ok)throw Error('upload_failed');
+     setMessage('در حال تأیید و ثبت تصویر '+(slot+1)+' از ۶ در GitHub…');
+     await api('media',{action:'finalize',assetId:report.id,mediaId:init.mediaId});
+     completed++;
+    }catch(error){
+     const code=error instanceof Error?error.message:'request_failed';
+     failures.push((slot+1)+': '+(errors[code]||code));
+    }
+   }
+   setMessage(failures.length?'ثبت کامل '+completed+' از ۶؛ خطاهای هر تصویر: '+failures.join(' | '):'هر شش تصویر از ZIP بارگذاری و در GitHub ثبت شدند.');
+  }finally{onRefresh();}
+ });}
+ async function retryImageArchive(){await run(async()=>{
+  const failures:string[]=[];
+  let completed=0;
+  try{
+   for(let slot=0;slot<6;slot++){
+    const media=latest('image',slot);
+    if(!media||media.github_path)continue;
+    try{await api('media',{action:'finalize',assetId:report.id,mediaId:media.id});completed++;}
+    catch(error){const code=error instanceof Error?error.message:'request_failed';failures.push((slot+1)+': '+(errors[code]||code));}
+   }
+   setMessage('ثبت مجدد در GitHub: '+completed+(failures.length?'؛ '+failures.join(' | '):''));
+  }finally{onRefresh();}
  });}
  async function send(action:string){await run(async()=>{if(action==='publish'&&kind==='video'&&!videoApproved)throw Error('media_video_selection_required');const result=await api('workspace',{action,assetId:report.id,platform,kind,...draft,mediaId:kind==='video'?videoId:undefined,approved:kind==='video'?videoApproved:approved,url:postUrl});setMessage(action==='save'?'پیش‌نویس ذخیره شد.':action==='verify'?'لینک انتشار ثبت و کارت خبر به‌روز شد.':['published','submitted'].includes(result.status)?'ارسال ثبت شد؛ نتیجه را در شبکه بررسی کنید.':'نتیجهٔ ارسال نامشخص است؛ پیش از هر اقدامی شبکه را بررسی کنید.');setApproved(false);onRefresh();});}
  async function publishAll(mediaKind:MediaKind){await run(async()=>{
@@ -170,6 +192,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {latest('image',slot)?.github_path&&<a href={`https://github.com/Linko-teq/Main-website/blob/main/${latest('image',slot)?.github_path}`} target="_blank" rel="noreferrer">ثبت‌شده در GitHub</a>}
  </figure>)}</div>
  <p>فایل ZIP باید شامل پنج اسلاید برای Instagram و یک کلاژ برای Facebook و LinkedIn باشد. نام فایل‌ها ترتیب اسلایدها را مشخص می‌کند.</p>
+ {report.media?.some(m=>m.kind==='image'&&m.status==='ready'&&!m.github_path)&&<button type="button" disabled={busy} onClick={()=>void retryImageArchive()}>تلاش مجدد ثبت تصاویر آماده در GitHub</button>}
  <h4>ویدیو</h4>
  {(selectedVideo||latestVideo)&&<button type="button" disabled={busy} onClick={()=>void removeVideo()} style={{color:'#a32020',marginBottom:8}}>حذف ویدیو</button>}
  {!selectedVideo&&!latestVideo&&<p>هیچ ویدیویی انتخاب نشده است.</p>}
