@@ -28,3 +28,13 @@ export function jpegDimensions(bytes: Uint8Array): {width:number;height:number} 
  let i=2;while(i+8<bytes.length){if(bytes[i++]!==255)continue;let marker=bytes[i++];while(marker===255)marker=bytes[i++];if(marker===217||marker===218)break;if(marker===0||marker===1||marker>=208&&marker<=215)continue;const n=(bytes[i]<<8)|bytes[i+1];if(n<2||i+n>bytes.length)break;if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(marker)){const height=(bytes[i+3]<<8)|bytes[i+4],width=(bytes[i+5]<<8)|bytes[i+6];if(width<256||height<256||width>4096||height>4096)throw Error('image_dimensions_invalid');return {width,height};}i+=n;}throw Error('jpeg_dimensions_missing');
 }
 export function videoSignature(bytes: Uint8Array) {return bytes.length>12&&String.fromCharCode(...bytes.slice(4,8))==='ftyp';}
+
+export function youtubeNewsCopy(input:{title:string;subtitle?:string|null;summary?:string;source:string;youtube?:string;fallback?:string}) {
+ const raw=(input.youtube||input.fallback||'').replace(/\\n/g,'\n');
+ const tags=[...new Set((raw.match(/#[\p{L}\p{N}_]+/gu)||[]).map(t=>t))].filter(t=>!/^#shorts$/i.test(t)).slice(0,8);
+ if(!tags.some(t=>/^#linkoteq$/i.test(t)))tags.unshift('#Linkoteq');
+ if(tags.length===1)tags.push('#EngineeringTechnology');
+ let description=(input.youtube?raw:input.summary||input.subtitle||input.title).replace(/#[\p{L}\p{N}_]+/gu,'').trim();
+ if(!description.includes(input.source))description+='\n\nSource: '+input.source;
+ return {description,hashtags:tags.join(' ')};
+}

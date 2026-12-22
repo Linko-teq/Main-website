@@ -1,7 +1,7 @@
 {
   "contract_id": "linkoteq-ai-news-social-automation",
-  "version": "1.6.0",
-  "updated": "2026-12-02",
+  "version": "1.7.0",
+  "updated": "2026-12-22",
   "independent_from": "contracts/marketing/blog-automation-v1.json",
   "purpose": "Independent AI news for official Linkoteq social channels and the News & Updates website feed, separate from the blog workflow",
   "source_policy": {
@@ -276,5 +276,16 @@
       "one_windsor_write_per_dispatch": true,
       "server_secret": "WINDSOR_API_KEY"
     }
+  },
+  "youtube_copy_policy": {
+    "field": "creative_brief.captions.youtube",
+    "language": "en",
+    "required_for_new_drafts": true,
+    "source_link_required": true,
+    "topic_specific_hashtags": true,
+    "owner_preview_required": true,
+    "description_max_length": 5000,
+    "legacy_fallback": "Use existing story summary and relevant existing caption hashtags; no unsupported claims or automatic Shorts classification.",
+    "no_republish": true
   }
 }
