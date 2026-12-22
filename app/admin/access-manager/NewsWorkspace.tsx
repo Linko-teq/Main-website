@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {newsImagesFromZip} from '@/lib/news/zip';
-import {captionParts,captionLimit} from '@/lib/news/policy';
+import {captionParts,captionLimit,youtubeNewsCopy} from '@/lib/news/policy';
 import {newsDestinations} from '@/lib/news/batch';
 import type {BatchResult} from '@/lib/news/batch';
 import type {Platform,MediaKind} from '@/lib/news/policy';
@@ -33,7 +33,10 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  const localVideoUrl=selectedVideo?.url;
  useEffect(()=>()=>{if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);},[localVideoUrl]);
  const [videoTitle,setVideoTitle]=useState(report.title.slice(0,100));
- const [videoDescription,setVideoDescription]=useState(report.subtitle||report.title);
+ const youtubeDefault=youtubeNewsCopy({title:report.title,subtitle:report.subtitle,summary:brief.website?.summary,source:report.source_url,youtube:brief.captions?.youtube,fallback:brief.captions?.linkedin||brief.captions?.instagram||brief.captions?.facebook});
+ const [videoDescription,setVideoDescription]=useState(youtubeDefault.description);
+ const [youtubeHashtags,setYoutubeHashtags]=useState(youtubeDefault.hashtags);
+ const youtubeCaption=captionParts(videoDescription,youtubeHashtags);
  const [videoResults,setVideoResults]=useState<string[]>([]);
  const [receipts,setReceipts]=useState<{destination:string;status:string;post_url:string|null;detail:string|null}[]>([]);
  const [connections,setConnections]=useState<Record<string,{configured:boolean;verified:boolean;windsor_configured?:boolean}>|null>(null);
@@ -62,6 +65,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  useEffect(()=>{let live=true;api('video-social',{action:'status',assetId:report.id}).then(result=>{if(live)setReceipts(result.rows);}).catch(()=>{});return ()=>{live=false;};},[report.id,token]);
  async function publishExtra(network:'youtube'|'reddit',singleCommunity?:string){
   if(!videoApproved)throw Error('media_video_selection_required');
+  if(network==='youtube'&&(!youtubeHashtags.match(/#[\p{L}\p{N}_]+/gu)||youtubeCaption.length>5000))throw Error('invalid_video_copy');
   const messages:string[]=[];
   try{
    const groups:string[]=network==='reddit'?(singleCommunity?[singleCommunity]:(await api('video-social',{action:'memberships',assetId:report.id})).communities):[''];
@@ -69,7 +73,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
    for(const community of groups){
     const label=community?'r/'+community:'YouTube';
     try{
-     const outcome=await api('video-social',{action:'publish',network,community,assetId:report.id,mediaId:videoId,approved:videoApproved,title:videoTitle,description:videoDescription});
+     const outcome=await api('video-social',{action:'publish',network,community,assetId:report.id,mediaId:videoId,approved:videoApproved,title:videoTitle,description:network==='youtube'?youtubeCaption:videoDescription});
      messages.push(label+' · '+(outcome.detail||outcome.status));
      if(/RATELIMIT|http_429/i.test(outcome.detail||'')){messages.push('Reddit · Rate limit reached; remaining communities pending');break;}
     }catch(e){messages.push(label+' · '+(e instanceof Error?e.message:'publish_unavailable'));}
@@ -251,6 +255,8 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  </details>
  <label>عنوان ویدیو <input maxLength={100} disabled={busy} value={videoTitle} onChange={e=>{setApproved(false);setVideoTitle(e.target.value);}}/></label>
  <label>توضیح YouTube <textarea maxLength={5000} disabled={busy} value={videoDescription} onChange={e=>{setApproved(false);setVideoDescription(e.target.value);}}/></label>
+ <label>هشتگ‌های YouTube <textarea dir="auto" rows={2} disabled={busy} value={youtubeHashtags} onChange={e=>{setApproved(false);setYoutubeHashtags(e.target.value);}}/></label>
+ <details open><summary>پیش‌نمایش توضیحات YouTube</summary><p dir="auto" style={{whiteSpace:'pre-wrap'}}>{youtubeCaption}</p><p>{youtubeCaption.length} / 5000</p></details>
  <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('video-social',{action:'memberships',assetId:report.id});setCommunityPreview(result.communities);setMessage(result.communities.length+' انجمن');})}>نمایش انجمن‌های عضو</button>
  {communityPreview.length>0&&<div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{communityPreview.map(n=><button key={n} type="button" disabled={busy||!videoApproved} onClick={()=>void run(async()=>{setVideoResults([]);await publishExtra('reddit',n);setApproved(false);})}>انتشار فقط در r/{n}</button>)}</div>}
  {(['youtube','reddit'] as const).map(network=><button key={network} type="button" disabled={busy||!videoApproved} onClick={()=>void run(async()=>{setVideoResults([]);await publishExtra(network);setApproved(false);})}>انتشار ویدیو · {network}</button>)}
