@@ -43,7 +43,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  const latestAttempt=report.media?.find(m=>m.kind==='video'&&m.slot===0);
  // Failed is the existing terminal, non-publishable state; removal invalidates all prior attempts.
  const latestVideo=!videoCleared&&latestAttempt?.status!=='failed'?latestAttempt:undefined;
- const currentVideo=selectedVideo?selectedVideo.media:latestVideo;
+ const currentVideo=selectedVideo?(selectedVideo.media||report.media?.find(m=>m.kind==='video'&&m.id===selectedVideo.id&&m.status==='ready')):latestVideo;
  const videoId=currentVideo?.status==='ready'&&safeUrl(currentVideo.public_url)?currentVideo.id:null;
  const videoPreview=selectedVideo?.url||(videoId?safeUrl(currentVideo?.public_url):undefined);
  const videoApproved=!!videoId&&approved&&approvedVideoId===videoId;
@@ -199,6 +199,7 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {videoPreview&&<video key={videoPreview} controls preload="metadata" src={videoPreview} style={{width:'100%',maxHeight:400}}/>}
   {(selectedVideo||latestVideo)&&<p dir="auto">{selectedVideo?.filename||latestVideo?.filename} · {videoId?'آمادهٔ تأیید انتشار':'بارگذاری تکمیل نشده؛ انتشار ویدیو مسدود است'}</p>}
  <label>MP4 · حداکثر ۸۰ مگابایت<input type="file" accept="video/mp4" aria-label="بارگذاری ویدیو" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void uploadVideo(f);e.target.value='';}}/></label>
+ {currentVideo?.status==='ready'&&!currentVideo.github_path&&<p>ویدیو در Storage ذخیره و اعتبارسنجی شده است؛ ثبت آرشیو GitHub هنوز تکمیل نشده است.</p>}
  {currentVideo?.github_path&&<p><a href={`https://github.com/Linko-teq/Main-website/blob/main/${currentVideo?.github_path}`} target="_blank" rel="noreferrer">ویدیو در GitHub</a></p>}
  {report.media?.filter(m=>!m.github_path&&(m.kind!=='video'||(!videoCleared&&m.status!=='failed'&&m.id===(selectedVideo?selectedVideo.id:latestVideo?.id)))).map(m=><p key={m.id}>{m.filename} · ثبت در GitHub تکمیل نشده <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('media',{action:'finalize',assetId:report.id,mediaId:m.id});if(m.kind==='video'){setApproved(false);setApprovedVideoId(null);if(result.media?.id!==m.id||result.media.status!=='ready')throw Error('media_video_selection_required');if(selectedVideo)setSelectedVideo({...selectedVideo,media:result.media});}setMessage('ثبت در GitHub تکمیل شد.');onRefresh();})}>تکمیل ثبت</button></p>)}
  </section>
