@@ -256,3 +256,40 @@ test('native delete checks ownership and exact provider acknowledgement before s
  await assert.rejects(publisher.deleteVideoPost('linkedin','https://www.linkedin.com/feed/update/urn:li:ugcPost:12345/'),/publish_delete_unconfirmed/);
  success=true;await publisher.deleteVideoPost('linkedin','https://www.linkedin.com/feed/update/urn:li:ugcPost:12345/');assert.equal(deletes,2);
 });
+
+
+test('GitHub archive failures preserve validated Storage media but never claim archive success',()=>{
+ const media=read('app/api/admin/access-manager/news/media/route.ts');
+ const page=read('app/admin/access-manager/NewsWorkspace.tsx');
+ const server=read('lib/news/server.ts');
+ assert.match(media,/update\(\{status:'ready'\}\)/);
+ assert.match(media,/archive_warning/);
+ assert.match(media,/return NextResponse\.json\(\{media:validated,archive_warning\}/);
+ assert.match(page,/result\.archive_warning/);
+ assert.match(page,/آرشیو GitHub: /);
+ assert.match(server,/error\.message!=='github_branch_advanced'/);
+ assert.match(server,/github_branch_update_rejected/);
+});
+test('GitHub 403 and branch protection are not misreported as a concurrent branch advance',async()=>{
+ const mod={exports:{}};
+ const compiled=ts.transpileModule(read('lib/news/server.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ let responseStatus=403;
+ const records=[];
+ const fetch=async(url,opts)=>{
+  records.push({url:String(url),method:opts.method});
+  if(responseStatus===403)return new Response(null,{status:403});
+  if(String(url).endsWith('/git/blobs'))return Response.json({sha:'blob'});
+  if(String(url).endsWith('/git/ref/heads/main'))return Response.json({object:{sha:'head'}});
+  if(String(url).endsWith('/git/commits/head'))return Response.json({tree:{sha:'tree'}});
+  if(String(url).endsWith('/git/trees'))return Response.json({sha:'newtree'});
+  if(String(url).endsWith('/git/commits'))return Response.json({sha:'newcommit'});
+  if(String(url).endsWith('/git/refs/heads/main'))return Response.json({message:'Protected branch update failed'},{status:422});
+  throw Error('unexpected');
+ };
+ vm.runInNewContext(compiled,{exports:mod.exports,require:()=>({}),process:{env:{COMMAND_CENTER_GITHUB_WRITE_TOKEN:'test-token'}},fetch,Response,AbortSignal,URL});
+ await assert.rejects(mod.exports.commitNewsFiles([{path:'public/marketing/news/test.jpg',content:'AA=='}]),/github_media_write_denied/);
+ assert.equal(records.length,1);
+ responseStatus=422;records.length=0;
+ await assert.rejects(mod.exports.commitNewsFiles([{path:'public/marketing/news/test.jpg',content:'AA=='}]),/github_branch_update_rejected/);
+ assert.equal(records.filter(r=>r.method==='PATCH').length,1);
+});
