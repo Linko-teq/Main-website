@@ -45,16 +45,17 @@ export function blogBodyToHtml(body: string): string {
 
   const result: string[] = [];
   const paragraph: string[] = [];
-  let list: { kind: "ul" | "ol"; items: string[] } | null = null;
+  const listState: { current: { kind: "ul" | "ol"; items: string[] } | null } = { current: null };
 
   function flushParagraph(): void {
     if (paragraph.length) result.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`);
     paragraph.length = 0;
   }
   function flushList(): void {
-    if (!list) return;
-    result.push(`<${list.kind}>${list.items.map(item => `<li>${inlineMarkdown(item)}</li>`).join("")}</${list.kind}>`);
-    list = null;
+    const pending = listState.current;
+    if (!pending) return;
+    result.push(`<${pending.kind}>${pending.items.map(item => `<li>${inlineMarkdown(item)}</li>`).join("")}</${pending.kind}>`);
+    listState.current = null;
   }
   for (const raw of source.replace(/\r\n?/g, "\n").split("\n")) {
     const line = raw.trim();
@@ -76,9 +77,9 @@ export function blogBodyToHtml(body: string): string {
     if (bullet || numbered) {
       flushParagraph();
       const kind = bullet ? "ul" : "ol";
-      if (list?.kind !== kind) flushList();
-      if (!list) list = { kind, items: [] };
-      list.items.push((bullet || numbered)![1]);
+      if (listState.current?.kind !== kind) flushList();
+      if (!listState.current) listState.current = { kind, items: [] };
+      listState.current.items.push((bullet || numbered)![1]);
       continue;
     }
     flushList();
