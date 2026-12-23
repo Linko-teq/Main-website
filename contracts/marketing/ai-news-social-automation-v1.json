@@ -1,7 +1,7 @@
 {
   "contract_id": "linkoteq-ai-news-social-automation",
-  "version": "1.6.0",
-  "updated": "2026-12-02",
+  "version": "1.6.1",
+  "updated": "2026-12-22",
   "independent_from": "contracts/marketing/blog-automation-v1.json",
   "purpose": "Independent AI news for official Linkoteq social channels and the News & Updates website feed, separate from the blog workflow",
   "source_policy": {
@@ -179,7 +179,17 @@
     "do_not_require_supabase_publisher_approval_for_owner_directed_windsor_publish": false,
     "prevent_duplicate_publications": true,
     "preserve_existing_published_records": true,
-    "external_publication_via_direct_platform_apis": true
+    "external_publication_via_direct_platform_apis": true,
+    "image_delivery_quality": {
+      "original_logo_on_every_image": true,
+      "english_headline_on_every_image": true,
+      "story_specific_english_summary_on_every_image": true,
+      "visual_review_all_six": true,
+      "zip_required": true,
+      "logo_policy": "Use verified original Linkoteq logo without redrawing or distortion; if unavailable, report blocker and do not mark ready.",
+      "file_policy": "Five distinct 1200x1200 JPEG slides and one 1600x1200 collage-final.jpg; verify decoded dimensions, readability, logo and ZIP contents before delivery.",
+      "trigger": "Owner requests images; scheduled runs remain draft-only."
+    }
   },
   "website_syndication": {
     "route": "https://www.linkoteq.com/news",
