@@ -78,7 +78,7 @@ export class DirectPublisher {
   }catch(e){return {configured:true,verified:false,missing:[],error:e instanceof DirectError?e.code:'publish_connection_failed'};}
  }
  // Delete only a post whose canonical permalink and account ownership are verified.
- async deleteVideoPost(platform:Network,postUrl:string,externalId?:string){
+ async deleteVideoPost(platform:Network,postUrl:string,externalId?:string,kind:Kind='video'){
   if(!(await this.verify(platform)).verified)fail('publish_delete_manual_required');
   const url=new URL(postUrl);
   if(url.protocol!=='https:'||url.username||url.password||url.port||url.search||url.hash)fail('publish_delete_manual_required');
@@ -88,7 +88,7 @@ export class DirectPublisher {
    const base='https://graph.facebook.com/'+this.c.graphVersion+'/'+externalId;
    const {data}=await this.json(base+'?fields=id,owner,permalink,media_type',token!);
    const verified=new URL(String(data?.permalink||''));
-   if(data?.id!==externalId||data?.owner?.id!==this.c.instagramId||data?.media_type!=='VIDEO'||!['instagram.com','www.instagram.com'].includes(verified.hostname)||verified.pathname.replace(/\/$/,'')!==url.pathname.replace(/\/$/,'') )fail('publish_delete_manual_required');
+   if(data?.id!==externalId||data?.owner?.id!==this.c.instagramId||!(kind==='video'?['VIDEO']:['IMAGE','CAROUSEL_ALBUM']).includes(data?.media_type)||!['instagram.com','www.instagram.com'].includes(verified.hostname)||verified.pathname.replace(/\/$/,'')!==url.pathname.replace(/\/$/,'') )fail('publish_delete_manual_required');
    const response=await this.request(base,{method:'DELETE',headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(45000)});
    const result=await response.json().catch(()=>null);
    if(!response.ok||result?.success!==true||String(result.deleted_id)!==externalId)fail('publish_delete_unconfirmed');
