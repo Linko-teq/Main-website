@@ -49,13 +49,13 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  const videoApproved=!!videoId&&approved&&approvedVideoId===videoId;
  const imageUrls=[0,1,2,3,4,5].map((slot)=>latest('image',slot)?.public_url||(slot===5?report.image_url:report.carousel_urls?.[slot]));
  async function api(path:string,body:unknown){const r=await fetch('/api/admin/access-manager/news/'+path,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'request_failed');return data;}
- async function replacePublished(destination:string,url:string,direct:boolean){
+ async function replacePublished(destination:string,url:string,direct:boolean,mediaKind:MediaKind='video'){
   const prompt=direct?'پست منتشرشده در '+destination+' به‌صورت دائمی از شبکه حذف شود؟ پس از تأیید حذف، امکان انتشار مجدد باز می‌شود.':'آیا پست قبلی را در '+destination+' واقعاً حذف کرده‌اید؟ با تأیید، لینک قبلی برداشته می‌شود و امکان انتشار مجدد باز خواهد شد.';
   if(!window.confirm(prompt))return;
   setApproved(false);setApprovedVideoId(null);
   await run(async()=>{
-   await api('replacement',{action:direct?'delete-direct':'confirm-deleted',assetId:report.id,destination,expectedUrl:url,approved:true});
-   setMessage('حذف ثبت شد؛ اکنون ویدیوی صحیح را انتخاب و دوباره تأیید کنید.');await refreshReceipts();onRefresh();
+   await api('replacement',{action:direct?'delete-direct':'confirm-deleted',assetId:report.id,destination,kind:mediaKind,expectedUrl:url,approved:true});
+   setMessage(mediaKind==='image'?'حذف ثبت شد؛ تصاویر جدید را بررسی و دوباره تأیید کنید.':'حذف ثبت شد؛ اکنون ویدیوی صحیح را انتخاب و دوباره تأیید کنید.');await refreshReceipts();onRefresh();
   });
  }
  async function refreshReceipts(){const result=await api('video-social',{action:'status',assetId:report.id});setReceipts(result.rows);}
@@ -222,6 +222,15 @@ export default function NewsWorkspace({report,token,onRefresh}:{report:Workspace
  {report.dispatches?.filter(d=>['processing','submitted','unknown'].includes(d.status)).map(d=><p key={d.platform+d.kind}>{d.platform} · {d.kind==='image'?'عکس':'ویدیو'} · {d.status==='processing'?'در حال آماده‌سازی؛ ادامهٔ پردازش به‌صورت خودکار بررسی می‌شود':d.status==='submitted'?'ارسال ثبت شده؛ لینک در حال بررسی است':'نتیجه نامشخص؛ ارسال دوباره مسدود است'} <button type="button" disabled={busy} onClick={()=>void run(async()=>{const result=await api('workspace',{action:'reconcile',assetId:report.id,platform:d.platform,kind:d.kind});setMessage(result.status==='published'?'انتشار تأیید شد و لینک خبر به‌روز شد.':result.status==='processing'?'رسانه هنوز در شبکه در حال پردازش است.':'وضعیت بررسی شد؛ اگر لینک تأیید نشد، همان پست موجود را در شبکه بررسی کنید.');onRefresh();})}>بررسی نتیجهٔ همین ارسال</button></p>)}
  {batchResults.length>0&&<ul aria-label="نتیجهٔ انتشار در سه شبکه">{batchResults.map(r=><li key={r.platform}>{r.platform}: {statusLabels[r.status]||r.status}{r.error&&<> · {errors[r.error]||r.error}</>}</li>)}</ul>}
 
+ <section aria-label="مدیریت تصاویر منتشرشده" style={{padding:12,border:'1px solid #dbe5ed',borderRadius:8,marginTop:16}}>
+ <h4>حذف و جایگزینی تصاویر منتشرشده</h4>
+ <p>ابتدا شش تصویر جدید را بررسی کنید. حذف پست قبلی دائمی است و انتشار جدید نیازمند تأیید جداگانه است.</p>
+ {(report.dispatches??[]).filter(d=>d.kind==='image'&&['published','submitted'].includes(d.status)&&d.external_post_url).map(d=><div key={d.platform}>
+ <strong>{d.platform}</strong> · {safeUrl(d.external_post_url)&&<a href={safeUrl(d.external_post_url)} target="_blank" rel="noreferrer">باز کردن پست قبلی</a>}
+ <button type="button" disabled={busy||!imageUrls.every(u=>!!safeUrl(u))} onClick={()=>void replacePublished(d.platform,d.external_post_url!,true,'image')}>حذف مستقیم پست تصویری</button>
+ <button type="button" disabled={busy} onClick={()=>void replacePublished(d.platform,d.external_post_url!,false,'image')}>پست را دستی حذف کردم · جایگزینی</button>
+ </div>)}
+ </section>
  <section aria-label="مدیریت ویدیوهای منتشرشده" style={{padding:12,border:'1px solid #dbe5ed',borderRadius:8,marginTop:16}}>
  <h4>حذف و جایگزینی ویدیوی منتشرشده</h4>
  <p>پس از حذف پست قبلی در همان شبکه، لینک قبلی از خبر برداشته و انتشار ویدیوی جدید برای همان مقصد باز می‌شود. ابتدا حذف را تأیید کنید؛ انتشار جدید خودکار نیست.</p>
