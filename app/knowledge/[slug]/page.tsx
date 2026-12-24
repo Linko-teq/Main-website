@@ -6,8 +6,21 @@ const hero = media + "1796978221712-9pg1o2gudz.jpg";
 const description = "Explore AI structural engineering software: PDF drawing recognition, SAP2000, ETABS and STAAD model import, editable online 3D models, structural design and the BIM documentation roadmap.";
 export async function generateMetadata({params}: KnowledgePageProps): Promise<Metadata> {
  const {slug}=await params;
- if(slug!=="ai-structural-engineering") return {};
- return {title:"AI Structural Engineering Software & Automation | Linkoteq",description,alternates:{canonical},openGraph:{title:"AI Structural Engineering | Linkoteq",description,url:canonical,images:[hero]},twitter:{card:"summary_large_image",images:[hero]}};
+ if(slug==="ai-structural-engineering") {
+  return {title:"AI Structural Engineering Software & Automation | Linkoteq",description,alternates:{canonical},openGraph:{title:"AI Structural Engineering | Linkoteq",description,url:canonical,images:[hero]},twitter:{card:"summary_large_image",images:[hero]}};
+ }
+ const label = labels[slug];
+ if(!label) return { robots: { index: false, follow: false } };
+ const pageTitle = `${label} | Linkoteq Knowledge Center`;
+ const pageDescription = `Linkoteq Knowledge Center section for ${label}. Explore published structural engineering tools, Excel workbooks, and technical articles.`;
+ const pageCanonical = `https://www.linkoteq.com/knowledge/${slug}`;
+ return {
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: pageCanonical },
+  robots: { index: false, follow: true },
+  openGraph: { title: pageTitle, description: pageDescription, url: pageCanonical },
+ };
 }
 const stages = [
  {title:"From architectural PDF to structural recognition",status:"In development",image:"1796978221712-9pg1o2gudz.jpg",body:"Identify candidate columns, beams, walls, grids and levels using drawing tiles, OCR, computer vision and geometry. Architectural plans require engineering interpretation; detected elements are not approved structural designs.",link:"/blog/why-ai-needs-a-closer-look-at-structural-drawings-from-pdf-tiles-to-reviewable-labels",cta:"Explore drawing recognition"},
