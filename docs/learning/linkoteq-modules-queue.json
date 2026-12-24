@@ -2379,14 +2379,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19, CSA A23.3:19 & CFEM (SI)",
       "closestEnercalc": "Foundation / retaining wall",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/footing-soil-stress-sliding-and-uplift",
+      "risk": "Unverified: licensed ACI 318, CSA A23.3, and CFEM normative review pending",
       "route": "/knowledge/linkoteq-modules/footing-soil-stress-sliding-and-uplift",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA footing soil stress, sliding and uplift preview (biaxial kern eccentricity, partial contact tension detachment, base sliding friction, overturning, tension uplift ballast, and reinforced concrete shear/flexure); 8/8 native Node tests passed; analytical parity verified; licensed ACI/CSA/CFEM normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "7bae42fb8eebb5befa6264a02c5ffd6220e50440",
+      "testBlobSha": "fec4608210ecca912917f200523ac3096364477a",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 13, 22, CSA A23.3:19 Clauses 10, 13, 15, and CFEM 4th Edition text audit pending",
+      "workbookParity": "Verified against Footing Soil Stress, Sliding and Uplift workbook layout and classical foundation stability mechanics"
     },
     {
       "module": "Steel and Aluminum Member Capacity (Archive 1)",

@@ -1065,6 +1065,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add horizontal interface shear detailing and long-term creep/shrinkage curvature loss integration.",
     ],
   },
+  {
+    slug: "footing-soil-stress-sliding-and-uplift",
+    title: "Footing Soil Stress, Sliding and Uplift — ACI 318, CSA A23.3 & CFEM Preview",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19, CSA A23.3:19 & CFEM (SI)",
+    supportedScope:
+      "Shallow spread footing geotechnical stability, soil bearing pressure distribution, middle-third kern eccentricity, base sliding friction, overturning, and tension uplift ballast verification.",
+    engineFiles: ["lib/linkoteq-modules/footing-soil-stress-sliding-and-uplift.ts"],
+    engineBlobSha: "7bae42fb8eebb5befa6264a02c5ffd6220e50440",
+    testSuite: "tests/linkoteq-modules-footing-soil-stress-sliding-and-uplift.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-21); exact analytical parity verified for dead ballast, middle-third kern eccentricity, partial contact tension detachment, sliding resistance, and uplift ballast; licensed code text audit pending.",
+    limitations: [
+      "Rigid footing assumption on homogeneous subgrade; flexible subgrade settlement redistribution is not modeled.",
+      "Soil cannot sustain tensile adhesion; outside middle-third kern, compression-only triangular contact stress is enforced.",
+      "Beta engineering preview only; licensed ACI 318, CSA A23.3, and CFEM normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapters 13, 22, CSA A23.3:19 Clauses 10, 13, 15, and CFEM 4th Edition.",
+      "Add layered soil profile stratigraphy and elastic settlement consolidation integration.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
