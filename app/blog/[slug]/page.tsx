@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import {publishedTutorials} from '@/lib/workbooks/tutorials';
 import { canonicalCover } from "@/lib/editorial-cover";
 import type { Metadata } from "next";
 import ArticleClient, { type Article } from "./article-client";
@@ -133,6 +135,7 @@ export default async function ArticlePage({params}:Props){
  const {slug}=await params;
  const article=await getFullArticle(slug);
  if(!article)return <ArticleClient initialArticle={null}/>;
+ const tutorials=(await publishedTutorials()).filter(t=>[article.calculator_url,article.body].some(value=>typeof value==='string'&&(value.includes('/learning/workbooks/'+t.workbookId)||value.includes('/knowledge/linkoteq-modules/'+t.workbookId))));
  const canonical=`https://www.linkoteq.com/blog/${slug}`;
  const structuredData={
   "@context":"https://schema.org",
@@ -150,5 +153,6 @@ export default async function ArticlePage({params}:Props){
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
   <SeoSocialLinks path={"/blog/"+slug} />
   <ArticleClient initialArticle={article}/>
+  {tutorials.length>0&&<section style={{maxWidth:960,margin:'24px auto',padding:16}}><h2>Related video tutorials</h2>{tutorials.map(t=><p key={t.id}><Link href={'/learning/tutorials#'+t.id}>{t.title}</Link></p>)}</section>}
  </>;
 }
