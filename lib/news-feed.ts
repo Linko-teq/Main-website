@@ -1,3 +1,5 @@
+import 'server-only';
+import {createClient} from '@supabase/supabase-js';
 const sourceHosts = new Set(["linkoteq.com", "www.linkoteq.com"]);
 const storageHost = "xssiwlwlsyxrwdbninqe.supabase.co";
 const platformHosts = {
@@ -67,6 +69,25 @@ export function parseNewsCard(data: unknown) {
     : githubImage ? image.href.replace('/dehghoon/Main-website/', '/Linko-teq/Main-website/') : image.href, links, videoLinks };
 }
 
+async function publishedNewsVideos(slugs:string[]) {
+  const result = new Map<string,string>();
+  const root=process.env.NEXT_PUBLIC_SUPABASE_URL, key=process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!root||!key||!slugs.length)return result;
+  try {
+    const db=createClient(root,key,{auth:{persistSession:false,autoRefreshToken:false}});
+    const {data,error}=await db.from('ai_news_social_assets').select('id,slug,news_workspace_media(id,kind,status,public_url,created_at),news_manual_dispatches(kind,status,media_urls)').in('slug',slugs);
+    if(error||!data)return result;
+    for(const a of data){
+      const m=(a.news_workspace_media||[]).filter(x=>x.kind==='video').sort((x,y)=>y.created_at.localeCompare(x.created_at))[0];
+      if(!m||m.status!=='ready')continue;
+      const u=secureUrl(m.public_url);
+      if(!u||u.hostname!==storageHost||u.search||u.hash||u.pathname!=='/storage/v1/object/public/blog-media/news-command-center/'+a.id+'/'+m.id+'.mp4')continue;
+      if((a.news_manual_dispatches||[]).some(d=>d.kind==='video'&&d.status==='published'&&Array.isArray(d.media_urls)&&d.media_urls.includes(u.href)))result.set(a.slug,u.href);
+    }
+  }catch { /* Preserve the existing public feed if video lookup fails. */ }
+  return result;
+}
+
 export async function getNewsFeed() {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -84,7 +105,10 @@ export async function getNewsFeed() {
     });
     if (!response.ok) return null;
     const rows: unknown = await response.json();
-    return Array.isArray(rows) ? rows.map(parseNewsCard).filter(card => card !== null) : null;
+    if(!Array.isArray(rows))return null;
+    const cards=rows.map(parseNewsCard).filter(card=>card!==null);
+    const videos=await publishedNewsVideos(cards.map(card=>card.slug));
+    return cards.map(card=>({...card,videoUrl:videos.get(card.slug)||null}));
   } catch {
     return null;
   }

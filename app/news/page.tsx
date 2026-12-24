@@ -37,7 +37,14 @@ export default async function NewsPage() {
         <div className={styles.grid}>
           {cards.map(card => (
             <article className={styles.card} key={card.slug} id={card.slug}>
-              <img className={styles.image} src={card.imageUrl} alt={card.imageAlt} loading="lazy" decoding="async" />
+              {card.videoUrl ? (
+                <video className={styles.image} style={{objectFit:"contain",background:"#101820"}} controls playsInline preload="none" poster={card.imageUrl} aria-label={card.title}>
+                  <source src={card.videoUrl} type="video/mp4" />
+                  Your browser does not support inline video playback.
+                </video>
+              ) : (
+                <img className={styles.image} src={card.imageUrl} alt={card.imageAlt} loading="lazy" decoding="async" />
+              )}
               <div className={styles.copy}>
                 <time dateTime={card.date}>{dateFormat.format(new Date(card.date))}</time>
                 <h2>{card.title}</h2>
