@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import {publishedTutorials} from '@/lib/workbooks/tutorials';
 import type { Metadata } from "next";
 import ModuleProposalHeader from "../module-header";
 import { ModuleReadinessGuard } from "../module-readiness";
@@ -18,13 +20,15 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical },
 };
 
-export default function Page() {
+export default async function Page() {
+  const tutorials=await publishedTutorials('live-loads-on-buried-structures');
   return (
     <main className={styles.page}>
       <ModuleProposalHeader slug="live-loads-on-buried-structures" />
       <ModuleReadinessGuard slug="live-loads-on-buried-structures">
         <LiveLoadsOnBuriedStructuresWorkspace />
       </ModuleReadinessGuard>
+      {tutorials.length>0&&<section><h2>Video tutorials</h2>{tutorials.map(t=><p key={t.id}><Link href={'/learning/tutorials#'+t.id}>{t.title}</Link></p>)}</section>}
       <ModuleIdentity slug="live-loads-on-buried-structures" />
     </main>
   );
