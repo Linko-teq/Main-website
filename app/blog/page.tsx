@@ -2,10 +2,16 @@ import { canonicalCover } from "@/lib/editorial-cover";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+const blogTitle = "Structural Engineering Articles & Digital Workflows | Linkoteq";
+const blogDescription = "Practical articles on structural engineering, BIM, IFC, model validation, and digital engineering workflows.";
+const blogCanonical = "https://www.linkoteq.com/blog";
+
 export const metadata: Metadata = {
-  title: "Structural Engineering Articles & Digital Workflows | Linkoteq",
-  description: "Practical articles on structural engineering, BIM, IFC, model validation, and digital engineering workflows.",
-  alternates: { canonical: "https://www.linkoteq.com/blog" },
+  title: blogTitle,
+  description: blogDescription,
+  alternates: { canonical: blogCanonical },
+  openGraph: { title: blogTitle, description: blogDescription, url: blogCanonical },
+  twitter: { card: "summary", title: blogTitle, description: blogDescription },
 };
 
 type Post = { id:string; title:string; excerpt:string|null; body:string; author_name:string|null; published_at:string|null; created_at:string; slug:string|null; cover_image_url:string|null; tags:string[] };

@@ -41,7 +41,9 @@ function inlineMarkdown(value: string): string {
 export function blogBodyToHtml(body: string): string {
   const source = (body || "").trim();
   if (!source) return "<p></p>";
-  if (RICH_HTML.test(source)) return source;
+  if (RICH_HTML.test(source)) {
+    return source.replace(/<(\/?)h1(\b[^>]*)>/gi, "<$1h2$2>");
+  }
 
   const result: string[] = [];
   const paragraph: string[] = [];

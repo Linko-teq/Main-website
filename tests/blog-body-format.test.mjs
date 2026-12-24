@@ -30,6 +30,13 @@ test("preserves authored HTML articles as-is", () => {
   assert.equal(blogBodyToHtml(html), html);
 });
 
+test("demotes H1 tags inside authored HTML articles to H2 while preserving attributes", () => {
+  const html = '<h1 class="intro">Body Heading</h1><p>Paragraph</p><H1>Upper</H1>';
+  const rendered = blogBodyToHtml(html);
+  assert.equal(rendered, '<h2 class="intro">Body Heading</h2><p>Paragraph</p><h2>Upper</h2>');
+  assert.doesNotMatch(rendered, /<h1\b/i);
+});
+
 test("escapes Markdown content and rejects unsafe inline links", () => {
   const html = blogBodyToHtml("# Title\n\n<script>alert('x')</script>\n\n[click](javascript:alert) and **safe**");
   assert.match(html, /<h2>Title<\/h2>/);
