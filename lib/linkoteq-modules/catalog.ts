@@ -2111,6 +2111,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "steel-plate-compression",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/steel-plate-compression-application.svg",
+    "alt": "Steel Plate Compression Application Diagram",
+    "caption": "Steel plate compression analysis per CSA S16:19 and AISC 360-22.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Steel Plate Compression — CSA S16 & AISC 360 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Steel Plate Compression",
+  "summary": "Calculates factored axial compressive resistance for rectangular steel plates and flat bars, column buckling curves, and local slenderness limits per CSA S16:19 and AISC 360-22.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Steel Plate Compression",
+    "sourceUrl": "/learning/workbooks/steel-plate-compression",
+    "referenceUrl": "/learning/workbooks/steel-plate-compression",
+    "version": "Workbook catalog parity + CSA S16:19 & AISC 360-22 dual-code alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CSA S16:19 & AISC 360-22 Steel Structures (SI)",
+    "clauses": "CSA S16:19 Clause 13.3.1; AISC 360-22 Chapter E",
+    "units": "SI: mm, MPa, kN, mm²",
+    "assumptions": [
+      "Rectangular prismatic structural steel plate or flat bar under concentric axial compression.",
+      "Bi-axial flexural buckling with independent unbraced lengths Lx, Ly and restraint factors Kx, Ky.",
+      "Local plate slenderness checks for stiffened and unstiffened elements with reduction factor Q."
+    ],
+    "limitations": [
+      "Does not calculate torsional-flexural buckling or lateral-torsional buckling under transverse bending moments.",
+      "Beta engineering preview only; licensed CSA S16 and AISC 360 normative clause verification pending. Not approved for stamped construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 9,
+      "source": "Steel Plate Compression workbook layout & CSA S16:19 / AISC 360-22 published benchmarks",
+      "expected": "Gusset plate CSA S16 Cr=432.9 kN (PASS); Base stiffener AISC LRFD phi*Pn=765.0 kN (PASS); AISC ASD Pn/Omega (PASS); Slender element reduction factor Q (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for section properties, bi-axial Euler buckling, column curves, inelastic/elastic regimes, and local plate buckling.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "d5a2568b1df7b2ece97288443e8e9cb0676625b7",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA S16:19 and AISC 360-22 normative text audit, published full-scale physical plate test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-plate-compression.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
