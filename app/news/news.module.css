@@ -22,3 +22,10 @@
 
 .videoLinks { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
 .videoLinks strong { display: block; font-size: .9rem; margin-bottom: 4px; }
+
+.mediaFrame { width:100%; aspect-ratio:16/9; background:#101820; }
+.collagePoster, .inlineVideo { width:100%; height:100%; object-fit:contain; display:block; }
+.inlineVideo[hidden], .playNews[hidden] { display:none; }
+.playNews { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; border:0; border-bottom:1px solid var(--line); background:var(--surface); color:#124f94; font:inherit; font-weight:700; cursor:pointer; }
+.playNews:hover { text-decoration:underline; }
+.playNews:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
