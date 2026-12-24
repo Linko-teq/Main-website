@@ -2535,14 +2535,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19, CSA A23.3:19 & STM (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-corbel-design-and-detailing",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/concrete-corbel-design-and-detailing",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete corbel design and detailing preview (shear-friction Avf, flexural Af, direct tension An, primary steel Asc, closed stirrups Ah in upper 2/3d, bearing plate pressure, and Strut-and-Tie Method truss verification); 8/8 native Node tests passed; analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "04f446f0d3140e15ead24f5b25c2cf730e1f4420",
+      "testBlobSha": "9a2d68164c38a982afc7a2fb1356d5ff6824901b",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Section 16.5, 22.9, Chapter 23 and CSA A23.3:19 Clause 11.5, Clause 23 text audit pending",
+      "workbookParity": "Verified against Concrete Corbel Design and Detailing workbook layout, PCI Design Handbook corbel benchmark, and STM truss mechanics"
     },
     {
       "module": "Straight Bar Development Length",

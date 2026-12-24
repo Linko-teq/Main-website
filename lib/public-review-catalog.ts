@@ -245,6 +245,11 @@ export const modules = [
     "slug": "concrete-section-and-material-variables",
     "title": "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "concrete-corbel-design-and-detailing",
+    "title": "Concrete Corbel Design and Detailing — ACI 318, CSA A23.3 & STM Preview",
+    "category": "Concrete"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
