@@ -230,6 +230,11 @@ export const modules = [
     "slug": "footing-soil-stress-sliding-and-uplift",
     "title": "Footing Soil Stress, Sliding and Uplift — ACI 318, CSA A23.3 & CFEM Preview",
     "category": "Foundation"
+  },
+  {
+    "slug": "steel-and-aluminum-member-capacity-archive-1",
+    "title": "Steel and Aluminum Member Capacity — CSA S16, AISC 360 & CSA S157 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
