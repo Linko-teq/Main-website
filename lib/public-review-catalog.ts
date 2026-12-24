@@ -240,6 +240,11 @@ export const modules = [
     "slug": "unreinforced-concrete-slab-on-ground",
     "title": "Unreinforced Concrete Slab on Ground — ACI 360R-06 & PCA Plain Concrete Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "concrete-section-and-material-variables",
+    "title": "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
+    "category": "Concrete"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
