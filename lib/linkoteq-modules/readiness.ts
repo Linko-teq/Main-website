@@ -1140,6 +1140,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add curled unreinforced slab corner uplift gap analysis and curling stress superposition.",
     ],
   },
+  {
+    slug: "concrete-section-and-material-variables",
+    title: "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
+    supportedScope:
+      "Pairs concrete section geometry (rectangular, flanged T, I-girder) with material constitutive parameters for concrete, mild rebar, and prestressing steel strands, evaluating transformed section properties, cracking moment, service stress states, and ultimate flexural resistance.",
+    engineFiles: ["lib/linkoteq-modules/concrete-section-and-material-variables.ts"],
+    engineBlobSha: "b90bc8acfbb6f431355fcc77b28d00948606efdf",
+    testSuite: "tests/linkoteq-modules-concrete-section-and-material-variables.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for gross geometry, constitutive material laws, transformed uncracked/cracked properties, prestress precompression, service stresses, and ultimate flexural resistance; licensed code text audit pending.",
+    limitations: [
+      "Fiber discretization required for nonlinear moment-curvature plastic hinge analysis or severe cyclic degradation.",
+      "Prestress losses must be estimated or provided via effective prestress fse input.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3:19 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapters 19, 20, 22, 24 and CSA A23.3:19 Clauses 8, 10, 18.",
+      "Add time-dependent prestress loss calculations (creep, shrinkage, steel relaxation per PCI / AASHTO lump-sum and refined methods).",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

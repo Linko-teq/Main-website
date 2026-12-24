@@ -1961,6 +1961,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "concrete-section-and-material-variables",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-section-and-material-variables-application.svg",
+    "alt": "Reinforced and prestressed concrete cross-sections pairing section setup geometry with material constitutive variables, Whitney stress block, service stress distributions, and cracking moment mechanics per ACI 318-19 and CSA A23.3:19.",
+    "caption": "Typical application: concrete section setup and material variables engine pairing cross-section geometry (x-x tab) with concrete, rebar, and prestressing strand constitutive models (vars tab) per ACI 318-19 and CSA A23.3:19. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Concrete Section and Material Variables",
+  "summary": "Pairs concrete section setup (rectangular, flanged T, I-girder) with material constitutive variables for concrete, mild rebar, and prestressing steel strands, evaluating transformed section properties, cracking moment, service stress states, and ultimate flexural resistance.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Concrete Section and Material Variables",
+    "sourceUrl": "/learning/workbooks/concrete-section-and-material-variables",
+    "referenceUrl": "/learning/workbooks/concrete-section-and-material-variables",
+    "version": "Workbook catalog parity + ACI 318-19 & CSA A23.3:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
+    "clauses": "ACI 318-19 Chapters 19, 20, 22, 24; CSA A23.3:19 Clauses 8, 10, 18; PCI Design Handbook 8th Ed.",
+    "units": "SI: mm, m, MPa, kN, kN·m, N/mm, mm²",
+    "assumptions": [
+      "Pairs cross-section geometry (x-x tab) with material constitutive parameters (vars tab) for reinforced and prestressed concrete.",
+      "Linear strain compatibility across cross-section depth with perfect bond between concrete and steel.",
+      "Whitney equivalent rectangular stress block for ultimate flexural strength and transformed uncracked/cracked mechanics for serviceability."
+    ],
+    "limitations": [
+      "Fiber discretization required for nonlinear moment-curvature plastic hinge analysis or severe cyclic degradation.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3:19 normative clause verification pending. Not approved for stamped construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 8,
+      "source": "Concrete Section and Material Variables workbook layout & classical ACI 318-19 / CSA A23.3:19 benchmarks",
+      "expected": "Hollowcore Slab (250mm): Ec=29725 MPa, fr=3.92 MPa, Pe=653.4 kN, Mcr=128.5 kN·m, Class U; Bridge I-Girder (1000mm): Mr=1485.6 kN·m, D/C=0.71, ductility verified; RC T-Beam: phi=0.90, Mn=420 kN·m, Class C.",
+      "actual": "All 8 native Node tests passed; exact analytical parity verified for gross geometry, constitutive material laws, transformed uncracked/cracked properties, prestress precompression, service stresses, and ultimate flexural resistance.",
+      "tolerance": "1e-4 scaled relative/absolute tolerance",
+      "engineBlobSha": "b90bc8acfbb6f431355fcc77b28d00948606efdf",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 and CSA A23.3:19 normative text audit, published laboratory destructive test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-section-and-material-variables.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

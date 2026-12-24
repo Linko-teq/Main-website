@@ -2507,14 +2507,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-section-and-material-variables",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/concrete-section-and-material-variables",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete section and material variables preview (rectangular, flanged T, I-girder, gross and transformed section properties, cracking moment, service stress checks, and ultimate flexural resistance); 8/8 native Node tests passed; analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "b90bc8acfbb6f431355fcc77b28d00948606efdf",
+      "testBlobSha": "4c8191e440be5b485122915a47534979f96fa61d",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 19, 20, 22, 24, and CSA A23.3:19 Clauses 8, 10, 18 text audit pending",
+      "workbookParity": "Verified against Concrete Section and Material Variables workbook layout and classical ACI 318 / CSA A23.3 section mechanics"
     },
     {
       "module": "Concrete Corbel Design and Detailing",

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Concrete Section and Material Variables Application Artwork</title>
+  <desc id="description">Engineering schematic of reinforced and prestressed concrete cross-sections pairing section setup geometry with material constitutive variables, Whitney stress block, service stress distributions, and cracking moment mechanics per ACI 318-19 and CSA A23.3:19.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="concreteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="compBlockGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f87171" stop-opacity="0.65"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowHeadSky" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowHeadEmerald" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowHeadAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="48" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">LINKOTEQ ENGINEERING TECHNOLOGY · STRUCTURAL SYSTEMS</text>
+  <text x="75" y="68" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Concrete Section Setup &amp; Material Variables Engine (ACI 318-19 &amp; CSA A23.3:19)</text>
+
+  <!-- Left Card: Cross Section Setup (x-x tab) -->
+  <rect x="50" y="96" width="350" height="540" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="128" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. Section Geometry &amp; Rebar (x-x tab)</text>
+
+  <!-- Schematic Cross Section (Flanged / I-Girder) -->
+  <!-- Top Flange -->
+  <rect x="135" y="160" width="180" height="40" rx="2" fill="url(#concreteGrad)" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Web -->
+  <rect x="195" y="200" width="60" height="150" fill="url(#concreteGrad)" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Bottom Flange -->
+  <rect x="155" y="350" width="140" height="50" rx="2" fill="url(#concreteGrad)" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Mild Reinforcement Dots -->
+  <circle cx="165" cy="180" r="5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="285" cy="180" r="5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="180" cy="375" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="270" cy="375" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Prestressing Strands (Star/dots in yellow) -->
+  <circle cx="210" cy="375" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="225" cy="375" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240" cy="375" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Centroid Axis -->
+  <line x1="80" y1="285" x2="330" y2="285" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <text x="85" y="278" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Neutral Axis</text>
+
+  <!-- Dimension Callouts -->
+  <line x1="135" y1="150" x2="315" y2="150" stroke="#38bdf8" stroke-width="1" marker-start="url(#arrowHeadSky)" marker-end="url(#arrowHeadSky)"/>
+  <text x="225" y="145" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">bf (Flange Width)</text>
+
+  <line x1="325" y1="160" x2="325" y2="400" stroke="#38bdf8" stroke-width="1" marker-start="url(#arrowHeadSky)" marker-end="url(#arrowHeadSky)"/>
+  <text x="275" y="240" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11">Depth h</text>
+
+  <!-- Section Properties Mini-Table -->
+  <rect x="70" y="425" width="310" height="195" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="85" y="450" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Calculated Section Properties</text>
+  <text x="85" y="475" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Gross Area (Ag): 320,000 mm²</text>
+  <text x="85" y="498" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Centroid Datum (yb, yt): 475 mm / 525 mm</text>
+  <text x="85" y="521" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Gross Inertia (Ig): 3.82×10¹⁰ mm⁴</text>
+  <text x="85" y="544" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Section Modulus (Sb, St): 8.04×10⁷ mm³</text>
+  <text x="85" y="567" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Transformed Inertia (Itr): 4.15×10¹⁰ mm⁴</text>
+  <text x="85" y="590" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Cracked Inertia (Icr): 1.62×10¹⁰ mm⁴</text>
+
+  <!-- Middle Card: Material Variables & Constitutive Models (vars tab) -->
+  <rect x="425" y="96" width="350" height="540" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="445" y="128" fill="#10b981" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. Material Variables (vars tab)</text>
+
+  <!-- Concrete Material Box -->
+  <rect x="445" y="150" width="310" height="135" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="455" y="175" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Concrete Material Properties</text>
+  <text x="455" y="200" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Compressive Strength: f'c = 50 MPa</text>
+  <text x="455" y="222" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Modulus of Elasticity: Ec = 33,230 MPa</text>
+  <text x="455" y="244" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Modulus of Rupture: fr = 4.24 MPa</text>
+  <text x="455" y="266" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Stress Block Factors: α1 = 0.775, β1 = 0.845</text>
+
+  <!-- Mild Rebar Material Box -->
+  <rect x="445" y="300" width="310" height="120" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="455" y="325" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Non-Prestressed Reinforcement</text>
+  <text x="455" y="350" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Yield Strength: fy = 400 MPa</text>
+  <text x="455" y="372" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Modulus of Elasticity: Es = 200,000 MPa</text>
+  <text x="455" y="394" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Modular Ratio: ns = Es / Ec = 6.02</text>
+
+  <!-- Prestressing Steel Box -->
+  <rect x="445" y="435" width="310" height="185" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="455" y="460" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Prestressing Steel (Low Relaxation)</text>
+  <text x="455" y="485" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Tensile Strength: fpu = 1860 MPa</text>
+  <text x="455" y="508" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Tendon Modulus: Ep = 196,500 MPa</text>
+  <text x="455" y="531" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Effective Prestress: fse = 1150 MPa</text>
+  <text x="455" y="554" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Prestress Force: Pe = 1593.9 kN</text>
+  <text x="455" y="577" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Tendon Stress at Flexure: fps = 1792 MPa</text>
+  <text x="455" y="600" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Power-law Constitutive Formulation</text>
+
+  <!-- Right Card: Service & Ultimate States (Checks & Output) -->
+  <rect x="800" y="96" width="350" height="540" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="825" y="128" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. Service &amp; Ultimate States</text>
+
+  <!-- Stress Diagram Graphic -->
+  <rect x="820" y="150" width="310" height="145" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="835" y="175" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Cross-Section Stress Distributions</text>
+
+  <!-- Compressive Whitney block -->
+  <polygon points="880,195 960,195 960,230 880,230" fill="url(#compBlockGrad)" stroke="#ef4444" stroke-width="1"/>
+  <text x="975" y="215" fill="#f87171" font-family="system-ui, sans-serif" font-size="11">Cc = α1·f'c·ba</text>
+
+  <!-- Tension steel arrow -->
+  <line x1="880" y1="265" x2="960" y2="265" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHeadSky)"/>
+  <text x="975" y="270" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11">Tp = Aps·fps</text>
+
+  <!-- Results Summary Panel -->
+  <rect x="820" y="310" width="310" height="310" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="835" y="335" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Performance Summary</text>
+
+  <text x="835" y="365" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Cracking Moment (Mcr): 825.4 kN·m</text>
+  <text x="835" y="390" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Service Moment (Mserv): 680.0 kN·m</text>
+  <text x="835" y="415" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Service Behavior: Class U (Uncracked)</text>
+  <text x="835" y="440" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Concrete Comp. Stress: 14.8 MPa</text>
+
+  <line x1="835" y1="455" x2="1115" y2="455" stroke="#334155" stroke-width="1"/>
+
+  <text x="835" y="480" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Nominal Resistance (Mn): 1845.2 kN·m</text>
+  <text x="835" y="505" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Factored Resistance (Mr): 1485.6 kN·m</text>
+  <text x="835" y="530" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Factored Moment (Mu): 1050.0 kN·m</text>
+  <text x="835" y="555" fill="#10b981" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Flexural D/C: 0.71 (PASS)</text>
+  <text x="835" y="580" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">Minimum Flexure: Mr ≥ 1.2·Mcr ✓</text>
+  <text x="835" y="605" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">Tension-Controlled Ductility: c/d ≤ 0.50 ✓</text>
+</svg>
