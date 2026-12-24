@@ -1115,6 +1115,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add bearing stiffener web crippling calculation and open-profile torsional-flexural buckling mode analysis.",
     ],
   },
+  {
+    slug: "unreinforced-concrete-slab-on-ground",
+    title: "Unreinforced Concrete Slab on Ground — ACI 360R-06 & PCA Plain Concrete Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 360R-06 & ACI 318-19 Plain Concrete (SI)",
+    supportedScope:
+      "Unreinforced plain concrete slabs-on-ground flexural tension, Westergaard wheel loads, warehouse rack post punching shear, contraction sawcut joint spacing (30h limit), and subgrade bearing contact pressure.",
+    engineFiles: ["lib/linkoteq-modules/unreinforced-concrete-slab-on-ground.ts"],
+    engineBlobSha: "066453b133d39640fd14ec82a6137fed4ac73b75",
+    testSuite: "tests/linkoteq-modules-unreinforced-concrete-slab-on-ground.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for material properties, Westergaard wheel stresses, punching shear, aisle moment, joint spacing, sawcut depth, and aggregate interlock; licensed code text audit pending.",
+    limitations: [
+      "Plain concrete does not model post-cracking tensile stress redistribution or ductile bending resistance.",
+      "Aggregate interlock load transfer across contraction joints is valid only for tight joint openings (<= 0.9 mm / 0.035 in); dowels required for wider joints.",
+      "Beta engineering preview only; licensed ACI 360R-06 and ACI 318-19 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 360R-06 Chapter 5, §5.2, §5.3, §5.4, §6.2, and ACI 318-19 Chapter 14.",
+      "Add curled unreinforced slab corner uplift gap analysis and curling stress superposition.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
