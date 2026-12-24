@@ -1100,7 +1100,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
     supportedScope:
       "Cross-section classification, flexural lateral-torsional buckling (LTB), column axial compression, shear resistance, and biaxial interaction checks for steel and aluminum framing members.",
     engineFiles: ["lib/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1.ts"],
-    engineBlobSha: "5656f3d0b0dc2bba2416efa9897cac67b55cb433",
+    engineBlobSha: "4e17be6ad234407ce595914faa7f594fcdaba0c9",
     testSuite: "tests/linkoteq-modules-steel-and-aluminum-member-capacity-archive-1.test.ts",
     testEvidence:
       "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for section properties, section classification, LTB flexural resistance, column curves, welded HAZ reduction, and interaction ratios; licensed code text audit pending.",

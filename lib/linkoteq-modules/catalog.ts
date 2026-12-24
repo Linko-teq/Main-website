@@ -1904,7 +1904,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "expected": "W310x38.7 (350W): Area=4886 mm2, Class 2 (Compact), Mrx(braced)=189.2 kNm, Mrx(Lb=6m)=104.8 kNm; Cr(short)=1445 kN; Alum Tube 150x75x5 (6061-T6): Mpx=26.8 kNm, welded HAZ Mpx=12.3 kNm.",
       "actual": "All 8 native Node tests passed; analytical parity verified for section properties, section classification, LTB flexure, column curves, welded HAZ reduction, and interaction ratios.",
       "tolerance": "1e-9 scaled relative/absolute tolerance",
-      "engineBlobSha": "5656f3d0b0dc2bba2416efa9897cac67b55cb433",
+      "engineBlobSha": "4e17be6ad234407ce595914faa7f594fcdaba0c9",
       "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
       "untested": "Licensed CSA S16:19, AISC 360-22, and CSA S157:17 normative text audit, published laboratory destructive test comparison, and live browser QA.",
       "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1.md"

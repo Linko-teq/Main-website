@@ -135,6 +135,7 @@ export interface MemberCapacityOutput {
   // Interaction demand / capacity ratios
   ratioFlexureMajor: number;           // Mfx / Mrx
   ratioFlexureMinor: number;           // Mfy / Mry
+  ratioAxial: number;                  // Cf / Cr
   ratioAxialCompression: number;       // Cf / Cr
   ratioShearMajor: number;              // Vfx / Vrx
   ratioShearMinor: number;              // Vfy / Vry
@@ -890,6 +891,7 @@ export function calculateSteelAluminumMemberCapacity(
     ratioFlexureMajor,
     ratioFlexureMinor,
     ratioAxial,
+    ratioAxialCompression: ratioAxial,
     ratioShearMajor,
     ratioShearMinor,
     ratioCrossSectionStrength,
