@@ -65,3 +65,23 @@
 - Operational holds: `MODULE_PRODUCTION_HOLD` and `CONSENT_PRIVACY_PUBLISH_GATE` remain **ACTIVE**. No merge to `main`, production deploy, external publication, spending, credential/permission/DB changes, or edits to `linkoteq-modules/catalog.json`, `Linkoteq_Excels`, or engineering formulas.
 - Next exact action: verify GitHub Actions CI green on the pushed merge commit for PR #188; await owner resolution of 37-vs-48 source sync, `/linkoteq-product-catalog.json` vs `/api/product-catalog` contract alignment, Role 3/Role 6 packets, and release authorization.
 
+
+## Milestone 04 · 2026-12-24 · Independent Role 6 QA packet, 37-vs-48 exact reconciliation & credential audit
+
+- Executor: Antigravity exclusive (continuing from Milestone 03 `dd66af15`, which passed all 4 GitHub Actions workflows — `51573472932`, `51573472892`, `51573472972`, `51573473508` — and Vercel Preview `3qQax4xFKFsZMzLiKYBpaX2Gx64z`, `mergeable_state: clean`).
+- **Independent Role 6 Read-Only QA Packet (2026-12-24, zero file writes):**
+  - Verdict: **CONDITIONAL PASS (Code & Tests)** / **BLOCKED (Production Release)**.
+  - Verified PASS: strict allowlist sanitization in `lib/unified-product-catalog.ts`; six canonical lifecycle states preserved (`Released`, `Beta`, `Development Preview`, `In Development`, `Planned`, `Unavailable`, or `null`; `unverified` isolated to `entitlement`/`liveVerification`); no false entitlement/access grants; explicit `live`/`stale`/`unavailable` states, commit pinning, failure injection, and process-local cache caveat; consumer consistency across `/api/product-catalog`, `/api/catalog-chat`, `lib/module-registry.ts`, `app/knowledge/linkoteq-modules/page.tsx`, `app/learning/tutorials/page.tsx`, `app/tools/page.tsx`, and `ProductCatalogHealth.tsx`.
+  - Minor QA notes recorded: (a) `app/knowledge/linkoteq-modules/page.tsx` uses `revalidate = 900` vs `force-dynamic` on API routes (up to 15m sync display lag); (b) `app/learning/tutorials/page.tsx` retains the owner-merged PR #221 Beta link to `/knowledge/linkoteq-modules/live-loads-on-buried-structures` (permitted educational reference with Beta disclosure; linking, indexing, entitlement, and production readiness remain separate).
+- **Exact 37-vs-48 Reconciliation (11-record delta explained):**
+  - Authoritative private source (`Linko-teq/linkoteq-modules/catalog.json` @ `72e116cc`): **37** unique top-level module slugs (all `status: "preview"`).
+  - Website classified registry (`Main-website/lib/linkoteq-modules/readiness.ts` `MODULE_READINESS_RECORDS` @ `a402b8dc`): **48** unique records = **37** matched with upstream + **10** top-level Module Factory additions (`bracket-corbel`, `footing-with-pier`, `retaining-wall-checks`, `slab-on-grade`, `effective-concrete-stiffness-for-sap`, `concrete-beam-selection-table`, `live-loads-on-buried-structures`, `composite-section-moment-curvature`, `footing-soil-stress-sliding-and-uplift`, `steel-and-aluminum-member-capacity-archive-1`) + **1** nested regional variant (`beam-ledge/csa`). **0** records exist only in upstream.
+- **Runtime Credential Binding Audit (read-only metadata, zero secrets exposed):**
+  - Antigravity VM currently has only GitHub (`gh` + scoped GitHub tokens) and `$VERCEL_TOKEN` bound.
+  - Vercel project `main-website` (`prj_qLUl4n2dzoBVfGlUxTbDn1FL4YoI`) has `WORKBOOK_GITHUB_TOKEN` and `SUPABASE_SERVICE_ROLE_KEY` bound to **`production` only** (NOT `preview`, NOT Antigravity VM), and `MODULE_CATALOG_READ_TOKEN` is not set.
+  - GSC, GA4, GBP, and LinkedIn credentials are not bound on Vercel `main-website` or Antigravity VM; they reside in Supabase Edge Functions (`seo-weekly-report`, `news-manual-publish`) / Windsor.ai connectors.
+  - Vercel Preview deployments are protected by Vercel SSO (`HTTP 302 -> vercel.com/sso-api`), so unauthenticated external HTTP checks cannot hit preview JSON/HTML directly without SSO session or bypass token; local production-build smoke tests were used instead.
+- **Additional SEO fix in PR #188:** added `openGraph` and `twitter` metadata to `app/learning/tutorials/page.tsx` (avoiding overlap with PR #225).
+- **Remaining release blockers:** `MODULE_PRODUCTION_HOLD`, `CONSENT_PRIVACY_PUBLISH_GATE`, 37-vs-48 upstream source sync decision, `/linkoteq-product-catalog.json` vs `/api/product-catalog` contract alignment, Role 3 product evidence, deployed real-source sync verification, cross-instance cache decision, external Business Agent / GPT8 post-release readback, and Core v0.5/v0.6 compatibility note.
+
+
