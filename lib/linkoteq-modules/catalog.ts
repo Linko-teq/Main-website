@@ -1911,6 +1911,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "unreinforced-concrete-slab-on-ground",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/unreinforced-concrete-slab-on-ground-application.svg",
+    "alt": "Unreinforced plain concrete slab on Winkler elastic subgrade showing Westergaard wheel loading, rack post punching shear, contraction sawcut joints, and aisle storage moment per ACI 360R-06 and ACI 318-19.",
+    "caption": "Typical application: unreinforced plain concrete slab-on-ground flexural tension, Westergaard wheel loads, warehouse rack post punching shear, contraction sawcut joints, and subgrade bearing per ACI 360R-06. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Unreinforced Concrete Slab on Ground — ACI 360R-06 & PCA Plain Concrete Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Unreinforced Concrete Slab on Ground",
+  "summary": "Unreinforced plain concrete slab-on-ground flexural tension under Westergaard wheel loads, warehouse rack post punching shear, contraction sawcut joint spacing (30h limit), and subgrade bearing contact pressure per ACI 360R-06.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Unreinforced Concrete Slab on Ground",
+    "sourceUrl": "/learning/workbooks/unreinforced-concrete-slab-on-ground",
+    "referenceUrl": "/learning/workbooks/unreinforced-concrete-slab-on-ground",
+    "version": "Workbook catalog parity + ACI 360R-06, ACI 318-19 Ch. 14 & PCA EB075 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 360R-06 & ACI 318-19 Plain Concrete (SI)",
+    "clauses": "ACI 360R-06 Chapter 5, §5.2, §5.3, §5.4, §6.2; ACI 318-19 Chapter 14, §14.5.3; PCA EB075.",
+    "units": "SI: mm, m, MPa, kPa, kN, kN·m, N/mm, mm²",
+    "assumptions": [
+      "Unreinforced plain concrete relies purely on concrete modulus of rupture fr = 0.62*sqrt(f'c) with safety factors FS = 1.7-2.0 for wheel loads and 1.5 for static loads.",
+      "Uniform Winkler elastic subgrade with modulus of subgrade reaction k.",
+      "Contraction joint layout strictly controls drying shrinkage cracking without continuous steel (spacing <= 30*h, aspect ratio <= 1.25, sawcut depth >= h/4)."
+    ],
+    "limitations": [
+      "Plain concrete does not permit plastic moment redistribution or ductile post-cracking tensile capacity.",
+      "Beta engineering preview only; licensed ACI 360R and ACI 318 normative clause verification pending. Not approved for stamped professional engineering construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 8,
+      "source": "Unreinforced Concrete Slab on Ground workbook layout & classical ACI 360R-06 / PCA Westergaard plain concrete benchmarks",
+      "expected": "Light Warehouse (150mm): fr=3.28 MPa, ell=705.5 mm, sigma_i=1.13 MPa, sigma_e,joint=1.69 MPa, max D/C=0.87; Industrial Storage (225mm): vc=0.651 MPa, vp=0.170 MPa, max D/C=0.84.",
+      "actual": "All 8 native Node tests passed; exact analytical parity verified for material properties, Westergaard wheel stresses, punching shear, aisle negative moment, joint spacing, sawcut depth, and aggregate interlock.",
+      "tolerance": "1e-4 scaled relative/absolute tolerance",
+      "engineBlobSha": "066453b133d39640fd14ec82a6137fed4ac73b75",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 360R-06 and ACI 318-19 normative text audit, published laboratory destructive test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/unreinforced-concrete-slab-on-ground.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
