@@ -355,3 +355,9 @@
     grid-template-columns: minmax(205px, 2fr) minmax(170px, 1.25fr) minmax(110px, .75fr) auto auto;
   }
 }
+
+.tutorialDetail { margin-top: 24px; padding: clamp(16px,3vw,28px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); scroll-margin-top: 24px; }
+.tutorialDetail a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #124f94; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.tutorialDetail a:hover { text-decoration-thickness: 2px; }
+.tutorialDetail a svg { flex-shrink: 0; }
+.tutorialSocialLinks { display:flex; flex-wrap:wrap; gap: 8px 16px; padding:0; list-style:none; }
