@@ -1190,6 +1190,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add 3D nonlinear finite element continuum comparison for non-rectangular column geometries.",
     ],
   },
+  {
+    slug: "straight-bar-development-length",
+    title: "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
+    supportedScope:
+      "Calculates straight deformed bar development length in tension (ld) and compression (ldc), casting position top-bar effects, epoxy coating modifications, transverse stirrup confinement Ktr, and Class A and Class B tension and compression lap splices per ACI 318-19 and CSA A23.3:19.",
+    engineFiles: ["lib/linkoteq-modules/straight-bar-development-length.ts"],
+    engineBlobSha: "319cbd931f5b1254bf50d44b2842ad00e0e545de",
+    testSuite: "tests/linkoteq-modules-straight-bar-development-length.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-24); exact analytical parity verified for detailed equation, simplified tables, top bar factor, epoxy factor, confinement term, high-strength ceiling, compression development, and lap splices; licensed code text audit pending.",
+    limitations: [
+      "Calculates straight deformed rebar development and lap splices only; standard 90/180-degree hooks and headed bars are covered under separate modules.",
+      "Beta engineering preview only; licensed ACI 318-19 Chapter 25 and CSA A23.3:19 Clause 12 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapter 25 and CSA A23.3:19 Clause 12 text.",
+      "Add bundled bar development factors and seismic plastic hinge region special anchorage rules.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

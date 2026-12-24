@@ -250,6 +250,11 @@ export const modules = [
     "slug": "concrete-corbel-design-and-detailing",
     "title": "Concrete Corbel Design and Detailing — ACI 318, CSA A23.3 & STM Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "straight-bar-development-length",
+    "title": "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

@@ -2563,14 +2563,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/straight-bar-development-length",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/straight-bar-development-length",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA straight bar development length preview (tension ld, compression ldc, Class A/B tension lap splices, compression lap splices, casting position top-bar factor, epoxy coating modification, and transverse stirrup confinement Ktr); 9/9 native Node tests passed; analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "319cbd931f5b1254bf50d44b2842ad00e0e545de",
+      "testBlobSha": "862231f7d7d10d40c005ad237ea213ed716fd298",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapter 25 and CSA A23.3:19 Clause 12 text audit pending",
+      "workbookParity": "Verified against Straight Bar Development Length workbook layout and published ACI 318-19 / CSA A23.3:19 development formulas"
     },
     {
       "module": "Historical Adhesive Rebar Embedment Tables",

@@ -2061,6 +2061,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "straight-bar-development-length",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/straight-bar-development-length-application.svg",
+    "alt": "Reinforced concrete member straight deformed rebar development length, casting position top bar effect, epoxy coating modification, transverse stirrup confinement Ktr, and lap splices per ACI 318-19 and CSA A23.3:19.",
+    "caption": "Typical application: reinforced concrete straight deformed bar development length and lap splice calculation engine per ACI 318-19 and CSA A23.3:19. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Straight Bar Development Length",
+  "summary": "Calculates straight deformed bar development length in tension (ld) and compression (ldc), casting position top-bar effects, epoxy coating modifications, transverse stirrup confinement Ktr, and Class A and Class B tension and compression lap splices per ACI 318-19 and CSA A23.3:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Straight Bar Development Length",
+    "sourceUrl": "/learning/workbooks/straight-bar-development-length",
+    "referenceUrl": "/learning/workbooks/straight-bar-development-length",
+    "version": "Workbook catalog parity + ACI 318-19 & CSA A23.3:19 dual-code alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
+    "clauses": "ACI 318-19 Chapter 25 (Sections 25.4, 25.5); CSA A23.3:19 Clause 12",
+    "units": "SI: mm, MPa, kN, mm²",
+    "assumptions": [
+      "Deformed reinforcing bars conforming to ASTM A615 / A706 or CSA G30.18.",
+      "Dual verification through detailed equations with explicit confinement term (cb + Ktr)/db <= 2.5 and simplified code tables.",
+      "Enforces code ceilings on concrete strength (sqrt(f'c) <= 8.3/8.0 MPa) and combined casting/coating factors (psi_t*psi_e <= 1.7)."
+    ],
+    "limitations": [
+      "Does not calculate hooked bar anchorage (standard 90/180 deg hooks) or headed deformed bar development (covered under separate modules).",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3:19 normative clause verification pending. Not approved for stamped construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 9,
+      "source": "Straight Bar Development Length workbook layout & ACI 318-19 / CSA A23.3:19 published benchmarks",
+      "expected": "ACI #8 beam bottom bars: ld=795 mm (PASS); CSA 20M slab top bars: ld=774 mm (PASS); ACI #6 bridge deck Class B splice: ls=1.3*ld (PASS); CSA 25M column compression splice: ls >= 300 mm (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for detailed equation, simplified tables, top bar factor, epoxy factor, confinement term, high-strength ceiling, compression development, and lap splices.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "319cbd931f5b1254bf50d44b2842ad00e0e545de",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 and CSA A23.3:19 normative text audit, published laboratory pullout test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/straight-bar-development-length.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
