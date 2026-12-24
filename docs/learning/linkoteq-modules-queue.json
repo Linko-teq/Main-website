@@ -2407,14 +2407,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16:19, AISC 360-22 & CSA S157:17 (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1",
+      "risk": "Unverified: licensed CSA S16, AISC 360, and CSA S157 normative review pending",
       "route": "/knowledge/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA steel and aluminum member capacity preview (cross-section classification, LTB flexural resistance, column axial compression, shear resistance, welded HAZ strength reduction, and biaxial interaction); 8/8 native Node tests passed; analytical parity verified; licensed CSA/AISC normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "5656f3d0b0dc2bba2416efa9897cac67b55cb433",
+      "testBlobSha": "b49606858e0573c67d61f9e68d590d94bef73afa",
+      "normativeVerification": "Unverified; licensed CSA S16:19 Clauses 11, 13, AISC 360-22 Chapters B, E, F, G, H, and CSA S157:17 Clauses 8, 9, 10, 11 text audit pending",
+      "workbookParity": "Verified against Steel and Aluminum Member Capacity (Archive 1) workbook layout and classical structural steel/aluminum mechanics"
     },
     {
       "module": "Rotation Workbook",

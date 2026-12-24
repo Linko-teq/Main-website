@@ -1090,6 +1090,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add layered soil profile stratigraphy and elastic settlement consolidation integration.",
     ],
   },
+  {
+    slug: "steel-and-aluminum-member-capacity-archive-1",
+    title: "Steel and Aluminum Member Capacity — CSA S16, AISC 360 & CSA S157 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "CSA S16:19, AISC 360-22 & CSA S157:17 (SI)",
+    supportedScope:
+      "Cross-section classification, flexural lateral-torsional buckling (LTB), column axial compression, shear resistance, and biaxial interaction checks for steel and aluminum framing members.",
+    engineFiles: ["lib/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1.ts"],
+    engineBlobSha: "5656f3d0b0dc2bba2416efa9897cac67b55cb433",
+    testSuite: "tests/linkoteq-modules-steel-and-aluminum-member-capacity-archive-1.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for section properties, section classification, LTB flexural resistance, column curves, welded HAZ reduction, and interaction ratios; licensed code text audit pending.",
+    limitations: [
+      "Does not model local web crippling under concentrated point loads at bearings (requires dedicated bearing stiffener / web yield analysis).",
+      "Torsional buckling and flexural-torsional buckling of mono-symmetric or un-symmetric open sections require dedicated Warping-Torsion analysis.",
+      "Beta engineering preview only; licensed CSA S16, AISC 360, and CSA S157 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CSA S16:19 Clauses 11, 13, AISC 360-22 Chapters B, E, F, G, H, and CSA S157:17 Clauses 8, 9, 10, 11.",
+      "Add bearing stiffener web crippling calculation and open-profile torsional-flexural buckling mode analysis.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

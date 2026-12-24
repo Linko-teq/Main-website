@@ -1861,6 +1861,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "steel-and-aluminum-member-capacity-archive-1",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1-application.svg",
+    "alt": "Structural steel wide-flange and aluminum hollow structural sections showing section classification, lateral-torsional buckling, column axial resistance, welded heat-affected zone reductions, and interaction ratios per CSA S16, AISC 360, and CSA S157.",
+    "caption": "Typical application: structural steel and aluminum framing member capacity, section classification, LTB flexural resistance, column axial compression, and biaxial interaction per CSA S16, AISC 360, and CSA S157. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Steel and Aluminum Member Capacity — CSA S16, AISC 360 & CSA S157 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Steel and Aluminum Member Capacity (Archive 1)",
+  "summary": "Cross-section classification, flexural lateral-torsional buckling (LTB), column axial compression, shear resistance, and biaxial interaction checks for steel and aluminum framing members.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Steel and Aluminum Member Capacity (Archive 1)",
+    "sourceUrl": "/learning/workbooks/steel-and-aluminum-member-capacity-archive-1",
+    "referenceUrl": "/learning/workbooks/steel-and-aluminum-member-capacity-archive-1",
+    "version": "Workbook catalog parity + CSA S16:19, AISC 360-22 & CSA S157:17 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CSA S16:19, AISC 360-22 & CSA S157:17 (SI)",
+    "clauses": "CSA S16:19 Clauses 11, 13.2, 13.3, 13.4, 13.5, 13.6, 13.8; AISC 360-22 Chapters B, E, F, G, H; CSA S157:17 Clauses 8, 9, 10, 11; AA ADM 2020.",
+    "units": "SI: mm, m, MPa, GPa, kN, kN·m, mm², mm³, mm⁴, mm⁶",
+    "assumptions": [
+      "Elastic-plastic and compact/non-compact cross-section classification under uniform compression and flexural strain distribution.",
+      "Steel resistance factor phi = 0.90 (CSA S16) / phi_b = 0.90, phi_c = 0.90 (AISC 360 LRFD); Aluminum resistance factor phi = 0.90 / phi_a = 0.85-0.90 (CSA S157) with heat-affected zone (HAZ) strength reductions where welded.",
+      "Uniform unbraced length Lb for flexural lateral-torsional buckling (LTB) and effective length factors Kx, Ky for axial compression column buckling."
+    ],
+    "limitations": [
+      "Does not model local web crippling under concentrated bearing loads (requires dedicated bearing stiffener / web yield analysis).",
+      "Beta engineering preview only; licensed CSA S16, AISC 360, and CSA S157 normative clause text verification pending. Not approved for stamped professional engineering construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 8,
+      "source": "Steel and Aluminum Member Capacity workbook layout & classical CSA S16 / AISC 360 / CSA S157 structural mechanics benchmarks",
+      "expected": "W310x38.7 (350W): Area=4886 mm2, Class 2 (Compact), Mrx(braced)=189.2 kNm, Mrx(Lb=6m)=104.8 kNm; Cr(short)=1445 kN; Alum Tube 150x75x5 (6061-T6): Mpx=26.8 kNm, welded HAZ Mpx=12.3 kNm.",
+      "actual": "All 8 native Node tests passed; analytical parity verified for section properties, section classification, LTB flexure, column curves, welded HAZ reduction, and interaction ratios.",
+      "tolerance": "1e-9 scaled relative/absolute tolerance",
+      "engineBlobSha": "5656f3d0b0dc2bba2416efa9897cac67b55cb433",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA S16:19, AISC 360-22, and CSA S157:17 normative text audit, published laboratory destructive test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-and-aluminum-member-capacity-archive-1.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
