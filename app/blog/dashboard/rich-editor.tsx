@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getSupabase } from "@/lib/supabase-browser";
+import { blogBodyToHtml } from "@/lib/blog-body-format";
 
 type Props={value:string;onChange:(html:string)=>void;onStatus:(msg:string)=>void};
 
@@ -19,7 +20,8 @@ export default function RichEditor({value,onChange,onStatus}:Props){
   useEffect(()=>{
     const el=editorRef.current;
     if(!el||syncing.current)return;
-    if(el.innerHTML!==value)el.innerHTML=value||"<p><br></p>";
+    const displayValue=blogBodyToHtml(value);
+    if(el.innerHTML!==displayValue)el.innerHTML=displayValue;
     const existing=readAuthor(value);setShowAuthor(!!existing);setAuthorName(existing);
   },[value]);
 

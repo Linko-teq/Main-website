@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Effective Concrete Stiffness for SAP2000 Frame Analysis Application</title>
+<desc id="description">Original structural engineering illustration of a multi-story reinforced concrete building frame modeled in SAP2000 and ETABS with property modification factors. Detailed cross-section inset shows elastic cracked section analysis, neutral axis depth, modulus of rupture, Bischoff and Branson effective moment of inertia formulations, and CSI frame modification factors. Conceptual engineering illustration only; not a fabrication detail.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4f8f9"/><stop offset="1" stop-color="#dde8eb"/></linearGradient>
+ <linearGradient id="primaryGrad" x2="1" y2="1"><stop stop-color="#144d5a"/><stop offset="1" stop-color="#1b6e7f"/></linearGradient>
+ <linearGradient id="beamConcrete" x2="0" y2="1"><stop stop-color="#e3eaeb"/><stop offset="1" stop-color="#cad6d9"/></linearGradient>
+ <linearGradient id="crackedZone" x2="0" y2="1"><stop stop-color="#cad6d9" stop-opacity="0.2"/><stop offset="1" stop-color="#a6bac0" stop-opacity="0.8"/></linearGradient>
+ <linearGradient id="compBlock" x2="0" y2="1"><stop stop-color="#1b6e7f"/><stop offset="1" stop-color="#2a9d8f"/></linearGradient>
+ <linearGradient id="steelBar" x2="1" y2="0"><stop stop-color="#b44d38"/><stop offset="1" stop-color="#d97757"/></linearGradient>
+ <linearGradient id="dialogBg" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f0f4f5"/></linearGradient>
+ <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44d38"/></marker>
+ <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1b6e7f"/></marker>
+</defs>
+
+<!-- Background -->
+<rect width="1200" height="675" rx="22" fill="url(#bg)"/>
+
+<!-- Header -->
+<text x="44" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#1b6e7f">LINKOTEQ  /  CONCRETE  /  MODULE 43</text>
+<text x="44" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#143b47">Effective Concrete Stiffness for SAP2000 &amp; ETABS</text>
+<text x="44" y="125" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#48646c">Transformed cracked section mechanics, Bischoff/Branson effective inertia &amp; CSI frame property modifiers</text>
+
+<!-- Left Panel: 3D Analytical Structural Frame & Drift Model -->
+<g transform="translate(44, 155)">
+  <rect width="520" height="475" rx="14" fill="#ffffff" stroke="#c0d1d6" stroke-width="1.8" filter="drop-shadow(0 4px 12px rgba(20,59,71,0.06))"/>
+  
+  <rect x="0" y="0" width="520" height="42" rx="14" fill="#f0f5f7"/>
+  <rect x="0" y="24" width="520" height="18" fill="#f0f5f7"/>
+  <circle cx="24" cy="21" r="5" fill="#e06c53"/>
+  <circle cx="42" cy="21" r="5" fill="#f2be42"/>
+  <circle cx="60" cy="21" r="5" fill="#48b087"/>
+  <text x="82" y="26" font-family="monospace" font-size="13" font-weight="600" fill="#2c4d57">SAP2000 v24 — 3D RC Building Frame Analytical Model</text>
+
+  <!-- Ground Plane Grid -->
+  <g stroke="#d5e2e5" stroke-width="1.2">
+    <line x1="60" y1="410" x2="460" y2="410"/>
+    <line x1="80" y1="430" x2="480" y2="430"/>
+    <line x1="60" y1="410" x2="80" y2="430"/>
+    <line x1="160" y1="410" x2="180" y2="430"/>
+    <line x1="260" y1="410" x2="280" y2="430"/>
+    <line x1="360" y1="410" x2="380" y2="430"/>
+    <line x1="460" y1="410" x2="480" y2="430"/>
+  </g>
+
+  <!-- Fixed Supports at Foundation -->
+  <g fill="#143b47">
+    <polygon points="120,410 110,425 130,425"/>
+    <polygon points="260,410 250,425 270,425"/>
+    <polygon points="400,410 390,425 410,425"/>
+  </g>
+
+  <!-- Multi-Story RC Frame Columns (Uncracked vs Cracked stiffness) -->
+  <!-- Story 1 -->
+  <line x1="120" y1="410" x2="120" y2="300" stroke="#144d5a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="260" y1="410" x2="260" y2="300" stroke="#144d5a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="400" y1="410" x2="400" y2="300" stroke="#144d5a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Story 1 Beams with Moment Curvature Indicator -->
+  <line x1="120" y1="300" x2="260" y2="300" stroke="#b44d38" stroke-width="6" stroke-linecap="round"/>
+  <line x1="260" y1="300" x2="400" y2="300" stroke="#b44d38" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Story 2 -->
+  <line x1="120" y1="300" x2="120" y2="190" stroke="#1b6e7f" stroke-width="7" stroke-linecap="round"/>
+  <line x1="260" y1="300" x2="260" y2="190" stroke="#1b6e7f" stroke-width="8" stroke-linecap="round"/>
+  <line x1="400" y1="300" x2="400" y2="190" stroke="#1b6e7f" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Story 2 Beams -->
+  <line x1="120" y1="190" x2="260" y2="190" stroke="#b44d38" stroke-width="6" stroke-linecap="round"/>
+  <line x1="260" y1="190" x2="400" y2="190" stroke="#b44d38" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Story 3 Roof -->
+  <line x1="120" y1="190" x2="120" y2="90" stroke="#2a9d8f" stroke-width="6" stroke-linecap="round"/>
+  <line x1="260" y1="190" x2="260" y2="90" stroke="#2a9d8f" stroke-width="7" stroke-linecap="round"/>
+  <line x1="400" y1="190" x2="400" y2="90" stroke="#2a9d8f" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Roof Beams -->
+  <line x1="120" y1="90" x2="260" y2="90" stroke="#b44d38" stroke-width="5" stroke-linecap="round"/>
+  <line x1="260" y1="90" x2="400" y2="90" stroke="#b44d38" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Bending Moment Curves on Beams (Parabolic) -->
+  <path d="M120 300 Q190 325 260 300" fill="none" stroke="#e06c53" stroke-width="2.5" stroke-dasharray="3 2"/>
+  <path d="M260 300 Q330 325 400 300" fill="none" stroke="#e06c53" stroke-width="2.5" stroke-dasharray="3 2"/>
+
+  <!-- Plastic Hinge / Cracked Zones at Beam Ends -->
+  <circle cx="138" cy="300" r="7" fill="#b44d38" opacity="0.85"/>
+  <circle cx="242" cy="300" r="7" fill="#b44d38" opacity="0.85"/>
+  <circle cx="278" cy="300" r="7" fill="#b44d38" opacity="0.85"/>
+  <circle cx="382" cy="300" r="7" fill="#b44d38" opacity="0.85"/>
+
+  <!-- Floating Callout: Lateral Sway & Drift -->
+  <g transform="translate(30, 60)">
+    <rect width="190" height="48" rx="8" fill="#144d5a" opacity="0.95"/>
+    <text x="12" y="20" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Seismic Drift &amp; P-Delta</text>
+    <text x="12" y="38" font-family="system-ui, sans-serif" font-size="11" fill="#cbe4ea">Requires I_eff = 0.35–0.70 Ig</text>
+  </g>
+
+  <!-- Floating Callout: Beam cracking -->
+  <g transform="translate(130, 335)">
+    <rect width="170" height="50" rx="8" fill="#ffffff" stroke="#b44d38" stroke-width="1.5"/>
+    <text x="10" y="18" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#b44d38">Cracked Beam Flexure</text>
+    <text x="10" y="34" font-family="monospace" font-size="11" fill="#143b47">I_eff / I_g = 0.35–0.45</text>
+  </g>
+</g>
+
+<!-- Right Top: Cross-Section Cracking Mechanics Inset -->
+<g transform="translate(585, 155)">
+  <rect width="570" height="260" rx="14" fill="#ffffff" stroke="#c0d1d6" stroke-width="1.8" filter="drop-shadow(0 4px 12px rgba(20,59,71,0.06))"/>
+  
+  <text x="20" y="30" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#143b47">Elastic Cracked Section &amp; Transformed Mechanics</text>
+  <text x="20" y="48" font-family="system-ui, sans-serif" font-size="11.5" fill="#527079">Equilibrium of compression concrete &amp; transformed steel (n = Es / Ec)</text>
+
+  <!-- Cross-Section Graphic (b x h) -->
+  <g transform="translate(30, 84)">
+    <!-- Section Outline -->
+    <rect x="0" y="0" width="106" height="148" rx="4" fill="url(#beamConcrete)" stroke="#527079" stroke-width="2"/>
+    
+    <!-- Compression Zone (c) -->
+    <rect x="0" y="0" width="106" height="44" rx="4" fill="url(#compBlock)" opacity="0.35"/>
+    
+    <!-- Neutral Axis line -->
+    <line x1="-8" y1="44" x2="114" y2="44" stroke="#144d5a" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <text x="118" y="48" font-family="monospace" font-size="9.5" font-weight="700" fill="#144d5a">N.A.</text>
+
+    <!-- Flexural Tension Cracks in Concrete -->
+    <g stroke="#b44d38" stroke-width="1.8">
+      <path d="M18 148L22 115L18 88L22 65L20 44"/>
+      <path d="M44 148L48 110L42 78L46 46"/>
+      <path d="M70 148L66 118L72 82L68 44"/>
+      <path d="M92 148L88 115L92 74L89 48"/>
+    </g>
+
+    <!-- Compression Steel Rebars (As') -->
+    <circle cx="22" cy="20" r="5.5" fill="url(#steelBar)" stroke="#742b1b" stroke-width="1.5"/>
+    <circle cx="84" cy="20" r="5.5" fill="url(#steelBar)" stroke="#742b1b" stroke-width="1.5"/>
+
+    <!-- Tension Steel Rebars (As) -->
+    <circle cx="22" cy="128" r="7" fill="url(#steelBar)" stroke="#742b1b" stroke-width="1.5"/>
+    <circle cx="53" cy="128" r="7" fill="url(#steelBar)" stroke="#742b1b" stroke-width="1.5"/>
+    <circle cx="84" cy="128" r="7" fill="url(#steelBar)" stroke="#742b1b" stroke-width="1.5"/>
+
+    <!-- Dimension b and h -->
+    <line x1="0" y1="-8" x2="106" y2="-8" stroke="#1b6e7f" stroke-width="1.5" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+    <text x="53" y="-13" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b6e7f">b</text>
+
+    <line x1="-14" y1="0" x2="-14" y2="148" stroke="#1b6e7f" stroke-width="1.5" marker-start="url(#arrTeal)" marker-end="url(#arrTeal)"/>
+    <text x="-26" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b6e7f">h</text>
+  </g>
+
+  <!-- Strain / Stress Diagram -->
+  <g transform="translate(198, 84)">
+    <text x="0" y="-12" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#143b47">Linear Strain</text>
+    
+    <!-- Strain axis -->
+    <line x1="36" y1="0" x2="36" y2="148" stroke="#8ba1a7" stroke-width="1.5"/>
+    <!-- Neutral axis level -->
+    <line x1="20" y1="44" x2="96" y2="44" stroke="#144d5a" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+    <!-- Strain profile -->
+    <polygon points="36,0 68,0 36,44" fill="#1b6e7f" opacity="0.3"/>
+    <polygon points="36,44 8,136 36,136" fill="#b44d38" opacity="0.3"/>
+    <line x1="68" y1="0" x2="8" y2="136" stroke="#143b47" stroke-width="2"/>
+
+    <text x="72" y="10" font-family="monospace" font-size="9.5" font-weight="700" fill="#1b6e7f">ε_c</text>
+    <text x="4" y="152" font-family="monospace" font-size="9.5" font-weight="700" fill="#b44d38">ε_s (tension)</text>
+    <text x="48" y="62" font-family="monospace" font-size="9.5" fill="#144d5a">c = k·d</text>
+  </g>
+
+  <!-- Mathematical Formulations Box -->
+  <g transform="translate(322, 66)">
+    <rect width="232" height="174" rx="8" fill="#f4f8f9" stroke="#d0e0e5" stroke-width="1.2"/>
+    <text x="12" y="22" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#143b47">Analytical Formulas</text>
+    
+    <text x="12" y="44" font-family="system-ui, sans-serif" font-size="10" fill="#48646c">Cracking Moment:</text>
+    <text x="12" y="59" font-family="monospace" font-size="9.5" font-weight="700" fill="#1b6e7f">Mcr = (fr + σ_P)·Ig / yt</text>
+
+    <text x="12" y="83" font-family="system-ui, sans-serif" font-size="10" fill="#48646c">Bischoff Effective Inertia:</text>
+    <text x="12" y="98" font-family="monospace" font-size="9" font-weight="700" fill="#1b6e7f">Ie = Icr / [1-(1-Icr/Ig)(Mcr/Ma)²]</text>
+
+    <text x="12" y="122" font-family="system-ui, sans-serif" font-size="10" fill="#48646c">Branson Effective Inertia:</text>
+    <text x="12" y="137" font-family="monospace" font-size="9" font-weight="700" fill="#1b6e7f">Ie = (Mcr/Ma)³·Ig + [1-...]·Icr</text>
+
+    <text x="12" y="160" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#b44d38">Bound: Icr ≤ Ie ≤ Ig</text>
+  </g>
+</g>
+
+<!-- Right Bottom: SAP2000 Property Modifiers Table Card -->
+<g transform="translate(585, 430)">
+  <rect width="570" height="200" rx="14" fill="#ffffff" stroke="#c0d1d6" stroke-width="1.8" filter="drop-shadow(0 4px 12px rgba(20,59,71,0.06))"/>
+  
+  <rect x="0" y="0" width="570" height="36" rx="14" fill="#144d5a"/>
+  <rect x="0" y="20" width="570" height="16" fill="#144d5a"/>
+  <text x="20" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">CSI SAP2000 &amp; ETABS Frame Property Modification Factors</text>
+
+  <!-- Table Headers -->
+  <g transform="translate(18, 54)">
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#527079">SAP MODIFIER</text>
+    <text x="128" y="0" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#527079">PHYSICAL ACTION</text>
+    <text x="256" y="0" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#527079">ASSIGNED FACTOR</text>
+    <text x="404" y="0" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#527079">STANDARD NOTE</text>
+
+    <line x1="0" y1="8" x2="534" y2="8" stroke="#d5e2e5" stroke-width="1.2"/>
+
+    <!-- Row 1: Cross-section Area (f11) -->
+    <text x="0" y="27" font-family="monospace" font-size="10.5" font-weight="700" fill="#143b47">f11 (Area)</text>
+    <text x="128" y="27" font-family="system-ui, sans-serif" font-size="10.5" fill="#143b47">Axial Stiffness</text>
+    <text x="256" y="27" font-family="monospace" font-size="10.5" font-weight="700" fill="#1b6e7f">1.000</text>
+    <text x="404" y="27" font-family="system-ui, sans-serif" font-size="10" fill="#527079">Frame convention</text>
+
+    <!-- Row 2: Moment of Inertia (f33) -->
+    <text x="0" y="49" font-family="monospace" font-size="10.5" font-weight="700" fill="#b44d38">f33 (I33 Major)</text>
+    <text x="128" y="49" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#b44d38">Major Axis Flexure</text>
+    <text x="256" y="49" font-family="monospace" font-size="10.5" font-weight="700" fill="#b44d38">Ie / Ig (0.35–0.70)</text>
+    <text x="404" y="49" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#b44d38">ACI 318 / CSA A23.3</text>
+
+    <!-- Row 3: Moment of Inertia (f22) -->
+    <text x="0" y="71" font-family="monospace" font-size="10.5" font-weight="700" fill="#143b47">f22 (I22 Minor)</text>
+    <text x="128" y="71" font-family="system-ui, sans-serif" font-size="10.5" fill="#143b47">Minor Axis Flexure</text>
+    <text x="256" y="71" font-family="monospace" font-size="10.5" font-weight="700" fill="#1b6e7f">0.500 – 0.700</text>
+    <text x="404" y="71" font-family="system-ui, sans-serif" font-size="10" fill="#527079">Prescriptive / column</text>
+
+    <!-- Row 4: Torsion (f22 / J) -->
+    <text x="0" y="93" font-family="monospace" font-size="10.5" font-weight="700" fill="#143b47">f22 (Torsion J)</text>
+    <text x="128" y="93" font-family="system-ui, sans-serif" font-size="10.5" fill="#143b47">Torsional Rigidity</text>
+    <text x="256" y="93" font-family="monospace" font-size="10.5" font-weight="700" fill="#1b6e7f">0.200</text>
+    <text x="404" y="93" font-family="system-ui, sans-serif" font-size="10" fill="#527079">ACI §6.6.4.4.1 cracked</text>
+
+    <!-- Row 5: Mass and Weight -->
+    <text x="0" y="115" font-family="monospace" font-size="10.5" font-weight="700" fill="#143b47">Mass &amp; Weight</text>
+    <text x="128" y="115" font-family="system-ui, sans-serif" font-size="10.5" fill="#143b47">Gravity &amp; Seismic</text>
+    <text x="256" y="115" font-family="monospace" font-size="10.5" font-weight="700" fill="#144d5a">1.000 / 1.000</text>
+    <text x="404" y="115" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#144d5a">Strictly 1.0</text>
+  </g>
+</g>
+
+<!-- Footer Notice -->
+<text x="44" y="652" font-family="system-ui, sans-serif" font-size="11" fill="#718b93">Original conceptual illustration of structural frame stiffness and CSI modification factors. Not a fabrication detail. Professional engineering review required before stamping.</text>
+</svg>

@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {woodColumn2024 as run,woodColumnDefault as d,type WoodColumnMaterial} from "../lib/linkoteq-modules/wood-column-2024.ts";
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test("pinned source CP benchmark, US to SI",()=>{const psi=.006894757293168;const o=run({...d,H:12*.3048,b:5.5*25.4,d:5.5*25.4,Fc:1000*psi,Emin:580000*psi});near(o.FcEx,.822*580000/(144/5.5)**2*psi,1e-8);near(o.CP,.5561,1e-4);});
+test("independent rectangular column",()=>{const o=run({...d,H:3,b:100,d:200,P:40,Fc:10,Emin:5000,Fplate:4});near(o.A,20000);near(o.sx,15);near(o.sy,30);near(o.FcEy,4.566666666666666);const x=4.566666666666666/10,a=(1+x)/1.6;near(o.CP,a-Math.sqrt(a*a-x/.8));near(o.fc,2);near(o.bearingRatio,.5);});
+for(const materialType of ["sawn","glulam","lvl","psl"] as WoodColumnMaterial[])test("material family "+materialType,()=>{const o=run({...d,materialType,sourceVerified:false});near(o.c,materialType==="sawn"?.8:.9);assert.equal(o.sourceStatus,materialType==="lvl"||materialType==="psl"?"PRELIMINARY / UNVERIFIED":"FORMULA PREVIEW / REVIEW");const x=o.FcEx/o.FcStar,a=(1+x)/(2*o.c);near(o.CP,a-Math.sqrt(a*a-x/o.c));});
+test("manual factors and source assertion",()=>{const o=run({...d,materialType:"lvl",sourceVerified:true,CD:1.2,CMc:.8,CME:.9});near(o.FcStar,d.Fc*1.2*.8);near(o.EminAdjusted,d.Emin*.9);assert.equal(o.sourceStatus,"FORMULA PREVIEW / REVIEW");});
+test("effective length factors change governing axis",()=>{assert.equal(run({...d,b:100,d:200,H:3}).mode,"Weak-axis buckling");assert.equal(run({...d,b:100,d:200,H:3,Kx:2,Ky:.5}).mode,"Strong-axis buckling");});
+test("slenderness 50 boundary",()=>{const o=run({...d,b:100,d:100,H:5});near(o.sy,50);assert.throws(()=>run({...d,b:100,d:100,H:5.001}));});
+test("zero and near unity",()=>{const o=run({...d,P:0});near(o.axialRatio,0);for(const k of [.999,1,1.001])near(run({...d,P:o.capacity*k}).axialRatio,k);});
+test("invalid/nonfinite values rejected",()=>{for(const p of [{P:-1},{H:0},{b:0},{d:50},{Kx:0},{Ky:-1},{Fc:NaN},{Emin:Infinity},{CD:4},{Fplate:0},{H:Number.MAX_VALUE}])assert.throws(()=>run({...d,...p}));});

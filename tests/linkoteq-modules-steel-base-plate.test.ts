@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {basePlate as run,baseDefault as d} from '../lib/linkoteq-modules/steel-base-plate.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('pinned example W310x97 450 square',()=>{const r=run(d);near(r.fp,2000000/202500);near(r.phiFp,15.47);near(r.m,77.75);near(r.n,103);near(r.l,103);near(r.required,103*Math.sqrt(2*(2000000/202500)/225));});
+test('reference confinement sweep 400 square',()=>{for(const s of [1,1.5,2]){const r=run({...d,B:400,N:400,confinement:'similar',supportB:400*s,supportN:400*s});near(r.phiFp,15.47*s);near(r.fp,12.5);near(r.A2/r.A1,s*s);}});
+test('similar area limited by smaller support scale, cap two',()=>{const a=run({...d,confinement:'similar',supportB:1200,supportN:675});near(a.conf,1.5);near(a.A2,202500*2.25);near(run({...d,confinement:'similar',supportB:1800,supportN:1800}).conf,2);});
+test('independent conservative interior yield-line projection',()=>{const r=run({...d,B:305,N:310});near(r.l,Math.sqrt(310*305)/4);near(r.required,r.l*Math.sqrt(2*r.fp/(.9*d.fy)));});
+test('thickness utilization is squared and equals force ratio',()=>{const r=run(d);near(r.thicknessRatio,(r.required/d.tp)**2);near(r.thicknessRatio,d.Pu/r.plateResistance);near(run({...d,tp:r.required}).thicknessRatio,1);});
+test('linear load and square root thickness',()=>{const a=run(d),b=run({...d,Pu:4000});near(b.required/a.required,Math.SQRT2);near(b.bearingRatio/a.bearingRatio,2);near(b.thicknessRatio/a.thicknessRatio,2);});
+test('no confinement credit ignores inactive support dimensions',()=>{near(run({...d,supportB:NaN,supportN:-1}).conf,1);});
+test('reject invalid geometry or load and active support',()=>{for(const p of [{B:300},{N:300},{tp:0},{Pu:0},{Pu:-1},{fc:NaN},{fy:500},{confinement:'similar',supportB:449}])assert.throws(()=>run({...d,...p} as typeof d));});

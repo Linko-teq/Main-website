@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+<title id="title">Cantilever reinforced concrete retaining wall stability and geotechnical checks</title>
+<desc id="description">Original structural engineering illustration of a cast-in-place reinforced concrete cantilever retaining wall with footing toe and heel supporting retained backfill and surface surcharge. Inset illustrates active Rankine earth pressure distribution, overturning moment equilibrium about the toe, base sliding resistance, and base soil pressure kern contact. Conceptual engineering illustration only; not a construction or fabrication detail.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f5f8f9"/><stop offset="1" stop-color="#e0e9eb"/></linearGradient>
+ <linearGradient id="backfillSoil" x2="0" y2="1"><stop stop-color="#d4be9f"/><stop offset="1" stop-color="#bda07c"/></linearGradient>
+ <linearGradient id="foundSoil" x2="0" y2="1"><stop stop-color="#a88c6b"/><stop offset="1" stop-color="#886f52"/></linearGradient>
+ <linearGradient id="concreteTop" x2="1" y2="1"><stop stop-color="#e6eceb"/><stop offset="1" stop-color="#d1dcdb"/></linearGradient>
+ <linearGradient id="concreteFront" x2="0" y2="1"><stop stop-color="#b6c5c8"/><stop offset="1" stop-color="#84999f"/></linearGradient>
+ <linearGradient id="concreteSide" x2="0" y2="1"><stop stop-color="#8ea4a9"/><stop offset="1" stop-color="#627a81"/></linearGradient>
+ <linearGradient id="drainGravel" x2="1" y2="0"><stop stop-color="#7e949c"/><stop offset="1" stop-color="#9bb1b9"/></linearGradient>
+ <pattern id="soilHatch" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12h8M16 20h8M8 4h8" stroke="#7d6044" stroke-width="1.2" opacity=".45"/></pattern>
+ <pattern id="gravelHatch" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#4d656c" opacity=".4"/><circle cx="12" cy="12" r="1.8" fill="#4d656c" opacity=".4"/><circle cx="12" cy="4" r="1.2" fill="#4d656c" opacity=".35"/></pattern>
+ <pattern id="concGrain" width="31" height="23" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#4d656c" opacity=".22"/><circle cx="25" cy="17" r=".8" fill="#4d656c" opacity=".18"/><path d="M16 4l3 1" stroke="#fff" opacity=".35"/></pattern>
+ <marker id="arrV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44d38"/></marker>
+ <marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#18756a"/></marker>
+ <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2b6b88"/></marker>
+</defs>
+<rect width="1200" height="675" rx="22" fill="url(#bg)"/>
+<text x="44" y="49" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#18756a">LINKOTEQ  /  FOUNDATIONS  /  MODULE 41</text>
+<text x="44" y="94" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#143b47">Retaining Wall Stability Checks</text>
+<text x="44" y="125" font-family="Arial,sans-serif" font-size="17" fill="#48646c">Cantilever reinforced concrete retaining wall stability, sliding, overturning &amp; bearing checks per CFEM &amp; NBCC</text>
+
+<!-- Foundation Soil Cutaway & Ground Plane -->
+<g stroke="#6e5741" stroke-width="1.8" stroke-linejoin="round">
+ <!-- Subgrade foundation soil under footing -->
+ <path d="M70 560L540 560L540 640L70 640Z" fill="url(#foundSoil)" opacity=".35"/>
+ <path d="M70 560L540 560L540 640L70 640Z" fill="url(#soilHatch)" stroke="none"/>
+</g>
+
+<!-- Isometric Retaining Wall Assembly -->
+<g stroke="#4f6870" stroke-width="2.2" stroke-linejoin="round">
+ <!-- Ground shadow under toe & heel -->
+ <path d="M80 575L280 575L490 575L300 600Z" fill="#8e9ea2" stroke="none" opacity=".35"/>
+
+ <!-- Footing Slab: Toe (left), Stem Base (center), Heel (right) -->
+ <!-- Footing Top Face -->
+ <path d="M90 510L240 450L480 450L330 510Z" fill="url(#concreteTop)"/>
+ <path d="M90 510L240 450L480 450L330 510Z" fill="url(#concGrain)" stroke="none"/>
+ <!-- Footing Front Face (Thickness t_footing) -->
+ <path d="M90 510L330 510L330 565L90 565Z" fill="url(#concreteFront)"/>
+ <path d="M90 510L330 510L330 565L90 565Z" fill="url(#concGrain)" stroke="none"/>
+ <!-- Footing Right/Heel Edge Face -->
+ <path d="M330 510L480 450L480 505L330 565Z" fill="url(#concreteSide)"/>
+ <path d="M330 510L480 450L480 505L330 565Z" fill="url(#concGrain)" stroke="none"/>
+
+ <!-- Retained Backfill Prism Behind Wall Heel -->
+ <path d="M225 450L480 450L480 220L225 220Z" fill="url(#backfillSoil)" opacity=".65"/>
+ <path d="M225 450L480 450L480 220L225 220Z" fill="url(#soilHatch)" stroke="none"/>
+
+ <!-- Granular Drainage Filter Layer on Stem Heel Face -->
+ <path d="M210 450L245 450L245 230L210 230Z" fill="url(#drainGravel)" opacity=".8"/>
+ <path d="M210 450L245 450L245 230L210 230Z" fill="url(#gravelHatch)" stroke="none"/>
+
+ <!-- Cantilever Tapered Concrete Stem -->
+ <!-- Stem Front Face -->
+ <path d="M150 510L210 510L195 220L155 220Z" fill="url(#concreteFront)"/>
+ <path d="M150 510L210 510L195 220L155 220Z" fill="url(#concGrain)" stroke="none"/>
+ <!-- Stem Top Face -->
+ <path d="M155 220L195 220L230 190L190 190Z" fill="url(#concreteTop)"/>
+ <!-- Stem Earth Face / Side Perspective -->
+ <path d="M210 510L360 450L345 190L195 220Z" fill="url(#concreteSide)"/>
+ <path d="M210 510L360 450L345 190L195 220Z" fill="url(#concGrain)" stroke="none"/>
+
+ <!-- Weep Hole through Stem near Footing -->
+ <ellipse cx="180" cy="495" rx="7" ry="5" fill="#3a5159"/>
+
+ <!-- Surcharge Load Arrows on Backfill Surface -->
+ <g stroke="#b44d38" stroke-width="2.5">
+  <line x1="280" y1="165" x2="280" y2="210" marker-end="url(#arrV)"/>
+  <line x1="360" y1="165" x2="360" y2="210" marker-end="url(#arrV)"/>
+  <line x1="440" y1="165" x2="440" y2="210" marker-end="url(#arrV)"/>
+  <text x="360" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#b44d38" stroke="none">Surcharge q (kPa)</text>
+ </g>
+
+ <!-- Active Lateral Earth Pressure Resultant Pa -->
+ <g stroke="#b44d38" stroke-width="2.5">
+  <line x1="510" y1="380" x2="370" y2="380" marker-end="url(#arrV)"/>
+  <text x="440" y="365" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#b44d38" stroke="none">Pa (Active Thrust)</text>
+ </g>
+
+ <!-- Base Friction Resistance Vector -->
+ <g stroke="#18756a" stroke-width="2.5">
+  <line x1="120" y1="585" x2="240" y2="585" marker-end="url(#arrH)"/>
+  <text x="180" y="605" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#18756a" stroke="none">R_sliding = μ·N</text>
+ </g>
+</g>
+
+<!-- Engineering Analytics & Equilibrium Inset Panel (Right) -->
+<g transform="translate(610, 160)">
+ <rect width="545" height="470" rx="14" fill="#ffffff" stroke="#c0d1d6" stroke-width="1.8"/>
+ <rect width="545" height="42" rx="14" fill="#edf4f6"/>
+ <line x1="0" y1="42" x2="545" y2="42" stroke="#c0d1d6" stroke-width="1.5"/>
+ <text x="20" y="27" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#143b47">Limit States Equilibrium &amp; Kern Stability Model</text>
+
+ <!-- Cross section schematic -->
+ <g transform="translate(40, 65)">
+  <!-- Footing base -->
+  <rect x="30" y="180" width="220" height="30" fill="#e2ebed" stroke="#3a5159" stroke-width="1.5"/>
+  <!-- Stem -->
+  <polygon points="80,180 80,30 105,30 115,180" fill="#c4d5d8" stroke="#3a5159" stroke-width="1.5"/>
+
+  <!-- Backfill Soil Triangle Pressure Diagram -->
+  <polygon points="115,30 115,180 200,180" fill="#ffb4a2" fill-opacity=".3" stroke="#b44d38" stroke-width="1.5"/>
+  <line x1="115" y1="30" x2="115" y2="180" stroke="#b44d38" stroke-dasharray="3 2"/>
+  <text x="160" y="165" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#b44d38">Ka·γ·H</text>
+
+  <!-- Dimensions & Callouts -->
+  <text x="92" y="115" font-family="Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#143b47">Stem</text>
+  <text x="55" y="198" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#143b47">Toe</text>
+  <text x="175" y="198" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#143b47">Heel</text>
+
+  <!-- Overturning pivot at toe -->
+  <circle cx="30" cy="210" r="5" fill="#dc2626"/>
+  <path d="M15 200 A18 18 0 0 1 35 185" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrV)"/>
+  <text x="5" y="190" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#dc2626">Toe Pivot</text>
+
+  <!-- Soil Pressure Distribution underneath -->
+  <polygon points="30,225 250,225 250,238 30,255" fill="#18756a" fill-opacity=".25" stroke="#18756a" stroke-width="1.5"/>
+  <line x1="30" y1="225" x2="250" y2="225" stroke="#18756a" stroke-dasharray="3 2"/>
+  <text x="35" y="270" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#18756a">q_toe (Peak)</text>
+  <text x="210" y="270" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#18756a">q_heel</text>
+
+  <!-- Middle Third Kern Zone -->
+  <line x1="103" y1="218" x2="177" y2="218" stroke="#0284c7" stroke-width="3"/>
+  <text x="140" y="214" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#0284c7">Kern B/6</text>
+ </g>
+
+ <!-- Formulas & Key Verification Metrics -->
+ <g transform="translate(300, 60)" font-family="Arial,sans-serif">
+  <text x="0" y="20" font-size="13" font-weight="700" fill="#143b47">Governing Equilibrium:</text>
+
+  <rect x="0" y="32" width="225" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="10" y="52" font-size="11" font-weight="700" fill="#0f172a">Overturning Safety:</text>
+  <text x="10" y="72" font-size="12" font-family="monospace" fill="#b44d38">FS_ot = Mr / Mo ≥ 1.5</text>
+
+  <rect x="0" y="92" width="225" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="10" y="112" font-size="11" font-weight="700" fill="#0f172a">Base Sliding Safety:</text>
+  <text x="10" y="132" font-size="12" font-family="monospace" fill="#18756a">FS_sl = R_base / Fh ≥ 1.5</text>
+
+  <rect x="0" y="152" width="225" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="10" y="172" font-size="11" font-weight="700" fill="#0f172a">Middle-Third Kern / Uplift:</text>
+  <text x="10" y="192" font-size="12" font-family="monospace" fill="#0284c7">|e| ≤ B / 6 (No Uplift)</text>
+
+  <rect x="0" y="212" width="225" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="10" y="232" font-size="11" font-weight="700" fill="#0f172a">Stem Base Resistance:</text>
+  <text x="10" y="252" font-size="12" font-family="monospace" fill="#475569">Mf ≤ φs·As·fy·(d - a/2)</text>
+
+  <text x="0" y="292" font-size="10" font-weight="700" fill="#18756a">✓ Canadian CFEM &amp; NBCC 2020 Limit States</text>
+  <text x="0" y="310" font-size="10" font-weight="700" fill="#18756a">✓ CSA A23.3:19 Stem Flexure &amp; Shear</text>
+  <text x="0" y="330" font-size="9.5" fill="#64748b">Rankine earth pressure &amp; bearing</text>
+  <text x="0" y="345" font-size="9.5" fill="#64748b">equilibrium model (preview only).</text>
+ </g>
+
+ <text x="272" y="455" font-family="Arial,sans-serif" font-size="11" font-style="italic" text-anchor="middle" fill="#627a81">
+  Linkoteq Structural Verification Suite · Autonomous Module Factory Preview · Not for construction
+ </text>
+</g>
+</svg>

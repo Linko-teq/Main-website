@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {shearWall2021 as run,shearWallDefault as d} from '../lib/linkoteq-modules/wood-shear-wall-2021.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const ft=.3048,kip=4.4482216152605,inch=25.4,psi=.006894757293168,plf=kip/1000/ft;
+const base={...d,height:9*ft,segments:[8*ft,4*ft],vn:980*plf,load:4*kip,drift:false};
+test('source test_shear_wall_capacity seismic',()=>near(run(base).capacity,980*(8+4*(1.25-.125*9/4))/2.8/1000*kip));
+test('source test_shear_wall_capacity wind',()=>near(run({...base,hazard:'wind',load:5*kip}).capacity,980*(8+4*(1.25-.125*9/4))/2/1000*kip));
+test('source published example three terms',()=>{const r=run({...d,height:9*ft,segments:[6*ft],vn:1260*plf,Ga:28*kip/inch,E:1600000*psi,A:12.25*inch**2,da:.112*inch,load:426.1*6/1000*kip,Cd:1});const a=r.rows[0].displacement!;near(a.d1/inch,.021,.001);near(a.d2/inch,.137,.001);near(a.d3/inch,.168,.001);});
+test('independent LRFD, G and identical sides',()=>{const r=run({...d,segments:[2,1],height:3,aspect:'capacity',vn:10,G:.4,sides:2,method:'LRFD',hazard:'wind',load:24,offset:0});near(r.capacity,38.4);near(r.rows[0].V,18);near(r.rows[1].V,6);near(r.maxChord,27);assert.equal(r.maxDrift,null);});
+test('LRFD seismic and ASD demand factors',()=>{near(run({...base,method:'LRFD'}).rf,.5);near(run(base).demand,.7*base.load);near(run({...base,hazard:'wind'}).demand,.6*base.load);});
+test('aspect limits and reduced capacity branch',()=>{const r=run({...base,height:3.5,segments:[1,1.75],aspect:'capacity'});near(r.rows[0].af,2/3.5);near(r.rows[1].af,1);assert.throws(()=>run({...base,height:3.501,segments:[1]}));});
+test('zero load and exact ratio boundary',()=>{const r=run({...base,load:0});near(r.ratio,0);near(r.maxChord,0);const l=r.capacity/r.df;near(run({...base,load:l}).ratio,1);assert.ok(run({...base,load:l*1.001}).ratio>1);assert.ok(run({...base,load:l*.999}).ratio<1);});
+test('invalid values, lever and active drift',()=>{for(const p of [{vn:0},{G:NaN},{segments:[]},{segments:[0]},{offset:1e6},{load:-1},{height:Infinity},{drift:true,Ga:0},{drift:true,rho:.9}])assert.throws(()=>run({...base,...p}));});

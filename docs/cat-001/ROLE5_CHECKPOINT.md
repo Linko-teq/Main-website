@@ -30,3 +30,38 @@
 - Still required: Role 3 product evidence; Role 6 read-only QA packet; independently verified real source synchronization at deployed host; post-transfer source generator writeback; cross-instance durable last-known-good recovery design (if authorized); hosted Business Agent and GPT8 post-release readback; production smoke and customer-entitlement checks, owner release approval.
 - Operational holds: `MODULE_PRODUCTION_HOLD` active, `CONSENT_PRIVACY_PUBLISH_GATE` unchanged. No merge, deploy, publication, spending, new automation, infrastructure, permission, DB, workbook, module queue or private repo writes.
 - Next exact action: read back final CI for current PR head; obtain independent Role 3/Role 6 packets and owner release approval before any live deployment, then perform authorized end-to-end source/consumer readback.
+
+
+## Milestone 03 · 2026-12-24 · Antigravity exclusive takeover, main reconciliation & catalog audit
+
+- Executor: Antigravity exclusive (owner-approved handoff 2026-12-21 in PR #188, `Linko-teq/linkoteq-modules` PR #3, and `Linko-teq/linkoteq-structural-core` PR #22; ChatGPT review-only). Prior executor lines in Milestones 01–02 are preserved as historical record and superseded by the 2026-12-21 handoff.
+- Exclusive-writer check: verified zero commits, reviews or comments on PR #188, PR #3 or PR #22 since 2026-12-21T15:38Z. Note: `Linko-teq/linkoteq-structural-core` PR #18 Checkpoints 027–028 (Module Factory) still state "CAT-001 remains PAUSED (ChatGPT exclusive)"; left untouched to avoid interfering with Module Factory.
+- Prior PR #188 CI readback at `8fc0491a9c81f1352678c334b1d2894d1f1bc672` (2026-12-19): CAT-001 run `50524289183` PASS, Command Center run `50524289222` PASS, Marketing SEO run `50524289272` PASS.
+- Reconciled `origin/main` (`a402b8dcd8e5550af8881b3134fc9aa4054e1528`, 2026-12-24) into `feat/cat-001-unified-catalog-20261219` via standard merge commit (no force push), resolving all 5 conflicts cleanly:
+  - `lib/module-registry.ts`: preserved fail-closed `moduleCatalog()` / `moduleRows()` backed by `unifiedCatalog()`, returning `available: false`.
+  - `app/api/catalog-chat/route.ts`: preserved `unifiedCatalog()`, `selectCatalogItems()`, `X-Catalog-Revision`, `X-Catalog-Synchronization`, and `Cache-Control: no-store, max-age=0` (no unverified preview URLs), while enriching module records with `engineeringReadiness` and `calculationsDisabled` from `lib/linkoteq-modules/readiness.ts`.
+  - `app/knowledge/linkoteq-modules/page.tsx`: preserved `main`'s classified `MODULE_READINESS_RECORDS` UI (`VALIDATED`/`BETA`/`INCOMPLETE`, `noindex, nofollow`, canonical categories) and added explicit CAT-001 sync metadata (state, last successful sync, source revision, upstream candidate count vs classified route count).
+  - `app/admin/access-manager/OperationsWorkspace.tsx`: kept `main`'s collapsible `<details>` layout and mounted `<ProductCatalogHealth />` for owner non-employee non-preview views; enhanced `ProductCatalogHealth.tsx` to display `state.error`, separate tool/module counts, and the process-local cache caveat.
+  - `app/learning/tutorials/page.tsx`: preserved `main`'s PR #221 native playback, anchors, workbook links, related articles and social links, alongside the CAT-001 `unifiedCatalog()` sync status note.
+- Catalog & live-site reconciliation (2026-12-24):
+  - `Linko-teq/linkoteq-modules` `main` (`72e116cc1cbb8af07aa41d0efa58c0c4b3097d0d`): `catalog.json` has **37** unique records, all `status: "preview"`.
+  - `Linko-teq/Main-website` `main` (`a402b8dc`): **48** entries in `MODULE_READINESS_RECORDS` (`21 VALIDATED`, `27 BETA`, `0 INCOMPLETE`) — **47** top-level slug routes + **1** nested variant (`beam-ledge/csa`). **10** Module Factory modules exist ONLY in `Main-website` and are NOT yet in `linkoteq-modules/catalog.json`: `bracket-corbel`, `composite-section-moment-curvature`, `concrete-beam-selection-table`, `effective-concrete-stiffness-for-sap`, `footing-soil-stress-sliding-and-uplift`, `footing-with-pier`, `live-loads-on-buried-structures`, `retaining-wall-checks`, `slab-on-grade`, `steel-and-aluminum-member-capacity-archive-1`. Queue (`docs/learning/linkoteq-modules-queue.json`) has **202** entries (49 with `existingPage`).
+  - `Linko-teq/Linkoteq_Excels` `main` (`0bc32e83`): **195** total files (**141** Excel/macro files). `Main-website` `lib/workbooks/`: **139** unique workbook IDs (14 base + 125 additional), **139/139** present in live `sitemap.xml`.
+  - Live `https://www.linkoteq.com` checks: `GET /linkoteq-product-catalog.json` → **HTTP 404** (referenced by `knowledge/gpt8/skills/marketing-operations/SKILL.md:47`, contract mismatch vs `GET /api/product-catalog`); `GET /api/product-catalog` → **HTTP 404** (PR #188 not deployed); `sitemap.xml` → **254** unique URLs (**0** preview module URLs); `robots.txt` → HTTP 200; `llms.txt` → HTTP 200.
+  - Zero file overlap with ChatGPT Role 5 draft PR #217 (`fix/seo-001-indexing-recovery-20261222`, left untouched).
+- Local verification on merged working tree (Node v22.23.5):
+  - `npm run validate:prepush -- --extra`: **PASS** (`npm ci` 11.0s, `npm run typecheck` 24.0s, `npm run test:modules` **515/515 PASS**, `npm run test:marketing-seo` **4/4 + 3/3 + validators PASS**, `npm run build` 70.6s).
+  - `node --test tests/cat-001-catalog.test.mjs tests/module-lifecycle.test.mjs`: **11/11 PASS**, 0 fail.
+  - `npm run test:command-center`: **240/240 PASS**, 0 fail.
+- Remaining release blockers (unchanged / newly observed):
+  1. **37-vs-48 upstream/website module drift**: coordinate owner-approved source-repo synchronization of the 10 Module Factory modules (no unauthorized writes to `linkoteq-modules/catalog.json` while `MODULE_PRODUCTION_HOLD` is active).
+  2. **Contract mismatch**: `knowledge/gpt8/skills/marketing-operations/SKILL.md` references `/linkoteq-product-catalog.json` (404), whereas PR #188 defines `GET /api/product-catalog` (404 until deployed).
+  3. No independently verified deployed real-source sync or post-transfer source generator writeback.
+  4. Persistent cross-instance last-known-good cache not implemented (current cache is process-local only; no DB/infra changes permitted without owner approval).
+  5. Role 3 product evidence packet and Role 6 independent read-only QA packet remain outstanding.
+  6. External Business Agent host knowledge ingestion, GPT8 production readback, customer entitlement and live engineering functionality remain unverified.
+  7. Reconstruction Core v0.5 documentation vs canonical Core v0.6 compatibility gap remains unresolved.
+  8. Owner approval + independent post-release readback required before lifting `MODULE_PRODUCTION_HOLD`.
+- Operational holds: `MODULE_PRODUCTION_HOLD` and `CONSENT_PRIVACY_PUBLISH_GATE` remain **ACTIVE**. No merge to `main`, production deploy, external publication, spending, credential/permission/DB changes, or edits to `linkoteq-modules/catalog.json`, `Linkoteq_Excels`, or engineering formulas.
+- Next exact action: verify GitHub Actions CI green on the pushed merge commit for PR #188; await owner resolution of 37-vs-48 source sync, `/linkoteq-product-catalog.json` vs `/api/product-catalog` contract alignment, Role 3/Role 6 packets, and release authorization.
+

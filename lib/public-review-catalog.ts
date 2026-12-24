@@ -1,3 +1,5 @@
+import type { LinkoteqModuleCategory } from "./linkoteq-modules/catalog.ts";
+
 export const modules = [
   {
     "slug": "wind-asce-7-10",
@@ -178,7 +180,62 @@ export const modules = [
     "slug": "slab-punching-shear",
     "title": "Slab Punching Shear — ACI 318-19 Candidate",
     "category": "Concrete"
+  },
+  {
+    "slug": "beam-ledge",
+    "title": "Reinforced Concrete Beam Ledge — Mechanics Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "bracket-corbel",
+    "title": "Reinforced Concrete Bracket and Corbel — ACI 318 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "concrete-beam-selection-table",
+    "title": "Concrete Beam Selection Table — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "footing-with-pier",
+    "title": "Footing with Pier — CSA A23.3 Preview",
+    "category": "Foundation"
+  },
+  {
+    "slug": "retaining-wall-checks",
+    "title": "Retaining Wall Stability Checks — CFEM Preview",
+    "category": "Foundation"
+  },
+  {
+    "slug": "slab-on-grade",
+    "title": "Slab-on-Grade Analysis — ACI 360R Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "effective-concrete-stiffness-for-sap",
+    "title": "Effective Concrete Stiffness for SAP — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "live-loads-on-buried-structures",
+    "title": "Live Loads on Buried Structures — AASHTO LRFD & CSA S6 Preview",
+    "category": "Loads"
+  },
+  {
+    "slug": "composite-section-moment-curvature",
+    "title": "Composite Section Moment–Curvature — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "footing-soil-stress-sliding-and-uplift",
+    "title": "Footing Soil Stress, Sliding and Uplift — ACI 318, CSA A23.3 & CFEM Preview",
+    "category": "Foundation"
+  },
+  {
+    "slug": "steel-and-aluminum-member-capacity-archive-1",
+    "title": "Steel and Aluminum Member Capacity — CSA S16, AISC 360 & CSA S157 Preview",
+    "category": "Steel"
   }
-] as const;
+] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
 export const route = "/knowledge/linkoteq-modules";

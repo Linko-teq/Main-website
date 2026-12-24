@@ -1,4 +1,4 @@
-export type Item = {kind:string;title:string;url:string;terms?:string;status?:string};
+export type Item = {kind:string;title:string;url:string;terms?:string;status?:string;engineeringReadiness?:"VALIDATED"|"BETA"|"INCOMPLETE";calculationsDisabled?:boolean};
 const aliases: Record<string,string> = {
   bolted:"bolt",bolting:"bolt",timber:"wood",lumber:"wood",welded:"weld",welding:"weld",
   footing:"footing",rebars:"rebar",reinforcement:"rebar",
@@ -72,13 +72,24 @@ export function answer(input:string, items:Item[], context="") {
       return terms.length>0 && terms.every(k=>tokens.includes(k));
     }).sort((a,b)=>Number(/bolted/i.test(a.title))-Number(/bolted/i.test(b.title)));
     if(keys.includes("bolt") && !keys.includes("wood") && hits.some(i=>/Steel Bolt Group/i.test(i.title))) hits=hits.filter(i=>!/^Bolted Wood/i.test(i.title));
+    const isAllowedModuleUrl=(url:string)=>{
+      const legacyPrefix="https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app/knowledge/linkoteq-modules/";
+      if(url.startsWith(legacyPrefix)) return /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(url.slice(legacyPrefix.length));
+      if(url.startsWith("/knowledge/linkoteq-modules/")) return /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(url.slice("/knowledge/linkoteq-modules/".length));
+      return false;
+    };
+    const isDisabledModule=(row:Item)=>Boolean(row.calculationsDisabled || row.engineeringReadiness==="INCOMPLETE");
     const reviews=(rows:Item[])=>rows.flatMap(row=>
-      row.url.startsWith("https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app/knowledge/linkoteq-modules/") && /^[a-z0-9-]+$/.test(row.url.slice("https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app/knowledge/linkoteq-modules/".length))
+      !isDisabledModule(row) && isAllowedModuleUrl(row.url)
         ? [link(say("Open preview · ","مشاهده پیش‌نمایش · ")+row.title,row.url)] : []);
     if(hits.length){
+      const shown=hits.slice(0,5);
       const scope=hits.length===1&&hits[0].terms?" "+hits[0].terms:"";
-      return reply(say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ")+hits.slice(0,5).map(i=>i.title).join(" · ")+scope+
-        (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),[...reviews(hits.slice(0,5)),...links]);
+      const disabledNote=shown.some(isDisabledModule)
+        ? say(" Incomplete modules have calculations disabled until defects are resolved."," محاسبات ماژول‌های ناقص تا رفع اشکالات غیرفعال است.")
+        : "";
+      return reply(say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ")+shown.map(i=>i.title).join(" · ")+scope+disabledNote+
+        (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),[...reviews(shown),...links]);
     }
     if(!links.length && keys.length>1 && !/\b(aisc|csa|aci|nds|asce|nbcc|\d+)\b/.test(q)){
       const related=modules.map(m=>({...m,n:keys.filter(k=>normalize(m.title).split(" ").includes(k)).length}))

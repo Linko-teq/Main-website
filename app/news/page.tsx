@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getNewsFeed, platformLabels } from "@/lib/news-feed";
 import { SITE_ORIGIN } from "@/lib/tool-discovery";
 import styles from "./news.module.css";
+import NewsVideo from "./NewsVideo";
 
 const title = "News & Updates | Linkoteq";
 const description = "Engineering, BIM and construction technology news from Linkoteq, with original sources and links to our social posts.";
@@ -37,7 +38,11 @@ export default async function NewsPage() {
         <div className={styles.grid}>
           {cards.map(card => (
             <article className={styles.card} key={card.slug} id={card.slug}>
-              <img className={styles.image} src={card.imageUrl} alt={card.imageAlt} loading="lazy" decoding="async" />
+              {card.videoUrl ? (
+                <NewsVideo src={card.videoUrl} poster={card.imageUrl} alt={card.imageAlt} title={card.title} />
+              ) : (
+                <img className={styles.image} src={card.imageUrl} alt={card.imageAlt} loading="lazy" decoding="async" />
+              )}
               <div className={styles.copy}>
                 <time dateTime={card.date}>{dateFormat.format(new Date(card.date))}</time>
                 <h2>{card.title}</h2>

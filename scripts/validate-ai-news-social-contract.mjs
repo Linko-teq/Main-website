@@ -40,3 +40,7 @@ validateSharedMarketingPolicy('contracts/marketing/ai-news-social-automation-v1.
 check(c.manual_creative_workflow?.external_publication_via_windsor_ai===true&&c.direct_publication?.windsor_fallback?.enabled===true,'Windsor alternate provider required');
 check(c.direct_publication?.platforms?.join(',')==='instagram,facebook,linkedin','Native publication targets required');
 check(c.manual_creative_workflow?.external_publication_via_direct_platform_apis===true,'Direct platform publication required');
+
+const delivery=c.manual_creative_workflow?.image_delivery_quality;
+for(const key of ['original_logo_on_every_image','english_headline_on_every_image','story_specific_english_summary_on_every_image','visual_review_all_six','zip_required']) check(delivery?.[key]===true,'Missing image delivery requirement: '+key);
+check(c.schema?.collage_dimensions?.join('x')==='1600x1200','Wrong collage dimensions');

@@ -19,8 +19,14 @@ export async function github(path:string, method='GET',body?:unknown) {
  const tokens=[process.env.COMMAND_CENTER_GITHUB_WRITE_TOKEN,process.env.GPT7_GITHUB_TOKEN,process.env.WORKBOOK_GITHUB_TOKEN].map(v=>v?.trim()).filter((v):v is string=>!!v);
  if(!tokens.length)throw Error('github_media_token_missing');
  for(const token of [...new Set(tokens)]){
-  const r=await fetch('https://api.github.com/repos/dehghoon/Main-website'+path,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(90000)});
+  const r=await fetch('https://api.github.com/repos/Linko-teq/Main-website'+path,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(90000)}).catch(()=>{throw Error('github_media_result_unknown');});
+  if(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0')throw Error('github_media_rate_limited');
   if([401,403,404].includes(r.status))continue;
+  if(method==='PATCH'&&r.status===409)throw Error('github_branch_advanced');
+  if(method==='PATCH'&&r.status===422){
+   const detail=await r.text().catch(()=>'');
+   throw Error(/not a fast.forward|reference update failed/i.test(detail)?'github_branch_advanced':'github_branch_update_rejected');
+  }
   if(!r.ok)throw Error('github_media_request_failed');
   return r.status===204?{}:r.json();
  }
@@ -33,7 +39,10 @@ export async function commitNewsFiles(files:{path:string;content:string}[]) {
  const ref=await github('/git/ref/heads/main'),head=await github('/git/commits/'+ref.object.sha);
  const tree=await github('/git/trees','POST',{base_tree:head.tree.sha,tree:blobs});
  const commit=await github('/git/commits','POST',{message:'Upload owner-provided news media',tree:tree.sha,parents:[ref.object.sha]});
- try{await github('/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});return commit.sha;}catch{if(attempt===1)throw Error('github_branch_advanced_retry_finalize');}
+ try{await github('/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});return commit.sha;}catch(error){
+  if(!(error instanceof Error)||error.message!=='github_branch_advanced')throw error;
+  if(attempt===1)throw Error('github_branch_advanced_retry_finalize');
+ }
  }throw Error('github_media_request_failed');
 }
 export function newsError(error:unknown){

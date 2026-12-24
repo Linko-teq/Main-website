@@ -84,7 +84,7 @@ export default async function WorkbookPage({ params }: Props) {
         <h2 id="related-guides">Related worked guides</h2>
         <ul>{guides.map((guide) => <li key={guide.id}><Link href={guide.guideHref!}>{guide.title}</Link></li>)}</ul>
       </section>}
-      {tutorials.length>0&&<section className={styles.detail}><h2>Video tutorials</h2>{tutorials.map(t=><article key={t.id}><h3>{t.title}</h3><ul>{t.links.map(l=><li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">Watch on {l.platform}</a></li>)}</ul></article>)}<Link href="/learning/tutorials">All Linkoteq Tutorials</Link></section>}
+      {tutorials.length>0&&<section className={styles.detail}><h2>Video tutorials</h2>{tutorials.map(t=><article key={t.id}><h3><Link href={'/learning/tutorials#'+t.id}>{t.title}</Link></h3><ul>{t.links.map(l=><li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">Watch on {l.platform}</a></li>)}</ul></article>)}<Link href="/learning/tutorials">All Linkoteq Tutorials</Link></section>}
       <SeoSocialLinks path={workbookPath(id)} />
     </main>
   );

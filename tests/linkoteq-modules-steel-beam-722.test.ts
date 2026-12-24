@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {steelBeam722 as run,steelBeamDefault as d} from "../lib/linkoteq-modules/steel-beam-722.ts";
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test("source simple span UDL benchmark converted to SI",()=>{const L=24*.3048,w=4.4482216152605/.3048,E=29000*6.894757293168,Ix=510*25.4**4;const o=run({...d,L,wu:w,ws:w,Pu:0,Ps:0,E,Ix,Lb:0});near(o.Mu,72*4.4482216152605*.3048);near(o.delta,5*24**4*1728/(384*29000*510)*25.4,1e-8);});
+test("independent reactions and midspan point plus UDL",()=>{const o=run(d);near(o.Mu,105);near(o.Vu,65);near(o.delta,5*15*6000**4/(384*200000*240000000)+5000*6000**3/(48*200000*240000000));});
+test("source short-braced plastic capacity example",()=>{const o=run({...d,Fy:50*6.894757293168,Zx:66.5*25.4**3,Sx:60*25.4**3,Lb:0});near(o.phiMn,0.9*50*66.5/12*4.4482216152605*.3048,1e-8);});
+test("LTB transitions and long unbraced branch",()=>{const a=run({...d,L:30,Lb:0});near(run({...d,L:30,Lb:a.Lp}).Mn,a.Mp);const b=run({...d,L:30,Lb:a.Lr});near(b.Mn,0.7*d.Fy*d.Sx/1e6);const c=run({...d,L:30,Lb:2*a.Lr});assert.ok(c.Mn<b.Mn);near(run({...d,L:30,Lb:a.Lr+1e-7}).Mn,b.Mn,0.005);});
+test("zero loads and arithmetic utilization around unity",()=>{const a=run({...d,wu:0,ws:0,Pu:0,Ps:0,Lb:0});near(a.Mu,0);near(a.delta,0);for(const ratio of [.999,1,1.001])near(run({...d,Lb:0,wu:a.phiMn*8/d.L**2*ratio,Pu:0}).flexRatio,ratio);});
+test("rolled I shear arithmetic",()=>{const o=run(d);near(o.phiVn,828);});
+test("invalid geometry, nonfinite, noncompact and excessive Lb",()=>{for(const p of [{L:0},{Fy:-1},{wu:-1},{ws:NaN},{Ix:Infinity},{tf:1},{tw:1},{Lb:7},{Cb:4},{h:390},{Zx:1}])assert.throws(()=>run({...d,...p}));});

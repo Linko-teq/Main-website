@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {masonryPier as run,masonryPierDefault as d} from '../lib/linkoteq-modules/masonry-pier-checks.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('default top shear reaches overturning boundary',()=>{const r=run(d);near(r.moment,108);near(r.e!,600);assert.equal(r.contact,'no equilibrium');assert.equal(r.peakPressure,null);assert.equal(r.governing,null);near(r.shearResistance,63);});
+test('concentric independent friction and shear hand check',()=>{const r=run({...d,momentMode:'direct',M:0});near(r.slidingResistance,90);near(r.shearStress,.25);near(r.peakPressure!, .75);near(r.minPressure!, .75);near(r.shearRatio!,45/63);near(r.slidingRatio!,.5);near(r.bearingRatio!,.375);});
+test('kern limit continuity',()=>{const r=run({...d,momentMode:'direct',M:36});assert.equal(r.contact,'full');near(r.e!,200);near(r.peakPressure!,1.5);near(r.minPressure!,0);const s=run({...d,momentMode:'direct',M:36.000001});assert.equal(s.contact,'partial');near(s.peakPressure!,1.5,1e-7);});
+test('partial compression block equilibrium and moment',()=>{const r=run({...d,momentMode:'direct',M:72});near(r.contactLength,600);near(r.peakPressure!,3);near(.5*r.peakPressure!*r.contactLength*d.t/1000,d.N);near(d.N*(d.L/2-r.contactLength/3)/1000,72);});
+test('signed load reversal',()=>{const a=run({...d,momentMode:'direct',M:72}),b=run({...d,momentMode:'direct',M:-72,V:-45});near(a.peakPressure!,b.peakPressure!);near(a.shearRatio!,b.shearRatio!);assert.equal(b.compressionEdge,'left');});
+test('zero normal force or friction and zero demand',()=>{const a=run({...d,N:0,V:0});assert.equal(a.contact,'no compression');assert.equal(a.bearingRatio,null);assert.equal(a.governing,null);near(a.slidingRatio!,0);const b=run({...d,momentMode:'direct',mu:0});assert.equal(b.slidingRatio,null);});
+test('inactive moment and force scaling',()=>{const a=run({...d,V:15,M:NaN}),b=run({...d,V:30,N:360});near(a.moment,36);near(b.e!,a.e!);near(b.peakPressure!,2*a.peakPressure!);near(b.slidingRatio!,a.slidingRatio!);});
+test('invalid geometry, load and resistance',()=>{for(const p of [{L:0},{An:240001},{N:-1},{V:NaN},{mu:1.1},{fvDesign:0},{fbDesign:Infinity},{momentMode:'direct',M:NaN}])assert.throws(()=>run({...d,...p} as typeof d));});

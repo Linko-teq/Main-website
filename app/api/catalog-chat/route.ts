@@ -2,8 +2,7 @@ import {unifiedCatalog} from "@/lib/unified-product-catalog-server";
 import {selectCatalogItems} from "@/lib/unified-product-catalog";
 import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
 import { publishedTutorials } from "@/lib/workbooks/tutorials";
-
-
+import { getModuleReadiness, isCalculationEnabled } from "@/lib/linkoteq-modules/readiness";
 
 export const dynamic = "force-dynamic";
 
@@ -23,8 +22,19 @@ async function articles() {
 
 export async function GET() {
   const [posts, tutorials, modules] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[]),unifiedCatalog()]);
+  const catalogRecords = selectCatalogItems(modules).map(item => {
+    if (item.kind !== "module") return item;
+    const slug = item.id.slice("module:".length);
+    const record = getModuleReadiness(slug);
+    if (!record) return { ...item, engineeringReadiness: null, calculationsDisabled: null };
+    return {
+      ...item,
+      engineeringReadiness: record.engineeringReadiness,
+      calculationsDisabled: !isCalculationEnabled(slug, record),
+    };
+  });
   const records=[
-    ...selectCatalogItems(modules),
+    ...catalogRecords,
     ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
     ...posts

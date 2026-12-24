@@ -1,7 +1,7 @@
 export const additionalDevelopmentTools = [
   {
     tool: "Structural Labeling",
-    repository: "dehghoon/Main-website",
+    repository: "Linko-teq/Main-website",
     commit: null,
     evidencePath: null,
     currentCore: "Owner QA → GPT-7 intake v0.1",

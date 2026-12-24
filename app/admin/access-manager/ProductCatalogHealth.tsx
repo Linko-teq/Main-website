@@ -14,14 +14,15 @@ export default function ProductCatalogHealth(){
     return ()=>ctl.abort();
   },[]);
   const modules=state?.products.filter(p=>p.id.startsWith("module:"))||[];
+  const other=state?(state.products.length-modules.length):0;
   return <section aria-label="CAT-001 unified product catalog synchronization" style={{padding:16,border:"1px solid currentColor",borderRadius:8,marginBottom:16}}>
     <h3>CAT-001 · Unified Product Catalog</h3>
     {error?<p role="alert">Catalog endpoint unavailable; synchronization cannot be verified.</p>:
     !state?<p role="status">Checking catalog synchronization…</p>:<>
-      <p>Synchronization: <strong>{state.synchronization}</strong> · Module candidates: {modules.length} · All records: {state.products.length}</p>
+      <p>Synchronization: <strong>{state.synchronization}</strong>{state.error?<> ({state.error})</>:null} · Module candidates: {modules.length} · Reviewed tools/products/importers: {other} · All records: {state.products.length}</p>
       <p>Module source revision: <code>{state.sourceRevision||"Unverified"}</code></p>
       <p>Last successful synchronization: {state.lastSuccessfulSync||"None verified"}</p>
-      <p>Catalog listings do not grant access. Module prototypes are not production releases.</p>
+      <p>Last-known-good cache is process-local only. Catalog listings do not grant access. Module prototypes are not production releases.</p>
       <a href="/api/product-catalog">Inspect sanitized catalog JSON</a>
     </>}
   </section>;

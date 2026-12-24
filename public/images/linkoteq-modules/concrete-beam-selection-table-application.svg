@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Reinforced Concrete Beam Selection Table Application</title>
+  <desc id="description">Original structural engineering illustration of a cast-in-place reinforced concrete floor framing system with multi-span beams, tributary slab areas, section geometry, stirrup detailing, and code design capacity checks under ACI 318-19 and CSA A23.3:19.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Header Banner -->
+  <g transform="translate(44, 45)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#06b6d4" letter-spacing="2">LINKOTEQ  /  CONCRETE STRUCTURES  /  MODULE 44</text>
+    <text x="0" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f8fafc">Reinforced Concrete Beam Selection Table</text>
+    <text x="0" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#94a3b8">Multi-span beam scheme design, bar fit, ductility, shear stirrups, and Bischoff cracked deflection</text>
+  </g>
+
+  <!-- Left Main Card: Floor Framing Isometric Diagram -->
+  <g transform="translate(44, 145)">
+    <rect width="536" height="470" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+    
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Floor Framing Grid &amp; Tributary Area</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Cast-in-place floor beam layout supporting one-way and two-way slabs</text>
+
+    <!-- Isometric Framing Drawing -->
+    <g transform="translate(30, 80)">
+      <!-- Columns -->
+      <rect x="25" y="230" width="26" height="75" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="230" y="230" width="26" height="75" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="410" y="230" width="26" height="75" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Continuous Girder -->
+      <polygon points="15,230 445,230 445,180 15,180" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      
+      <!-- Concrete Slab Floor Surface (Perspective) -->
+      <polygon points="10,180 100,50 455,50 445,180" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" opacity="0.85"/>
+      
+      <!-- Tributary Area Hatch -->
+      <polygon points="120,180 170,105 345,105 305,180" fill="#0284c7" opacity="0.25" stroke="#0284c7" stroke-dasharray="4,4"/>
+
+      <!-- Loading Arrows -->
+      <path d="M 195 70 L 195 95 M 245 70 L 245 95 M 295 70 L 295 95" stroke="#38bdf8" stroke-width="2"/>
+      <polygon points="195,102 191,94 199,94" fill="#38bdf8"/>
+      <polygon points="245,102 241,94 249,94" fill="#38bdf8"/>
+      <polygon points="295,102 291,94 299,94" fill="#38bdf8"/>
+
+      <!-- Dimension Lines -->
+      <line x1="25" y1="265" x2="230" y2="265" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="127" y="285" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#f59e0b">Span L = 6.0 m</text>
+
+      <line x1="256" y1="265" x2="410" y2="265" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="333" y="285" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#f59e0b">Span L = 6.0 m</text>
+    </g>
+
+    <!-- Bottom Badges -->
+    <g transform="translate(24, 395)">
+      <rect width="235" height="52" rx="8" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+      <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">TRIBUTARY WIDTH</text>
+      <text x="16" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">W_trib = 3.5 m to 5.0 m</text>
+    </g>
+
+    <g transform="translate(275, 395)">
+      <rect width="235" height="52" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+      <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#34d399">SUPERIMPOSED LOADS</text>
+      <text x="16" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">SDL 1.5 kPa + LL 2.4 kPa</text>
+    </g>
+  </g>
+
+  <!-- Right Main Card: Section Detailing & Selection Metrics -->
+  <g transform="translate(605, 145)">
+    <rect width="551" height="470" rx="12" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Reinforced Concrete Section Detailing</text>
+    <text x="24" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748b">Section geometry, stirrups, and flexural stress block</text>
+
+    <!-- Beam Cross Section Drawing -->
+    <g transform="translate(55, 100)">
+      <!-- Concrete Outline (b=150, h=220) -->
+      <rect x="25" y="0" width="150" height="220" rx="4" fill="url(#beamGrad)" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Stirrup Outer Tie (Cover = 14) -->
+      <rect x="39" y="14" width="122" height="192" rx="6" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+
+      <!-- Top Hanger Bars (2 bars) -->
+      <circle cx="55" cy="30" r="6" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="145" cy="30" r="6" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Bottom Main Tension Bars (3 bars) -->
+      <circle cx="55" cy="190" r="8" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+      <circle cx="100" cy="190" r="8" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+      <circle cx="145" cy="190" r="8" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+
+      <!-- Compression Block Inset (Top Depth a) -->
+      <rect x="25" y="0" width="150" height="42" fill="#ef4444" opacity="0.3"/>
+      <line x1="20" y1="42" x2="180" y2="42" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+      <!-- Dimension Lines -->
+      <line x1="25" y1="-10" x2="175" y2="-10" stroke="#94a3b8" stroke-width="1"/>
+      <text x="100" y="-18" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">b = 350 mm</text>
+
+      <line x1="185" y1="0" x2="185" y2="220" stroke="#94a3b8" stroke-width="1"/>
+      <text x="195" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">h = 600 mm</text>
+
+      <line x1="15" y1="0" x2="15" y2="190" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="10" y="100" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#38bdf8">d = 538 mm</text>
+    </g>
+
+    <!-- Engineering Mechanics Summary Cards on Right -->
+    <g transform="translate(305, 80)">
+      <rect width="220" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">FLEXURAL CAPACITY</text>
+      <text x="14" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Mr = 148.5 kN·m</text>
+      <text x="14" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#10b981">D/C = 0.85 (Ductile PASS)</text>
+
+      <g transform="translate(0, 85)">
+        <rect width="220" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="14" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f59e0b">SHEAR &amp; STIRRUPS</text>
+        <text x="14" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Vc = 64.2 kN</text>
+        <text x="14" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#f59e0b">Stirrups 2L-10M @ 250 mm</text>
+      </g>
+
+      <g transform="translate(0, 170)">
+        <rect width="220" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="14" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#a855f7">SERVICE DEFLECTION</text>
+        <text x="14" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Delta_LL = 8.4 mm</text>
+        <text x="14" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#10b981">Limit L/360 = 16.7 mm (PASS)</text>
+      </g>
+    </g>
+
+    <!-- Bottom Selection Table Bar -->
+    <g transform="translate(24, 385)">
+      <rect width="503" height="64" rx="8" fill="#0f172a" stroke="#059669" stroke-width="1.5"/>
+      <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#34d399">SCHEME SELECTION VERIFICATION</text>
+      <text x="16" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#cbd5e1">Evaluates span-to-depth ratios, bar fit, ductility, and crack control.</text>
+      <text x="16" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">Original engineering illustration for Linkoteq Knowledge Base. Not for fabrication.</text>
+    </g>
+  </g>
+</svg>

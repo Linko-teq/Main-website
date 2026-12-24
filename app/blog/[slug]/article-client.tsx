@@ -1,5 +1,7 @@
 "use client";
 
+import { canonicalCover } from "@/lib/editorial-cover";
+import { blogBodyToHtml } from "@/lib/blog-body-format";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabase-browser";
@@ -16,7 +18,7 @@ const DESTINATION_LABELS:Record<DestinationKind,string>={
 
 export default function ArticleClient({initialArticle}:{initialArticle:Article|null}){
  const params=useParams<{slug:string}>(); const [article,setArticle]=useState<Article|null>(initialArticle); const [status,setStatus]=useState(initialArticle?"":"Loading article…"); const [copied,setCopied]=useState("");
- useEffect(()=>{if(initialArticle)return;const s=getSupabase();if(!s)return setStatus("Article service is unavailable.");void s.from("blog_posts").select("title,excerpt,body,author_name,show_author_name,published_at,created_at,cover_image_url,video_url,cover_image_alt,cover_image_title,cover_image_caption,cover_image_meta,cover_image_position,cover_image_size,video_title,video_caption,video_thumbnail_url,video_meta,tags,calculator_name,calculator_url,seo_title,seo_description,linkedin_copy").eq("slug",params.slug).eq("status","published").single().then(({data,error})=>{if(error||!data)setStatus("Article not found.");else{setArticle(data as Article);setStatus("");}});},[params.slug,initialArticle]);
+ useEffect(()=>{if(initialArticle)return;const s=getSupabase();if(!s)return setStatus("Article service is unavailable.");void s.from("blog_posts").select("title,excerpt,body,author_name,show_author_name,published_at,created_at,cover_image_url,video_url,cover_image_alt,cover_image_title,cover_image_caption,cover_image_meta,cover_image_position,cover_image_size,video_title,video_caption,video_thumbnail_url,video_meta,tags,calculator_name,calculator_url,seo_title,seo_description,linkedin_copy").eq("slug",params.slug).eq("status","published").single().then(({data,error})=>{if(error||!data)setStatus("Article not found.");else{setArticle(canonicalCover(data as Article));setStatus("");}});},[params.slug,initialArticle]);
  if(!article)return <main className="publicArticle"><p>{status}</p></main>;
  const canonicalUrl=`https://www.linkoteq.com/blog/${params.slug}`;
  const shareVersion=encodeURIComponent(article.published_at||article.created_at);
@@ -59,7 +61,7 @@ export default function ArticleClient({initialArticle}:{initialArticle:Article|n
   <article className="articleShell">
    {article.cover_image_url&&<figure className={`mediaFigure media-${article.cover_image_size||"wide"} media-${article.cover_image_position||"center"}`}><img src={article.cover_image_url} alt={article.cover_image_alt||article.title} title={article.cover_image_title||undefined}/>{article.cover_image_caption&&<figcaption>{article.cover_image_caption}</figcaption>}{article.cover_image_meta&&<div className="articleMediaMeta">{article.cover_image_meta}</div>}</figure>}
    <div className="articleMeta">{article.show_author_name&&article.author_name?<>{article.author_name} · </>:null}{new Date(article.published_at||article.created_at).toLocaleDateString()}</div><h1>{article.title}</h1>{article.excerpt&&<p className="articleLead">{article.excerpt}</p>}
-   <div className="articleRichBody" dangerouslySetInnerHTML={{__html:article.body}} />
+   <div className="articleRichBody" dangerouslySetInnerHTML={{__html:blogBodyToHtml(article.body)}} />
    {article.video_url&&<figure className="mediaBlock videoBlock">{article.video_thumbnail_url&&<img src={article.video_thumbnail_url} alt={article.video_title||"Video thumbnail"}/>}<div className="videoLinkCard"><strong>{article.video_title||"Related video"}</strong>{article.video_caption&&<p>{article.video_caption}</p>}<a href={article.video_url} target="_blank" rel="noreferrer">Watch video →</a>{article.video_meta&&<span className="articleMediaMeta">{article.video_meta}</span>}</div></figure>}
    {article.calculator_url&&<section className="articleToolCta"><div><span>Related engineering tool</span><h2>{article.calculator_name||"Linkoteq Calculator"}</h2><p>Continue from the article into the interactive engineering workflow.</p></div><a href={article.calculator_url} target="_blank" rel="noreferrer">Try the Calculator →</a></section>}
    {!!article.tags?.length&&<div className="articleTags">{article.tags.map(t=><span key={t}>#{t}</span>)}</div>}

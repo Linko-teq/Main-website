@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {punchingPerimeter as p,punchingDemand as demand,type Geometry} from '../lib/linkoteq-modules/punching-perimeter.ts';
+import {advancedPunch as aci} from '../lib/linkoteq-modules/slab-punching-advanced.ts';
+import {csaPunch as csa} from '../lib/linkoteq-modules/slab-punching-csa.ts';
+import {reinforcementScreen as re} from '../lib/linkoteq-modules/punching-reinforcement.ts';
+const g:Geometry={position:'interior',cx:400,cy:400,d:200,openings:[]};const l={Vu:500,Mx:30,My:20,gx:.4,gy:.4};const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('closed square perimeter and inertia',()=>{const r=p(g);near(r.bo,2400);near(r.X,0);near(r.Y,0);near(r.Ixx,200*(2*600*300**2+2*600**3/12));near(r.Ixy,0);});
+test('edge and corner geometry and centroid',()=>{const e=p({...g,position:'edge'}),c=p({...g,position:'corner'});near(e.bo,1600);near(c.bo,1000);near(e.X,143.75);near(c.X,175);near(c.Y,175);});
+test('biaxial stress on square independent analytic',()=>{const r=p(g),s=demand(r,500,30,20,.4,.4);near(s.peak,500000/480000+(.4*30e6+.4*20e6)*300/r.Ixx);});
+test('eccentric shear on edge: moment about centroid',()=>{const r=p({...g,position:'edge'}),s=demand(r,500,0,0,0,0);near(s.my,-500000*r.X);near(s.mx,0);});
+test('opening exact shadow on right face, duplicate union',()=>{const o={x:600,y:0,w:200,h:200};const r=p({...g,openings:[o]});near(r.bo,2280);near(p({...g,openings:[o,o]}).bo,r.bo);assert.ok(r.X<0);});
+test('opening mirror and moment equilibrium by quadrature',()=>{const r=p({...g,openings:[{x:600,y:100,w:200,h:200}]}),s=demand(r,500,30,20,.4,.4);let V=0,Mx=0,My=0;for(const e of r.segments)for(let j=0;j<1000;j++){const t=(j+.5)/1000,x=e.a.x+(e.b.x-e.a.x)*t-r.X,y=e.a.y+(e.b.y-e.a.y)*t-r.Y,A=Math.hypot(e.b.x-e.a.x,e.b.y-e.a.y)*r.d/1000,v=s.avg+s.kx*x+s.ky*y;V+=A*v;Mx+=A*v*y;My+=A*v*x;}near(V,500000);assert.ok(Math.abs(Mx-s.mx)<30);assert.ok(Math.abs(My-s.my)<30);});
+test('ACI direct interior matches old candidate',()=>{const a=aci({...g,...l,fc:30,Mx:0,My:0});near(a.vc,.75*4*Math.sqrt(30*.006894757293168));near(a.ratio,500000/(480000*a.vc));});
+test('CSA external resistance no ACI factor',()=>{const r=csa({...g,...l,designConcreteStress:1.2});near(r.capacity,576);near(r.ratio,r.demand.peak/1.2);});
+const input={...g,...l,kind:'stud' as const,area:100,designFy:300,spacing:100,first:75,rows:4,rails:12,concreteDesignStress:.8,maxDesignStress:2,outerDesignStress:1,outerOffset:475,maxSpacing:100,maxFirst:100};
+test('reinforcement screen and outer perimeter',()=>{const r=re(input);near(r.Av,1200);near(r.steel,1.5);near(r.capacity,2);near(r.outer.bo,5400);assert.equal(r.totalElements,48);assert.equal(r.spacingScreen,true);});
+test('required crossing area, maximum and spacing',()=>{const r=re({...input,Vu:0,Mx:0,My:0});near(r.requiredArea!,0);assert.equal(re({...input,Vu:3000}).requiredArea,null);assert.equal(re({...input,maxSpacing:90}).spacingScreen,false);});
+test('invalid geometry, loads, evidence and layout',()=>{assert.throws(()=>p({...g,openings:[{x:0,y:0,w:50,h:50}]}));assert.throws(()=>demand(p(g),1,0,0,2,0));assert.throws(()=>csa({...g,...l,designConcreteStress:0}));assert.throws(()=>re({...input,outerOffset:300}));});

@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {multiSpan as run,beamDefault as d} from '../lib/linkoteq-modules/multi-span-beam.ts';
+const near=(a:number,b:number,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+const span={L:6,EI:1810,w0:0,w1:0,P:15,a:3};
+test('pinned IndeterminateBeam propped cantilever example',()=>{const r=run({spans:[span],leftFixed:true,rightFixed:false});near(r.reactions[0],10.3125);near(r.reactions[1],4.6875);near(r.minM,-16.875);near(r.maxM,14.0625);near(r.results[0].points.find(p=>p.x===3)!.deflection,1000*(-16.875*3**2/2+10.3125*3**3/6)/1810);});
+test('simply supported UDL exact midpoint',()=>{const r=run({...d,spans:[{...span,EI:20000,w0:10,w1:10,P:0}]});near(r.reactions[0],30);near(r.maxM,45);near(r.maxDeflection,5*10*6**4/(384*20000)*1000);});
+test('two equal continuous spans uniform loading',()=>{const r=run(d);near(r.reactions[0],18.75);near(r.reactions[1],62.5);near(r.reactions[2],18.75);near(r.minM,-31.25);near(r.maxM,17.578125);});
+test('fixed-fixed UDL',()=>{const r=run({spans:[{...span,w0:10,w1:10,P:0}],leftFixed:true,rightFixed:true});near(r.minM,-30);near(r.maxM,15);near(r.maxDeflection,10*6**4/(384*1810)*1000);});
+test('triangular loading simply supported',()=>{const r=run({...d,spans:[{...span,w0:0,w1:12,P:0}]});near(r.reactions[0],12);near(r.reactions[1],24);near(r.maxM,12*6*6/(9*Math.sqrt(3)));});
+test('unequal spans and stiffness, signed loads, equilibrium and continuity',()=>{const s=[{L:3,EI:10000,w0:4,w1:8,P:10,a:1},{L:7,EI:40000,w0:2,w1:-1,P:-3,a:4}];const r=run({...d,spans:s});near(r.reactions.reduce((a,b)=>a+b),3*6+10+7*.5-3);near(r.results[0].MR,r.results[1].ML);for(const t of r.results){near(t.points[0].deflection,0);near(t.points.at(-1)!.deflection,0);}near(r.reactions[1]*3+r.reactions[2]*10,4*3**2/2+4*3**2/3+10+7*.5*3+(2*7**2/2-3*7**2/3)-3*7);});
+test('zero loads and inactive point position',()=>{const r=run({...d,spans:[{...span,P:0,a:NaN}]});near(r.maxV,0);near(r.maxDeflection,0);});
+test('invalid input and stiffness',()=>{for(const p of [{L:0},{EI:0},{w0:NaN},{P:1,a:6},{P:Infinity}])assert.throws(()=>run({...d,spans:[{...span,...p}]}));assert.throws(()=>run({...d,spans:[]}));});

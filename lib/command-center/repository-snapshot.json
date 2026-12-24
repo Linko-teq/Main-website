@@ -1,6 +1,6 @@
 {
   "inspectedAt": "2026-11-25",
-  "coreRepository": "dehghoon/linkoteq-structural-core",
+  "coreRepository": "Linko-teq/linkoteq-structural-core",
   "coreCommit": "c628d25982760936ff0e652047d0c1440d5a004b",
   "sourceVersion": "0.6.0",
   "productionVersion": null,
@@ -8,7 +8,7 @@
   "tools": [
     {
       "tool": "3D Model",
-      "repository": "dehghoon/3D-Model",
+      "repository": "Linko-teq/3D-Model",
       "commit": "4d24c22e6412722b01c91dcb93368da3e7dad3d2",
       "currentCore": "0.6.0 package / schema 0.6",
       "targetCore": "0.6.0 / schema 0.6",
@@ -19,7 +19,7 @@
     },
     {
       "tool": "SAP2000 Importer",
-      "repository": "dehghoon/linkoteq-structural-importer",
+      "repository": "Linko-teq/linkoteq-structural-importer",
       "commit": "6654d7c24d4207071d39ff70374a04f58ec60ede",
       "currentCore": "handoff v1 \u2192 target schema 0.6",
       "targetCore": "0.6.0 / schema 0.6",
@@ -30,7 +30,7 @@
     },
     {
       "tool": "Snow Load",
-      "repository": "dehghoon/Snow-Calculator",
+      "repository": "Linko-teq/Snow-Calculator",
       "commit": "7fa9316615192c2369ef504485066dfb4f1d6713",
       "currentCore": "schema 0.5 and 0.6",
       "targetCore": "0.6.0 / schema 0.6",
@@ -41,7 +41,7 @@
     },
     {
       "tool": "Wind Load",
-      "repository": "dehghoon/wind-calculator",
+      "repository": "Linko-teq/wind-calculator",
       "commit": "142cc13e91d1b2096b24898e8471f81284224c42",
       "currentCore": "catalog pinned at e642c8aa; schema not declared",
       "targetCore": "0.6.0 / schema 0.6",
@@ -52,7 +52,7 @@
     },
     {
       "tool": "Seismic",
-      "repository": "dehghoon/seismic-calculator",
+      "repository": "Linko-teq/seismic-calculator",
       "commit": "865127a34690d444bef23ffb1dbc23f9aaffa51f",
       "currentCore": "custom handoff: linkoteq.seismic.static.v1",
       "targetCore": "0.6.0 / schema 0.6",
@@ -63,7 +63,7 @@
     },
     {
       "tool": "W-Section",
-      "repository": "dehghoon/steel-verification",
+      "repository": "Linko-teq/steel-verification",
       "commit": "0f519f62e01aaeb73430686b0e1ce260ac5f6bdf",
       "currentCore": "schema 0.5 and 0.6",
       "targetCore": "0.6.0 / schema 0.6",
@@ -74,7 +74,7 @@
     },
     {
       "tool": "Wood Design",
-      "repository": "dehghoon/WoodDessign",
+      "repository": "Linko-teq/WoodDessign",
       "commit": "c149f82f087fbdea09292bc275fa50d731a80b3c",
       "currentCore": "not established",
       "targetCore": "0.6.0 / schema 0.6",
@@ -85,7 +85,7 @@
     },
     {
       "tool": "Concrete Beam",
-      "repository": "dehghoon/linkoteq-concrete-beam",
+      "repository": "Linko-teq/linkoteq-concrete-beam",
       "commit": null,
       "currentCore": "unknown \u2014 source unavailable",
       "targetCore": "0.6.0 / schema 0.6",
@@ -95,7 +95,7 @@
       "requiredAction": "Private repository source access failed; dependency audit blocked."
     }
   ],
-  "latestReleaseEvidence": "https://github.com/dehghoon/linkoteq-structural-core/releases/tag/v0.6.0",
+  "latestReleaseEvidence": "https://github.com/Linko-teq/linkoteq-structural-core/releases/tag/v0.6.0",
   "migrationEvidencePath": "orchestration/core-v06-migration/matrix-2026-11-13.md",
   "migrationReview": "Existing Core matrix records historical approved rollout for 3D Model, importer, Snow and W-Section. Analytical fidelity and physical-device follow-ups remain open. Current production revisions were not revalidated in this review."
 }

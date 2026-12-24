@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Steel and Aluminum Member Capacity Application Artwork</title>
+  <desc id="description">Engineering illustration of steel wide-flange and aluminum hollow structural sections showing section classification, lateral-torsional buckling, column axial resistance, welded heat-affected zone reductions, and interaction ratios per CSA S16, AISC 360, and CSA S157.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="steelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="alumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="hazGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.7"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowHeadAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowHeadEmerald" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="48" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">LINKOTEQ ENGINEERING TECHNOLOGY · STRUCTURAL SYSTEMS</text>
+  <text x="75" y="68" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Steel &amp; Aluminum Member Capacity — CSA S16:19, AISC 360-22 &amp; CSA S157:17</text>
+  <rect x="1000" y="38" width="130" height="28" rx="6" fill="#0369a1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1065" y="56" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">BETA PREVIEW</text>
+
+  <!-- Left Card: Steel W-Shape Analysis -->
+  <rect x="50" y="96" width="530" height="545" rx="10" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="126" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">1. Structural Steel Wide-Flange (CSA S16 / AISC 360)</text>
+  <text x="75" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Cross-section classification, flexural LTB, column buckling &amp; shear checks</text>
+
+  <!-- I-Beam Graphic Container -->
+  <rect x="75" y="165" width="480" height="235" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Wide Flange Geometry -->
+  <!-- Top Flange -->
+  <rect x="235" y="185" width="160" height="20" rx="2" fill="url(#steelGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Web -->
+  <rect x="307" y="205" width="16" height="140" fill="url(#steelGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Bottom Flange -->
+  <rect x="235" y="345" width="160" height="20" rx="2" fill="url(#steelGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+
+  <!-- Centroidal Axes -->
+  <line x1="200" y1="275" x2="430" y2="275" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="435" y="278" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">X-X</text>
+  <line x1="315" y1="175" x2="315" y2="375" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="310" y="390" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Y-Y</text>
+
+  <!-- Dimension Markers -->
+  <!-- Depth d -->
+  <line x1="215" y1="185" x2="215" y2="365" stroke="#38bdf8" stroke-width="1.2" marker-start="url(#arrowHead)" marker-end="url(#arrowHead)"/>
+  <text x="180" y="278" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">d = 310</text>
+
+  <!-- Flange width bf -->
+  <line x1="235" y1="175" x2="395" y2="175" stroke="#38bdf8" stroke-width="1.2" marker-start="url(#arrowHead)" marker-end="url(#arrowHead)"/>
+  <text x="315" y="168" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">bf = 165 mm</text>
+
+  <!-- Callouts -->
+  <text x="90" y="205" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Flange: tf = 9.7 mm</text>
+  <text x="90" y="222" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">b/t = 8.51 (Class 2)</text>
+
+  <text x="90" y="325" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Web: tw = 5.8 mm</text>
+  <text x="90" y="342" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">h/w = 50.1 (Class 1)</text>
+
+  <!-- Steel Parameter Grid Boxes -->
+  <rect x="75" y="415" width="230" height="95" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="90" y="438" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FLEXURE &amp; LTB (Mrx)</text>
+  <text x="90" y="458" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Mpx = 189.2 kN·m</text>
+  <text x="90" y="476" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Mrx (Lb=3m) = 154.6 kN·m</text>
+  <text x="90" y="494" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="600">✓ Inelastic LTB Transition</text>
+
+  <rect x="325" y="415" width="230" height="95" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="340" y="438" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">AXIAL COMPRESSION (Cr)</text>
+  <text x="340" y="458" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Squash = 1539.2 kN</text>
+  <text x="340" y="476" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Cr (KL/r=77.5) = 1012.4 kN</text>
+  <text x="340" y="494" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="600">✓ CSA S16 (n = 1.34)</text>
+
+  <!-- Steel Footer Summary -->
+  <rect x="75" y="525" width="480" height="95" rx="6" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+  <text x="90" y="548" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Interaction &amp; Demand/Capacity Ratios (ULS):</text>
+  <text x="90" y="568" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Overall Stability: Cf/Cr + U1x·Mfx/Mrx + U1y·Mfy/Mry = 0.72 ≤ 1.00</text>
+  <text x="90" y="586" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Major Shear: Vfx / Vrx = 65 / 391.2 = 0.17 ≤ 1.00 (PASS)</text>
+  <text x="90" y="604" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">GOVERNING D/C = 0.72 · DESIGN PASS</text>
+
+  <!-- Right Card: Aluminum Hollow Section & HAZ -->
+  <rect x="620" y="96" width="530" height="545" rx="10" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="645" y="126" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="15" font-weight="700">2. Structural Aluminum &amp; Welded HAZ (CSA S157)</text>
+  <text x="645" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Extruded 6061-T6 alloy vs heat-affected zone (HAZ) weld reduction</text>
+
+  <!-- Aluminum Graphic Container -->
+  <rect x="645" y="165" width="480" height="235" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Rectangular Hollow Tube Geometry -->
+  <rect x="800" y="185" width="170" height="195" rx="6" fill="url(#alumGrad)" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="820" y="205" width="130" height="155" rx="4" fill="#0b1329" stroke="#7c3aed" stroke-width="1.2"/>
+
+  <!-- Welded HAZ Region on Top & Side -->
+  <rect x="800" y="185" width="170" height="18" fill="url(#hazGrad)" opacity="0.85"/>
+  <text x="885" y="198" fill="#451a03" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">WELD HAZ ZONE (Fy = 110 MPa)</text>
+
+  <!-- Tube Dimensions -->
+  <line x1="780" y1="185" x2="780" y2="380" stroke="#a78bfa" stroke-width="1.2" marker-start="url(#arrowHead)" marker-end="url(#arrowHead)"/>
+  <text x="745" y="285" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="11" font-weight="600">H = 150</text>
+
+  <line x1="800" y1="175" x2="970" y2="175" stroke="#a78bfa" stroke-width="1.2" marker-start="url(#arrowHead)" marker-end="url(#arrowHead)"/>
+  <text x="885" y="168" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">B = 75 mm</text>
+
+  <!-- Tube Callouts -->
+  <text x="660" y="205" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Wall t = 5.0 mm</text>
+  <text x="660" y="222" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Closed Box: LTB inactive</text>
+
+  <text x="660" y="325" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Welded HAZ Impact</text>
+  <text x="660" y="342" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Strength factor = 0.46</text>
+
+  <!-- Aluminum Parameter Grid Boxes -->
+  <rect x="645" y="415" width="230" height="95" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="660" y="438" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="11" font-weight="700">EXTRUDED 6061-T6</text>
+  <text x="660" y="458" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Fy = 240 MPa · Fu = 260</text>
+  <text x="660" y="476" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Mrx = 26.8 kN·m</text>
+  <text x="660" y="494" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Cr = 103.2 kN (KL=3m)</text>
+
+  <rect x="895" y="415" width="230" height="95" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="910" y="438" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">WELDED HAZ (CSA S157)</text>
+  <text x="910" y="458" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12">Fy,haz = 110 MPa</text>
+  <text x="910" y="476" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Mrx,haz = 12.3 kN·m</text>
+  <text x="910" y="494" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Cr,haz = 80.8 kN</text>
+
+  <!-- Aluminum Footer Summary -->
+  <rect x="645" y="525" width="480" height="95" rx="6" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+  <text x="660" y="548" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Code Provisions &amp; Deflection Limit (SLS):</text>
+  <text x="660" y="568" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">CSA S157:17 Clauses 8, 9, 10, 11 (Strength Design in Aluminum)</text>
+  <text x="660" y="586" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Service Deflection: Δ = 4.8 mm ≤ Allowable L/360 = 8.3 mm</text>
+  <text x="660" y="604" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SERVICEABILITY CHECK PASS (Δ ≤ L/360)</text>
+</svg>

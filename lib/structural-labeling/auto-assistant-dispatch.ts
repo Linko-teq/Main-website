@@ -1,5 +1,5 @@
 const WORKFLOW_URL =
-  "https://api.github.com/repos/dehghoon/Main-website/actions/workflows/structural-labeling-auto-assistant.yml/dispatches";
+  "https://api.github.com/repos/Linko-teq/Main-website/actions/workflows/structural-labeling-auto-assistant.yml/dispatches";
 
 /** Wake the private GitHub Actions worker after a PDF has been queued. */
 export async function dispatchAutomaticAssistantWorker(): Promise<boolean> {
