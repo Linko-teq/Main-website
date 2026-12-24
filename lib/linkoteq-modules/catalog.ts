@@ -2011,6 +2011,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "concrete-corbel-design-and-detailing",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-corbel-design-and-detailing-application.svg",
+    "alt": "Reinforced concrete corbel bracket showing shear-friction reinforcement, closed horizontal stirrups, Strut-and-Tie Method (STM) truss mechanics, outer welded cross bar anchorage, and column embedment development length per ACI 318-19 and CSA A23.3:19.",
+    "caption": "Typical application: reinforced concrete corbel design and detailing engine integrating shear-friction mechanics, closed horizontal stirrups, Strut-and-Tie Method (STM) truss models, outer welded cross bar anchorage, and column embedment development length per ACI 318-19 and CSA A23.3:19. Original conceptual illustration, not a construction detail.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Concrete Corbel Design and Detailing — ACI 318, CSA A23.3 & STM Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Concrete Corbel Design and Detailing",
+  "summary": "Formulates reinforced concrete corbel design and detailing under ACI 318-19, CSA A23.3:19, and Strut-and-Tie Method (STM), verifying shear-friction reinforcement Avf, flexural steel Af, direct tension An, primary steel Asc, closed stirrups Ah in upper 2/3d, bearing plate pressure, and column embedment development length.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Concrete Corbel Design and Detailing",
+    "sourceUrl": "/learning/workbooks/concrete-corbel-design-and-detailing",
+    "referenceUrl": "/learning/workbooks/concrete-corbel-design-and-detailing",
+    "version": "Workbook catalog parity + ACI 318-19, CSA A23.3:19 & STM alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "ACI 318-19, CSA A23.3:19 & STM (SI)",
+    "clauses": "ACI 318-19 Section 16.5, 22.9, Chapter 23; CSA A23.3:19 Clause 11.5, Clause 23; PCI Design Handbook 8th Ed.",
+    "units": "SI: mm, m, MPa, kN, kN·m, mm²",
+    "assumptions": [
+      "Deep discontinuity D-region behavior with shear span-to-depth ratio av / d <= 1.0.",
+      "Dual verification through direct shear-friction mechanics and Strut-and-Tie Method (STM) single-strut truss model.",
+      "Minimum horizontal tensile demand Nuc >= 0.2*Vu enforced unless low-friction slip bearing verified."
+    ],
+    "limitations": [
+      "Does not model multi-span continuous corbels or non-prismatic column-beam monolithic frames.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3:19 normative clause verification pending. Not approved for stamped construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 8,
+      "source": "Concrete Corbel Design and Detailing workbook layout & PCI Design Handbook 8th Ed. Section 5.5 benchmarks",
+      "expected": "Precast Girder Bracket (350 kN): Avf=793.7 mm2, An=222.2 mm2, Asc=1520 mm2 (PASS), theta=66.8 deg, C_strut=380.8 kN (PASS); Crane Runway (550 kN): Vr,max verified, Asc=2454 mm2 (PASS); Parking Structure (180 kN): Asc=850 mm2 (PASS).",
+      "actual": "All 8 native Node tests passed; exact analytical parity verified for effective depth d, av/d limit, shear-friction steel Avf, flexural steel Af, tension steel An, primary steel Asc, closed ties Ah, bearing plate capacity, STM strut and nodal zones, welded cross bar, and column embedment ld.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "6983d6d229facd9f9a7be6d6d39fefc4638fe1df",
+      "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed ACI 318-19 and CSA A23.3:19 normative text audit, published laboratory destructive test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-corbel-design-and-detailing.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
