@@ -255,6 +255,11 @@ export const modules = [
     "slug": "straight-bar-development-length",
     "title": "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "steel-plate-compression",
+    "title": "Steel Plate Compression — CSA S16 & AISC 360 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

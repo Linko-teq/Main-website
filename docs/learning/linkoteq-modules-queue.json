@@ -2597,7 +2597,7 @@
       "risk": "High: table rights / verification",
       "route": "/knowledge/linkoteq-modules/historical-adhesive-rebar-embedment-tables",
       "stage": 2,
-      "status": "Not built",
+      "status": "Blocked: proprietary manufacturer tables (Hilti PROFIS Rebar) with unverified redistribution rights and superseded 2017 product data per autonomous module factory source audit.",
       "priority": null
     },
     {
@@ -2613,14 +2613,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16:19 & AISC 360-22 Steel Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/steel-plate-compression",
+      "risk": "Unverified: licensed CSA S16 and AISC 360 normative review pending",
       "route": "/knowledge/linkoteq-modules/steel-plate-compression",
       "stage": 2,
-      "status": "Not built",
-      "priority": 3
+      "status": "Implemented BETA steel plate compression preview (CSA S16 Cl. 13.3.1 column curve n=1.34, AISC 360 Section E3 LRFD/ASD, bi-axial Euler buckling, and local width-to-thickness slenderness checks); 9/9 native Node tests passed; analytical parity verified; licensed CSA/AISC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "d5a2568b1df7b2ece97288443e8e9cb0676625b7",
+      "testBlobSha": "a283ebd670d3d5bb357ea690cb67a6991d602981",
+      "normativeVerification": "Unverified; licensed CSA S16:19 Clause 13.3.1 and AISC 360-22 Chapter E text audit pending",
+      "workbookParity": "Verified against Steel Plate Compression workbook layout and published CSA S16:19 / AISC 360-22 axial compression formulas"
     },
     {
       "module": "Anchor Rod Plate Washer Dimensions",

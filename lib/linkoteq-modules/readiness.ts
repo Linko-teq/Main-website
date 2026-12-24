@@ -1214,6 +1214,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add bundled bar development factors and seismic plastic hinge region special anchorage rules.",
     ],
   },
+  {
+    slug: "steel-plate-compression",
+    title: "Steel Plate Compression — CSA S16 & AISC 360 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada & United States",
+    codeEdition: "CSA S16:19 & AISC 360-22 (SI)",
+    supportedScope:
+      "Calculates factored axial compressive resistance for rectangular steel plates and flat bars, bi-axial Euler column buckling, inelastic and elastic buckling regimes, and local width-to-thickness slenderness checks per CSA S16:19 and AISC 360-22.",
+    engineFiles: ["lib/linkoteq-modules/steel-plate-compression.ts"],
+    engineBlobSha: "d5a2568b1df7b2ece97288443e8e9cb0676625b7",
+    testSuite: "tests/linkoteq-modules-steel-plate-compression.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-24); exact analytical parity verified for section properties, bi-axial Euler buckling, column curves, inelastic/elastic regimes, and local plate buckling; licensed code text audit pending.",
+    limitations: [
+      "Calculates concentric axial compression of rectangular flat plates only; does not evaluate combined bending, torsion, or lateral-torsional buckling.",
+      "Beta engineering preview only; licensed CSA S16:19 and AISC 360-22 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CSA S16:19 Clause 13.3.1 and AISC 360-22 Chapter E text.",
+      "Add post-buckling reserve strength models for thin web panels under shear-compression interaction.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
