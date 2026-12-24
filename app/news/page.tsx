@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getNewsFeed, platformLabels } from "@/lib/news-feed";
 import { SITE_ORIGIN } from "@/lib/tool-discovery";
 import styles from "./news.module.css";
+import NewsVideo from "./NewsVideo";
 
 const title = "News & Updates | Linkoteq";
 const description = "Engineering, BIM and construction technology news from Linkoteq, with original sources and links to our social posts.";
@@ -38,10 +39,7 @@ export default async function NewsPage() {
           {cards.map(card => (
             <article className={styles.card} key={card.slug} id={card.slug}>
               {card.videoUrl ? (
-                <video className={styles.image} style={{objectFit:"contain",background:"#101820"}} controls playsInline preload="none" poster={card.imageUrl} aria-label={card.title}>
-                  <source src={card.videoUrl} type="video/mp4" />
-                  Your browser does not support inline video playback.
-                </video>
+                <NewsVideo src={card.videoUrl} poster={card.imageUrl} alt={card.imageAlt} title={card.title} />
               ) : (
                 <img className={styles.image} src={card.imageUrl} alt={card.imageAlt} loading="lazy" decoding="async" />
               )}
