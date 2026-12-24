@@ -2054,7 +2054,7 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       "expected": "Precast Girder Bracket (350 kN): Avf=793.7 mm2, An=222.2 mm2, Asc=1520 mm2 (PASS), theta=66.8 deg, C_strut=380.8 kN (PASS); Crane Runway (550 kN): Vr,max verified, Asc=2454 mm2 (PASS); Parking Structure (180 kN): Asc=850 mm2 (PASS).",
       "actual": "All 8 native Node tests passed; exact analytical parity verified for effective depth d, av/d limit, shear-friction steel Avf, flexural steel Af, tension steel An, primary steel Asc, closed ties Ah, bearing plate capacity, STM strut and nodal zones, welded cross bar, and column embedment ld.",
       "tolerance": "1e-3 scaled relative/absolute tolerance",
-      "engineBlobSha": "04f446f0d3140e15ead24f5b25c2cf730e1f4420",
+      "engineBlobSha": "6983d6d229facd9f9a7be6d6d39fefc4638fe1df",
       "status": "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
       "untested": "Licensed ACI 318-19 and CSA A23.3:19 normative text audit, published laboratory destructive test comparison, and live browser QA.",
       "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-corbel-design-and-detailing.md"

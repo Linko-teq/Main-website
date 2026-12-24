@@ -2545,7 +2545,7 @@
       "priority": null,
       "validation": "Cross-Checked",
       "engineeringReadiness": "BETA",
-      "engineBlobSha": "04f446f0d3140e15ead24f5b25c2cf730e1f4420",
+      "engineBlobSha": "6983d6d229facd9f9a7be6d6d39fefc4638fe1df",
       "testBlobSha": "9a2d68164c38a982afc7a2fb1356d5ff6824901b",
       "normativeVerification": "Unverified; licensed ACI 318-19 Section 16.5, 22.9, Chapter 23 and CSA A23.3:19 Clause 11.5, Clause 23 text audit pending",
       "workbookParity": "Verified against Concrete Corbel Design and Detailing workbook layout, PCI Design Handbook corbel benchmark, and STM truss mechanics"

@@ -111,6 +111,22 @@ export type ConcreteCorbelInput = {
 };
 
 export type ConcreteCorbelOutput = {
+  /** Total corbel depth at column face, h (mm) */
+  totalDepthMm: number;
+  /** Corbel depth at outer edge of bearing plate, h1 (mm) */
+  outerDepthMm: number;
+  /** Corbel width, bw (mm) */
+  widthMm: number;
+  /** Shear span from column face to load, av (mm) */
+  shearSpanMm: number;
+  /** Primary tension bar diameter, db (mm) */
+  primaryBarDiameterMm: number;
+  /** Number of primary tension bars provided, nb */
+  primaryBarCount: number;
+  /** Closed horizontal tie bar diameter, db,tie (mm) */
+  tieBarDiameterMm: number;
+  /** Number of closed horizontal stirrups (2 legs each), nh */
+  tieCount: number;
   /** Calculated effective depth to primary tension steel, d (mm) */
   effectiveDepthMm: number;
   /** Shear span to depth ratio, av / d */
@@ -655,6 +671,14 @@ export function calculateConcreteCorbelDesignAndDetailing(
   );
 
   return {
+    totalDepthMm: h,
+    outerDepthMm: h1,
+    widthMm: bw,
+    shearSpanMm: av,
+    primaryBarDiameterMm: db,
+    primaryBarCount: nb,
+    tieBarDiameterMm: dbTie,
+    tieCount: nh,
     effectiveDepthMm: d,
     shearSpanToDepthRatio: shearSpanRatio,
     isCorbelGeometryValid,

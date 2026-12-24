@@ -1175,7 +1175,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
     supportedScope:
       "Formulates reinforced concrete corbel design and detailing under ACI 318-19, CSA A23.3:19, and Strut-and-Tie Method (STM), verifying shear-friction reinforcement Avf, flexural steel Af, direct tension An, primary steel Asc, closed stirrups Ah in upper 2/3d, bearing plate pressure, and column embedment development length.",
     engineFiles: ["lib/linkoteq-modules/concrete-corbel-design-and-detailing.ts"],
-    engineBlobSha: "04f446f0d3140e15ead24f5b25c2cf730e1f4420",
+    engineBlobSha: "6983d6d229facd9f9a7be6d6d39fefc4638fe1df",
     testSuite: "tests/linkoteq-modules-concrete-corbel-design-and-detailing.test.ts",
     testEvidence:
       "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for effective depth d, av/d limit, shear-friction steel Avf, flexural steel Af, tension steel An, primary steel Asc, closed ties Ah, bearing plate capacity, STM strut and nodal zones, welded cross bar, and column embedment ld; licensed code text audit pending.",
