@@ -3045,14 +3045,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 & CSA A23.3-94 (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/canadian-column-base-plate-design",
+      "risk": "Unverified: licensed CSA S16 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/canadian-column-base-plate-design",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Canadian column base plate design preview (CAN/CSA S16-01 Cl 10.8 bearing confinement, yield-line cantilever/Fling/Thornton flexure, box section bending, preferred thickness table, and CSA A23.3-94 Cl 13.4.4 / 15.4 punching shear); 9/9 native Node tests passed; analytical parity verified; licensed standard normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "0615c4da1c888ea904d8a619e4dff677bf580767",
+      "testBlobSha": "91a7f1a591c151e7cc22560195e58b291378ab32",
+      "normativeVerification": "Unverified; licensed CAN/CSA S16 and CSA A23.3 standard text audit pending",
+      "workbookParity": "Verified against From Joseph/CANADIAN BASEPLATE DESIGN.xls workbook layout and published CSA S16 / A23.3 formulations"
     },
     {
       "module": "Concrete Column and Element Design Workbook",

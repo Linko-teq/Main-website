@@ -2419,6 +2419,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "canadian-column-base-plate-design",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/canadian-column-base-plate-design-application.svg",
+    "alt": "Canadian Column Base Plate Design Application Diagram",
+    "caption": "Canadian Standard CAN/CSA S16-01 column base plate bearing confinement, yield-line flexure (Cantilever, Fling, Thornton, Box), and CSA A23.3 two-way punching shear on concrete caps and footings.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Canadian Column Base Plate Design — CSA S16 & CSA A23.3 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "CANADIAN BASEPLATE DESIGN.xls",
+  "summary": "Calculates Canadian column base plate bearing confinement, yield-line flexure (Cantilever, Fling, Thornton, Box), and CSA A23.3 two-way punching shear on concrete caps and footings per CAN/CSA S16-01 and CSA A23.3-94.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "CANADIAN BASEPLATE DESIGN.xls",
+    "sourceUrl": "/learning/workbooks/canadian-column-base-plate-design",
+    "referenceUrl": "/learning/workbooks/canadian-column-base-plate-design",
+    "version": "Workbook catalog parity + CAN/CSA S16-01 & CSA A23.3 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA S16-01 & CSA A23.3-94 (SI)",
+    "clauses": "CAN/CSA S16-01 Clause 10.8 (Bearing), Clause 13 (Flexure), Table 6-7 (Yield strength); CSA A23.3-94 Clause 10.8, Clause 13.4.4 & 13.4.5 (Punching shear), Clause 15.4.2(c) (Critical section offset)",
+    "units": "SI: kN, kN-m, mm, MPa",
+    "assumptions": [
+      "Column carries factored axial compression with small eccentricity (e <= D/6); bearing pressure remains compressive across contact length (D - 2*e).",
+      "Base plate is centered with respect to supporting concrete cap or footing footprint.",
+      "Concrete bearing confinement factor evaluated as 1.0 <= k = sqrt(A2/A1) <= 2.0 per CSA S16-01 Clause 10.8.",
+      "Steel yield strength Fy is reduced for plate thickness exceeding 65 mm in accordance with CSA S16 Table 6-7."
+    ],
+    "limitations": [
+      "Closed-form analytical equations govern small eccentricity (e <= D/6); larger eccentricity requires anchor bolt tension equilibrium.",
+      "Two-way punching shear check assumes the critical shear perimeter is contained within the footing footprint.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to fabrication."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "From Joseph/CANADIAN BASEPLATE DESIGN.xls workbook benchmarks & CSA S16 / A23.3 published formulations",
+      "expected": "On Cap CF3 benchmark: e = 66.67 mm, Ae1 = 106,666.7 mm², A2 = 640,000 mm², k = 2.0, br = 30.60 MPa, sigma = 28.125 MPa (Ub = 0.919, PASS), t_cant = 35.05 mm, t_fling = 37.26 mm, t_thornton = 35.71 mm, governing tp = 37.26 mm, proposed PL 400x400x40 (PASS); On Footing benchmark: e = 50.00 mm, Ae1 = 157,500.0 mm², sigma = 22.222 MPa (Ub = 0.726, PASS), governing tp = 34.32 mm, proposed PL 450x450x35 (PASS), punching perimeter bo = 4400 mm, vc = 1.315 MPa, applied v = 1.193 MPa (Up = 0.907, PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for concrete cap bearing/flexure, footing punching shear, HSS 2-way box plate bending, and thickness > 65 mm yield reduction.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "0615c4da1c888ea904d8a619e4dff677bf580767",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA S16 and CSA A23.3 normative text audit, provincial amendments, and seismic cyclic base plate testing.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/canadian-column-base-plate-design.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

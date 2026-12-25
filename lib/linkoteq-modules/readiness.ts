@@ -1362,6 +1362,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add multi-code comparison against NBCC 2010, 2015, and 2020 snow accumulation and drift formulations.",
     ],
   },
+  {
+    slug: "canadian-column-base-plate-design",
+    title: "Canadian Column Base Plate Design — CSA S16 & CSA A23.3 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 & CSA A23.3-94",
+    supportedScope:
+      "Calculates Canadian column base plate bearing confinement, yield-line flexure (Cantilever, Fling, Thornton, Box), and CSA A23.3 two-way punching shear on concrete caps and footings per CAN/CSA S16-01 and CSA A23.3-94.",
+    engineFiles: ["lib/linkoteq-modules/canadian-column-base-plate-design.ts"],
+    engineBlobSha: "0615c4da1c888ea904d8a619e4dff677bf580767",
+    testSuite: "tests/linkoteq-modules-canadian-column-base-plate-design.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for concrete cap bearing/flexure, footing punching shear, HSS 2-way box plate bending, and thickness > 65 mm yield reduction; licensed standard text audit pending.",
+    limitations: [
+      "Closed-form analytical equations govern small eccentricity (e <= D/6); larger eccentricity requires anchor bolt tension equilibrium.",
+      "Two-way punching shear check assumes the critical shear perimeter is contained within the footing footprint.",
+      "Beta engineering preview only; licensed CSA S16 and CSA A23.3 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CAN/CSA S16 and CSA A23.3 standard texts.",
+      "Add multi-code comparison against AISC Design Guide 1 and ACI 318 column base plate provisions.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
