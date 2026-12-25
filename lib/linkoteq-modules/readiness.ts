@@ -1262,6 +1262,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add thermal break bracket thermal bridge reduction factors.",
     ],
   },
+  {
+    slug: "equal-leg-angle-bending",
+    title: "Equal-Leg Angle Bending — AISC 360 & CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "AISC 360-10/16/22 & CSA S16:19 (SI)",
+    supportedScope:
+      "Calculates structural steel equal-leg angle flexural capacity, lateral-torsional buckling, leg local buckling, web shear resistance, and serviceability deflection per AISC 360 Section F10 and CSA S16:19.",
+    engineFiles: ["lib/linkoteq-modules/equal-leg-angle-bending.ts"],
+    engineBlobSha: "ebb08048788f041ac6b3588a9c980896099ad14d",
+    testSuite: "tests/linkoteq-modules-equal-leg-angle-bending.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for section properties, yielding, lateral-torsional buckling, leg local buckling, web shear, and service deflection; licensed code text audit pending.",
+    limitations: [
+      "Applies to equal-leg single angle profiles only; unequal legs require asymmetric cross-product terms.",
+      "Does not calculate combined axial thrust and biaxial bending interaction (AISC Chapter H / CSA S16 Cl. 13.8).",
+      "Beta engineering preview only; licensed AISC 360 and CSA S16 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed AISC 360-22 Section F10 and CSA S16:19 Clause 13.5 text.",
+      "Add general unequal leg angle section bending and biaxial P-M-M interaction models.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

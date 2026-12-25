@@ -2211,6 +2211,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "equal-leg-angle-bending",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/equal-leg-angle-bending-application.svg",
+    "alt": "Equal-Leg Angle Bending Application Diagram",
+    "caption": "Equal-leg single angle flexure and shear capacity per AISC 360-10/16/22 Section F10 and CSA S16:19.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Equal-Leg Angle Bending — AISC 360 & CSA S16 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Equal-Leg Angle Bending",
+  "summary": "Calculates structural steel equal-leg angle flexural capacity, lateral-torsional buckling, leg local buckling, web shear resistance, and serviceability deflection per AISC 360 Section F10 and CSA S16:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Equal-Leg Angle Bending",
+    "sourceUrl": "/learning/workbooks/equal-leg-angle-bending",
+    "referenceUrl": "/learning/workbooks/equal-leg-angle-bending",
+    "version": "Workbook catalog parity + AISC 360 & CSA S16 dual-code alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "AISC 360-10/16/22 & CSA S16:19 Steel Structures (SI)",
+    "clauses": "AISC 360-22 Sec. F10, G4; CSA S16:19 Cl. 11.2, 13.4.1, 13.5",
+    "units": "SI: mm, MPa, kN, kN·m, mm⁴",
+    "assumptions": [
+      "Prismatic equal-leg structural steel angle member (b1 = b2 = b).",
+      "Unbraced length Lu assumes torsional end restraint against angle twist at supports.",
+      "Flexural bending evaluated about geometric and minor principal axes.",
+      "Local leg slenderness evaluated against compact, noncompact, and slender limits."
+    ],
+    "limitations": [
+      "Applies to equal-leg single angle profiles only; unequal legs require asymmetric cross-product terms.",
+      "Does not calculate combined axial thrust and biaxial bending interaction (AISC Chapter H / CSA S16 Cl. 13.8).",
+      "Development Preview; licensed professional engineer review and stamped design required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "Single Angle Bending workbook layout & AISC 360-10/16/22 / CSA S16:19 published benchmarks",
+      "expected": "L127x127x7.9 workbook benchmark Mr = 15.82 kN*m, Vr = 179.69 kN (PASS); Compact leg classification (PASS); Slender leg classification (PASS); LTB regime 2 Me <= My (PASS); Shear buckling regimes (PASS); ASD Omega=1.67 (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for section properties, yielding, lateral-torsional buckling, leg local buckling, web shear, and service deflection.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "ebb08048788f041ac6b3588a9c980896099ad14d",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed AISC 360-22 and CSA S16:19 normative text audit, published laboratory physical angle flexure test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/equal-leg-angle-bending.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
