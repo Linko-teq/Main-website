@@ -1238,6 +1238,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add post-buckling reserve strength models for thin web panels under shear-compression interaction.",
     ],
   },
+  {
+    slug: "shelf-angle-support-checks",
+    title: "Shelf Angle Support Checks — CSA S16, CSA S304 & AISC 360 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada & United States",
+    codeEdition: "CSA S16:19, CSA S304:14 & AISC 360-22 (SI)",
+    supportedScope:
+      "Calculates structural steel shelf angle capacity, longitudinal flexure, vertical shear, transverse toe bending, and masonry veneer deflection limits per CSA S16:19, CSA S304:14, and AISC 360-22.",
+    engineFiles: ["lib/linkoteq-modules/shelf-angle-support-checks.ts"],
+    engineBlobSha: "e3743171a01201ba0abc0f22dd5768976844117f",
+    testSuite: "tests/linkoteq-modules-shelf-angle-support-checks.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-24); exact analytical parity verified for section properties, section classification, longitudinal flexure, vertical shear, transverse toe bending, and service deflection limits; licensed code text audit pending.",
+    limitations: [
+      "Calculates prismatic steel angle relief shelf supports for masonry veneer; does not calculate out-of-plane wind suction load on backup framing connections.",
+      "Beta engineering preview only; licensed CSA S16, CSA S304 and AISC 360 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CSA S16:19, CSA S304:14, and AISC 360-22 text.",
+      "Add thermal break bracket thermal bridge reduction factors.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

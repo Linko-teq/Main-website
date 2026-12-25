@@ -2663,14 +2663,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16:19, CSA S304:14 & AISC 360-22 Steel & Masonry Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/shelf-angle-support-checks",
+      "risk": "Unverified: licensed CSA S16, CSA S304 and AISC 360 normative review pending",
       "route": "/knowledge/linkoteq-modules/shelf-angle-support-checks",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA shelf angle support checks preview (CSA S16 Cl. 13.5 flexure, Cl. 13.4.1 shear, AISC 360 Section F10, transverse toe bending, and CSA S304/TMS 402 deflection limits L/600 and 3.2 mm); 9/9 native Node tests passed; analytical parity verified; licensed CSA/AISC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "e3743171a01201ba0abc0f22dd5768976844117f",
+      "testBlobSha": "d146ea2bb4f727d23d8238d92e3b43f1ff0860b0",
+      "normativeVerification": "Unverified; licensed CSA S16:19, CSA S304:14, and AISC 360-22 text audit pending",
+      "workbookParity": "Verified against Shelf Angle Support Checks workbook layout and published CSA S16 / CSA S304 / AISC 360 shelf angle formulations"
     },
     {
       "module": "Equal-Leg Angle Bending",

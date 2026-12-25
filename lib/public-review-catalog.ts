@@ -260,6 +260,11 @@ export const modules = [
     "slug": "steel-plate-compression",
     "title": "Steel Plate Compression — CSA S16 & AISC 360 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "shelf-angle-support-checks",
+    "title": "Shelf Angle Support Checks — CSA S16, CSA S304 & AISC 360 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

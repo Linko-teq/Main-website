@@ -2161,6 +2161,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "shelf-angle-support-checks",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/shelf-angle-support-checks-application.svg",
+    "alt": "Shelf Angle Support Checks Application Diagram",
+    "caption": "Brick veneer shelf angle support analysis per CSA S16:19, CSA S304:14, and AISC 360-22.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Shelf Angle Support Checks — CSA S16, CSA S304 & AISC 360 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Shelf Angle Support Checks",
+  "summary": "Calculates structural steel shelf angle capacity, longitudinal flexure, vertical shear, transverse toe bending, and masonry veneer deflection limits per CSA S16:19, CSA S304:14, and AISC 360-22.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Shelf Angle Support Checks",
+    "sourceUrl": "/learning/workbooks/shelf-angle-support-checks",
+    "referenceUrl": "/learning/workbooks/shelf-angle-support-checks",
+    "version": "Workbook catalog parity + CSA S16:19, CSA S304:14 & AISC 360-22 dual-code alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CSA S16:19, CSA S304:14 & AISC 360-22 Steel & Masonry Structures (SI)",
+    "clauses": "CSA S16:19 Cl. 11.2, 13.4.1, 13.5; CSA S304:14 Cl. 6.1.4.3; AISC 360-22 Sec. F10, G4",
+    "units": "SI: mm, MPa, kN, kN·m, mm⁴",
+    "assumptions": [
+      "Prismatic structural steel angle continuously or intermittently laterally restrained along span.",
+      "Masonry veneer cladding dead load based on supported wall height, thickness, and density.",
+      "Deflection governed by masonry cracking prevention limits (L/600 and 3.2 mm absolute ceiling)."
+    ],
+    "limitations": [
+      "Does not calculate out-of-plane wind suction load on backup framing connections.",
+      "Beta engineering preview only; licensed CSA S16, CSA S304 and AISC 360 normative clause verification pending. Not approved for stamped construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-24",
+    "evidence": {
+      "testCount": 9,
+      "source": "Shelf Angle Support Checks workbook layout & CSA S16:19 / CSA S304:14 / AISC 360-22 published benchmarks",
+      "expected": "CSA L127x89x9.5 standard shelf (PASS); CSA L152x102x12.7 heavy shelf (PASS); AISC L6x4x3/8 standard shelf (PASS); Deflection limit Delta <= min(L/600, 3.2mm) (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for section properties, section classification, longitudinal flexure, vertical shear, transverse toe bending, and service deflection limits.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "e3743171a01201ba0abc0f22dd5768976844117f",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA S16:19, CSA S304:14, and AISC 360-22 normative text audit, published laboratory physical shelf angle test comparison, and live browser QA.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/shelf-angle-support-checks.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
