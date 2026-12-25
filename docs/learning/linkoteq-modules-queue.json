@@ -2691,14 +2691,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "AISC 360-10/16/22 & CSA S16:19 Steel Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/equal-leg-angle-bending",
+      "risk": "Unverified: licensed AISC 360 and CSA S16 normative review pending",
       "route": "/knowledge/linkoteq-modules/equal-leg-angle-bending",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA equal-leg angle bending preview (AISC 360 F10 yielding, LTB, LLB, Chapter G shear, and CSA S16 Cl. 13.5 flexure); 9/9 native Node tests passed; analytical parity verified; licensed AISC/CSA normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "ebb08048788f041ac6b3588a9c980896099ad14d",
+      "testBlobSha": "81615902b28e4095e09ab99b541cbba3b2c08f86",
+      "normativeVerification": "Unverified; licensed AISC 360-22 Section F10 and CSA S16:19 Clause 13.5 text audit pending",
+      "workbookParity": "Verified against Single Angle Bending workbook layout and published AISC 360 / CSA S16 angle bending formulas"
     },
     {
       "module": "NBCC 2005 Basic Snow and Drift",
