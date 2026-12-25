@@ -20,14 +20,6 @@ const baseDeps = {
     observedAt: "2026-12-25T04:28:00.000Z",
     error: null,
   }),
-  readPgNetEvidence: async () => ({
-    requestId: 141005,
-    responseStatus: 200,
-    destinationUrl: "https://www.linkoteq.com/api/admin/access-manager/competitors",
-    executorId: "marketing_pg_net_runner",
-    observedAt: "2026-12-25T04:29:30.000Z",
-    error: null,
-  }),
   now: fixedNow,
 };
 
@@ -62,7 +54,7 @@ test("successful Role 4 and Role 5 execution with strict role separation", async
   const GET5 = createRuntimeAcceptanceRoute(
     {
       ...baseDeps,
-      authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }),
+      authenticate: async () => ({ ok: true, identityKind: "server_health_projection", subjectId: "server_health_projection" }),
       readRole4QueueAggregate: async () => {
         role4QueueCalledForRole5 = true;
         return { count: 0, latestApprovedAt: null, latestRevision: null, error: null };
@@ -75,7 +67,7 @@ test("successful Role 4 and Role 5 execution with strict role separation", async
   assert.equal(role4QueueCalledForRole5, false);
   const b5 = await res5.json();
   assert.equal(b5.healthy, true);
-  assert.equal(b5.pg_net_request_id, 141005);
+  assert.equal(b5.executor, "command_center_server");
   assert.equal(b5.queue_freshness.verified, true);
 });
 
@@ -87,7 +79,7 @@ test("unauthorized access, cross-role rejection, and stale observations fail clo
   assert.equal((await GETUnauth(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"))).status, 401);
 
   const GETMarketing = createRuntimeAcceptanceRoute(
-    { ...baseDeps, authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }) },
+    { ...baseDeps, authenticate: async () => ({ ok: true, identityKind: "server_health_projection", subjectId: "server_health_projection" }) },
     headers
   );
   assert.equal((await GETMarketing(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"))).status, 403);
@@ -95,7 +87,7 @@ test("unauthorized access, cross-role rejection, and stale observations fail clo
   const GETStaleSnap = createRuntimeAcceptanceRoute(
     {
       ...baseDeps,
-      authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }),
+      authenticate: async () => ({ ok: true, identityKind: "server_health_projection", subjectId: "server_health_projection" }),
       readRole5QueueSnapshot: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, observedAt: "2026-12-20T00:00:00.000Z", error: null }),
     },
     headers
@@ -105,7 +97,7 @@ test("unauthorized access, cross-role rejection, and stale observations fail clo
   assert.equal((await resStale.json()).source_error, "queue_freshness_snapshot_stale");
 });
 
-test("fail-closed: missing observedAt, missing catalog inputs, mandatory timingSafeEqual, and SQL producers", async () => {
+test("fail-closed: missing observedAt, missing catalog inputs, no runner dependency, and SQL producers", async () => {
   assert.throws(() => buildCatalogObservation({ deployedRevision: "", businessAgentRevision: canonicalRev, sourceProvenance: "github:abc" }), /missing_deployed_catalog_revision/);
   assert.throws(() => buildCatalogObservation({ deployedRevision: canonicalRev, businessAgentRevision: "", sourceProvenance: "github:abc" }), /missing_business_agent_catalog_revision/);
 
@@ -120,7 +112,7 @@ test("fail-closed: missing observedAt, missing catalog inputs, mandatory timingS
   const GETMissingSnapTs = createRuntimeAcceptanceRoute(
     {
       ...baseDeps,
-      authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }),
+      authenticate: async () => ({ ok: true, identityKind: "server_health_projection", subjectId: "server_health_projection" }),
       readRole5QueueSnapshot: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, observedAt: null, error: null }),
     },
     headers
@@ -133,7 +125,7 @@ test("fail-closed: missing observedAt, missing catalog inputs, mandatory timingS
   const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
   assert.match(sql, /create or replace function public\.linkoteq_register_pg_net_request/);
   assert.match(sql, /create or replace function public\.linkoteq_record_queue_freshness_snapshot/);
-  assert.match(routeSrc, /crypto\.timingSafeEqual/);
-  assert.match(routeSrc, /marketing_runner_not_configured/);
+  assert.doesNotMatch(routeSrc, /MARKETING_PUBLISHER_SERVICE_JWT/);
+  assert.doesNotMatch(routeSrc, /marketing_runner_not_configured/);
 });
 
