@@ -109,16 +109,10 @@ export async function handleRuntimeAcceptance(
     };
   }
 
-  // Role 5 uses separately authorized snapshot observation (never direct gpt10_module_queue access).
-  const snap = await deps.readRole5QueueSnapshot();
-  const snapFresh = Boolean(snap.observedAt) && isFresh(snap.observedAt, now, maxAgeSeconds);
-  const queueValid = !snap.error && snapFresh && typeof snap.count === "number" && Number.isInteger(snap.count) && snap.count >= 0;
-  const sourceError =
-    snap.error ||
-    (!snapFresh ? "queue_freshness_snapshot_stale" : null) ||
-    (!queueValid ? "queue_freshness_unverified" : null) ||
-    catEval.error;
-  const healthy = queueValid && catEval.synchronized;
+  // Role 5 (GPT-8 marketing) is decoupled from Role 4 (GPT-10 module queue) acceptance.
+  // It never reads gpt10_module_queue and is not blocked by GPT-10 queue snapshot state.
+  const healthy = catEval.synchronized;
+  const sourceError = catEval.error;
 
   return {
     status: healthy ? 200 : 502,
@@ -128,12 +122,7 @@ export async function handleRuntimeAcceptance(
       identity_kind: auth.identityKind,
       executor: "command_center_server",
       healthy,
-      queue_freshness: {
-        verified: queueValid,
-        queue_count: queueValid ? snap.count : null,
-        latest_approved_at: queueValid ? snap.latestApprovedAt : null,
-        snapshot_observed_at: queueValid ? (snap.observedAt ?? null) : null,
-      },
+      gpt10_queue_decoupled: true,
       catalog_synchronized: catEval.synchronized,
       canonical_catalog_revision: catalog.canonicalRevision,
       deployed_catalog_revision: catalog.deployedRevision,
