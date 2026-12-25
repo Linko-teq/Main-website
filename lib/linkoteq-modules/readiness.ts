@@ -1312,6 +1312,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add multi-code comparison against NBCC 2010, 2015, and 2020 snow and drift formulations.",
     ],
   },
+  {
+    slug: "steel-beam-web-stiffeners-archive-1",
+    title: "Steel Beam Web Stiffeners (Archive 1) — CSA S16 & AISC 360 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CSA S16:19 (Clauses 14.3.2 & 14.4)",
+    supportedScope:
+      "Calculates steel beam web crippling under heavy reactions and designs full-depth transverse bearing stiffeners acting as cruciform or T-shaped compression columns per CSA S16:19.",
+    engineFiles: ["lib/linkoteq-modules/steel-beam-web-stiffeners-archive-1.ts"],
+    engineBlobSha: "ee4624ea702df171dc76182b62b242dfe30d3bcc",
+    testSuite: "tests/linkoteq-modules-steel-beam-web-stiffeners-archive-1.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for unstiffened web crippling, stiffener plate width-to-thickness ratio, equivalent column area and moments of inertia, Euler buckling, and compressive resistance; licensed code text audit pending.",
+    limitations: [
+      "Governed by CSA S16:19; does not model skewed bearing plates or coped beam webs.",
+      "Stiffener buckling modeled with column curve parameter n = 1.34 per CSA S16 Clause 13.3.1.",
+      "Beta engineering preview only; licensed CSA S16:19 normative commentary audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CSA S16:19 standard and commentary text.",
+      "Add multi-code comparison against AISC 360-16/22 Chapter J10 web crippling and transverse stiffener formulations.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
