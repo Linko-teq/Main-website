@@ -1,5 +1,8 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  outputFileTracingIncludes: {
+    "/api/admin/access-manager/runtime-acceptance": ["./lib/linkoteq-modules/catalog.ts"],
+  },
   async redirects() {
     return [
       ...[ ["wood.linkoteq.com", "wood-design"], ["beamconcrete.linkoteq.com", "concrete-beam"] ].flatMap(([host, tool]) => [
