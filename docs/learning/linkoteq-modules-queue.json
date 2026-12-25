@@ -3017,14 +3017,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "NBCC 2005",
+      "standard": "NBCC 2005 National Building Code of Canada (SI)",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/nbcc-2005-roof-snow-accumulation",
+      "risk": "Unverified: licensed NBCC 2005 normative review pending",
       "route": "/knowledge/linkoteq-modules/nbcc-2005-roof-snow-accumulation",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA NBCC 2005 roof snow accumulation preview (Subsection 4.1.6 specified snow, Commentary G multi-span valley accumulation, gable unbalanced ridge drift, stepped lower roof drift, rooftop obstructions, and sliding snow surcharges); 9/9 native Node tests passed; analytical parity verified; licensed NBCC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "2ac2f8165de47f74aec94b614cc30bbdc84cbf45",
+      "testBlobSha": "695259b16607e84a6707c7529d379f4a3f57dc43",
+      "normativeVerification": "Unverified; licensed NBCC 2005 Subsection 4.1.6 and Structural Commentaries (Commentary G) text audit pending",
+      "workbookParity": "Verified against From Joseph/Accumulated snow load2 9m.xls workbook layout and published NBCC 2005 Commentary G formulations"
     },
     {
       "module": "Canadian Column Base Plate Design",

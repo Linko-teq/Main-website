@@ -1337,6 +1337,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add multi-code comparison against AISC 360-16/22 Chapter J10 web crippling and transverse stiffener formulations.",
     ],
   },
+  {
+    slug: "nbcc-2005-roof-snow-accumulation",
+    title: "NBCC 2005 Roof Snow Accumulation — Canadian Code Preview",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2005 (Subsection 4.1.6 & Commentary G)",
+    supportedScope:
+      "Calculates Canadian specified roof snow accumulation and drift distributions across valley areas, gable and shed roofs, stepped multi-level roofs, and rooftop obstructions per NBCC 2005 Subsection 4.1.6 and Commentary G.",
+    engineFiles: ["lib/linkoteq-modules/nbcc-2005-roof-snow-accumulation.ts"],
+    engineBlobSha: "2ac2f8165de47f74aec94b614cc30bbdc84cbf45",
+    testSuite: "tests/linkoteq-modules-nbcc-2005-roof-snow-accumulation.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for multi-span valleys, gable unbalanced drifts, stepped lower roofs, rooftop obstructions, and sliding snow surcharges; licensed code text audit pending.",
+    limitations: [
+      "Governed by NBCC 2005; later code editions (2010, 2015, 2020) modified drift equations and climate tables.",
+      "Applies to orthogonal wind vectors; does not model complex 3D re-entrant corner or valley drifts.",
+      "Beta engineering preview only; licensed NBCC 2005 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed NBCC 2005 Part 4 and Structural Commentaries (Commentary G) text.",
+      "Add multi-code comparison against NBCC 2010, 2015, and 2020 snow accumulation and drift formulations.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
