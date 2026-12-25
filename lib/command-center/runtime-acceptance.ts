@@ -17,6 +17,8 @@ export interface ModuleQueueAggregate {
 export interface PgNetExecutorEvidence {
   requestId: number | null;
   responseStatus: number | null;
+  destinationRoute: string | null;
+  executorId: string | null;
   observedAt: string | null;
   error: string | null;
 }
@@ -25,12 +27,11 @@ export interface VerifiedIdentity {
   ok: true;
   identityKind: "scoped_role4" | "marketing_runner" | "owner_only";
   subjectId: string;
+  queueAuthorityVerified: boolean;
 }
 
 export interface RuntimeAcceptanceDeps {
-  /** Must derive identity strictly from verified authentication, NEVER from the requested role parameter. */
   authenticate: () => Promise<VerifiedIdentity | { ok: false; status: 401 | 403; error: string }>;
-  /** Separately authorized aggregate-only queue observation (no PII, no direct row read via marketing credentials). */
   readQueueAggregate: () => Promise<ModuleQueueAggregate>;
   readCatalogSync: () => Promise<CatalogSyncObservation>;
   readPgNetEvidence: () => Promise<PgNetExecutorEvidence>;
@@ -54,7 +55,13 @@ function evaluateCatalogSync(cat: CatalogSyncObservation) {
 
 function evaluatePgNetFreshness(pgNet: PgNetExecutorEvidence, now: Date, maxAgeSeconds: number) {
   if (pgNet.error) return { valid: false, error: pgNet.error };
-  if (typeof pgNet.requestId !== "number" || pgNet.responseStatus !== 200 || !pgNet.observedAt) {
+  if (
+    typeof pgNet.requestId !== "number" ||
+    pgNet.responseStatus !== 200 ||
+    !pgNet.destinationRoute?.startsWith("/api/admin/access-manager/") ||
+    pgNet.executorId !== "marketing_pg_net_runner" ||
+    !pgNet.observedAt
+  ) {
     return { valid: false, error: "pg_net_evidence_unavailable" };
   }
   const ts = Date.parse(pgNet.observedAt);
@@ -80,7 +87,6 @@ export async function handleRuntimeAcceptance(
     return { status: 403, body: { error: "forbidden_role_scope" } };
   }
 
-  // Identity is derived strictly from authentication; enforce role boundary against verified identityKind.
   if (parsedRole === 4 && auth.identityKind === "marketing_runner") {
     return { status: 403, body: { error: "marketing_credential_forbidden_for_role4" } };
   }
@@ -94,6 +100,9 @@ export async function handleRuntimeAcceptance(
   const catEval = evaluateCatalogSync(catalog);
 
   if (parsedRole === 4) {
+    if (!auth.queueAuthorityVerified) {
+      return { status: 403, body: { error: "queue_authority_not_verified" } };
+    }
     const queue = await deps.readQueueAggregate();
     const queueValid = !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
     const sourceError = queue.error || (!queueValid ? "module_queue_count_missing" : null) || catEval.error;
@@ -117,9 +126,15 @@ export async function handleRuntimeAcceptance(
     };
   }
 
-  const [pgNet, queue] = await Promise.all([deps.readPgNetEvidence(), deps.readQueueAggregate()]);
+  const pgNet = await deps.readPgNetEvidence();
   const pgEval = evaluatePgNetFreshness(pgNet, now, deps.maxPgNetAgeSeconds ?? 86400);
-  const queueValid = !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
+
+  // Never use a marketing-only credential to authorize Module Queue access (even aggregate RPC).
+  let queue: ModuleQueueAggregate = { count: null, latestApprovedAt: null, latestRevision: null, error: "queue_freshness_requires_separate_authority" };
+  if (auth.queueAuthorityVerified) {
+    queue = await deps.readQueueAggregate();
+  }
+  const queueValid = auth.queueAuthorityVerified && !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
   const sourceError =
     pgEval.error ||
     queue.error ||
@@ -137,6 +152,8 @@ export async function handleRuntimeAcceptance(
       healthy,
       pg_net_request_id: pgEval.valid ? pgNet.requestId : null,
       pg_net_response_status: pgEval.valid ? pgNet.responseStatus : null,
+      pg_net_destination_route: pgEval.valid ? pgNet.destinationRoute : null,
+      pg_net_executor_id: pgEval.valid ? pgNet.executorId : null,
       pg_net_observed_at: pgEval.valid ? pgNet.observedAt : null,
       queue_freshness: {
         verified: queueValid,

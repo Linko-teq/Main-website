@@ -22,7 +22,6 @@ export async function GET(request: Request) {
 
   const route = createRuntimeAcceptanceRoute(
     {
-      // Derive identity strictly from verified authentication, NEVER from ?role=.
       authenticate: async () => {
         if (!root || !serviceKey) {
           return { ok: false, status: 403, error: "backend_not_configured" };
@@ -32,48 +31,65 @@ export async function GET(request: Request) {
           return { ok: false, status: 401, error: "authentication_required" };
         }
         const token = authorization.slice(7);
+        const executorHeader = (request.headers.get("x-linkoteq-executor") || "").trim();
 
-        // 1. Check if token is the verified server-side marketing runner JWT
-        try {
-          const claims = JSON.parse(Buffer.from(token.split(".")[1] || "", "base64url").toString());
-          if (claims.role === "service_role") {
-            const check = await fetch(`${root}/rest/v1/seo_weekly_reports?select=period_start&limit=0`, {
-              method: "HEAD",
-              headers: { apikey: serviceKey, Authorization: authorization },
-              cache: "no-store",
-              signal: AbortSignal.timeout(10000),
-            });
-            if (check.ok) {
-              db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-              return { ok: true, identityKind: "marketing_runner", subjectId: "pg_net_marketing_runner" };
+        // 1. Specific marketing runner verification (never classifies arbitrary service_role JWTs as marketing_runner)
+        if (executorHeader === "marketing_pg_net_runner") {
+          try {
+            const claims = JSON.parse(Buffer.from(token.split(".")[1] || "", "base64url").toString());
+            if (claims.role === "service_role") {
+              const check = await fetch(`${root}/rest/v1/seo_weekly_reports?select=period_start&limit=0`, {
+                method: "HEAD",
+                headers: { apikey: serviceKey, Authorization: authorization },
+                cache: "no-store",
+                signal: AbortSignal.timeout(10000),
+              });
+              if (check.ok) {
+                db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+                // Marketing-only runner does NOT have Module Queue authority.
+                return { ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner", queueAuthorityVerified: false };
+              }
             }
+          } catch {
+            return { ok: false, status: 401, error: "authentication_required" };
           }
-        } catch {
-          // Fall through to standard Supabase user authentication
+          return { ok: false, status: 403, error: "invalid_executor_identity" };
         }
 
-        // 2. Verify authenticated Supabase user via existing Access Manager
+        // 2. Verify authenticated Supabase user against real Access Manager tables
         try {
-          const { supabase, user } = await requireAuthenticatedUser(authorization);
+          const { user } = await requireAuthenticatedUser(authorization);
           if (!user.email_confirmed_at) {
             return { ok: false, status: 403, error: "forbidden" };
           }
           db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
           if (user.email?.toLowerCase() === "dehghani.pmp@gmail.com") {
-            return { ok: true, identityKind: "owner_only", subjectId: user.id };
+            return { ok: true, identityKind: "owner_only", subjectId: user.id, queueAuthorityVerified: true };
           }
 
-          // Check Access Manager for explicit Role 4 runtime acceptance permission
-          const { data: grant } = await supabase
-            .from("user_permissions")
-            .select("permission")
-            .eq("user_id", user.id)
-            .in("permission", ["role_4_runtime_acceptance", "module_queue:read"])
-            .limit(1);
+          // Query actual existing Access Manager tables: platform_employee_permissions & command_center_employee_grants
+          const [permRes, grantRes] = await Promise.all([
+            (db as any)
+              .from("platform_employee_permissions")
+              .select("permission")
+              .eq("user_id", user.id)
+              .in("permission", ["role_4_runtime_acceptance", "module_queue:read"])
+              .limit(1),
+            (db as any)
+              .from("command_center_employee_grants")
+              .select("scope,resource,level")
+              .eq("user_id", user.id)
+              .eq("scope", "modules")
+              .eq("resource", "gpt10_module_queue")
+              .in("level", ["read", "write"])
+              .limit(1),
+          ]);
 
-          if (Array.isArray(grant) && grant.length > 0) {
-            return { ok: true, identityKind: "scoped_role4", subjectId: user.id };
+          const hasPerm = Array.isArray(permRes?.data) && permRes.data.length > 0;
+          const hasGrant = Array.isArray(grantRes?.data) && grantRes.data.length > 0;
+          if (hasPerm || hasGrant) {
+            return { ok: true, identityKind: "scoped_role4", subjectId: user.id, queueAuthorityVerified: true };
           }
           return { ok: false, status: 403, error: "forbidden" };
         } catch {
@@ -96,14 +112,13 @@ export async function GET(request: Request) {
       },
       readCatalogSync: async () => {
         const canonicalRevision = computeCanonicalCatalogDigest();
-        // Deployed catalog and Business Agent revisions are read from live catalog metadata (no manual env vars).
         if (!db) {
           return { canonicalRevision, deployedRevision: null, businessAgentRevision: null, error: "backend_not_configured" };
         }
         const { data, error } = await (db as any)
-          .from("catalog_sync_state")
+          .from("catalog_sync_observations")
           .select("deployed_revision,business_agent_revision")
-          .order("updated_at", { ascending: false })
+          .order("observed_at", { ascending: false })
           .limit(1);
         const row = Array.isArray(data) ? data[0] : null;
         if (error || !row) {
@@ -117,15 +132,17 @@ export async function GET(request: Request) {
         };
       },
       readPgNetEvidence: async () => {
-        if (!db) return { requestId: null, responseStatus: null, observedAt: null, error: "backend_not_configured" };
+        if (!db) return { requestId: null, responseStatus: null, destinationRoute: null, executorId: null, observedAt: null, error: "backend_not_configured" };
         const { data, error } = await (db as any).rpc("linkoteq_latest_pg_net_health", { p_max_age_minutes: 1440 });
         const row = Array.isArray(data) ? data[0] : data;
         if (error || !row || typeof row.request_id !== "number" || typeof row.status_code !== "number") {
-          return { requestId: null, responseStatus: null, observedAt: null, error: "pg_net_evidence_unavailable" };
+          return { requestId: null, responseStatus: null, destinationRoute: null, executorId: null, observedAt: null, error: "pg_net_evidence_unavailable" };
         }
         return {
           requestId: row.request_id,
           responseStatus: row.status_code,
+          destinationRoute: typeof row.destination_route === "string" ? row.destination_route : null,
+          executorId: typeof row.executor_id === "string" ? row.executor_id : null,
           observedAt: typeof row.observed_at === "string" ? row.observed_at : null,
           error: null,
         };
