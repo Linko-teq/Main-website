@@ -104,3 +104,36 @@ test("unauthorized access, cross-role rejection, and stale observations fail clo
   assert.equal(resStale.status, 502);
   assert.equal((await resStale.json()).source_error, "queue_freshness_snapshot_stale");
 });
+
+test("fail-closed: missing observedAt, missing catalog inputs, mandatory timingSafeEqual, and SQL producers", async () => {
+  assert.throws(() => buildCatalogObservation({ deployedRevision: "", businessAgentRevision: canonicalRev, sourceProvenance: "github:abc" }), /missing_deployed_catalog_revision/);
+  assert.throws(() => buildCatalogObservation({ deployedRevision: canonicalRev, businessAgentRevision: "", sourceProvenance: "github:abc" }), /missing_business_agent_catalog_revision/);
+
+  const GETMissingCatTs = createRuntimeAcceptanceRoute(
+    { ...baseDeps, readCatalogSync: async () => ({ canonicalRevision: canonicalRev, deployedRevision: canonicalRev, businessAgentRevision: canonicalRev, observedAt: null, error: null }) },
+    headers
+  );
+  const resCat = await GETMissingCatTs(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"));
+  assert.equal(resCat.status, 502);
+  assert.equal((await resCat.json()).source_error, "catalog_sync_stale");
+
+  const GETMissingSnapTs = createRuntimeAcceptanceRoute(
+    {
+      ...baseDeps,
+      authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }),
+      readRole5QueueSnapshot: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, observedAt: null, error: null }),
+    },
+    headers
+  );
+  const resSnap = await GETMissingSnapTs(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=5"));
+  assert.equal(resSnap.status, 502);
+  assert.equal((await resSnap.json()).source_error, "queue_freshness_snapshot_stale");
+
+  const sql = fs.readFileSync(path.resolve("supabase/sql/runtime_acceptance_health.sql"), "utf8");
+  const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
+  assert.match(sql, /create or replace function public\.linkoteq_register_pg_net_request/);
+  assert.match(sql, /create or replace function public\.linkoteq_record_queue_freshness_snapshot/);
+  assert.match(routeSrc, /crypto\.timingSafeEqual/);
+  assert.match(routeSrc, /marketing_runner_not_configured/);
+});
+

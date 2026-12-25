@@ -7,10 +7,16 @@ insert into public.command_center_resources (scope, resource)
 values ('operations', 'Module Queue')
 on conflict (scope, resource) do nothing;
 
--- 2. Registry of authorized pg_net requests (binds request_id + exact destination_url + executor_id).
+-- 2. Registry of authorized pg_net requests (exact approved destinations only).
 create table if not exists public.pg_net_authorized_requests (
   request_id bigint primary key,
-  destination_url text not null check (destination_url like 'https://www.linkoteq.com/api/admin/access-manager/%'),
+  destination_url text not null check (
+    destination_url in (
+      'https://www.linkoteq.com/api/admin/access-manager/competitors',
+      'https://www.linkoteq.com/api/admin/access-manager/marketing-overview',
+      'https://www.linkoteq.com/api/admin/access-manager/connection-health'
+    )
+  ),
   executor_id text not null check (executor_id = 'marketing_pg_net_runner'),
   registered_at timestamptz not null default now()
 );
@@ -19,13 +25,13 @@ alter table public.pg_net_authorized_requests enable row level security;
 revoke all on public.pg_net_authorized_requests from public, anon, authenticated;
 grant select, insert on public.pg_net_authorized_requests to service_role;
 
--- 3. Separately authorized Role 5 aggregate queue freshness snapshots (written by Role 4 / server producer, not marketing credentials).
+-- 3. Separately authorized Role 5 aggregate queue freshness snapshots.
 create table if not exists public.module_queue_freshness_snapshots (
   id bigint generated always as identity primary key,
   queue_count bigint not null check (queue_count >= 0),
   latest_approved_at timestamptz,
   latest_revision integer,
-  producer text not null,
+  producer text not null check (producer = 'linkoteq_record_queue_freshness_snapshot'),
   observed_at timestamptz not null default now()
 );
 
@@ -48,7 +54,50 @@ alter table public.catalog_sync_observations enable row level security;
 revoke all on public.catalog_sync_observations from public, anon, authenticated;
 grant select, insert on public.catalog_sync_observations to service_role;
 
--- 5. SECURITY INVOKER pg_net health RPC joined strictly against registered authorized requests.
+-- 5. SECURITY INVOKER producer: register an authorized pg_net request at creation time.
+create or replace function public.linkoteq_register_pg_net_request(
+  p_request_id bigint,
+  p_destination_url text,
+  p_executor_id text default 'marketing_pg_net_runner'
+)
+returns void
+language sql
+security invoker
+set search_path = public
+as $$
+  insert into public.pg_net_authorized_requests (request_id, destination_url, executor_id)
+  values (p_request_id, p_destination_url, p_executor_id);
+$$;
+
+revoke all on function public.linkoteq_register_pg_net_request(bigint, text, text) from public, anon, authenticated;
+grant execute on function public.linkoteq_register_pg_net_request(bigint, text, text) to service_role;
+
+-- 6. SECURITY INVOKER producer: record a verified module_queue_freshness_snapshot from public.gpt10_module_queue.
+create or replace function public.linkoteq_record_queue_freshness_snapshot()
+returns table (
+  queue_count bigint,
+  latest_approved_at timestamptz,
+  latest_revision integer,
+  observed_at timestamptz
+)
+language sql
+security invoker
+set search_path = public
+as $$
+  insert into public.module_queue_freshness_snapshots (queue_count, latest_approved_at, latest_revision, producer)
+  select
+    count(*)::bigint,
+    max(approved_at),
+    max(revision)::integer,
+    'linkoteq_record_queue_freshness_snapshot'
+  from public.gpt10_module_queue
+  returning queue_count, latest_approved_at, latest_revision, observed_at;
+$$;
+
+revoke all on function public.linkoteq_record_queue_freshness_snapshot() from public, anon, authenticated;
+grant execute on function public.linkoteq_record_queue_freshness_snapshot() to service_role;
+
+-- 7. SECURITY INVOKER pg_net health RPC joined strictly against registered authorized requests.
 create or replace function public.linkoteq_latest_pg_net_health(p_max_age_minutes integer default 1440)
 returns table (
   request_id bigint,
@@ -72,7 +121,6 @@ as $$
   where r.status_code = 200
     and r.error_msg is null
     and r.created >= now() - make_interval(mins => greatest(1, least(coalesce(p_max_age_minutes, 1440), 1440)))
-    and a.destination_url like 'https://www.linkoteq.com/api/admin/access-manager/%'
     and a.executor_id = 'marketing_pg_net_runner'
   order by r.created desc, r.id desc
   limit 1;
@@ -81,7 +129,7 @@ $$;
 revoke all on function public.linkoteq_latest_pg_net_health(integer) from public, anon, authenticated;
 grant execute on function public.linkoteq_latest_pg_net_health(integer) to service_role;
 
--- 6. SECURITY INVOKER Role 4 aggregate queue observation RPC.
+-- 8. SECURITY INVOKER Role 4 aggregate queue observation RPC.
 create or replace function public.linkoteq_module_queue_aggregate()
 returns table (
   queue_count bigint,

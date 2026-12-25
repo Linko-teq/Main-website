@@ -56,7 +56,7 @@ function evaluateCatalogSync(cat: CatalogSyncObservation, now: Date, maxAgeSecon
   if (!cat.canonicalRevision || !cat.deployedRevision || !cat.businessAgentRevision) {
     return { synchronized: false, error: "catalog_sync_unverified" };
   }
-  if (cat.observedAt && !isFresh(cat.observedAt, now, maxAgeSeconds)) {
+  if (!cat.observedAt || !isFresh(cat.observedAt, now, maxAgeSeconds)) {
     return { synchronized: false, error: "catalog_sync_stale" };
   }
   if (
@@ -139,7 +139,7 @@ export async function handleRuntimeAcceptance(
   // Role 5 uses separately authorized snapshot observation (never direct gpt10_module_queue access).
   const [pgNet, snap] = await Promise.all([deps.readPgNetEvidence(), deps.readRole5QueueSnapshot()]);
   const pgEval = evaluatePgNetFreshness(pgNet, now, maxAgeSeconds);
-  const snapFresh = !snap.observedAt || isFresh(snap.observedAt, now, maxAgeSeconds);
+  const snapFresh = Boolean(snap.observedAt) && isFresh(snap.observedAt, now, maxAgeSeconds);
   const queueValid = !snap.error && snapFresh && typeof snap.count === "number" && Number.isInteger(snap.count) && snap.count >= 0;
   const sourceError =
     pgEval.error ||

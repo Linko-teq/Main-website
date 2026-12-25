@@ -31,13 +31,17 @@ export async function GET(request: Request) {
         }
         const token = authorization.slice(7);
 
-        // 1. Verifiable server-side marketing runner check (no caller-controlled header trust).
-        // Only accepts a JWT whose verified Supabase session has role='service_role' AND matches configured marketing runner JWT if pinned.
+        // 1. Mandatory fail-closed marketing runner verification (never accepts arbitrary service_role JWTs).
         try {
           const claims = JSON.parse(Buffer.from(token.split(".")[1] || "", "base64url").toString());
           if (claims.role === "service_role") {
             const expectedRunnerJwt = process.env.MARKETING_PUBLISHER_SERVICE_JWT;
-            if (expectedRunnerJwt && token !== expectedRunnerJwt) {
+            if (!expectedRunnerJwt) {
+              return { ok: false, status: 403, error: "marketing_runner_not_configured" };
+            }
+            const a = Buffer.from(token, "utf8");
+            const b = Buffer.from(expectedRunnerJwt, "utf8");
+            if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
               return { ok: false, status: 403, error: "unauthorized_service_jwt" };
             }
             const check = await fetch(`${root}/rest/v1/seo_weekly_reports?select=period_start&limit=0`, {
@@ -50,6 +54,7 @@ export async function GET(request: Request) {
               db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
               return { ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" };
             }
+            return { ok: false, status: 403, error: "unauthorized_service_jwt" };
           }
         } catch {
           // Fall through to Supabase user authentication
