@@ -400,18 +400,20 @@ export function calculateCanadianColumnBasePlateDesign(
   // 5. Deflection Recommendation
   const tpDeflection = maxOverhang / 5.0;
 
+  type FlexureCriterion = "Cantilever" | "Fling" | "Thornton" | "BoxSection" | "Deflection";
+
   // Initial required thickness
-  const thicknesses = [
-    { name: "Cantilever" as const, val: tpCantilever },
-    { name: "Fling" as const, val: tpFling },
-    { name: "Thornton" as const, val: tpThornton },
-    { name: "Deflection" as const, val: tpDeflection },
+  const thicknesses: Array<{ name: FlexureCriterion; val: number }> = [
+    { name: "Cantilever", val: tpCantilever },
+    { name: "Fling", val: tpFling },
+    { name: "Thornton", val: tpThornton },
+    { name: "Deflection", val: tpDeflection },
   ];
   if (tpBox !== null) {
-    thicknesses.push({ name: "BoxSection" as const, val: tpBox });
+    thicknesses.push({ name: "BoxSection", val: tpBox });
   }
   thicknesses.sort((a, b) => b.val - a.val);
-  let governingCriterion = thicknesses[0].name;
+  let governingCriterion: FlexureCriterion = thicknesses[0].name;
   let governingReqTp = thicknesses[0].val;
 
   let proposedTp = input.userSpecifiedThicknessTpMm ?? roundUpToPreferredThickness(governingReqTp);
@@ -435,13 +437,13 @@ export function calculateCanadianColumnBasePlateDesign(
       const ca = interpolateHssBoxCa(Math.min(beff / deff, deff / beff));
       tpBoxR = Math.sqrt((4.0 * ca * sigma * minL * minL) / (phiS * FyReduced));
     }
-    const thR = [
-      { name: "Cantilever" as const, val: tpCantR },
-      { name: "Fling" as const, val: tpFlingR },
-      { name: "Thornton" as const, val: tpThornR },
-      { name: "Deflection" as const, val: tpDeflection },
+    const thR: Array<{ name: FlexureCriterion; val: number }> = [
+      { name: "Cantilever", val: tpCantR },
+      { name: "Fling", val: tpFlingR },
+      { name: "Thornton", val: tpThornR },
+      { name: "Deflection", val: tpDeflection },
     ];
-    if (tpBoxR !== null) thR.push({ name: "BoxSection" as const, val: tpBoxR });
+    if (tpBoxR !== null) thR.push({ name: "BoxSection", val: tpBoxR });
     thR.sort((a, b) => b.val - a.val);
     governingCriterion = thR[0].name;
     governingReqTp = thR[0].val;

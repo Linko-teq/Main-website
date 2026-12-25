@@ -3055,7 +3055,7 @@
       "priority": 3,
       "validation": "Cross-Checked",
       "engineeringReadiness": "BETA",
-      "engineBlobSha": "0615c4da1c888ea904d8a619e4dff677bf580767",
+      "engineBlobSha": "bfed00c808f8367587d09408809f71a43a0ed145",
       "testBlobSha": "91a7f1a591c151e7cc22560195e58b291378ab32",
       "normativeVerification": "Unverified; licensed CAN/CSA S16 and CSA A23.3 standard text audit pending",
       "workbookParity": "Verified against From Joseph/CANADIAN BASEPLATE DESIGN.xls workbook layout and published CSA S16 / A23.3 formulations"

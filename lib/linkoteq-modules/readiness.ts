@@ -1372,7 +1372,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
     supportedScope:
       "Calculates Canadian column base plate bearing confinement, yield-line flexure (Cantilever, Fling, Thornton, Box), and CSA A23.3 two-way punching shear on concrete caps and footings per CAN/CSA S16-01 and CSA A23.3-94.",
     engineFiles: ["lib/linkoteq-modules/canadian-column-base-plate-design.ts"],
-    engineBlobSha: "0615c4da1c888ea904d8a619e4dff677bf580767",
+    engineBlobSha: "bfed00c808f8367587d09408809f71a43a0ed145",
     testSuite: "tests/linkoteq-modules-canadian-column-base-plate-design.test.ts",
     testEvidence:
       "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for concrete cap bearing/flexure, footing punching shear, HSS 2-way box plate bending, and thickness > 65 mm yield reduction; licensed standard text audit pending.",

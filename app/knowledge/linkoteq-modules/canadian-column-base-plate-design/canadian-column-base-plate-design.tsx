@@ -98,7 +98,7 @@ export default function CanadianColumnBasePlateWorkspace() {
   const updateDraft = (key: ScalarDraftKey, raw: string) => {
     setDrafts((prev) => ({
       ...prev,
-      [key]: normalizeNumericDraft(raw, prev[key]),
+      [key]: normalizeNumericDraft(raw),
     }));
   };
 
