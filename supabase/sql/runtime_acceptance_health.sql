@@ -150,9 +150,9 @@ $$;
 revoke all on function public.linkoteq_module_queue_aggregate() from public, anon, authenticated;
 grant execute on function public.linkoteq_module_queue_aggregate() to service_role;
 
--- 9. Durable Command Center owner runtime authorizations (written ONLY via interactive Command Center owner session).
+-- 9. Atomic singleton Command Center owner runtime authorization (owner-JWT RLS only; service_role cannot write/fabricate).
 create table if not exists public.owner_runtime_authorizations (
-  id bigint generated always as identity primary key,
+  id integer primary key default 1 check (id = 1),
   status text not null check (status in ('AUTHORIZED', 'NOT_AUTHORIZED')),
   authorized_by text not null check (lower(authorized_by) = 'dehghani.pmp@gmail.com'),
   consolidated_policy_digest text not null,
@@ -161,6 +161,33 @@ create table if not exists public.owner_runtime_authorizations (
 );
 
 alter table public.owner_runtime_authorizations enable row level security;
-revoke all on public.owner_runtime_authorizations from public, anon, authenticated;
-grant select, insert on public.owner_runtime_authorizations to service_role;
+revoke all on public.owner_runtime_authorizations from public, anon, authenticated, service_role;
+grant select on public.owner_runtime_authorizations to service_role;
+grant select, insert, update on public.owner_runtime_authorizations to authenticated;
+
+drop policy if exists owner_only_runtime_auth_write on public.owner_runtime_authorizations;
+create policy owner_only_runtime_auth_write on public.owner_runtime_authorizations
+  for all to authenticated
+  using (lower(coalesce(auth.jwt()->>'email', '')) = 'dehghani.pmp@gmail.com')
+  with check (lower(coalesce(auth.jwt()->>'email', '')) = 'dehghani.pmp@gmail.com');
+
+create or replace function public.linkoteq_owner_revoke_role(p_role integer)
+returns integer[]
+language sql
+security invoker
+set search_path = public
+as $$
+  update public.owner_runtime_authorizations
+  set revoked_roles = (
+        select array_agg(distinct r order by r)
+        from unnest(array_append(revoked_roles, p_role)) as r
+      ),
+      updated_at = now()
+  where id = 1
+  returning revoked_roles;
+$$;
+
+revoke all on function public.linkoteq_owner_revoke_role(integer) from public, anon, service_role;
+grant execute on function public.linkoteq_owner_revoke_role(integer) to authenticated;
+
 

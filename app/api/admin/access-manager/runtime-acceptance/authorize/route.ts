@@ -45,30 +45,30 @@ export async function GET() {
  */
 export async function POST(request: Request) {
   try {
-    const { user } = await requireCommandCenterOwner(request.headers.get("authorization"));
+    // Strictly uses the owner's authenticated Supabase client (RLS enforces owner JWT; service_role cannot write).
+    const { supabase, user } = await requireCommandCenterOwner(request.headers.get("authorization"));
     if (user.email?.toLowerCase() !== OWNER_EMAIL) {
       return Response.json({ error: "forbidden" }, { status: 403, headers: privateHeaders });
     }
-    const root = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!root || !serviceKey) {
-      return Response.json({ error: "backend_not_configured" }, { status: 503, headers: privateHeaders });
-    }
     const body = await request.json();
     const action = body?.action;
-    const db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
     if (action === "authorize_all") {
       const digest = typeof body?.consolidated_policy_digest === "string" ? body.consolidated_policy_digest.trim() : "";
       if (!/^[0-9a-f]{64}$/.test(digest)) {
         return Response.json({ error: "invalid_consolidated_policy_digest" }, { status: 400, headers: privateHeaders });
       }
-      const { error } = await (db as any).from("owner_runtime_authorizations").insert({
-        status: "AUTHORIZED",
-        authorized_by: OWNER_EMAIL,
-        consolidated_policy_digest: digest,
-        revoked_roles: [],
-      });
+      const { error } = await (supabase as any).from("owner_runtime_authorizations").upsert(
+        {
+          id: 1,
+          status: "AUTHORIZED",
+          authorized_by: OWNER_EMAIL,
+          consolidated_policy_digest: digest,
+          revoked_roles: [],
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "id" }
+      );
       if (error) return Response.json({ error: "persist_failed" }, { status: 502, headers: privateHeaders });
       return Response.json({ ok: true, status: "AUTHORIZED", consolidated_policy_digest: digest, revoked_roles: [] }, { status: 200, headers: privateHeaders });
     }
@@ -78,21 +78,9 @@ export async function POST(request: Request) {
       if (![1, 2, 3, 4, 5, 6].includes(role)) {
         return Response.json({ error: "invalid_role" }, { status: 400, headers: privateHeaders });
       }
-      const { data: latest } = await (db as any)
-        .from("owner_runtime_authorizations")
-        .select("consolidated_policy_digest,revoked_roles")
-        .order("updated_at", { ascending: false })
-        .limit(1);
-      const prev = Array.isArray(latest) && latest[0] ? latest[0] : { consolidated_policy_digest: "", revoked_roles: [] };
-      const nextRevoked = Array.from(new Set([...(Array.isArray(prev.revoked_roles) ? prev.revoked_roles : []), role])).sort();
-      const { error } = await (db as any).from("owner_runtime_authorizations").insert({
-        status: "AUTHORIZED",
-        authorized_by: OWNER_EMAIL,
-        consolidated_policy_digest: prev.consolidated_policy_digest,
-        revoked_roles: nextRevoked,
-      });
+      const { data: revoked, error } = await (supabase as any).rpc("linkoteq_owner_revoke_role", { p_role: role });
       if (error) return Response.json({ error: "persist_failed" }, { status: 502, headers: privateHeaders });
-      return Response.json({ ok: true, revoked_roles: nextRevoked }, { status: 200, headers: privateHeaders });
+      return Response.json({ ok: true, revoked_roles: Array.isArray(revoked) ? revoked : [role] }, { status: 200, headers: privateHeaders });
     }
 
     return Response.json({ error: "invalid_action" }, { status: 400, headers: privateHeaders });
