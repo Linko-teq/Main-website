@@ -1412,6 +1412,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add lateral-torsional buckling curve calculation for unbraced beam spans using Cw, J, and beta_x.",
     ],
   },
+  {
+    slug: "concrete-column-and-element-design-workbook",
+    title: "Concrete Column and Element Design Workbook — BS 8110 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United Kingdom",
+    codeEdition: "BS 8110: 1997 / BS 8110-1:1997",
+    supportedScope:
+      "Calculates cross-sectional axial-flexural interaction, neutral axis depth, symmetrical longitudinal reinforcement, and enhanced shear resistance for rectangular concrete columns per BS 8110-1:1997.",
+    engineFiles: ["lib/linkoteq-modules/concrete-column-and-element-design-workbook.ts"],
+    engineBlobSha: "0ad76a084ca3efe7504ad2ebd38864393e91c2f1",
+    testSuite: "tests/linkoteq-modules-concrete-column-and-element-design-workbook.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-25); exact analytical parity verified for neutral axis depth, concrete force, steel strains/stresses, reinforcement areas, and enhanced shear resistance; licensed standard text audit pending.",
+    limitations: [
+      "Slenderness additional moments (Madd) for slender columns (le/h > 15) per Clause 3.8.3 must be evaluated separately.",
+      "Biaxial bending requires magnification to an equivalent uniaxial moment per Clause 3.8.4.5.",
+      "Beta engineering preview only; licensed BS 8110 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed BS 8110 standard text.",
+      "Add biaxial bending interaction surface generator and circular column geometry support.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

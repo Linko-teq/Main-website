@@ -295,6 +295,11 @@ export const modules = [
     "slug": "asymmetric-steel-i-section-properties",
     "title": "Asymmetric Steel I-Section Properties — CAN/CSA S16 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "concrete-column-and-element-design-workbook",
+    "title": "Concrete Column and Element Design Workbook — BS 8110 Preview",
+    "category": "Concrete"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
