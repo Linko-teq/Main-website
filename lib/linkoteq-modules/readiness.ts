@@ -1387,6 +1387,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add multi-code comparison against AISC Design Guide 1 and ACI 318 column base plate provisions.",
     ],
   },
+  {
+    slug: "asymmetric-steel-i-section-properties",
+    title: "Asymmetric Steel I-Section Properties — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 & S16:19 / CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional, bending, torsional, warping (Cw, J), and monosymmetric stability properties for asymmetric and singly-symmetric steel I-sections per CAN/CSA S16-01 / S16:19.",
+    engineFiles: ["lib/linkoteq-modules/asymmetric-steel-i-section-properties.ts"],
+    engineBlobSha: "c6ada182404c3318e247e0b4dd4cdc2aa7a9935b",
+    testSuite: "tests/linkoteq-modules-asymmetric-steel-i-section-properties.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-25); exact analytical parity verified for section areas, neutral axes, Ix/Iy, section moduli, rx/ry, J, Cw, and factored moment capacities; licensed standard text audit pending.",
+    limitations: [
+      "Reported moment capacities assume full lateral bracing; unbraced lengths require lateral-torsional buckling evaluation per Clause 13.6.",
+      "Does not model transverse flange bending under wheel point loads without separate local check.",
+      "Beta engineering preview only; licensed CAN/CSA S16 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CAN/CSA S16 standard text.",
+      "Add lateral-torsional buckling curve calculation for unbraced beam spans using Cw, J, and beta_x.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

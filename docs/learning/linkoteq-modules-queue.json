@@ -2995,14 +2995,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 & S16:19 / CSA S16.1-94 (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/asymmetric-steel-i-section-properties",
+      "risk": "Unverified: licensed CAN/CSA S16 normative review pending",
       "route": "/knowledge/linkoteq-modules/asymmetric-steel-i-section-properties",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA asymmetric steel I-section properties preview (CAN/CSA S16-01 / S16:19 section classification, strong/weak bending moduli, St. Venant torsion J, Yolles warping constant Cw, shear center, and monosymmetry parameter beta_x); 7/7 native Node tests passed; analytical parity verified against Halcrow Yolles workbook; licensed standard normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "c6ada182404c3318e247e0b4dd4cdc2aa7a9935b",
+      "testBlobSha": "f6825583ffab94fd55d67b1c2564d506215320f4",
+      "normativeVerification": "Unverified; licensed CAN/CSA S16 standard text audit pending",
+      "workbookParity": "Verified against From Joseph/ASYMETRIC-I-SECTION.xls workbook layout and published CAN/CSA S16 formulations"
     },
     {
       "module": "NBCC 2005 Roof Snow Accumulation",
