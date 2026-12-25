@@ -19,7 +19,8 @@ export async function GET() {
     .order("updated_at", { ascending: false })
     .limit(1);
   const row = Array.isArray(data) ? data[0] : null;
-  if (error || !row) {
+  if (error) return Response.json({ status: "UNAVAILABLE", error: "authorization_read_failed" }, { status: 503, headers: privateHeaders });
+  if (!row) {
     return Response.json(
       { auth_mechanism: "command_center_owner_session", status: "NOT_AUTHORIZED", revoked_roles: [1, 2, 3, 4, 5, 6] },
       { status: 200, headers: privateHeaders }
@@ -31,7 +32,7 @@ export async function GET() {
       status: row.status,
       authorized_by: row.authorized_by,
       consolidated_policy_digest: row.consolidated_policy_digest,
-      revoked_roles: Array.isArray(row.revoked_roles) ? row.revoked_roles : [],
+      revoked_roles: Array.isArray(row.revoked_roles) ? row.revoked_roles : [1, 2, 3, 4, 5, 6],
       updated_at: row.updated_at,
     },
     { status: 200, headers: privateHeaders }
@@ -74,13 +75,13 @@ export async function POST(request: Request) {
     }
 
     if (action === "revoke") {
-      const role = Number(body?.role);
+      const role = body?.role;
       if (![1, 2, 3, 4, 5, 6].includes(role)) {
         return Response.json({ error: "invalid_role" }, { status: 400, headers: privateHeaders });
       }
       const { data: revoked, error } = await (supabase as any).rpc("linkoteq_owner_revoke_role", { p_role: role });
-      if (error) return Response.json({ error: "persist_failed" }, { status: 502, headers: privateHeaders });
-      return Response.json({ ok: true, revoked_roles: Array.isArray(revoked) ? revoked : [role] }, { status: 200, headers: privateHeaders });
+      if (error || !Array.isArray(revoked) || !revoked.includes(role)) return Response.json({ error: "revocation_not_verified" }, { status: 502, headers: privateHeaders });
+      return Response.json({ ok: true, revoked_roles: revoked }, { status: 200, headers: privateHeaders });
     }
 
     return Response.json({ error: "invalid_action" }, { status: 400, headers: privateHeaders });
