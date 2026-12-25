@@ -270,6 +270,11 @@ export const modules = [
     "slug": "equal-leg-angle-bending",
     "title": "Equal-Leg Angle Bending — AISC 360 & CSA S16 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "nbcc-2005-basic-snow-and-drift",
+    "title": "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
