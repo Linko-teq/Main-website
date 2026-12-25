@@ -39,9 +39,20 @@ export default async function GuidePage({ params }: Props) {
   const entry = guides[guide];
   if (!entry) notFound();
   const relatedWorkbooks = workbooks.filter(({ guides }) => guides.includes(guide));
+  const relatedGuides = Object.entries(guides).filter(([id,other])=>
+    id!==guide && other.keywords.some(k=>k.length>=10&&entry.keywords.includes(k))
+  ).slice(0,3);
+  const canonical = SITE_ORIGIN + '/learning/' + guide;
+  const schema = {'@context':'https://schema.org','@type':'WebPage',name:entry.title,
+    description:entry.description,url:canonical,
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'Learning & Resources',item:SITE_ORIGIN+'/learning'},
+      {'@type':'ListItem',position:2,name:entry.title,item:canonical}
+    ]}};
 
   return (
     <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span aria-hidden="true">/</span>
@@ -113,6 +124,10 @@ export default async function GuidePage({ params }: Props) {
             ))}</ul>
           </section>
         )}
+        {relatedGuides.length > 0 && <section aria-labelledby="related-guides">
+          <h2 id="related-guides">Further engineering guides</h2>
+          <ul>{relatedGuides.map(([slug,other])=><li key={slug}><Link href={'/learning/'+slug}>{other.title}</Link></li>)}</ul>
+        </section>}
         {entry.video && (
           <section aria-labelledby="video">
             <h2 id="video">Related Video</h2>

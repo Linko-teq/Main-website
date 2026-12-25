@@ -43,16 +43,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!base || !key) return entries;
-  const query = new URLSearchParams({select:"slug,published_at",status:"eq.published",order:"published_at.desc",limit:"1000"});
+  const pageSize = 500;
+  const seen = new Set(entries.map(entry => entry.url));
   try {
-    const response = await fetch(`${base}/rest/v1/blog_posts?${query}`,{headers:{apikey:key,Authorization:`Bearer ${key}`},cache:"no-store"});
-    if (!response.ok) return entries;
+    for (let offset = 0; offset < 50_000; offset += pageSize) {
+    const query = new URLSearchParams({select:"slug,published_at",status:"eq.published",order:"slug.asc",limit:String(pageSize),offset:String(offset)});
+    const response = await fetch(`${base}/rest/v1/blog_posts?${query}`,{headers:{apikey:key,Authorization:`Bearer ${key}`},cache:"no-store",signal:AbortSignal.timeout(5000)});
+    if (!response.ok) { console.warn('SEO sitemap blog source unavailable', response.status); return entries; }
     const posts = await response.json() as Array<{slug:string|null;published_at:string|null}>;
+    if (!Array.isArray(posts)) throw new Error('Invalid blog sitemap payload');
+    const before = seen.size;
     for (const post of posts) {
       if (!post.slug || !/^[a-z0-9-]+$/.test(post.slug)) continue;
-      entries.push({url:`${origin}/blog/${post.slug}`,...(post.published_at?{lastModified:new Date(post.published_at)}:{}),changeFrequency:"monthly",priority:0.7});
+      const url = `${origin}/blog/${post.slug}`;
+      if (seen.has(url)) continue;
+      seen.add(url);
+      entries.push({url,...(post.published_at && Number.isFinite(Date.parse(post.published_at))?{lastModified:new Date(post.published_at)}:{}),changeFrequency:"monthly",priority:0.7});
     }
-  } catch { /* Keep static routes available when CMS is unreachable. */ }
+    if (posts.length < pageSize) break;
+    if (seen.size === before) { console.warn('SEO sitemap pagination made no progress'); break; }
+    if (offset + pageSize >= 50_000) console.warn('SEO sitemap pagination limit reached');
+    }
+  } catch { console.warn('SEO sitemap blog source failed; returning available routes'); }
   return entries;
 }
 
