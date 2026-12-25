@@ -11,7 +11,10 @@ export async function GET(request: NextRequest) {
   const result = await handleRuntimeAcceptance(roleParam, {
     authenticate: async () => {
       try {
-        const ctx = await seoContext(request, true);
+        // Strict role boundary: Role 4 must NEVER accept the marketing-only runner JWT (runner=false).
+        // Only Role 5 may use the existing verified marketing runner path (runner=true).
+        const allowMarketingRunner = roleParam === "5";
+        const ctx = await seoContext(request, allowMarketingRunner);
         db = ctx.db;
         return { ok: true };
       } catch (e) {
