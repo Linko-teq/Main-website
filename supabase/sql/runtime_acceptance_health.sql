@@ -22,8 +22,8 @@ create table if not exists public.pg_net_authorized_requests (
 );
 
 alter table public.pg_net_authorized_requests enable row level security;
-revoke all on public.pg_net_authorized_requests from public, anon, authenticated;
-grant select, insert on public.pg_net_authorized_requests to service_role;
+revoke all on public.pg_net_authorized_requests from public, anon, authenticated, service_role;
+grant select on public.pg_net_authorized_requests to service_role;
 
 -- 3. Separately authorized Role 5 aggregate queue freshness snapshots.
 create table if not exists public.module_queue_freshness_snapshots (
@@ -36,8 +36,8 @@ create table if not exists public.module_queue_freshness_snapshots (
 );
 
 alter table public.module_queue_freshness_snapshots enable row level security;
-revoke all on public.module_queue_freshness_snapshots from public, anon, authenticated;
-grant select, insert on public.module_queue_freshness_snapshots to service_role;
+revoke all on public.module_queue_freshness_snapshots from public, anon, authenticated, service_role;
+grant select on public.module_queue_freshness_snapshots to service_role;
 
 -- 4. Automated catalog synchronization observations (canonical, deployed, and Business Agent revisions).
 create table if not exists public.catalog_sync_observations (
@@ -51,8 +51,8 @@ create table if not exists public.catalog_sync_observations (
 );
 
 alter table public.catalog_sync_observations enable row level security;
-revoke all on public.catalog_sync_observations from public, anon, authenticated;
-grant select, insert on public.catalog_sync_observations to service_role;
+revoke all on public.catalog_sync_observations from public, anon, authenticated, service_role;
+grant select on public.catalog_sync_observations to service_role;
 
 -- 5. SECURITY INVOKER producer: register an authorized pg_net request at creation time.
 create or replace function public.linkoteq_register_pg_net_request(
@@ -70,7 +70,7 @@ as $$
 $$;
 
 revoke all on function public.linkoteq_register_pg_net_request(bigint, text, text) from public, anon, authenticated;
-grant execute on function public.linkoteq_register_pg_net_request(bigint, text, text) to service_role;
+revoke execute on function public.linkoteq_register_pg_net_request(bigint, text, text) from service_role;
 
 -- 6. SECURITY INVOKER producer: record a verified module_queue_freshness_snapshot from public.gpt10_module_queue.
 create or replace function public.linkoteq_record_queue_freshness_snapshot()
@@ -95,7 +95,7 @@ as $$
 $$;
 
 revoke all on function public.linkoteq_record_queue_freshness_snapshot() from public, anon, authenticated;
-grant execute on function public.linkoteq_record_queue_freshness_snapshot() to service_role;
+revoke execute on function public.linkoteq_record_queue_freshness_snapshot() from service_role;
 
 -- 7. SECURITY INVOKER pg_net health RPC joined strictly against registered authorized requests.
 create or replace function public.linkoteq_latest_pg_net_health(p_max_age_minutes integer default 1440)
@@ -112,15 +112,13 @@ set search_path = public, net
 as $$
   select
     r.id as request_id,
-    r.status_code,
+    case when r.error_msg is not null or r.timed_out then 0 else coalesce(r.status_code, 0) end,
     a.destination_url,
     a.executor_id,
     r.created as observed_at
   from net._http_response r
   inner join public.pg_net_authorized_requests a on a.request_id = r.id
-  where r.status_code = 200
-    and r.error_msg is null
-    and r.created >= now() - make_interval(mins => greatest(1, least(coalesce(p_max_age_minutes, 1440), 1440)))
+  where r.created >= now() - make_interval(mins => greatest(1, least(coalesce(p_max_age_minutes, 1440), 1440)))
     and a.executor_id = 'marketing_pg_net_runner'
   order by r.created desc, r.id desc
   limit 1;
