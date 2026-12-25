@@ -275,6 +275,11 @@ export const modules = [
     "slug": "nbcc-2005-basic-snow-and-drift",
     "title": "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
     "category": "Loads"
+  },
+  {
+    "slug": "steel-beam-web-stiffeners-archive-1",
+    "title": "Steel Beam Web Stiffeners (Archive 1) — CSA S16 & AISC 360 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

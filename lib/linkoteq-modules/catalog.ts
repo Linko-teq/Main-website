@@ -2315,6 +2315,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "steel-beam-web-stiffeners-archive-1",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/steel-beam-web-stiffeners-archive-1-application.svg",
+    "alt": "Steel Beam Web Stiffeners Application Diagram",
+    "caption": "Canadian Standard CSA S16:19 Clause 14.3.2 web crippling and Clause 14.4 transverse bearing stiffener design under intermediate and end concentrated reactions.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Steel Beam Web Stiffeners (Archive 1) — CSA S16 & AISC 360 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Web Stiffener Plates.xlsx",
+  "summary": "Calculates steel beam web crippling under heavy reactions and designs full-depth transverse bearing stiffeners acting as cruciform or T-shaped compression columns per CSA S16:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Web Stiffener Plates.xlsx",
+    "sourceUrl": "/learning/workbooks/steel-beam-web-stiffeners-archive-1",
+    "referenceUrl": "/learning/workbooks/steel-beam-web-stiffeners-archive-1",
+    "version": "Workbook catalog parity + CSA S16:19 Clauses 14.3.2 & 14.4 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CSA S16:19 Design of Steel Structures",
+    "clauses": "CSA S16:19 Clauses 13.1, 13.3.1, 14.3.2, 14.4; CISC 12th Ed. Section 5; AISC 360-22 Section J10",
+    "units": "SI: mm, MPa, kN, mm⁴",
+    "assumptions": [
+      "Hot-rolled W-shape or welded three-plate girder with standard CISC cross-section properties.",
+      "Full-depth bearing stiffeners fitted tightly to loaded flange with corner clips clearing k-zone.",
+      "Interior bearing evaluated with phi_bi = 0.80; end bearing evaluated with phi_be = 0.75.",
+      "Effective column cross-section includes effective web strip y = min(N, 25w) (interior) or min(N, 12w) (end)."
+    ],
+    "limitations": [
+      "Applies to orthogonal bearing reactions; does not model skewed bearing plates or coped beam webs.",
+      "Stiffener buckling modeled with column curve parameter n = 1.34 per CSA S16 Clause 13.3.1.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "Brendan Web Stiffener Plates.xlsx workbook benchmarks & CSA S16:19 published formulations",
+      "expected": "Brendan Sheet 1 Intermediate benchmark Bri = 1483.33 kN, t_min = 14.57 mm, A = 4656 mm², Ix = 29.17e6 mm⁴, Iy = 1.31e6 mm⁴, Cr = 1346.53 kN (PASS); Brendan End benchmark Bre = 798.80 kN, A = 7772 mm², Ix = 3.47e6 mm⁴, Iy = 58.30e6 mm⁴, Cr = 2335.18 kN (PASS); Plate slenderness limit b/t <= 200/sqrt(Fys) (PASS); Flange contact bearing (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for unstiffened web crippling, stiffener plate width-to-thickness ratio, equivalent column area and moments of inertia, Euler buckling, and compressive resistance.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "ee4624ea702df171dc76182b62b242dfe30d3bcc",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Normative audit against licensed CSA S16:19 commentary text, dynamic fatigue cyclic loading, and non-standard web penetrations.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-beam-web-stiffeners-archive-1.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

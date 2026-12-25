@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Steel Beam Web Stiffeners Application Artwork</title>
+  <desc id="description">Engineering schematic of CSA S16:19 Clause 14.3.2 web crippling and Clause 14.4 bearing stiffeners under intermediate and end concentrated reactions.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="stiffenerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STEEL ENGINEERING · CSA S16:19 PROVISIONS</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Steel Beam Web Stiffeners &amp; Web Crippling (CSA S16 Clauses 14.3.2 &amp; 14.4)</text>
+
+  <!-- Card 1: Intermediate Web Stiffener (Interior Support / Concentrated Load) -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. INTERMEDIATE BEARING STIFFENER (CRUCIFORM COLUMN)</text>
+
+  <!-- Elevation Diagram 1 -->
+  <!-- Top Flange -->
+  <rect x="80" y="150" width="475" height="16" rx="2" fill="#475569" stroke="#64748b" stroke-width="1"/>
+  <!-- Web -->
+  <rect x="80" y="166" width="475" height="140" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <!-- Bottom Flange -->
+  <rect x="80" y="306" width="475" height="16" rx="2" fill="#475569" stroke="#64748b" stroke-width="1"/>
+
+  <!-- Intermediate Stiffener Pair -->
+  <rect x="305" y="166" width="24" height="140" fill="url(#stiffenerGrad)" stroke="#b45309" stroke-width="1.5"/>
+
+  <!-- Bearing Plate at Bottom -->
+  <rect x="277" y="322" width="80" height="12" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+
+  <!-- Diagram Annotations -->
+  <text x="100" y="240" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11">Clear Web: h = d - 2tf</text>
+  <text x="317" y="295" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">Effective Web: y = min(N, 25w)</text>
+  <text x="317" y="350" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Bearing N = 100 mm · Reaction Rf</text>
+
+  <!-- Formula Details Box inside Card 1 -->
+  <rect x="70" y="370" width="495" height="250" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="85" y="395" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CSA S16:19 Intermediate Formulations:</text>
+
+  <text x="85" y="422" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Web Crippling: Bri = min[ phi_bi*w*(N+10tf)*Fy, 1.45*phi_bi*w²*√(Fy*E) ]</text>
+  <text x="85" y="446" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Plate Slenderness: b_stiff / t ≤ 200 / √Fys  [t_min = b_stiff*√Fys / 200]</text>
+  <text x="85" y="470" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Column Section: A = w*y + 2*b_stiff*t  with y = min(N, 25w)</text>
+  <text x="85" y="494" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Moments of Inertia: Ix = (t*b³ + (y-t)*w³)/12, Iy = (w*y³ + 2*b_stiff*t³)/12</text>
+  <text x="85" y="518" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Axial Capacity: Cr = phi_s * A * Fys * (1 + λ^(2n))^(-1/n)  [n = 1.34]</text>
+  <text x="85" y="542" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Flange Contact: Br_contact = phi_bi * 2*(b_stiff - clip)*t * Fys</text>
+
+  <rect x="85" y="555" width="465" height="50" rx="4" fill="#1e293b"/>
+  <text x="95" y="575" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Brendan Workbook Benchmark Parity (W610x195):</text>
+  <text x="95" y="594" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Bri = 1483.3 kN, t_min = 14.57 mm, A = 4656 mm², Cr = 1346.5 kN</text>
+
+  <!-- Card 2: End Web Stiffener (End Support / Reaction) -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. END BEARING STIFFENER (T-SHAPED COLUMN AT BEAM END)</text>
+
+  <!-- Elevation Diagram 2 -->
+  <!-- Top Flange -->
+  <rect x="645" y="150" width="475" height="16" rx="2" fill="#475569" stroke="#64748b" stroke-width="1"/>
+  <!-- Web -->
+  <rect x="645" y="166" width="475" height="140" fill="#334155" stroke="#475569" stroke-width="1"/>
+  <!-- Bottom Flange -->
+  <rect x="645" y="306" width="475" height="16" rx="2" fill="#475569" stroke="#64748b" stroke-width="1"/>
+
+  <!-- End Stiffener Pair flush with beam end -->
+  <rect x="645" y="166" width="24" height="140" fill="url(#stiffenerGrad)" stroke="#b45309" stroke-width="1.5"/>
+
+  <!-- End Bearing Plate -->
+  <rect x="645" y="322" width="80" height="12" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+
+  <!-- Diagram Annotations -->
+  <text x="737" y="240" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11">End Flange: phi_be = 0.75</text>
+  <text x="680" y="295" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">Effective Web: y = min(N, 12w)</text>
+  <text x="685" y="350" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">End Bearing N · Reaction Rf</text>
+
+  <!-- Formula Details Box inside Card 2 -->
+  <rect x="635" y="370" width="495" height="250" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="650" y="395" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CSA S16:19 End Stiffener Formulations:</text>
+
+  <text x="650" y="422" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Web Crippling: Bre = min[ phi_be*w*(N+4tf)*Fy, 0.60*phi_be*w²*√(Fy*E) ]</text>
+  <text x="650" y="446" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Resistance Factors: phi_be = 0.75 (end) vs phi_bi = 0.80 (interior)</text>
+  <text x="650" y="470" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Effective Web Strip: y = min(N, 12w) [End zone allowance]</text>
+  <text x="650" y="494" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Asymmetric Inertia: Ix accounts for centroid shift across web strip</text>
+  <text x="650" y="518" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Column Buckling: Fe = π²*E / (kL/r_min)², λ = √(Fys/Fe), Cr per Cl 13.3.1</text>
+  <text x="650" y="542" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Governing Verification: Stiffener Cr ≥ Rf and Web Crippling Br ≥ Rf</text>
+
+  <rect x="650" y="555" width="465" height="50" rx="4" fill="#1e293b"/>
+  <text x="660" y="575" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Brendan End Benchmark Parity (W610x195):</text>
+  <text x="660" y="594" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Bre = 798.8 kN, t = 20 mm, A = 7772 mm², Cr = 2335.2 kN</text>
+</svg>
