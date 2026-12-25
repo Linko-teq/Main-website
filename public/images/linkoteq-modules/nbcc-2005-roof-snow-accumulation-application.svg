@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">NBCC 2005 Roof Snow Accumulation Application Artwork</title>
+  <desc id="description">Engineering schematic of Canadian National Building Code NBCC 2005 Subsection 4.1.6 and Commentary G roof snow accumulation scenarios: valley area multi-span profiles, gable and shed unbalanced drift, and stepped lower roof drift.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="48" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">LINKOTEQ ENGINEERING TECHNOLOGY · CANADIAN BUILDING CODE PROVISIONS</text>
+  <text x="75" y="68" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="600">NBCC 2005 Roof Snow Accumulation (Subsection 4.1.6 &amp; Commentary G.30–G.43)</text>
+
+  <!-- Card 1: Valley Areas Multi-Span Snow Accumulation (x=50, y=96, w=535, h=545) -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. VALLEY AREAS &amp; MULTI-SPAN ROOFS (COMMENTARY G, FIG G-4)</text>
+
+  <!-- Valley Diagram -->
+  <g transform="translate(60, 145)">
+    <!-- Valley Roof Structure -->
+    <polyline points="20,80 235,170 450,60" fill="none" stroke="#64748b" stroke-width="5"/>
+    <polyline points="20,86 235,176 450,66" fill="none" stroke="#475569" stroke-width="2"/>
+
+    <!-- Snow Layer in Valley (Case III deep accumulation) -->
+    <polygon points="20,80 235,170 450,60 450,30 235,75 20,55" fill="url(#snowGrad)" opacity="0.85"/>
+
+    <!-- Centerline / Valley Axis -->
+    <line x1="235" y1="40" x2="235" y2="200" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="195" y="215" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Valley Low Point</text>
+
+    <!-- Zone Callouts -->
+    <text x="50" y="140" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Left Slope α1 (b1/2)</text>
+    <text x="310" y="130" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Right Slope α2 (b2/2)</text>
+  </g>
+
+  <!-- Valley Notes and Equations -->
+  <g transform="translate(70, 390)">
+    <rect x="0" y="0" width="495" height="230" rx="6" fill="#0f172a" stroke="#1e293b"/>
+    <text x="15" y="24" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Analytical Provisions for Valley Snow Loading:</text>
+
+    <text x="15" y="48" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Case I (Uniform Snow):</text>
+    <text x="30" y="66" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">S = Is · [Ss (Cb · Cw · Cs · 1.0) + Sr] with Cs1(α1) and Cs2(α2)</text>
+
+    <text x="15" y="90" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Case II (Moderate Slopes, 10° &lt; α ≤ 90°):</text>
+    <text x="30" y="108" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Valley Zone (0 &lt; x ≤ b/4): Ca = 1.0 / Cb  →  S = Is [Ss · Cw + Sr]</text>
+    <text x="30" y="124" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Mid-to-Ridge (b/4 &lt; x ≤ b/2): Ca = 0.5 / Cb  →  S = Is [0.5 Ss · Cw + Sr]</text>
+
+    <text x="15" y="148" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Case III (Steeper Slopes, 20° &lt; α ≤ 90°):</text>
+    <text x="30" y="166" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Valley Peak (0 &lt; x ≤ b/8): Ca = 1.5 / Cb  →  S = Is [1.5 Ss · Cw + Sr]</text>
+    <text x="30" y="182" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Mid-Slope (b/8 &lt; x ≤ b/2): Ca = 0.5 / Cb  →  S = Is [0.5 Ss · Cw + Sr]</text>
+
+    <text x="15" y="208" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">• Parity: verified against &quot;From Joseph/Accumulated snow load2 9m.xls&quot;</text>
+  </g>
+
+  <!-- Card 2: Stepped Roof Drift & Rooftop Obstructions (x=615, y=96, w=535, h=545) -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. STEPPED ROOFS &amp; OBSTRUCTIONS (COMMENTARY G, FIG G-5 &amp; G-8)</text>
+
+  <!-- Stepped Roof Profile Diagram -->
+  <g transform="translate(625, 145)">
+    <!-- High Roof Slab -->
+    <rect x="20" y="25" width="120" height="14" fill="url(#roofGrad)" stroke="#64748b" stroke-width="1"/>
+    <!-- Step Elevation Wall -->
+    <line x1="140" y1="25" x2="140" y2="120" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Lower Roof Slab -->
+    <rect x="140" y="120" width="350" height="14" fill="url(#roofGrad)" stroke="#64748b" stroke-width="1"/>
+
+    <!-- Snow Layer on High Roof -->
+    <rect x="20" y="10" width="120" height="15" fill="url(#snowGrad)" opacity="0.5"/>
+
+    <!-- Drift Surcharge Triangle on Lower Roof -->
+    <polygon points="140,50 140,120 310,120 140,50" fill="url(#snowGrad)" opacity="0.85"/>
+    <!-- Base Uniform Snow Layer on Lower Roof -->
+    <rect x="140" y="105" width="350" height="15" fill="url(#snowGrad)" opacity="0.45"/>
+
+    <!-- Dimension Annotations -->
+    <line x1="125" y1="25" x2="125" y2="120" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="80" y="80" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Step h</text>
+
+    <!-- Peak Load S(0) -->
+    <line x1="140" y1="40" x2="175" y2="40" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="145" y="35" fill="#ef4444" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Peak S(0)</text>
+
+    <!-- Drift Length xd -->
+    <line x1="140" y1="145" x2="310" y2="145" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="200" y="160" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">Drift Length xd</text>
+    <text x="350" y="100" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Uniform Base UDL</text>
+  </g>
+
+  <!-- Stepped and Obstruction Provisions -->
+  <g transform="translate(635, 390)">
+    <rect x="0" y="0" width="495" height="230" rx="6" fill="#0f172a" stroke="#1e293b"/>
+    <text x="15" y="24" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Stepped Roof &amp; Rooftop Obstruction Formulations:</text>
+
+    <text x="15" y="48" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Lower Roof Drift Potential F (Commentary G.38):</text>
+    <text x="30" y="66" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">F = max[ 0.35 · √{ (γs · lcu / Ss) - 6 (γs · hp / Ss)² } + Cbh,  2.0 ]</text>
+
+    <text x="15" y="90" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Peak Accumulation Ca(0) at Step Face:</text>
+    <text x="30" y="108" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Ca(0) = min[ F / Cbl,  (γs · h) / (Cbl · Ss) ]  →  Total S(0) = UDL + ASL</text>
+
+    <text x="15" y="132" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Rooftop Obstruction Drift Surcharge (Commentary G.42):</text>
+    <text x="30" y="150" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">xd = 2h clamped to [3.0m, 9.0m];  Ca(0) = 0.67 γs · h / (Cb · Ss) ≤ 2.0 / Cb</text>
+
+    <text x="15" y="174" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Upper Roof Sliding Snow Surcharge (Commentary G.41):</text>
+    <text x="30" y="192" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Add 50% of upper roof Case I load when upper roof slopes to lower roof.</text>
+
+    <text x="15" y="214" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">• Importance factor Is per Table 4.1.6.2.-A: ULS (0.8–1.25), SLS (0.90)</text>
+  </g>
+</svg>

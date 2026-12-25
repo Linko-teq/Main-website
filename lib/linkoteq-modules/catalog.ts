@@ -2367,6 +2367,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "nbcc-2005-roof-snow-accumulation",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/nbcc-2005-roof-snow-accumulation-application.svg",
+    "alt": "NBCC 2005 Roof Snow Accumulation Application Diagram",
+    "caption": "Canadian Standard NBCC 2005 Subsection 4.1.6 and Commentary G roof snow accumulation scenarios across valley areas, gable and shed roofs, stepped multi-level roofs, and rooftop obstructions.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "NBCC 2005 Roof Snow Accumulation — Canadian Code Preview",
+  "category": "Loads",
+  "sourceWorkbook": "Accumulated snow load2 9m.xls",
+  "summary": "Calculates Canadian specified roof snow accumulation and drift distributions across valley areas, gable and shed roofs, stepped multi-level roofs, and rooftop obstructions per NBCC 2005 Subsection 4.1.6 and Commentary G.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Accumulated snow load2 9m.xls",
+    "sourceUrl": "/learning/workbooks/nbcc-2005-roof-snow-accumulation",
+    "referenceUrl": "/learning/workbooks/nbcc-2005-roof-snow-accumulation",
+    "version": "Workbook catalog parity + NBCC 2005 Subsection 4.1.6 & Commentary G alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "NBCC 2005 National Building Code of Canada (SI)",
+    "clauses": "NBCC 2005 Subsection 4.1.6 (Articles 4.1.6.1, 4.1.6.2, 4.1.6.3; Table 4.1.6.2.-A); User's Guide Commentary G (Figures G-1, G-2, G-4, G-5, G-8)",
+    "units": "SI: m, kPa, kN/m³, deg",
+    "assumptions": [
+      "Ground snow load Ss and associated rain load Sr evaluated for 1-in-50-year return period per NBCC 2005 Appendix C.",
+      "Snow density gamma_s assumed 3.0 kN/m³ (standard design density unless local climatic data dictates higher).",
+      "Rain load surcharge applied up to the ceiling of Ss * (Cb * Cw * Cs * Ca) per NBCC Article 4.1.6.2.",
+      "Importance factor Is evaluates Table 4.1.6.2.-A (ULS: Low 0.80, Normal 1.00, High 1.15, Post-Disaster 1.25; SLS: 0.90)."
+    ],
+    "limitations": [
+      "Governed by NBCC 2005; later code editions (2010, 2015, 2020) modified drift equations and climate tables.",
+      "Applies to orthogonal wind vectors; does not model complex 3D re-entrant corner or valley drifts.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "From Joseph/Accumulated snow load2 9m.xls workbook benchmarks & NBCC 2005 Commentary G published formulations",
+      "expected": "Stratford Data Center Valley Area benchmark Case I left ULS = 1.12 kPa, right ULS = 0.76 kPa, Case II valley ULS = 1.30 kPa, Case III peak ULS = 1.75 kPa, SLS = 1.575 kPa (PASS); Gable unbalanced drift Case I ULS = 3.179 kPa, Case II leeward ULS = 3.849 kPa (PASS); Lower roof drift UDL = 2.80 kPa, ASL = 1.075 kPa, Peak ULS = 3.875 kPa, xd = 1.433 m (PASS); Obstruction drift xd = 5.8 m, Ca(0) = 2.50, Peak ULS = 6.25 kPa (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for multi-span valleys, gable unbalanced drifts, stepped lower roofs, rooftop obstructions, and sliding snow surcharges.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "2ac2f8165de47f74aec94b614cc30bbdc84cbf45",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed NBCC 2005 normative text audit, provincial variations, and physical wind tunnel snow drift data.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbcc-2005-roof-snow-accumulation.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

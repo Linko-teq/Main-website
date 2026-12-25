@@ -24,7 +24,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 test("readiness registry covers all 38 catalog modules plus beam-ledge/csa with unique slugs", () => {
   const slugs = MODULE_READINESS_RECORDS.map((r) => r.slug);
   assert.equal(new Set(slugs).size, slugs.length, "Duplicate module readiness slugs");
-  assert.equal(MODULE_READINESS_RECORDS.length, 57);
+  assert.equal(MODULE_READINESS_RECORDS.length, 58);
 
   for (const proposal of LINKOTEQ_MODULE_PROPOSALS) {
     const record = getModuleReadiness(proposal.slug);
@@ -56,7 +56,7 @@ test("engineering readiness stays strictly separate from canonical six-state pro
   }
 
   const counts = summarizeReadinessCounts();
-  assert.deepEqual(counts, { total: 57, validated: 21, beta: 36, incomplete: 0 });
+  assert.deepEqual(counts, { total: 58, validated: 21, beta: 37, incomplete: 0 });
 });
 
 test("every registered module route exists, enforces noindex, and mounts ModuleReadinessGuard", () => {
