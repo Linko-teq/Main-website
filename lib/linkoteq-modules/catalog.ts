@@ -2471,6 +2471,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "asymmetric-steel-i-section-properties",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/asymmetric-steel-i-section-properties-application.svg",
+    "alt": "Asymmetric Steel I-Section Properties Application Diagram",
+    "caption": "Canadian Standard CAN/CSA S16 asymmetric and singly-symmetric steel I-sections for industrial crane runway girders with top caps and monorail hoist track systems.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Asymmetric Steel I-Section Properties — CAN/CSA S16 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "ASYMETRIC-I-SECTION.xls",
+  "summary": "Calculates cross-sectional, bending, torsional, warping (Cw, J), and monosymmetric stability properties for asymmetric and singly-symmetric steel I-sections per CAN/CSA S16-01 / S16:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "ASYMETRIC-I-SECTION.xls",
+    "sourceUrl": "/learning/workbooks/asymmetric-steel-i-section-properties",
+    "referenceUrl": "/learning/workbooks/asymmetric-steel-i-section-properties",
+    "version": "Workbook catalog parity + CAN/CSA S16-01 & S16:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA S16-01 & S16:19 / CSA S16.1-94 (SI)",
+    "clauses": "CAN/CSA S16 Clause 11 & Table 1 (Classification), Clause 13.5 & 13.6 (Flexural Resistance, LTB & Warping Cw, J, beta_x)",
+    "units": "SI: kN, kN·m, mm, MPa",
+    "assumptions": [
+      "Open thin-walled cross-section composed of three rectangular plates (top flange, web, bottom flange) welded or rolled together.",
+      "Flanges and web are symmetrically arranged about the vertical centerline of the web.",
+      "Warping constant Cw evaluated based on flange weak-axis inertia partition about the shear center per Halcrow Yolles formulation.",
+      "Factored moment capacities represent flexural strength for a fully laterally supported member (phi = 0.90)."
+    ],
+    "limitations": [
+      "Reported moment capacities assume full lateral bracing; unbraced lengths require lateral-torsional buckling evaluation per Clause 13.6.",
+      "Does not model transverse flange bending under wheel point loads without separate local check.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to fabrication."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 7,
+      "source": "From Joseph/ASYMETRIC-I-SECTION.xls workbook benchmarks & CAN/CSA S16 published formulations",
+      "expected": "Benchmark 1 (W530x138 mod): A = 16,380 mm², Wt = 1.26093 kN/m, d = 544 mm, y1 = 297.311 mm, y2 = 246.689 mm, Ix = 750.206x10⁶ mm⁴, Sxb = 2,523.30x10³ mm³, Sxt = 3,041.10x10³ mm³, rx = 214.01 mm, Iy = 31.157x10⁶ mm⁴, Sy1 = 283.24x10³ mm³, Sy2 = 346.18x10³ mm³, ry = 43.61 mm, J = 2,056.26x10³ mm⁴, Cw = 1,810.32x10⁹ mm⁶, Mrx,bot = 681.29 kNm, Mrx,top = 821.10 kNm; Benchmark 2 (W360 cap): A = 7,900 mm², Wt = 0.60814 kN/m, d = 372 mm, y1 = 233.304 mm, y2 = 138.696 mm, Ix = 176.746x10⁶ mm⁴, Sxb = 757.58x10³ mm³, Sxt = 1,274.34x10³ mm³, rx = 149.58 mm, Iy = 29.827x10⁶ mm⁴, Sy1 = 198.85x10³ mm³, Sy2 = 397.70x10³ mm³, ry = 61.45 mm, J = 282.53x10³ mm⁴, Cw = 331.78x10⁹ mm⁶, Mrx,bot = 238.64 kNm, Mrx,top = 401.42 kNm.",
+      "actual": "All 7 native Node tests passed; exact analytical parity verified for section areas, neutral axes, Ix/Iy, section moduli, rx/ry, J, Cw, and factored moment capacities.",
+      "tolerance": "1e-4 scaled relative/absolute tolerance",
+      "engineBlobSha": "c6ada182404c3318e247e0b4dd4cdc2aa7a9935b",
+      "status": "Node v22.23.5: 7/7 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CAN/CSA S16 normative text audit, provincial amendments, and experimental cyclic testing.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/asymmetric-steel-i-section-properties.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
