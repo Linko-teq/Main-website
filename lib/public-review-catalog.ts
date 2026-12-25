@@ -235,6 +235,46 @@ export const modules = [
     "slug": "steel-and-aluminum-member-capacity-archive-1",
     "title": "Steel and Aluminum Member Capacity — CSA S16, AISC 360 & CSA S157 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "unreinforced-concrete-slab-on-ground",
+    "title": "Unreinforced Concrete Slab on Ground — ACI 360R-06 & PCA Plain Concrete Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "concrete-section-and-material-variables",
+    "title": "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "concrete-corbel-design-and-detailing",
+    "title": "Concrete Corbel Design and Detailing — ACI 318, CSA A23.3 & STM Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "straight-bar-development-length",
+    "title": "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "steel-plate-compression",
+    "title": "Steel Plate Compression — CSA S16 & AISC 360 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "shelf-angle-support-checks",
+    "title": "Shelf Angle Support Checks — CSA S16, CSA S304 & AISC 360 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "equal-leg-angle-bending",
+    "title": "Equal-Leg Angle Bending — AISC 360 & CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "nbcc-2005-basic-snow-and-drift",
+    "title": "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

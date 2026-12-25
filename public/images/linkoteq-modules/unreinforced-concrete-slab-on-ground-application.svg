@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Unreinforced Concrete Slab on Ground Application Artwork</title>
+  <desc id="description">Engineering illustration of unreinforced plain concrete slab on Winkler elastic subgrade showing Westergaard wheel loading, rack post punching shear, contraction sawcut joints, and aisle storage moment per ACI 360R-06 and ACI 318-19.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="concreteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="subgradeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#451a03" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="postGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.65"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowHeadSky" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowHeadAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowHeadEmerald" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="48" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">LINKOTEQ ENGINEERING TECHNOLOGY · STRUCTURAL SYSTEMS</text>
+  <text x="75" y="68" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Unreinforced Concrete Slab on Ground — ACI 360R-06 &amp; PCA Plain Concrete Theory</text>
+  <rect x="1000" y="38" width="130" height="28" rx="6" fill="#0369a1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1065" y="56" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">BETA PREVIEW</text>
+
+  <!-- Left Card: Westergaard Flexural Model & Subgrade -->
+  <rect x="50" y="96" width="530" height="545" rx="10" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="126" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">1. Plain Concrete Flexure &amp; Elastic Subgrade (Westergaard)</text>
+  <text x="75" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Modulus of rupture fr = 0.62 sqrt(f'c) and Winkler subgrade reaction k</text>
+
+  <!-- Slab Cross Section Diagram Area -->
+  <rect x="75" y="165" width="480" height="235" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Concrete Slab -->
+  <rect x="95" y="220" width="440" height="70" rx="3" fill="url(#concreteGrad)" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="115" y="258" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Plain Concrete Slab (h = 150 - 250 mm, unreinforced)</text>
+
+  <!-- Subgrade Base Layer -->
+  <rect x="95" y="290" width="440" height="60" fill="url(#subgradeGrad)" stroke="#78350f" stroke-width="1"/>
+  <text x="115" y="325" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Elastic Winkler Subgrade Subbase (k = 30 to 60 MPa/m)</text>
+
+  <!-- Springs for Winkler Foundation -->
+  <path d="M 120 290 L 120 300 L 125 305 L 115 315 L 125 325 L 120 330 L 120 340" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 220 290 L 220 300 L 225 305 L 215 315 L 225 325 L 220 330 L 220 340" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 320 290 L 320 300 L 325 305 L 315 315 L 325 325 L 320 330 L 320 340" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 420 290 L 420 300 L 425 305 L 415 315 L 425 325 L 420 330 L 420 340" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 500 290 L 500 300 L 505 305 L 495 315 L 505 325 L 500 330 L 500 340" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <!-- Wheel Load Arrow -->
+  <line x1="260" y1="175" x2="260" y2="215" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowHeadSky)"/>
+  <rect x="235" y="210" width="50" height="10" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+  <text x="260" y="195" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">P_wheel</text>
+
+  <!-- Contraction Sawcut Joint -->
+  <line x1="420" y1="220" x2="420" y2="245" stroke="#ef4444" stroke-width="3"/>
+  <polygon points="416,220 424,220 420,248" fill="#ef4444"/>
+  <text x="420" y="212" fill="#f87171" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Sawcut Joint (h/4)</text>
+
+  <!-- Callout metrics box -->
+  <rect x="75" y="415" width="480" height="205" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="95" y="440" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Governing Formulations &amp; Design Criteria</text>
+
+  <text x="95" y="468" fill="#94a3b8" font-family="monospace" font-size="10">Radius of stiffness: ell = [Ec*h^3 / (12*(1-nu^2)*k)]^(1/4)</text>
+  <text x="95" y="492" fill="#94a3b8" font-family="monospace" font-size="10">Interior:  sigma_i = [3(1+nu)P/(2*pi*h^2)]*[ln(2*ell/b0)+0.62]</text>
+  <text x="95" y="516" fill="#94a3b8" font-family="monospace" font-size="10">Free Edge: sigma_e = [3(1+nu)P/(pi(3+nu)h^2)]*[ln-term + 1.84]</text>
+  <text x="95" y="540" fill="#94a3b8" font-family="monospace" font-size="10">Corner:    sigma_c = (3*P/h^2) * [1 - (a*sqrt(2)/ell)^0.6]</text>
+  <text x="95" y="564" fill="#94a3b8" font-family="monospace" font-size="10">Rupture:   ft,allow = fr / FS (FS = 1.7 to 2.0 wheel loads)</text>
+  <text x="95" y="588" fill="#94a3b8" font-family="monospace" font-size="10">Subgrade:  q_soil = P / (8*ell^2) &lt;= q_allowable</text>
+
+  <!-- Right Card: Warehouse Rack Post Punching & Joint Detailing -->
+  <rect x="620" y="96" width="530" height="545" rx="10" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <text x="645" y="126" fill="#10b981" font-family="system-ui, sans-serif" font-size="15" font-weight="700">2. Rack Post Punching Shear &amp; Contraction Joints</text>
+  <text x="645" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Plain concrete two-way shear vc = 0.11 sqrt(f'c) and joint spacing limits</text>
+
+  <!-- Right Graphic Area -->
+  <rect x="645" y="165" width="480" height="235" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Rack Column and Base Plate -->
+  <rect x="740" y="180" width="30" height="60" fill="url(#postGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="755" y1="170" x2="755" y2="180" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowHeadSky)"/>
+  <text x="755" y="195" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Post</text>
+
+  <!-- Base Plate on Slab -->
+  <rect x="715" y="240" width="80" height="10" rx="1" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="755" y="235" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Base Plate Bp x Lp</text>
+
+  <!-- Slab Section below Post -->
+  <rect x="665" y="250" width="440" height="70" rx="3" fill="url(#concreteGrad)" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Punching Shear Truncated Cone lines -->
+  <line x1="715" y1="250" x2="685" y2="320" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="2"/>
+  <line x1="795" y1="250" x2="825" y2="320" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="2"/>
+  <text x="755" y="285" fill="#fef08a" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Punching Perimeter b0 (d/2 = h/2)</text>
+
+  <!-- Contraction Joint Spacing Illustration -->
+  <line x1="685" y1="345" x2="1085" y2="345" stroke="#94a3b8" stroke-width="1" marker-start="url(#arrowHeadEmerald)" marker-end="url(#arrowHeadEmerald)"/>
+  <text x="885" y="340" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Contraction Joint Spacing &lt;= 30h (Max 4.5 m)</text>
+
+  <!-- Subbase below right slab -->
+  <rect x="665" y="320" width="440" height="40" fill="url(#subgradeGrad)" stroke="#78350f" stroke-width="1"/>
+
+  <!-- Right Callout Box -->
+  <rect x="645" y="415" width="480" height="205" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="665" y="440" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Plain Concrete Detailing &amp; ACI 360R Provisions</text>
+
+  <text x="665" y="468" fill="#94a3b8" font-family="monospace" font-size="10">Punching shear:  vc = 0.11 * sqrt(f'c) (ACI 318-19 §14.5.3)</text>
+  <text x="665" y="492" fill="#94a3b8" font-family="monospace" font-size="10">Punching perim:  b0 = 2*(Bp + h) + 2*(Lp + h)</text>
+  <text x="665" y="516" fill="#94a3b8" font-family="monospace" font-size="10">Joint spacing:   S_max = min(30*h, 4.5 m) (ACI 360R-06 §5.2)</text>
+  <text x="665" y="540" fill="#94a3b8" font-family="monospace" font-size="10">Aspect ratio:    L / W &lt;= 1.25 (square panels preferred)</text>
+  <text x="665" y="564" fill="#94a3b8" font-family="monospace" font-size="10">Sawcut depth:    d_saw &gt;= max(h/4, 30 mm) within 4-12 hours</text>
+  <text x="665" y="588" fill="#94a3b8" font-family="monospace" font-size="10">Aggregate lock:  Delta &lt;= 0.9 mm (0.035 in); dowels if wider</text>
+</svg>

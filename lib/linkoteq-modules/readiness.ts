@@ -1115,6 +1115,203 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add bearing stiffener web crippling calculation and open-profile torsional-flexural buckling mode analysis.",
     ],
   },
+  {
+    slug: "unreinforced-concrete-slab-on-ground",
+    title: "Unreinforced Concrete Slab on Ground — ACI 360R-06 & PCA Plain Concrete Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 360R-06 & ACI 318-19 Plain Concrete (SI)",
+    supportedScope:
+      "Unreinforced plain concrete slabs-on-ground flexural tension, Westergaard wheel loads, warehouse rack post punching shear, contraction sawcut joint spacing (30h limit), and subgrade bearing contact pressure.",
+    engineFiles: ["lib/linkoteq-modules/unreinforced-concrete-slab-on-ground.ts"],
+    engineBlobSha: "066453b133d39640fd14ec82a6137fed4ac73b75",
+    testSuite: "tests/linkoteq-modules-unreinforced-concrete-slab-on-ground.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for material properties, Westergaard wheel stresses, punching shear, aisle moment, joint spacing, sawcut depth, and aggregate interlock; licensed code text audit pending.",
+    limitations: [
+      "Plain concrete does not model post-cracking tensile stress redistribution or ductile bending resistance.",
+      "Aggregate interlock load transfer across contraction joints is valid only for tight joint openings (<= 0.9 mm / 0.035 in); dowels required for wider joints.",
+      "Beta engineering preview only; licensed ACI 360R-06 and ACI 318-19 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 360R-06 Chapter 5, §5.2, §5.3, §5.4, §6.2, and ACI 318-19 Chapter 14.",
+      "Add curled unreinforced slab corner uplift gap analysis and curling stress superposition.",
+    ],
+  },
+  {
+    slug: "concrete-section-and-material-variables",
+    title: "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
+    supportedScope:
+      "Pairs concrete section geometry (rectangular, flanged T, I-girder) with material constitutive parameters for concrete, mild rebar, and prestressing steel strands, evaluating transformed section properties, cracking moment, service stress states, and ultimate flexural resistance.",
+    engineFiles: ["lib/linkoteq-modules/concrete-section-and-material-variables.ts"],
+    engineBlobSha: "b90bc8acfbb6f431355fcc77b28d00948606efdf",
+    testSuite: "tests/linkoteq-modules-concrete-section-and-material-variables.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for gross geometry, constitutive material laws, transformed uncracked/cracked properties, prestress precompression, service stresses, and ultimate flexural resistance; licensed code text audit pending.",
+    limitations: [
+      "Fiber discretization required for nonlinear moment-curvature plastic hinge analysis or severe cyclic degradation.",
+      "Prestress losses must be estimated or provided via effective prestress fse input.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3:19 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapters 19, 20, 22, 24 and CSA A23.3:19 Clauses 8, 10, 18.",
+      "Add time-dependent prestress loss calculations (creep, shrinkage, steel relaxation per PCI / AASHTO lump-sum and refined methods).",
+    ],
+  },
+  {
+    slug: "concrete-corbel-design-and-detailing",
+    title: "Concrete Corbel Design and Detailing — ACI 318, CSA A23.3 & STM Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19, CSA A23.3:19 & STM (SI)",
+    supportedScope:
+      "Formulates reinforced concrete corbel design and detailing under ACI 318-19, CSA A23.3:19, and Strut-and-Tie Method (STM), verifying shear-friction reinforcement Avf, flexural steel Af, direct tension An, primary steel Asc, closed stirrups Ah in upper 2/3d, bearing plate pressure, and column embedment development length.",
+    engineFiles: ["lib/linkoteq-modules/concrete-corbel-design-and-detailing.ts"],
+    engineBlobSha: "6983d6d229facd9f9a7be6d6d39fefc4638fe1df",
+    testSuite: "tests/linkoteq-modules-concrete-corbel-design-and-detailing.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-24); exact analytical parity verified for effective depth d, av/d limit, shear-friction steel Avf, flexural steel Af, tension steel An, primary steel Asc, closed ties Ah, bearing plate capacity, STM strut and nodal zones, welded cross bar, and column embedment ld; licensed code text audit pending.",
+    limitations: [
+      "Deep discontinuity D-region behavior requires shear span-to-depth ratio av / d <= 1.0; beam flexure provisions govern for longer projections.",
+      "Does not model multi-span continuous corbels or non-prismatic column-beam monolithic frames.",
+      "Beta engineering preview only; licensed ACI 318-19 and CSA A23.3:19 normative clause verification pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Section 16.5, 22.9, Chapter 23 and CSA A23.3:19 Clause 11.5, Clause 23.",
+      "Add 3D nonlinear finite element continuum comparison for non-rectangular column geometries.",
+    ],
+  },
+  {
+    slug: "straight-bar-development-length",
+    title: "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
+    supportedScope:
+      "Calculates straight deformed bar development length in tension (ld) and compression (ldc), casting position top-bar effects, epoxy coating modifications, transverse stirrup confinement Ktr, and Class A and Class B tension and compression lap splices per ACI 318-19 and CSA A23.3:19.",
+    engineFiles: ["lib/linkoteq-modules/straight-bar-development-length.ts"],
+    engineBlobSha: "319cbd931f5b1254bf50d44b2842ad00e0e545de",
+    testSuite: "tests/linkoteq-modules-straight-bar-development-length.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-24); exact analytical parity verified for detailed equation, simplified tables, top bar factor, epoxy factor, confinement term, high-strength ceiling, compression development, and lap splices; licensed code text audit pending.",
+    limitations: [
+      "Calculates straight deformed rebar development and lap splices only; standard 90/180-degree hooks and headed bars are covered under separate modules.",
+      "Beta engineering preview only; licensed ACI 318-19 Chapter 25 and CSA A23.3:19 Clause 12 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed ACI 318-19 Chapter 25 and CSA A23.3:19 Clause 12 text.",
+      "Add bundled bar development factors and seismic plastic hinge region special anchorage rules.",
+    ],
+  },
+  {
+    slug: "steel-plate-compression",
+    title: "Steel Plate Compression — CSA S16 & AISC 360 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada & United States",
+    codeEdition: "CSA S16:19 & AISC 360-22 (SI)",
+    supportedScope:
+      "Calculates factored axial compressive resistance for rectangular steel plates and flat bars, bi-axial Euler column buckling, inelastic and elastic buckling regimes, and local width-to-thickness slenderness checks per CSA S16:19 and AISC 360-22.",
+    engineFiles: ["lib/linkoteq-modules/steel-plate-compression.ts"],
+    engineBlobSha: "d5a2568b1df7b2ece97288443e8e9cb0676625b7",
+    testSuite: "tests/linkoteq-modules-steel-plate-compression.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-24); exact analytical parity verified for section properties, bi-axial Euler buckling, column curves, inelastic/elastic regimes, and local plate buckling; licensed code text audit pending.",
+    limitations: [
+      "Calculates concentric axial compression of rectangular flat plates only; does not evaluate combined bending, torsion, or lateral-torsional buckling.",
+      "Beta engineering preview only; licensed CSA S16:19 and AISC 360-22 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CSA S16:19 Clause 13.3.1 and AISC 360-22 Chapter E text.",
+      "Add post-buckling reserve strength models for thin web panels under shear-compression interaction.",
+    ],
+  },
+  {
+    slug: "shelf-angle-support-checks",
+    title: "Shelf Angle Support Checks — CSA S16, CSA S304 & AISC 360 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada & United States",
+    codeEdition: "CSA S16:19, CSA S304:14 & AISC 360-22 (SI)",
+    supportedScope:
+      "Calculates structural steel shelf angle capacity, longitudinal flexure, vertical shear, transverse toe bending, and masonry veneer deflection limits per CSA S16:19, CSA S304:14, and AISC 360-22.",
+    engineFiles: ["lib/linkoteq-modules/shelf-angle-support-checks.ts"],
+    engineBlobSha: "e3743171a01201ba0abc0f22dd5768976844117f",
+    testSuite: "tests/linkoteq-modules-shelf-angle-support-checks.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-24); exact analytical parity verified for section properties, section classification, longitudinal flexure, vertical shear, transverse toe bending, and service deflection limits; licensed code text audit pending.",
+    limitations: [
+      "Calculates prismatic steel angle relief shelf supports for masonry veneer; does not calculate out-of-plane wind suction load on backup framing connections.",
+      "Beta engineering preview only; licensed CSA S16, CSA S304 and AISC 360 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed CSA S16:19, CSA S304:14, and AISC 360-22 text.",
+      "Add thermal break bracket thermal bridge reduction factors.",
+    ],
+  },
+  {
+    slug: "equal-leg-angle-bending",
+    title: "Equal-Leg Angle Bending — AISC 360 & CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States & Canada",
+    codeEdition: "AISC 360-10/16/22 & CSA S16:19 (SI)",
+    supportedScope:
+      "Calculates structural steel equal-leg angle flexural capacity, lateral-torsional buckling, leg local buckling, web shear resistance, and serviceability deflection per AISC 360 Section F10 and CSA S16:19.",
+    engineFiles: ["lib/linkoteq-modules/equal-leg-angle-bending.ts"],
+    engineBlobSha: "ebb08048788f041ac6b3588a9c980896099ad14d",
+    testSuite: "tests/linkoteq-modules-equal-leg-angle-bending.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for section properties, yielding, lateral-torsional buckling, leg local buckling, web shear, and service deflection; licensed code text audit pending.",
+    limitations: [
+      "Applies to equal-leg single angle profiles only; unequal legs require asymmetric cross-product terms.",
+      "Does not calculate combined axial thrust and biaxial bending interaction (AISC Chapter H / CSA S16 Cl. 13.8).",
+      "Beta engineering preview only; licensed AISC 360 and CSA S16 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed AISC 360-22 Section F10 and CSA S16:19 Clause 13.5 text.",
+      "Add general unequal leg angle section bending and biaxial P-M-M interaction models.",
+    ],
+  },
+  {
+    slug: "nbcc-2005-basic-snow-and-drift",
+    title: "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2005 (Part 4 & Commentary G)",
+    supportedScope:
+      "Calculates Canadian roof snow and drift load distributions, multi-level stepped roof accumulation, rooftop obstruction surcharge, and slope relief per NBCC 2005.",
+    engineFiles: ["lib/linkoteq-modules/nbcc-2005-basic-snow-and-drift.ts"],
+    engineBlobSha: "56077d34e0958dfb72f7519411cf2d6b29395e28",
+    testSuite: "tests/linkoteq-modules-nbcc-2005-basic-snow-and-drift.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for uniform snow loads, multi-level stepped roof drifts, rooftop obstruction surcharges, parapet relief, and slope reductions; licensed code text audit pending.",
+    limitations: [
+      "Governed by NBCC 2005; later code editions (2010, 2015, 2020) modified drift equations and climate tables.",
+      "Applies to orthogonal wind vectors; does not model complex 3D re-entrant corner or valley drifts.",
+      "Beta engineering preview only; licensed NBCC 2005 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed NBCC 2005 Part 4 and Structural Commentaries (Commentary G) text.",
+      "Add multi-code comparison against NBCC 2010, 2015, and 2020 snow and drift formulations.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
