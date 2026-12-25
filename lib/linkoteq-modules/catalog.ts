@@ -2523,6 +2523,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "concrete-column-and-element-design-workbook",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-column-and-element-design-workbook-application.svg",
+    "alt": "Concrete Column and Element Design Workbook Application Artwork",
+    "caption": "British Standard BS 8110-1:1997 symmetrical rectangular concrete column axial-flexural interaction, neutral axis depth, and enhanced shear capacity.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Concrete Column and Element Design Workbook — BS 8110 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Column Design.xls",
+  "summary": "Calculates cross-sectional axial-flexural interaction, neutral axis depth, symmetrical longitudinal reinforcement, and enhanced shear resistance for rectangular concrete columns per BS 8110-1:1997.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Column Design.xls",
+    "sourceUrl": "/learning/workbooks/concrete-column-and-element-design-workbook",
+    "referenceUrl": "/learning/workbooks/concrete-column-and-element-design-workbook",
+    "version": "Workbook catalog parity + BS 8110:1997 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "BS 8110: 1997 (SI)",
+    "clauses": "BS 8110-1:1997 Clause 3.8 (Columns), Clause 3.4.4.1 (Sections), Table 2.2 (Safety Factors), Clause 3.4.5.12 & Table 3.8 (Shear), Clause 3.12.5 & 3.12.7 (Detailing)",
+    "units": "SI: kN, kN·m, mm, N/mm²",
+    "assumptions": [
+      "Symmetrical longitudinal reinforcement with identical steel bars placed along opposing compression and tension faces.",
+      "Plane sections remain plane under bending (linear strain compatibility).",
+      "Equivalent rectangular concrete compressive stress block of depth dc = min(h, 0.9x) and design stress 0.67 fcu / gamma_mc.",
+      "Containment links prevent longitudinal rebar buckling prior to concrete crushing."
+    ],
+    "limitations": [
+      "Slenderness additional moments (Madd) for slender columns (le/h > 15) per Clause 3.8.3 must be evaluated separately.",
+      "Biaxial bending requires magnification to an equivalent uniaxial moment per Clause 3.8.4.5.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) or Chartered Engineer (CEng) review required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 7,
+      "source": "From Joseph/Column Design.xls workbook benchmarks & BS 8110-1:1997 published formulations",
+      "expected": "Benchmark 1 (External 300x300, N=1654kN, M=125kNm): Ac = 90,000 mm², d' = 54 mm, d = 246 mm, x = 225.82 mm, dc = 203.24 mm, Fc = 1089.36 kN, eps_sc = 0.002663, eps_st = 0.000313, fsc = 438.10 MPa, fst = 62.65 MPa, As = 1503.92 mm², Astot = 3007.84 mm² (3.34%), provided 4xØ32 = 3217.41 mm² (3.57%), vc = 1.082 MPa, vc' = 4.589 MPa, Vc,max = 338.69 kN.",
+      "actual": "All 7 native Node tests passed; exact analytical parity verified for neutral axis depth, concrete force, steel strains/stresses, reinforcement areas, and enhanced shear resistance.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "0ad76a084ca3efe7504ad2ebd38864393e91c2f1",
+      "status": "Node v22.23.5: 7/7 PASS.",
+      "untested": "Licensed BS 8110 normative text audit, high-strength concrete amendments, and experimental cyclic testing.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-column-and-element-design-workbook.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

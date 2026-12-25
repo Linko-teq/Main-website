@@ -3079,14 +3079,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "BS 8110",
+      "standard": "BS 8110: 1997 / BS 8110-1:1997 (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-column-and-element-design-workbook",
+      "risk": "Unverified: licensed BS 8110 normative review pending",
       "route": "/knowledge/linkoteq-modules/concrete-column-and-element-design-workbook",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete column and element design workbook preview (BS 8110-1:1997 symmetrical rectangular column axial-flexural interaction, neutral axis depth x, concrete compressive force Fc, steel strains and stresses fsc/fst, required reinforcement Astot, and enhanced shear capacity vc'); 7/7 native Node tests passed; analytical parity verified against BCA/RCC workbook; licensed standard normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "0ad76a084ca3efe7504ad2ebd38864393e91c2f1",
+      "testBlobSha": "14385356fd7f287153d786d66e22db2767a607d1",
+      "normativeVerification": "Unverified; licensed BS 8110 standard text audit pending",
+      "workbookParity": "Verified against From Joseph/Column Design.xls (BCA/RCC RCC11 Element Design.xls) workbook layout and published BS 8110 formulations"
     },
     {
       "module": "Concrete Wall Pier Cracking Example",
