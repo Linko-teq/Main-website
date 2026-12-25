@@ -2,11 +2,44 @@
 -- Review-only migration: do NOT apply to production without explicit owner approval.
 -- Exposes zero response bodies, headers, Vault secrets, SQL, or user PII.
 
+-- 1. Register 'Module Queue' in existing command_center_resources (operations scope requires integer level = 1).
+insert into public.command_center_resources (scope, resource)
+values ('operations', 'Module Queue')
+on conflict (scope, resource) do nothing;
+
+-- 2. Registry of authorized pg_net requests (binds request_id + exact destination_url + executor_id).
+create table if not exists public.pg_net_authorized_requests (
+  request_id bigint primary key,
+  destination_url text not null check (destination_url like 'https://www.linkoteq.com/api/admin/access-manager/%'),
+  executor_id text not null check (executor_id = 'marketing_pg_net_runner'),
+  registered_at timestamptz not null default now()
+);
+
+alter table public.pg_net_authorized_requests enable row level security;
+revoke all on public.pg_net_authorized_requests from public, anon, authenticated;
+grant select, insert on public.pg_net_authorized_requests to service_role;
+
+-- 3. Separately authorized Role 5 aggregate queue freshness snapshots (written by Role 4 / server producer, not marketing credentials).
+create table if not exists public.module_queue_freshness_snapshots (
+  id bigint generated always as identity primary key,
+  queue_count bigint not null check (queue_count >= 0),
+  latest_approved_at timestamptz,
+  latest_revision integer,
+  producer text not null,
+  observed_at timestamptz not null default now()
+);
+
+alter table public.module_queue_freshness_snapshots enable row level security;
+revoke all on public.module_queue_freshness_snapshots from public, anon, authenticated;
+grant select, insert on public.module_queue_freshness_snapshots to service_role;
+
+-- 4. Automated catalog synchronization observations (canonical, deployed, and Business Agent revisions).
 create table if not exists public.catalog_sync_observations (
   id bigint generated always as identity primary key,
   canonical_revision text not null,
   deployed_revision text not null,
   business_agent_revision text not null,
+  source_provenance text not null,
   producer text not null,
   observed_at timestamptz not null default now()
 );
@@ -15,11 +48,12 @@ alter table public.catalog_sync_observations enable row level security;
 revoke all on public.catalog_sync_observations from public, anon, authenticated;
 grant select, insert on public.catalog_sync_observations to service_role;
 
+-- 5. SECURITY INVOKER pg_net health RPC joined strictly against registered authorized requests.
 create or replace function public.linkoteq_latest_pg_net_health(p_max_age_minutes integer default 1440)
 returns table (
   request_id bigint,
   status_code integer,
-  destination_route text,
+  destination_url text,
   executor_id text,
   observed_at timestamptz
 )
@@ -30,15 +64,16 @@ as $$
   select
     r.id as request_id,
     r.status_code,
-    r.headers->>'x-linkoteq-command-center-route' as destination_route,
-    r.headers->>'x-linkoteq-executor' as executor_id,
+    a.destination_url,
+    a.executor_id,
     r.created as observed_at
   from net._http_response r
+  inner join public.pg_net_authorized_requests a on a.request_id = r.id
   where r.status_code = 200
     and r.error_msg is null
     and r.created >= now() - make_interval(mins => greatest(1, least(coalesce(p_max_age_minutes, 1440), 1440)))
-    and coalesce(r.headers->>'x-linkoteq-command-center-route', '') like '/api/admin/access-manager/%'
-    and coalesce(r.headers->>'x-linkoteq-executor', '') = 'marketing_pg_net_runner'
+    and a.destination_url like 'https://www.linkoteq.com/api/admin/access-manager/%'
+    and a.executor_id = 'marketing_pg_net_runner'
   order by r.created desc, r.id desc
   limit 1;
 $$;
@@ -46,6 +81,7 @@ $$;
 revoke all on function public.linkoteq_latest_pg_net_health(integer) from public, anon, authenticated;
 grant execute on function public.linkoteq_latest_pg_net_health(integer) to service_role;
 
+-- 6. SECURITY INVOKER Role 4 aggregate queue observation RPC.
 create or replace function public.linkoteq_module_queue_aggregate()
 returns table (
   queue_count bigint,

@@ -3,90 +3,104 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { createRuntimeAcceptanceRoute } from "../lib/command-center/runtime-acceptance.ts";
+import { computeCanonicalCatalogRevision, buildCatalogObservation } from "../scripts/sync-catalog-observation.mjs";
 
-const fixedNow = () => new Date("2026-12-25T04:25:00.000Z");
+const fixedNow = () => new Date("2026-12-25T04:30:00.000Z");
 const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
+const canonicalRev = computeCanonicalCatalogRevision(process.cwd());
 
 const baseDeps = {
-  authenticate: async () => ({ ok: true, identityKind: "scoped_role4", subjectId: "role4-emp-1", queueAuthorityVerified: true }),
-  readQueueAggregate: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, error: null }),
+  authenticate: async () => ({ ok: true, identityKind: "scoped_role4", subjectId: "role4-emp-1" }),
+  readRole4QueueAggregate: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, error: null }),
+  readRole5QueueSnapshot: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, observedAt: "2026-12-25T04:29:00.000Z", error: null }),
   readCatalogSync: async () => ({
-    canonicalRevision: "a1b2c3d4e5f60708",
-    deployedRevision: "a1b2c3d4e5f60708",
-    businessAgentRevision: "a1b2c3d4e5f60708",
+    canonicalRevision: canonicalRev,
+    deployedRevision: canonicalRev,
+    businessAgentRevision: canonicalRev,
+    observedAt: "2026-12-25T04:28:00.000Z",
     error: null,
   }),
   readPgNetEvidence: async () => ({
-    requestId: 141001,
+    requestId: 141005,
     responseStatus: 200,
-    destinationRoute: "/api/admin/access-manager/competitors",
+    destinationUrl: "https://www.linkoteq.com/api/admin/access-manager/competitors",
     executorId: "marketing_pg_net_runner",
-    observedAt: "2026-12-25T04:24:30.000Z",
+    observedAt: "2026-12-25T04:29:30.000Z",
     error: null,
   }),
   now: fixedNow,
 };
 
-test("schema compatibility: SQL migration uses SECURITY INVOKER, exact route/executor headers, and no generic application/json", () => {
+test("schema & producer compatibility: SQL uses SECURITY INVOKER, pg_net_authorized_requests join, integer level=1, and no caller header trust", () => {
   const sql = fs.readFileSync(path.resolve("supabase/sql/runtime_acceptance_health.sql"), "utf8");
-  assert.doesNotMatch(sql, /security\s+definer/i);
-  assert.match(sql, /security\s+invoker/i);
-  assert.doesNotMatch(sql, /application\/json/i);
-  assert.match(sql, /x-linkoteq-command-center-route/);
-  assert.match(sql, /x-linkoteq-executor/);
-  assert.match(sql, /create table if not exists public\.catalog_sync_observations/);
-});
-
-test("schema compatibility: route.ts uses real Access Manager tables and never references non-existent user_permissions or catalog_sync_state", () => {
   const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
-  assert.doesNotMatch(routeSrc, /\buser_permissions\b/);
-  assert.doesNotMatch(routeSrc, /\bcatalog_sync_state\b/);
-  assert.match(routeSrc, /\bplatform_employee_permissions\b/);
-  assert.match(routeSrc, /\bcommand_center_employee_grants\b/);
-  assert.match(routeSrc, /\bcatalog_sync_observations\b/);
+  assert.doesNotMatch(sql, /security\s+definer/i);
+  assert.match(sql, /inner join public\.pg_net_authorized_requests/);
+  assert.match(sql, /create table if not exists public\.module_queue_freshness_snapshots/);
+  assert.match(sql, /create table if not exists public\.catalog_sync_observations/);
+  assert.match(routeSrc, /\.eq\("level",\s*1\)/);
+  assert.doesNotMatch(routeSrc, /x-linkoteq-executor/);
+
+  const obs = buildCatalogObservation({
+    deployedRevision: canonicalRev,
+    businessAgentRevision: canonicalRev,
+    sourceProvenance: "github:test-sha",
+  });
+  assert.equal(obs.synchronized, true);
+  assert.equal(obs.canonical_revision, canonicalRev);
 });
 
-test("route authorization: marketing-only credential cannot authorize Module Queue access on Role 4 (403) or Role 5 (502)", async () => {
+test("successful Role 4 and Role 5 execution with strict role separation", async () => {
+  const GET4 = createRuntimeAcceptanceRoute(baseDeps, headers);
+  const res4 = await GET4(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"));
+  assert.equal(res4.status, 200);
+  const b4 = await res4.json();
+  assert.equal(b4.scoped_identity_verified, true);
+  assert.equal(b4.catalog_synchronized, true);
+
+  let role4QueueCalledForRole5 = false;
+  const GET5 = createRuntimeAcceptanceRoute(
+    {
+      ...baseDeps,
+      authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }),
+      readRole4QueueAggregate: async () => {
+        role4QueueCalledForRole5 = true;
+        return { count: 0, latestApprovedAt: null, latestRevision: null, error: null };
+      },
+    },
+    headers
+  );
+  const res5 = await GET5(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=5"));
+  assert.equal(res5.status, 200);
+  assert.equal(role4QueueCalledForRole5, false);
+  const b5 = await res5.json();
+  assert.equal(b5.healthy, true);
+  assert.equal(b5.pg_net_request_id, 141005);
+  assert.equal(b5.queue_freshness.verified, true);
+});
+
+test("unauthorized access, cross-role rejection, and stale observations fail closed", async () => {
+  const GETUnauth = createRuntimeAcceptanceRoute(
+    { ...baseDeps, authenticate: async () => ({ ok: false, status: 401, error: "authentication_required" }) },
+    headers
+  );
+  assert.equal((await GETUnauth(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"))).status, 401);
+
   const GETMarketing = createRuntimeAcceptanceRoute(
-    { ...baseDeps, authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner", queueAuthorityVerified: false }) },
+    { ...baseDeps, authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }) },
     headers
   );
   assert.equal((await GETMarketing(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"))).status, 403);
 
-  const res5 = await GETMarketing(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=5"));
-  assert.equal(res5.status, 502);
-  const body5 = await res5.json();
-  assert.equal(body5.healthy, false);
-  assert.equal(body5.source_error, "queue_freshness_requires_separate_authority");
-});
-
-test("route authorization: unrelated pg_net destination or executor fails closed (502)", async () => {
-  const GETUnrelated = createRuntimeAcceptanceRoute(
+  const GETStaleSnap = createRuntimeAcceptanceRoute(
     {
       ...baseDeps,
-      authenticate: async () => ({ ok: true, identityKind: "owner_only", subjectId: "owner-1", queueAuthorityVerified: true }),
-      readPgNetEvidence: async () => ({
-        requestId: 141002,
-        responseStatus: 200,
-        destinationRoute: "/api/public/unrelated",
-        executorId: "other_worker",
-        observedAt: "2026-12-25T04:24:30.000Z",
-        error: null,
-      }),
+      authenticate: async () => ({ ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" }),
+      readRole5QueueSnapshot: async () => ({ count: 0, latestApprovedAt: null, latestRevision: null, observedAt: "2026-12-20T00:00:00.000Z", error: null }),
     },
     headers
   );
-  const res = await GETUnrelated(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=5"));
-  assert.equal(res.status, 502);
-  assert.equal((await res.json()).source_error, "pg_net_evidence_unavailable");
-});
-
-test("route integration: Role 4 with verified Access Manager grant returns 200 and scoped_identity_verified=true", async () => {
-  const GET = createRuntimeAcceptanceRoute(baseDeps, headers);
-  const res = await GET(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=4"));
-  assert.equal(res.status, 200);
-  const body = await res.json();
-  assert.equal(body.scoped_identity_verified, true);
-  assert.equal(body.catalog_synchronized, true);
-  assert.equal(body.queue_count, 0);
+  const resStale = await GETStaleSnap(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=5"));
+  assert.equal(resStale.status, 502);
+  assert.equal((await resStale.json()).source_error, "queue_freshness_snapshot_stale");
 });

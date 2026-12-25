@@ -4,6 +4,7 @@ export interface CatalogSyncObservation {
   canonicalRevision: string | null;
   deployedRevision: string | null;
   businessAgentRevision: string | null;
+  observedAt?: string | null;
   error: string | null;
 }
 
@@ -11,13 +12,14 @@ export interface ModuleQueueAggregate {
   count: number | null;
   latestApprovedAt: string | null;
   latestRevision: number | null;
+  observedAt?: string | null;
   error: string | null;
 }
 
 export interface PgNetExecutorEvidence {
   requestId: number | null;
   responseStatus: number | null;
-  destinationRoute: string | null;
+  destinationUrl: string | null;
   executorId: string | null;
   observedAt: string | null;
   error: string | null;
@@ -27,22 +29,35 @@ export interface VerifiedIdentity {
   ok: true;
   identityKind: "scoped_role4" | "marketing_runner" | "owner_only";
   subjectId: string;
-  queueAuthorityVerified: boolean;
 }
 
 export interface RuntimeAcceptanceDeps {
   authenticate: () => Promise<VerifiedIdentity | { ok: false; status: 401 | 403; error: string }>;
-  readQueueAggregate: () => Promise<ModuleQueueAggregate>;
+  /** Role 4 live aggregate observation via linkoteq_module_queue_aggregate (never called for marketing_runner). */
+  readRole4QueueAggregate: () => Promise<ModuleQueueAggregate>;
+  /** Role 5 separately authorized snapshot observation via module_queue_freshness_snapshots (no direct gpt10_module_queue access). */
+  readRole5QueueSnapshot: () => Promise<ModuleQueueAggregate>;
   readCatalogSync: () => Promise<CatalogSyncObservation>;
   readPgNetEvidence: () => Promise<PgNetExecutorEvidence>;
   now?: () => Date;
-  maxPgNetAgeSeconds?: number;
+  maxAgeSeconds?: number;
 }
 
-function evaluateCatalogSync(cat: CatalogSyncObservation) {
+function isFresh(tsStr: string | null | undefined, now: Date, maxAgeSeconds: number): boolean {
+  if (!tsStr) return false;
+  const ts = Date.parse(tsStr);
+  if (!Number.isFinite(ts)) return false;
+  const age = (now.getTime() - ts) / 1000;
+  return age >= -60 && age <= maxAgeSeconds;
+}
+
+function evaluateCatalogSync(cat: CatalogSyncObservation, now: Date, maxAgeSeconds: number) {
   if (cat.error) return { synchronized: false, error: cat.error };
   if (!cat.canonicalRevision || !cat.deployedRevision || !cat.businessAgentRevision) {
     return { synchronized: false, error: "catalog_sync_unverified" };
+  }
+  if (cat.observedAt && !isFresh(cat.observedAt, now, maxAgeSeconds)) {
+    return { synchronized: false, error: "catalog_sync_stale" };
   }
   if (
     cat.canonicalRevision !== cat.deployedRevision ||
@@ -58,16 +73,13 @@ function evaluatePgNetFreshness(pgNet: PgNetExecutorEvidence, now: Date, maxAgeS
   if (
     typeof pgNet.requestId !== "number" ||
     pgNet.responseStatus !== 200 ||
-    !pgNet.destinationRoute?.startsWith("/api/admin/access-manager/") ||
+    !pgNet.destinationUrl?.startsWith("https://www.linkoteq.com/api/admin/access-manager/") ||
     pgNet.executorId !== "marketing_pg_net_runner" ||
     !pgNet.observedAt
   ) {
     return { valid: false, error: "pg_net_evidence_unavailable" };
   }
-  const ts = Date.parse(pgNet.observedAt);
-  if (!Number.isFinite(ts)) return { valid: false, error: "pg_net_invalid_timestamp" };
-  const ageSec = (now.getTime() - ts) / 1000;
-  if (ageSec < -60 || ageSec > maxAgeSeconds) {
+  if (!isFresh(pgNet.observedAt, now, maxAgeSeconds)) {
     return { valid: false, error: "pg_net_evidence_stale" };
   }
   return { valid: true, error: null };
@@ -95,15 +107,13 @@ export async function handleRuntimeAcceptance(
   }
 
   const now = deps.now ? deps.now() : new Date();
+  const maxAgeSeconds = deps.maxAgeSeconds ?? 86400;
   const observedAt = now.toISOString();
   const catalog = await deps.readCatalogSync();
-  const catEval = evaluateCatalogSync(catalog);
+  const catEval = evaluateCatalogSync(catalog, now, maxAgeSeconds);
 
   if (parsedRole === 4) {
-    if (!auth.queueAuthorityVerified) {
-      return { status: 403, body: { error: "queue_authority_not_verified" } };
-    }
-    const queue = await deps.readQueueAggregate();
+    const queue = await deps.readRole4QueueAggregate();
     const queueValid = !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
     const sourceError = queue.error || (!queueValid ? "module_queue_count_missing" : null) || catEval.error;
     const status = queueValid && catEval.synchronized ? 200 : 502;
@@ -126,18 +136,15 @@ export async function handleRuntimeAcceptance(
     };
   }
 
-  const pgNet = await deps.readPgNetEvidence();
-  const pgEval = evaluatePgNetFreshness(pgNet, now, deps.maxPgNetAgeSeconds ?? 86400);
-
-  // Never use a marketing-only credential to authorize Module Queue access (even aggregate RPC).
-  let queue: ModuleQueueAggregate = { count: null, latestApprovedAt: null, latestRevision: null, error: "queue_freshness_requires_separate_authority" };
-  if (auth.queueAuthorityVerified) {
-    queue = await deps.readQueueAggregate();
-  }
-  const queueValid = auth.queueAuthorityVerified && !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
+  // Role 5 uses separately authorized snapshot observation (never direct gpt10_module_queue access).
+  const [pgNet, snap] = await Promise.all([deps.readPgNetEvidence(), deps.readRole5QueueSnapshot()]);
+  const pgEval = evaluatePgNetFreshness(pgNet, now, maxAgeSeconds);
+  const snapFresh = !snap.observedAt || isFresh(snap.observedAt, now, maxAgeSeconds);
+  const queueValid = !snap.error && snapFresh && typeof snap.count === "number" && Number.isInteger(snap.count) && snap.count >= 0;
   const sourceError =
     pgEval.error ||
-    queue.error ||
+    snap.error ||
+    (!snapFresh ? "queue_freshness_snapshot_stale" : null) ||
     (!queueValid ? "queue_freshness_unverified" : null) ||
     catEval.error;
   const healthy = pgEval.valid && queueValid && catEval.synchronized;
@@ -152,13 +159,14 @@ export async function handleRuntimeAcceptance(
       healthy,
       pg_net_request_id: pgEval.valid ? pgNet.requestId : null,
       pg_net_response_status: pgEval.valid ? pgNet.responseStatus : null,
-      pg_net_destination_route: pgEval.valid ? pgNet.destinationRoute : null,
+      pg_net_destination_url: pgEval.valid ? pgNet.destinationUrl : null,
       pg_net_executor_id: pgEval.valid ? pgNet.executorId : null,
       pg_net_observed_at: pgEval.valid ? pgNet.observedAt : null,
       queue_freshness: {
         verified: queueValid,
-        queue_count: queueValid ? queue.count : null,
-        latest_approved_at: queueValid ? queue.latestApprovedAt : null,
+        queue_count: queueValid ? snap.count : null,
+        latest_approved_at: queueValid ? snap.latestApprovedAt : null,
+        snapshot_observed_at: queueValid ? (snap.observedAt ?? null) : null,
       },
       catalog_synchronized: catEval.synchronized,
       canonical_catalog_revision: catalog.canonicalRevision,
