@@ -149,3 +149,18 @@ $$;
 
 revoke all on function public.linkoteq_module_queue_aggregate() from public, anon, authenticated;
 grant execute on function public.linkoteq_module_queue_aggregate() to service_role;
+
+-- 9. Durable Command Center owner runtime authorizations (written ONLY via interactive Command Center owner session).
+create table if not exists public.owner_runtime_authorizations (
+  id bigint generated always as identity primary key,
+  status text not null check (status in ('AUTHORIZED', 'NOT_AUTHORIZED')),
+  authorized_by text not null check (lower(authorized_by) = 'dehghani.pmp@gmail.com'),
+  consolidated_policy_digest text not null,
+  revoked_roles integer[] not null default '{}',
+  updated_at timestamptz not null default now()
+);
+
+alter table public.owner_runtime_authorizations enable row level security;
+revoke all on public.owner_runtime_authorizations from public, anon, authenticated;
+grant select, insert on public.owner_runtime_authorizations to service_role;
+
