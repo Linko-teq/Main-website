@@ -28,43 +28,12 @@ export async function GET(request: Request) {
         }
         if (role5Health) {
           db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-          return { ok: true, identityKind: "marketing_runner", subjectId: "server_health_projection" };
+          return { ok: true, identityKind: "server_health_projection", subjectId: "server_health_projection" };
         }
         const authorization = request.headers.get("authorization") || "";
         if (!authorization.startsWith("Bearer ")) {
           return { ok: false, status: 401, error: "authentication_required" };
         }
-        const token = authorization.slice(7);
-
-        // 1. Mandatory fail-closed marketing runner verification (never accepts arbitrary service_role JWTs).
-        try {
-          const claims = JSON.parse(Buffer.from(token.split(".")[1] || "", "base64url").toString());
-          if (claims.role === "service_role") {
-            const expectedRunnerJwt = process.env.MARKETING_PUBLISHER_SERVICE_JWT;
-            if (!expectedRunnerJwt) {
-              return { ok: false, status: 403, error: "marketing_runner_not_configured" };
-            }
-            const a = Buffer.from(token, "utf8");
-            const b = Buffer.from(expectedRunnerJwt, "utf8");
-            if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-              return { ok: false, status: 403, error: "unauthorized_service_jwt" };
-            }
-            const check = await fetch(`${root}/rest/v1/seo_weekly_reports?select=period_start&limit=0`, {
-              method: "HEAD",
-              headers: { apikey: serviceKey, Authorization: authorization },
-              cache: "no-store",
-              signal: AbortSignal.timeout(10000),
-            });
-            if (check.ok) {
-              db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-              return { ok: true, identityKind: "marketing_runner", subjectId: "marketing_pg_net_runner" };
-            }
-            return { ok: false, status: 403, error: "unauthorized_service_jwt" };
-          }
-        } catch {
-          // Fall through to Supabase user authentication
-        }
-
         // 2. Verify authenticated Supabase user against real Access Manager tables (integer level = 1 for operations scope)
         try {
           const { user } = await requireAuthenticatedUser(authorization);
@@ -159,22 +128,7 @@ export async function GET(request: Request) {
           error: null,
         };
       },
-      readPgNetEvidence: async () => {
-        if (!db) return { requestId: null, responseStatus: null, destinationUrl: null, executorId: null, observedAt: null, error: "backend_not_configured" };
-        const { data, error } = await (db as any).rpc("linkoteq_latest_pg_net_health", { p_max_age_minutes: 1440 });
-        const row = Array.isArray(data) ? data[0] : data;
-        if (error || !row || typeof row.request_id !== "number" || typeof row.status_code !== "number") {
-          return { requestId: null, responseStatus: null, destinationUrl: null, executorId: null, observedAt: null, error: "pg_net_evidence_unavailable" };
-        }
-        return {
-          requestId: row.request_id,
-          responseStatus: row.status_code,
-          destinationUrl: typeof row.destination_url === "string" ? row.destination_url : null,
-          executorId: typeof row.executor_id === "string" ? row.executor_id : null,
-          observedAt: typeof row.observed_at === "string" ? row.observed_at : null,
-          error: null,
-        };
-      },
+
     },
     privateHeaders
   );
