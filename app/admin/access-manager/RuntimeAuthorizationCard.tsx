@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const CONSOLIDATED_DIGEST = "82f39a35d97d078e977cbbdbf64eaa6956fe96d54e130da40800cc51deb6d610";
 const ROLES = [
@@ -13,10 +13,24 @@ const ROLES = [
 ] as const;
 
 export function RuntimeAuthorizationCard({ accessToken }: { accessToken: string }) {
-  const [status, setStatus] = useState<string>("NOT_AUTHORIZED");
+  const [status, setStatus] = useState<string>("UNKNOWN");
   const [revokedRoles, setRevokedRoles] = useState<number[]>([]);
   const [busy, setBusy] = useState<boolean>(false);
   const [message, setMessage] = useState<string>("");
+
+  useEffect(() => {
+    let live = true;
+    setStatus("UNKNOWN");
+    fetch("/api/admin/access-manager/runtime-acceptance/authorize", { cache: "no-store" })
+      .then(async res => { if (!res.ok) throw new Error("status unavailable"); return res.json(); })
+      .then(data => {
+        if (!live) return;
+        setStatus(data.consolidated_policy_digest === CONSOLIDATED_DIGEST && data.status === "AUTHORIZED" ? "AUTHORIZED" : "NOT_AUTHORIZED");
+        setRevokedRoles(Array.isArray(data.revoked_roles) ? data.revoked_roles : []);
+      })
+      .catch(() => { if (live) setMessage("Authorization status unavailable."); });
+    return () => { live = false; };
+  }, [accessToken]);
 
   async function sendAction(payload: Record<string, unknown>) {
     setBusy(true);
@@ -37,7 +51,7 @@ export function RuntimeAuthorizationCard({ accessToken }: { accessToken: string 
       }
       if (data.status) setStatus(data.status);
       if (Array.isArray(data.revoked_roles)) setRevokedRoles(data.revoked_roles);
-      setMessage(payload.action === "authorize_all" ? "All 6 roles authorized." : `Role ${payload.role} revoked.`);
+      setMessage(payload.action === "authorize_all" ? "Owner authorization recorded; technical readiness is checked separately." : `Role ${payload.role} revoked.`);
     } catch {
       setMessage("Network error while updating authorization.");
     } finally {
@@ -56,7 +70,7 @@ export function RuntimeAuthorizationCard({ accessToken }: { accessToken: string 
         </div>
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || status === "UNKNOWN"}
           onClick={() => sendAction({ action: "authorize_all", consolidated_policy_digest: CONSOLIDATED_DIGEST })}
           className="min-h-11 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
         >
@@ -79,7 +93,7 @@ export function RuntimeAuthorizationCard({ accessToken }: { accessToken: string 
               </div>
               <button
                 type="button"
-                disabled={busy || isRevoked}
+                disabled={busy || isRevoked || status !== "AUTHORIZED"}
                 onClick={() => sendAction({ action: "revoke", role: r.id })}
                 className="min-h-10 shrink-0 rounded-md border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
               >
