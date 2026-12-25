@@ -2263,6 +2263,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "nbcc-2005-basic-snow-and-drift",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/nbcc-2005-basic-snow-and-drift-application.svg",
+    "alt": "NBCC 2005 Basic Snow and Drift Application Diagram",
+    "caption": "Canadian National Building Code NBCC 2005 Article 4.1.6.2 uniform snow and Commentary G stepped / obstruction drift distributions.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
+  "category": "Loads",
+  "sourceWorkbook": "NBCC 2005 Basic Snow and Drift",
+  "summary": "Calculates Canadian roof snow and drift load distributions, multi-level stepped roof accumulation, rooftop obstruction surcharge, and slope relief per NBCC 2005.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "NBCC 2005 Basic Snow and Drift",
+    "sourceUrl": "/learning/workbooks/nbcc-2005-basic-snow-and-drift",
+    "referenceUrl": "/learning/workbooks/nbcc-2005-basic-snow-and-drift",
+    "version": "Workbook catalog parity + NBCC 2005 Part 4 & Commentary G alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "NBCC 2005 National Building Code of Canada",
+    "clauses": "NBCC 2005 Part 4 Art. 4.1.6.1, 4.1.6.2, Tab. 4.1.6.2.-A; User's Guide Comm. G.38, G.42, Fig. G-5, G-8",
+    "units": "SI: kPa, kN/m³, m, degrees",
+    "assumptions": [
+      "Ground snow load Ss and associated rain load Sr per NBCC 2005 climatic values.",
+      "Snow density gamma_s = 3.0 kN/m³ in accordance with source workbook default.",
+      "Multi-level step drift evaluated per Commentary G.38 with parapet relief hp.",
+      "Rooftop obstruction drift evaluated per Commentary G.42 with 2h drift extent."
+    ],
+    "limitations": [
+      "Governed by NBCC 2005; later code editions (2010, 2015, 2020) modified drift equations and climate tables.",
+      "Applies to orthogonal wind vectors; does not model complex 3D re-entrant corner or valley drifts.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "Brendan Snow Loads workbook layout & NBCC 2005 Commentary G published formulations",
+      "expected": "Brendan Sheet 2 benchmark S = 1.36 kPa, S(0) = 2.80 kPa, xd = 2.40 m (PASS); Brendan Sheet 1 obstruction benchmark Cb = 0.80, Ca(0) = 2.50, S(0) = 2.80 kPa, xd = 7.0 m (PASS); Shallow step truncation Ca(0)full = 1.875 (PASS); Large roof Cb = 0.9209 (PASS); Table 4.1.6.2.-A importance factors (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for uniform snow loads, multi-level stepped roof drifts, rooftop obstruction surcharges, parapet relief, and slope reductions.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "56077d34e0958dfb72f7519411cf2d6b29395e28",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed NBCC 2005 normative text audit, full provincial building code variation cross-checks, and physical wind tunnel snow drift data.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbcc-2005-basic-snow-and-drift.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

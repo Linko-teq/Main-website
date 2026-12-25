@@ -1287,6 +1287,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add general unequal leg angle section bending and biaxial P-M-M interaction models.",
     ],
   },
+  {
+    slug: "nbcc-2005-basic-snow-and-drift",
+    title: "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2005 (Part 4 & Commentary G)",
+    supportedScope:
+      "Calculates Canadian roof snow and drift load distributions, multi-level stepped roof accumulation, rooftop obstruction surcharge, and slope relief per NBCC 2005.",
+    engineFiles: ["lib/linkoteq-modules/nbcc-2005-basic-snow-and-drift.ts"],
+    engineBlobSha: "56077d34e0958dfb72f7519411cf2d6b29395e28",
+    testSuite: "tests/linkoteq-modules-nbcc-2005-basic-snow-and-drift.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-25); exact analytical parity verified for uniform snow loads, multi-level stepped roof drifts, rooftop obstruction surcharges, parapet relief, and slope reductions; licensed code text audit pending.",
+    limitations: [
+      "Governed by NBCC 2005; later code editions (2010, 2015, 2020) modified drift equations and climate tables.",
+      "Applies to orthogonal wind vectors; does not model complex 3D re-entrant corner or valley drifts.",
+      "Beta engineering preview only; licensed NBCC 2005 normative text audit pending.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed NBCC 2005 Part 4 and Structural Commentaries (Commentary G) text.",
+      "Add multi-code comparison against NBCC 2010, 2015, and 2020 snow and drift formulations.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
