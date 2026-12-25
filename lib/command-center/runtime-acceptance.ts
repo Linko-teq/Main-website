@@ -7,7 +7,7 @@ export interface CatalogSyncObservation {
   error: string | null;
 }
 
-export interface ModuleQueueObservation {
+export interface ModuleQueueAggregate {
   count: number | null;
   latestApprovedAt: string | null;
   latestRevision: number | null;
@@ -21,23 +21,25 @@ export interface PgNetExecutorEvidence {
   error: string | null;
 }
 
-export interface AuthResult {
+export interface VerifiedIdentity {
   ok: true;
   identityKind: "scoped_role4" | "marketing_runner" | "owner_only";
+  subjectId: string;
 }
 
 export interface RuntimeAcceptanceDeps {
-  authenticate: (roleParam: string | null) => Promise<AuthResult | { ok: false; status: 401 | 403; error: string }>;
-  readModuleQueue: () => Promise<ModuleQueueObservation>;
+  /** Must derive identity strictly from verified authentication, NEVER from the requested role parameter. */
+  authenticate: () => Promise<VerifiedIdentity | { ok: false; status: 401 | 403; error: string }>;
+  /** Separately authorized aggregate-only queue observation (no PII, no direct row read via marketing credentials). */
+  readQueueAggregate: () => Promise<ModuleQueueAggregate>;
   readCatalogSync: () => Promise<CatalogSyncObservation>;
   readPgNetEvidence: () => Promise<PgNetExecutorEvidence>;
   now?: () => Date;
+  maxPgNetAgeSeconds?: number;
 }
 
 function evaluateCatalogSync(cat: CatalogSyncObservation) {
-  if (cat.error) {
-    return { synchronized: false, error: cat.error };
-  }
+  if (cat.error) return { synchronized: false, error: cat.error };
   if (!cat.canonicalRevision || !cat.deployedRevision || !cat.businessAgentRevision) {
     return { synchronized: false, error: "catalog_sync_unverified" };
   }
@@ -50,11 +52,25 @@ function evaluateCatalogSync(cat: CatalogSyncObservation) {
   return { synchronized: true, error: null };
 }
 
+function evaluatePgNetFreshness(pgNet: PgNetExecutorEvidence, now: Date, maxAgeSeconds: number) {
+  if (pgNet.error) return { valid: false, error: pgNet.error };
+  if (typeof pgNet.requestId !== "number" || pgNet.responseStatus !== 200 || !pgNet.observedAt) {
+    return { valid: false, error: "pg_net_evidence_unavailable" };
+  }
+  const ts = Date.parse(pgNet.observedAt);
+  if (!Number.isFinite(ts)) return { valid: false, error: "pg_net_invalid_timestamp" };
+  const ageSec = (now.getTime() - ts) / 1000;
+  if (ageSec < -60 || ageSec > maxAgeSeconds) {
+    return { valid: false, error: "pg_net_evidence_stale" };
+  }
+  return { valid: true, error: null };
+}
+
 export async function handleRuntimeAcceptance(
   roleParam: string | null,
   deps: RuntimeAcceptanceDeps
 ): Promise<{ status: number; body: Record<string, unknown> }> {
-  const auth = await deps.authenticate(roleParam);
+  const auth = await deps.authenticate();
   if (!auth.ok) {
     return { status: auth.status, body: { error: auth.error } };
   }
@@ -64,17 +80,21 @@ export async function handleRuntimeAcceptance(
     return { status: 403, body: { error: "forbidden_role_scope" } };
   }
 
-  // Strict scope boundary: Role 4 must never accept marketing-only runner credentials.
+  // Identity is derived strictly from authentication; enforce role boundary against verified identityKind.
   if (parsedRole === 4 && auth.identityKind === "marketing_runner") {
     return { status: 403, body: { error: "marketing_credential_forbidden_for_role4" } };
   }
+  if (parsedRole === 5 && auth.identityKind === "scoped_role4") {
+    return { status: 403, body: { error: "role4_credential_forbidden_for_role5" } };
+  }
 
-  const observedAt = (deps.now ? deps.now() : new Date()).toISOString();
+  const now = deps.now ? deps.now() : new Date();
+  const observedAt = now.toISOString();
   const catalog = await deps.readCatalogSync();
   const catEval = evaluateCatalogSync(catalog);
 
   if (parsedRole === 4) {
-    const queue = await deps.readModuleQueue();
+    const queue = await deps.readQueueAggregate();
     const queueValid = !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
     const sourceError = queue.error || (!queueValid ? "module_queue_count_missing" : null) || catEval.error;
     const status = queueValid && catEval.synchronized ? 200 : 502;
@@ -97,32 +117,27 @@ export async function handleRuntimeAcceptance(
     };
   }
 
-  const [pgNet, queue] = await Promise.all([deps.readPgNetEvidence(), deps.readModuleQueue()]);
-  const pgNetValid =
-    !pgNet.error &&
-    typeof pgNet.requestId === "number" &&
-    pgNet.responseStatus === 200 &&
-    typeof pgNet.observedAt === "string" &&
-    pgNet.observedAt.length > 0;
+  const [pgNet, queue] = await Promise.all([deps.readPgNetEvidence(), deps.readQueueAggregate()]);
+  const pgEval = evaluatePgNetFreshness(pgNet, now, deps.maxPgNetAgeSeconds ?? 86400);
   const queueValid = !queue.error && typeof queue.count === "number" && Number.isInteger(queue.count) && queue.count >= 0;
   const sourceError =
-    pgNet.error ||
-    (!pgNetValid ? "pg_net_evidence_unavailable" : null) ||
+    pgEval.error ||
     queue.error ||
     (!queueValid ? "queue_freshness_unverified" : null) ||
     catEval.error;
-  const healthy = pgNetValid && queueValid && catEval.synchronized;
+  const healthy = pgEval.valid && queueValid && catEval.synchronized;
 
   return {
     status: healthy ? 200 : 502,
     body: {
       role: 5,
       observed_at: observedAt,
+      identity_kind: auth.identityKind,
       executor: "pg_net",
       healthy,
-      pg_net_request_id: pgNetValid ? pgNet.requestId : null,
-      pg_net_response_status: pgNetValid ? pgNet.responseStatus : null,
-      pg_net_observed_at: pgNetValid ? pgNet.observedAt : null,
+      pg_net_request_id: pgEval.valid ? pgNet.requestId : null,
+      pg_net_response_status: pgEval.valid ? pgNet.responseStatus : null,
+      pg_net_observed_at: pgEval.valid ? pgNet.observedAt : null,
       queue_freshness: {
         verified: queueValid,
         queue_count: queueValid ? queue.count : null,
