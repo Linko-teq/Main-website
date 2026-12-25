@@ -23,11 +23,11 @@ const baseDeps = {
   now: fixedNow,
 };
 
-test("schema & producer compatibility: SQL uses SECURITY INVOKER, pg_net_authorized_requests join, integer level=1, and no caller header trust", () => {
+test("schema & producer compatibility: SQL uses SECURITY INVOKER, no retired runner objects, integer level=1, and no caller header trust", () => {
   const sql = fs.readFileSync(path.resolve("supabase/sql/runtime_acceptance_health.sql"), "utf8");
   const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
   assert.doesNotMatch(sql, /security\s+definer/i);
-  assert.match(sql, /inner join public\.pg_net_authorized_requests/);
+  assert.doesNotMatch(sql, /pg_net_authorized_requests/);
   assert.match(sql, /create table if not exists public\.module_queue_freshness_snapshots/);
   assert.match(sql, /create table if not exists public\.catalog_sync_observations/);
   assert.match(routeSrc, /\.eq\("level",\s*1\)/);
@@ -127,7 +127,7 @@ test("fail-closed: missing observedAt, missing catalog inputs, no runner depende
 
   const sql = fs.readFileSync(path.resolve("supabase/sql/runtime_acceptance_health.sql"), "utf8");
   const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
-  assert.match(sql, /create or replace function public\.linkoteq_register_pg_net_request/);
+  assert.doesNotMatch(sql, /linkoteq_register_pg_net_request|linkoteq_latest_pg_net_health/);
   assert.match(sql, /create or replace function public\.linkoteq_record_queue_freshness_snapshot/);
   assert.doesNotMatch(routeSrc, /MARKETING_PUBLISHER_SERVICE_JWT/);
   assert.doesNotMatch(routeSrc, /marketing_runner_not_configured/);
