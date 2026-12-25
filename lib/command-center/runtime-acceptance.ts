@@ -16,29 +16,19 @@ export interface ModuleQueueAggregate {
   error: string | null;
 }
 
-export interface PgNetExecutorEvidence {
-  requestId: number | null;
-  responseStatus: number | null;
-  destinationUrl: string | null;
-  executorId: string | null;
-  observedAt: string | null;
-  error: string | null;
-}
-
 export interface VerifiedIdentity {
   ok: true;
-  identityKind: "scoped_role4" | "marketing_runner" | "owner_only";
+  identityKind: "scoped_role4" | "server_health_projection" | "owner_only";
   subjectId: string;
 }
 
 export interface RuntimeAcceptanceDeps {
   authenticate: () => Promise<VerifiedIdentity | { ok: false; status: 401 | 403; error: string }>;
-  /** Role 4 live aggregate observation via linkoteq_module_queue_aggregate (never called for marketing_runner). */
+  /** Role 4 live aggregate observation via linkoteq_module_queue_aggregate (never called for server_health_projection). */
   readRole4QueueAggregate: () => Promise<ModuleQueueAggregate>;
   /** Role 5 separately authorized snapshot observation via module_queue_freshness_snapshots (no direct gpt10_module_queue access). */
   readRole5QueueSnapshot: () => Promise<ModuleQueueAggregate>;
   readCatalogSync: () => Promise<CatalogSyncObservation>;
-  readPgNetEvidence: () => Promise<PgNetExecutorEvidence>;
   now?: () => Date;
   maxAgeSeconds?: number;
 }
@@ -68,23 +58,6 @@ function evaluateCatalogSync(cat: CatalogSyncObservation, now: Date, maxAgeSecon
   return { synchronized: true, error: null };
 }
 
-function evaluatePgNetFreshness(pgNet: PgNetExecutorEvidence, now: Date, maxAgeSeconds: number) {
-  if (pgNet.error) return { valid: false, error: pgNet.error };
-  if (
-    typeof pgNet.requestId !== "number" ||
-    pgNet.responseStatus !== 200 ||
-    !pgNet.destinationUrl?.startsWith("https://www.linkoteq.com/api/admin/access-manager/") ||
-    pgNet.executorId !== "marketing_pg_net_runner" ||
-    !pgNet.observedAt
-  ) {
-    return { valid: false, error: "pg_net_evidence_unavailable" };
-  }
-  if (!isFresh(pgNet.observedAt, now, maxAgeSeconds)) {
-    return { valid: false, error: "pg_net_evidence_stale" };
-  }
-  return { valid: true, error: null };
-}
-
 export async function handleRuntimeAcceptance(
   roleParam: string | null,
   deps: RuntimeAcceptanceDeps
@@ -99,8 +72,8 @@ export async function handleRuntimeAcceptance(
     return { status: 403, body: { error: "forbidden_role_scope" } };
   }
 
-  if (parsedRole === 4 && auth.identityKind === "marketing_runner") {
-    return { status: 403, body: { error: "marketing_credential_forbidden_for_role4" } };
+  if (parsedRole === 4 && auth.identityKind === "server_health_projection") {
+    return { status: 403, body: { error: "health_projection_forbidden_for_role4" } };
   }
   if (parsedRole === 5 && auth.identityKind === "scoped_role4") {
     return { status: 403, body: { error: "role4_credential_forbidden_for_role5" } };
@@ -137,17 +110,15 @@ export async function handleRuntimeAcceptance(
   }
 
   // Role 5 uses separately authorized snapshot observation (never direct gpt10_module_queue access).
-  const [pgNet, snap] = await Promise.all([deps.readPgNetEvidence(), deps.readRole5QueueSnapshot()]);
-  const pgEval = evaluatePgNetFreshness(pgNet, now, maxAgeSeconds);
+  const snap = await deps.readRole5QueueSnapshot();
   const snapFresh = Boolean(snap.observedAt) && isFresh(snap.observedAt, now, maxAgeSeconds);
   const queueValid = !snap.error && snapFresh && typeof snap.count === "number" && Number.isInteger(snap.count) && snap.count >= 0;
   const sourceError =
-    pgEval.error ||
     snap.error ||
     (!snapFresh ? "queue_freshness_snapshot_stale" : null) ||
     (!queueValid ? "queue_freshness_unverified" : null) ||
     catEval.error;
-  const healthy = pgEval.valid && queueValid && catEval.synchronized;
+  const healthy = queueValid && catEval.synchronized;
 
   return {
     status: healthy ? 200 : 502,
@@ -155,13 +126,8 @@ export async function handleRuntimeAcceptance(
       role: 5,
       observed_at: observedAt,
       identity_kind: auth.identityKind,
-      executor: "pg_net",
+      executor: "command_center_server",
       healthy,
-      pg_net_request_id: pgEval.valid ? pgNet.requestId : null,
-      pg_net_response_status: pgEval.valid ? pgNet.responseStatus : null,
-      pg_net_destination_url: pgEval.valid ? pgNet.destinationUrl : null,
-      pg_net_executor_id: pgEval.valid ? pgNet.executorId : null,
-      pg_net_observed_at: pgEval.valid ? pgNet.observedAt : null,
       queue_freshness: {
         verified: queueValid,
         queue_count: queueValid ? snap.count : null,
