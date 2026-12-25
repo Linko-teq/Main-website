@@ -101,9 +101,29 @@ test("timeout is explicit and keeps prior verified snapshot",async()=>{
   const failed=await sync("secret");
   assert.equal(failed.synchronization,"stale");assert.equal(failed.error,"timeout");
 });
+test("second identical sync run produces identical records and no duplicates",async()=>{
+  let calls=0;
+  const sync=createCatalogSynchronizer(async url=>{
+    calls++;
+    return url.includes("/git/ref/")?head("d".repeat(40)):valid([row("alpha"),row("beta")]);
+  },undefined,60_000);
+  const first=await sync("secret",()=> "2026-12-25T11:00:00.000Z");
+  const second=await sync("secret",()=> "2026-12-25T11:00:10.000Z");
+  assert.deepEqual(second,first);
+  assert.equal(calls,2);
+  const third=await sync("secret",()=> "2026-12-25T11:02:00.000Z");
+  assert.equal(third.synchronization,"live");
+  assert.equal(third.sourceRevision,first.sourceRevision);
+  assert.deepEqual(Array.from(third.products,p=>p.id),["module:alpha","module:beta"]);
+  assert.equal(calls,4);
+});
 test("consumer routes share schema and revision contract",()=>{
  const code=p=>fs.readFileSync(p,"utf8");
  assert.match(code("app/api/product-catalog/route.ts"),/unifiedCatalog\(/);
+ assert.match(code("app/api/product-catalog/route.ts"),/Cache-Control.*no-store/);
+ assert.match(code("app/linkoteq-product-catalog.json/route.ts"),/from "@\/app\/api\/product-catalog\/route"/);
+ assert.match(code("app/linkoteq-product-catalog.json/route.ts"),/dynamic,\s*GET/);
+ assert.match(code("app/knowledge/linkoteq-modules/page.tsx"),/export const dynamic = "force-dynamic"/);
  assert.match(code("app/api/catalog-chat/route.ts"),/unifiedCatalog\(/);
  assert.match(code("app/api/catalog-chat/route.ts"),/X-Catalog-Revision/);
  assert.match(code("lib/module-registry.ts"),/unifiedCatalog\(/);
@@ -111,3 +131,4 @@ test("consumer routes share schema and revision contract",()=>{
  assert.match(code("app/learning/tutorials/page.tsx"),/unifiedCatalog\(/);
  assert.match(code("docs/SEO_COMMAND_CENTER.md"),/CAT-001 unified catalog consumption/);
 });
+

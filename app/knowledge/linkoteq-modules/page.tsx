@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical },
 };
 
-export const revalidate = 900;
+export const dynamic = "force-dynamic";
 
 function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
   if (readiness === "VALIDATED") return styles.pillValidated;

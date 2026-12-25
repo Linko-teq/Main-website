@@ -85,3 +85,43 @@
 - **Remaining release blockers:** `MODULE_PRODUCTION_HOLD`, `CONSENT_PRIVACY_PUBLISH_GATE`, 37-vs-48 upstream source sync decision, `/linkoteq-product-catalog.json` vs `/api/product-catalog` contract alignment, Role 3 product evidence, deployed real-source sync verification, cross-instance cache decision, external Business Agent / GPT8 post-release readback, and Core v0.5/v0.6 compatibility note.
 
 
+## Milestone 05 · 2026-12-25 · Main reconciliation (1c736b6), 37-vs-56 drift, /linkoteq-product-catalog.json alias & daily SEO baseline
+
+- Executor: Antigravity exclusive (owner-approved 2026-12-21 handoff on PR #188, `Linko-teq/linkoteq-modules` PR #3, and `Linko-teq/linkoteq-structural-core` PR #22; ChatGPT review-only). Verified zero competing commits, reviews, or comments on PR #188 (`073a58ee`), PR #3 (`37ee0628`), or PR #22 (`83f72f5c`) since Milestone 04. Note: `Linko-teq/linkoteq-structural-core` PR #18 Checkpoints 027–036 (Module Factory) retain historical boilerplate noting CAT-001 paused; left untouched to avoid interfering with Module Factory.
+- Reconciled `origin/main` (`1c736b604e472607deaad3f7894d1b29bd38dc29`, PRs #226–#236) into `feat/cat-001-unified-catalog-20261219` cleanly via standard merge commit (zero conflicts, no force push). No file overlap with ChatGPT Role 5 draft PR #217 (`fix/seo-001-indexing-recovery-20261222`) or Antigravity SEO draft PR #225 (`fix/daily-seo-h1-og-20261224`).
+- **Authorized CAT-001 fixes applied on PR #188:**
+  - Added `app/linkoteq-product-catalog.json/route.ts` re-exporting `dynamic` and `GET` identically from `app/api/product-catalog/route.ts` (aligns with `knowledge/gpt8/skills/marketing-operations/SKILL.md:47` and `ANTIGRAVITY_DAILY_SEO.md:35`, and avoids `robots.txt` `Disallow: /api/` without duplicating projection logic or exposing private fields).
+  - Resolved Role 6 QA minor note (a): updated `app/knowledge/linkoteq-modules/page.tsx` from `export const revalidate = 900;` to `export const dynamic = "force-dynamic";` so sync state stays aligned with API endpoints.
+  - Updated `docs/SEO_COMMAND_CENTER.md`: documented `/linkoteq-product-catalog.json` alias, updated Role 6 QA verdict (`CONDITIONAL PASS (Code & Tests) / BLOCKED (Production Release)`), and documented the `scripts/sync-catalog-observation.mjs` (PR #232) revision-header distinction (`x-linkoteq-catalog-revision` 16-hex SHA-256 of `Main-website/lib/linkoteq-modules/catalog.ts` vs PR #188's `X-Catalog-Revision` 40-hex `linkoteq-modules` commit SHA).
+  - Extended `tests/cat-001-catalog.test.mjs` with route-parity, `Cache-Control: no-store`, `force-dynamic`, and repeated-identical-run idempotency regression tests.
+- **Exact 2026-12-25 Inventory & Cross-Repo Reconciliation:**
+  - `Linko-teq/linkoteq-modules` `main` (`72e116cc`): `catalog.json` has **37** unique top-level slugs (all `status: "preview"`).
+  - `Linko-teq/Main-website` `main` (`1c736b60`, deployed live on Vercel `dpl_8RTWfg8bAT69bPR68ygLBuzxeYi4`): `MODULE_READINESS_RECORDS` has **56** unique entries (**21 `VALIDATED`**, **35 `BETA`**, **0 `INCOMPLETE`**) = **37** matched upstream + **1** nested regional variant (`beam-ledge/csa`) + **18** top-level Module Factory additions (**0** upstream-only).
+    - **8 newly added since Milestone 04 (`a402b8dc` → `1c736b60`):** `unreinforced-concrete-slab-on-ground` (PR #226), `concrete-section-and-material-variables` (PR #227), `concrete-corbel-design-and-detailing` (PR #228), `straight-bar-development-length` (PR #229), `steel-plate-compression` (PR #230), `shelf-angle-support-checks` (PR #231), `equal-leg-angle-bending` (PR #234), `nbcc-2005-basic-snow-and-drift` (PR #236).
+  - `docs/learning/linkoteq-modules-queue.json`: **202** entries (**57** built/linked / **56** integrated routes, **119** remaining eligible, **9** blocked, **6** scope review, **12** Stage 6 restricted-license hold per Checkpoint 036).
+  - `Linko-teq/Linkoteq_Excels` `main` (`0bc32e83`): **195** total files, **141** Excel/macro files (`23 xlsx`, `111 xls`, `6 xlsm`, `1 xla`). `Main-website` `lib/workbooks/`: **139** unique workbook IDs (14 base + 125 additional), **139/139** in live `sitemap.xml`.
+  - Live `https://www.linkoteq.com` probes (2026-12-25): `robots.txt` HTTP 200 (`Disallow: /api/`); `llms.txt` HTTP 200; `sitemap.xml` HTTP 200 (**254** unique URLs, **0** preview module URLs); `/api/catalog-chat` HTTP 200 (**202** items: 7 tools [2 released, 4 beta, 1 unverified], 139 workbooks, 2 tutorials, 17 articles, **37** modules matching upstream only — 19 extra website modules absent); `/linkoteq-product-catalog.json` HTTP 404 (not deployed until PR #188 merges); `/api/product-catalog` HTTP 404 (not deployed until PR #188 merges).
+- **Live 254-URL SEO Crawl Baseline (2026-12-25):**
+  - **254/254** sitemap URLs HTTP 200; 0 redirects, 0 `noindex` in sitemap, 0 missing title/description/canonical/lang, 0 duplicate titles/descriptions, 0 `<img>` without `alt`.
+  - All **8** newly added Module Factory routes return HTTP 200 with `robots: noindex, nofollow` and are absent from `sitemap.xml`.
+  - All **8** non-image internal links outside `sitemap.xml` return HTTP 200 (0 broken links).
+  - Open defects pending PR #225 / PR #188 / PR #217: 7 blog posts with 2 `<h1>` tags (PR #225); 3 sitemap URLs missing OG tags (`/blog`, `/pricing` in PR #225; `/learning/tutorials` in PR #188); 3 non-sitemap pages missing metadata/canonical (`/about`, `/contact/support`, `/knowledge/documentation` in PR #225); 92 missing `og:image` & 95 missing JSON-LD (learning guides/workbooks covered in PR #217); `/pricing` has 0 SSR inbound links from sitemap pages (`<linkoteq-header>` is JS-rendered; `app/page.tsx` footer omits `/pricing`).
+  - Two published blog posts link to `noindex, nofollow` Beta modules with `"Try the Calculator →"` (`composite-section-moment-curvature`, `live-loads-on-buried-structures`) — flagged for GPT8 editorial disclosure review (no direct DB edits or date changes).
+- **External Integrations & Credentials Status (zero fabricated zeros):**
+  - Available: GitHub (`gh` + scoped org tokens), `$VERCEL_TOKEN` (read-only metadata verified), public HTTPS probes.
+  - Unavailable in Antigravity VM: GSC API / URL Inspection, GA4, GBP, LinkedIn, Supabase DB (`seo_page_reviews`, `seo_action_items`, `catalog_sync_observations`), `WORKBOOK_GITHUB_TOKEN` (production-only on Vercel), `MODULE_CATALOG_READ_TOKEN` (unset), hosted Business Agent / GPT8 production readback.
+- **CAT-001 Acceptance Criteria Progress:**
+  - [x] Authoritative handoff & exclusive ownership verified (PR #188, #3, #22; no competing writer)
+  - [x] Sanitized allowlist projection, 6-state lifecycle taxonomy, fail-closed `live`/`stale`/`unavailable`, commit pinning, failure injection, and idempotency tests
+  - [x] Unified route alias `/linkoteq-product-catalog.json` aligned with `/api/product-catalog` and `robots.txt`
+  - [x] Independent Role 6 read-only QA packet (`CONDITIONAL PASS` code/tests, minor note (a) resolved)
+  - [ ] Upstream source sync decision for 37-vs-56 drift (18 Module Factory + 1 nested `beam-ledge/csa`)
+  - [ ] Revision-header alignment decision vs `scripts/sync-catalog-observation.mjs` (PR #232)
+  - [ ] Role 3 drawing/BIM product evidence packet
+  - [ ] Deployed real-source sync verification, cross-instance cache decision, hosted Business Agent/GPT8 readback, and Core v0.5/v0.6 compatibility note
+  - [ ] Owner release approval before lifting `MODULE_PRODUCTION_HOLD` or `CONSENT_PRIVACY_PUBLISH_GATE`
+- **Holds preserved:** `MODULE_PRODUCTION_HOLD` and `CONSENT_PRIVACY_PUBLISH_GATE` remain **ACTIVE**. No merge to `main`, production deploy, external publication, spend, DB/credential/permission changes, or edits to `linkoteq-modules/catalog.json`, `Linkoteq_Excels`, or engineering formulas.
+- **Next exact action:** verify GitHub Actions CI green and Vercel Preview READY on the pushed Milestone 05 SHA; await owner decisions on 37-vs-56 source sync, PR #232 revision-header alignment, Role 3 evidence, runtime credential bindings for Command Center/GSC/GA4, and release authorization.
+
+
+
