@@ -19,11 +19,16 @@ export async function GET(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   let db: ReturnType<typeof createClient> | null = null;
 
+  const role5Health = new URL(request.url).searchParams.get("role") === "5" && !request.headers.has("authorization");
   const route = createRuntimeAcceptanceRoute(
     {
       authenticate: async () => {
         if (!root || !serviceKey) {
           return { ok: false, status: 403, error: "backend_not_configured" };
+        }
+        if (role5Health) {
+          db = createClient(root, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+          return { ok: true, identityKind: "marketing_runner", subjectId: "server_health_projection" };
         }
         const authorization = request.headers.get("authorization") || "";
         if (!authorization.startsWith("Bearer ")) {
@@ -174,5 +179,9 @@ export async function GET(request: Request) {
     privateHeaders
   );
 
-  return route(request);
+  const response = await route(request);
+  if (!role5Health) return response;
+  const body = await response.json();
+  const verified = response.status === 200 && body.role === 5 && body.healthy === true && body.catalog_synchronized === true;
+  return Response.json({ role: 5, healthy: verified, catalog_synchronized: verified, server_evidence_verified: verified }, { status: verified ? 200 : 503, headers: privateHeaders });
 }
