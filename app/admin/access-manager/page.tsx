@@ -7,6 +7,7 @@ import EmployeeScopedAccess from "./EmployeeScopedAccess";
 import EmployeePayrollSettings from "./EmployeePayrollSettings";
 import TimesheetReview from "./TimesheetReview";
 import CommandCenter from "./CommandCenter";
+import { RuntimeAuthorizationCard } from "./RuntimeAuthorizationCard";
 import AccountingWaveProbe from "./AccountingWaveProbe";
 import OperationsWorkspace from "./OperationsWorkspace";
 import styles from "./operations.module.css";
@@ -238,6 +239,7 @@ export default function AccessManager() {
  {state==="allowed"&&!owner&&<OperationsWorkspace token={token} employee language={language} onLanguageChange={chooseLanguage} />}
  {state==="allowed"&&owner&&<><nav aria-label="Command Center sections" className={styles.mainNav}>
  {["Operations",...sections.filter(s=>s!=="Operations")].map(s=><button key={s} type="button" aria-pressed={section===s} onClick={()=>{setSection(s as (typeof sections)[number]);setGrantPermission("");setGrantMessage("");if(s==="Accounting")setAccountingInitial(0);if(s==="Timesheet"||s==="Weblog")void loadCatalog();if(s==="Timesheet")void loadTimesheet();if(s==="Pro Rewards")void loadRewards();if(s==="Beta Access")void loadToolRequests();}}>{s}</button>)}</nav>
+ {section==="Structural Core"&&<RuntimeAuthorizationCard accessToken={token}/>}
  {(["Owner Approval Inbox","Structural Core","Operations"] as string[]).includes(section)?<CommandCenter token={token} section={section} language={language} onLanguageChange={chooseLanguage} onAccess={s=>{if(s==="Employees"){setAccountingInitial(11);setSection("Accounting");void loadCatalog();void loadLabeling();return;}setSection(s as (typeof sections)[number]);if(s==="Beta Access")void loadToolRequests();if(s==="Pro Rewards")void loadRewards();}}/>:section==="Accounting"?<AccountingWaveProbe token={token} language={language} initialSection={accountingInitial} onEmployeesOpen={()=>{void loadCatalog();void loadLabeling();}} renderEmployees={person=><><EmployeePayrollSettings token={token} initialPerson={person}/>
  <h3>Employee access requests</h3><AccessRequestsPanel />
  <EmployeeScopedAccess token={token} />
