@@ -1486,6 +1486,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated batch ETABS e2k / text file stiffness modifier export helper.",
     ],
   },
+  {
+    slug: "i-section-with-inverted-tee-properties",
+    title: "I-Section with Inverted Tee Properties — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates built-up composite section properties, elastic/factored moment capacities, interface horizontal shear flow (q = Vf*Q/Ix), and intermittent stitch weld sizing for wide-flange beams reinforced with an inverted structural tee per CAN/CSA S16.",
+    engineFiles: ["lib/linkoteq-modules/i-section-with-inverted-tee-properties.ts"],
+    engineBlobSha: "145329c754b1d6bfd74e3ce8d7d4581700d5410f",
+    testSuite: "tests/linkoteq-modules-i-section-with-inverted-tee-properties.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 7 Halcrow Yolles workbook benchmarks (I-SECTION AND INVERTED T SECTION.xls).",
+    limitations: [
+      "Applies to flexure in the plane of the web; for unbraced spans exceeding Lu, lateral-torsional buckling per CSA S16 Clause 13.6 must be evaluated.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add support for non-uniform pre-stress under partial retrofitting of existing loaded beams.",
+      "Add automated CISC standard section picker for base beams and structural tees.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

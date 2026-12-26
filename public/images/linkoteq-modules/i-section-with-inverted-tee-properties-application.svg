@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">I-Section with Inverted Tee Properties Application Artwork</title>
+  <desc id="description">Engineering schematic of wide-flange steel beam reinforced with an attached inverted structural tee, illustrating horizontal shear flow, composite neutral axis shift, and CSA S16 intermittent fillet weld detailing.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="teeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="weldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL STEEL · CAN/CSA S16 LIMIT STATES DESIGN (METRIC)</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">I-Section with Inverted Tee: Built-Up Mechanics, Shear Flow &amp; Intermittent Weld Sizing</text>
+
+  <!-- Card 1: Cross-Sectional Geometry & Parallel Axis Shift -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. BUILT-UP COMPOSITE SECTION (CROSS-SECTION)</text>
+
+  <!-- Base I-Beam Graphics -->
+  <!-- Top Flange -->
+  <rect x="235" y="155" width="160" height="18" rx="2" fill="url(#beamGrad)" stroke="#0369a1" stroke-width="1.5"/>
+  <!-- Web -->
+  <rect x="309" y="173" width="12" height="150" fill="url(#beamGrad)" stroke="#0369a1" stroke-width="1.5"/>
+  <!-- Bottom Flange of I-Beam -->
+  <rect x="235" y="323" width="160" height="18" rx="2" fill="url(#beamGrad)" stroke="#0369a1" stroke-width="1.5"/>
+
+  <!-- Welds at Interface -->
+  <polygon points="307,341 300,348 307,348" fill="url(#weldGrad)" stroke="#ef4444" stroke-width="1"/>
+  <polygon points="323,341 330,348 323,348" fill="url(#weldGrad)" stroke="#ef4444" stroke-width="1"/>
+
+  <!-- Inverted Tee Graphics (Stem connected to bottom flange) -->
+  <!-- Tee Stem -->
+  <rect x="309" y="341" width="12" height="75" fill="url(#teeGrad)" stroke="#b45309" stroke-width="1.5"/>
+  <!-- Tee Bottom Flange -->
+  <rect x="235" y="416" width="160" height="18" rx="2" fill="url(#teeGrad)" stroke="#b45309" stroke-width="1.5"/>
+
+  <!-- Neutral Axis Line -->
+  <line x1="160" y1="312" x2="470" y2="312" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="420" y="299" width="95" height="20" rx="3" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+  <text x="426" y="313" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10" font-weight="600">N.A. yb = 454 mm</text>
+
+  <!-- Dimension Markers & Labels -->
+  <!-- Total Depth h -->
+  <line x1="185" y1="155" x2="185" y2="434" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="155" x2="190" y2="155" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="434" x2="190" y2="434" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="120" y="278" width="70" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="125" y="294" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10" font-weight="700">h = d1+d2</text>
+
+  <!-- I-Beam Depth d1 -->
+  <line x1="205" y1="155" x2="205" y2="341" stroke="#38bdf8" stroke-width="1.2"/>
+  <line x1="201" y1="155" x2="209" y2="155" stroke="#38bdf8" stroke-width="1.2"/>
+  <line x1="201" y1="341" x2="209" y2="341" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="110" y="250" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">d1 (I-Beam)</text>
+
+  <!-- Tee Depth d2 -->
+  <line x1="205" y1="341" x2="205" y2="434" stroke="#f59e0b" stroke-width="1.2"/>
+  <line x1="201" y1="434" x2="209" y2="434" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="110" y="390" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" font-weight="600">d2 (Tee)</text>
+
+  <!-- Weld Callout -->
+  <line x1="330" y1="348" x2="400" y2="370" stroke="#ef4444" stroke-width="1.5"/>
+  <rect x="395" y="358" width="165" height="34" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="403" y="373" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Double Fillet Welds</text>
+  <text x="403" y="386" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Size D mm (E480XX / E49XX)</text>
+
+  <!-- Card 1 Bottom Info Box -->
+  <rect x="70" y="475" width="495" height="145" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="85" y="500" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CANONICAL WORKBOOK BENCHMARK (YOLLES C2)</text>
+  <text x="85" y="522" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Base Beam: W610x125 (As1 = 15900 mm², Ix1 = 985×10⁶ mm⁴)</text>
+  <text x="85" y="542" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Inverted Tee: WT305x50.5 (A2 = 6480 mm², Ix2 = 57.2×10⁶ mm⁴)</text>
+  <text x="85" y="562" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Combined Section: Total h = 914 mm, Area A = 22,380 mm²</text>
+  <text x="85" y="582" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">• Major Axis Inertia: Ix = 2337.35×10⁶ mm⁴ (+137% over base)</text>
+  <text x="85" y="602" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">• Factored Flexural Resistance: Mrx = 1602.06 kN·m (CSA S16)</text>
+
+  <!-- Card 2: Longitudinal Shear Flow & Intermittent Weld Sizing -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. INTERFACE SHEAR FLOW &amp; WELD CONNECTION (ELEVATION)</text>
+
+  <!-- Elevation Beam Schematic -->
+  <rect x="645" y="155" width="475" height="50" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="655" y="185" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Base Wide-Flange Beam (W610x125)</text>
+
+  <!-- Intermittent Weld Line with Stitch Segments -->
+  <line x1="645" y1="205" x2="1120" y2="205" stroke="#475569" stroke-width="2" stroke-dasharray="2,2"/>
+
+  <!-- Weld Stitches (Lw @ spacing s = 300 mm) -->
+  <!-- Stitch 1 (End Weld Zone) -->
+  <rect x="645" y="202" width="75" height="6" rx="2" fill="url(#weldGrad)"/>
+  <!-- Stitch 2 -->
+  <rect x="760" y="202" width="45" height="6" rx="2" fill="url(#weldGrad)"/>
+  <!-- Stitch 3 -->
+  <rect x="850" y="202" width="45" height="6" rx="2" fill="url(#weldGrad)"/>
+  <!-- Stitch 4 -->
+  <rect x="940" y="202" width="45" height="6" rx="2" fill="url(#weldGrad)"/>
+  <!-- Stitch 5 -->
+  <rect x="1030" y="202" width="45" height="6" rx="2" fill="url(#weldGrad)"/>
+
+  <!-- Attached Inverted Tee Elevation -->
+  <rect x="645" y="208" width="475" height="40" rx="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="655" y="233" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Attached Inverted Structural Tee (WT305x50.5)</text>
+
+  <!-- Shear Flow Arrow Indicator -->
+  <line x1="870" y1="262" x2="930" y2="262" stroke="#ef4444" stroke-width="2"/>
+  <polygon points="933,262 923,257 923,267" fill="#ef4444"/>
+  <rect x="745" y="250" width="115" height="24" rx="3" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
+  <text x="751" y="266" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Shear Flow q (kN/mm)</text>
+
+  <!-- Weld Sizing Spacing Annotation -->
+  <line x1="850" y1="145" x2="940" y2="145" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="850" y1="140" x2="850" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="940" y1="140" x2="940" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="860" y="140" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Pitch s = 300 mm</text>
+
+  <!-- Governing Mechanics & Formulas Box -->
+  <rect x="635" y="290" width="495" height="330" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="315" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CSA S16 HORIZONTAL SHEAR FLOW &amp; WELD FORMULATIONS</text>
+
+  <!-- Equations -->
+  <text x="650" y="340" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">1. First Moment of Area (Attached Tee about Neutral Axis):</text>
+  <text x="670" y="358" fill="#a7f3d0" font-family="monospace" font-size="11">Q = A2 · (yb - y) = 6480 · 376.83 = 2,441,831 mm³</text>
+
+  <text x="650" y="385" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">2. Horizontal Interface Shear Flow (Longitudinal Shear):</text>
+  <text x="670" y="403" fill="#a7f3d0" font-family="monospace" font-size="11">q = (Vf · Q) / Ix = (500 · 2441831) / 2337.35×10⁶ = 0.522 kN/mm</text>
+
+  <text x="650" y="430" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">3. Fillet Weld Factored Resistance (E480XX / E49XX):</text>
+  <text x="670" y="448" fill="#a7f3d0" font-family="monospace" font-size="11">vr = 0.67 · φw · Xu · (D/√2) = 0.153 · D = 0.918 kN/mm (6 mm weld)</text>
+
+  <text x="650" y="475" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">4. End Weld Length to Develop Tee Tensile Yield Capacity:</text>
+  <text x="670" y="493" fill="#a7f3d0" font-family="monospace" font-size="11">L_end = (φ · A2 · Fy) / (2 · vr) = 1111.8 mm → 1125 mm (ceil 25)</text>
+
+  <text x="650" y="520" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">5. Intermittent Weld Segment Length at 300 mm Spacing:</text>
+  <text x="670" y="538" fill="#a7f3d0" font-family="monospace" font-size="11">Lw = (q · s) / (2 · vr) = (0.522 · 300) / 1.836 = 85.35 mm → 100 mm</text>
+
+  <rect x="650" y="560" width="465" height="45" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="665" y="580" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="700">CAN/CSA S16 CLAUSE 13.13 &amp; W59 COMPLIANT</text>
+  <text x="665" y="595" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Double intermittent welds transfer shear across interface with zero slip.</text>
+</svg>
