@@ -1,4 +1,5 @@
 import { unifiedCatalog } from "@/lib/unified-product-catalog-server";
+import { hasVerifiedLiveCatalogSource } from "@/lib/unified-product-reconciliation";
 import { createClient } from "@supabase/supabase-js";
 import { privateHeaders } from "@/lib/seo/server";
 import { requireAuthenticatedUser } from "@/lib/structural-labeling/server";
@@ -101,7 +102,7 @@ export async function GET(request: Request) {
       readCatalogSync: async () => {
         const projection = await unifiedCatalog();
         const canonicalRevision = projection.revision;
-        if(projection.synchronization !== "live" || projection.cacheScope !== "shared"){
+        if (!hasVerifiedLiveCatalogSource(projection)) {
           return {canonicalRevision, deployedRevision:null,businessAgentRevision:null,observedAt:null,error:"catalog_source_unverified"};
         }
         if (!db) {

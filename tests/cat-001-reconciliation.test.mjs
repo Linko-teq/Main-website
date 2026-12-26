@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { sanitizeModules } from "../lib/unified-product-catalog.ts";
-import { reconcileCatalogue, catalogRevision } from "../lib/unified-product-reconciliation.ts";
+import { reconcileCatalogue, catalogRevision, hasVerifiedLiveCatalogSource } from "../lib/unified-product-reconciliation.ts";
 import { decodeSourceSnapshot, refreshSharedSource } from "../lib/unified-product-snapshot.ts";
 import { OWNER_APPROVED_PUBLIC_BETA_SLUGS } from "../lib/linkoteq-modules/public-beta-cohort.ts";
 import { MODULE_READINESS_RECORDS } from "../lib/linkoteq-modules/readiness.ts";
@@ -61,14 +61,37 @@ test("two cold instances read the same shared LKG without falsely reporting live
 test("deployed readback validates full digest, refuses legacy/body hash, stale and missing host evidence",async()=>{
   const products=source([raw("beam-ledge")]).products;
   const revision=catalogRevision(products);
-  const body={schemaVersion:1,revision,products,synchronization:"live",cacheScope:"shared"};
+  const body={schemaVersion:1,revision,products,synchronization:"live",cacheScope:"process",sourceRevision:sha,
+    lastSuccessfulSync:new Date().toISOString(),error:null,reconciliation:{upstreamComplete:true}};
   const respond=(b,h=revision)=>async()=>Response.json(b,{headers:{"x-linkoteq-catalog-revision":h}});
   assert.equal(await fetchDeployedCatalogRevision(undefined,respond(body)),revision);
-  for(const b of [{...body,synchronization:"stale"},{...body,cacheScope:"process"},{...body,products:[]}])
+  assert.equal(await fetchDeployedCatalogRevision(undefined,respond({...body,cacheScope:"shared"})),revision);
+  for(const b of [{...body,synchronization:"stale"},{...body,synchronization:"unavailable"},
+    {...body,cacheScope:"none"},{...body,cacheScope:"unknown"},{...body,products:[]},
+    {...body,error:"http_error"},{...body,sourceRevision:null},{...body,lastSuccessfulSync:null},
+    {...body,lastSuccessfulSync:new Date(Date.now()-86_401_000).toISOString()},
+    {...body,lastSuccessfulSync:new Date(Date.now()+61_000).toISOString()},
+    {...body,reconciliation:{upstreamComplete:false}}])
     await assert.rejects(fetchDeployedCatalogRevision(undefined,respond(b)),/unverified/);
   await assert.rejects(fetchDeployedCatalogRevision(undefined,respond(body,"a".repeat(16))),/unverified/);
   assert.throws(()=>buildCatalogObservation({canonicalRevision:revision,deployedRevision:revision,businessAgentRevision:revision,sourceProvenance:"test"}),/missing_business_agent_evidence/);
 });
+test("runtime source verification permits fresh process reads, refuses stale and missing source; no shared store is required",()=>{
+  const now=Date.parse("2026-12-26T12:00:00Z");
+  const p=reconcileCatalogue({...source([raw("beam-ledge")]),lastSuccessfulSync:new Date(now).toISOString()},[],[],[],"process");
+  assert.equal(hasVerifiedLiveCatalogSource(p,now),true);
+  assert.equal(hasVerifiedLiveCatalogSource({...p,cacheScope:"shared"},now),true);
+  assert.equal(hasVerifiedLiveCatalogSource({...p,cacheScope:"none"},now),false);
+  assert.equal(hasVerifiedLiveCatalogSource({...p,synchronization:"stale"},now),false);
+  assert.equal(hasVerifiedLiveCatalogSource({...p,sourceRevision:null},now),false);
+  assert.equal(hasVerifiedLiveCatalogSource({...p,reconciliation:{...p.reconciliation,upstreamComplete:false}},now),false);
+  assert.equal(hasVerifiedLiveCatalogSource(p,now+86_401_000),false);
+  const route=fs.readFileSync("app/api/admin/access-manager/runtime-acceptance/route.ts","utf8");
+  assert.match(route,/!hasVerifiedLiveCatalogSource\(projection\)/);
+  assert.match(route,/catalog_sync_observations/);
+  assert.match(route,/canonical_catalog_revision_mismatch/);
+});
+
 test("local Postgres snapshot SQL: scoped grants, sanitized real-shaped readback, old write cannot replace newer",async()=>{
   const db=new PGlite();
   try{

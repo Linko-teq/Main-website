@@ -12,6 +12,7 @@ on:
       - 'lib/tool-access/catalog.ts'
       - 'lib/tool-discovery.ts'
       - 'lib/catalog-chat.ts'
+      - 'tests/catalog-chat.test.mjs'
       - 'app/components/home-agent.tsx'
       - 'app/tools/**'
       - 'app/knowledge/linkoteq-modules/**'
@@ -41,5 +42,5 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --experimental-strip-types --test tests/cat-001-catalog.test.mjs tests/cat-001-reconciliation.test.mjs tests/module-lifecycle.test.mjs tests/runtime-acceptance.test.mjs tests/linkoteq-modules-readiness.test.ts
+      - run: node --experimental-strip-types --test tests/cat-001-catalog.test.mjs tests/catalog-chat.test.mjs tests/cat-001-reconciliation.test.mjs tests/module-lifecycle.test.mjs tests/runtime-acceptance.test.mjs tests/linkoteq-modules-readiness.test.ts
       - run: npm run typecheck
