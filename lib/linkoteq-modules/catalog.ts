@@ -2832,6 +2832,57 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "i-section-with-top-and-bottom-cover-plates",
+    title: "I-Section with Top and Bottom Cover Plates — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/PLATED-I-SECTION-TOPANDBOTTOM.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with top and bottom cover plates.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/i-section-with-top-and-bottom-cover-plates-application.svg",
+      alt: "I-Section with Top and Bottom Cover Plates Application Artwork",
+      caption: "Engineering schematic of wide-flange steel beam reinforced with top and bottom cover plates, illustrating CNA/PNA shifts, interface horizontal shear flow, and CSA S16 fillet weld detailing.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties Plated I Sections Top and Bottom (PLATED-I-SECTION-TOPANDBOTTOM.xls)",
+      sourceUrl: "/learning/workbooks/i-section-with-top-and-bottom-cover-plates",
+      referenceUrl: "/learning/workbooks/i-section-with-top-and-bottom-cover-plates",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.5 & 13.6 (Factored moment Mrx, multi-material Mp & My, LTB moment Mu with Cw and J), Clause 13.4.1 (Factored web shear resistances Vr,end & Vr,int), Clause 13.13.2.2 (Fillet weld shear resistance under horizontal shear flow q = Vf*Q/Ix), Clause 19 (Built-up member stitch weld detailing)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, 10⁹ mm⁶, MPa, kN/mm, kg/m",
+      assumptions: [
+        "Base beam is hot-rolled wide flange or welded plate girder with rectangular cover plates attached to top, bottom, or both flanges.",
+        "Neutral axes CNA (elastic) and PNA (plastic) are tracked independently using Halcrow Yolles 5-layer slicing.",
+        "Multi-material yield moments account for distinct steel grades between base beam (Fyb) and plates (Fyp).",
+        "Fillet welds designed for longitudinal shear flow q = Vf*Q/Ix with end development length Lend for full plate force transfer."
+      ],
+      limitations: [
+        "Applies to I-sections with rectangular cover plates; for inverted tee reinforcement refer to i-section-with-inverted-tee-properties.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "PLATED-I-SECTION-TOPANDBOTTOM.xls (Halcrow Yolles / Joseph Fu / C. Urbshott / KAT, Project T02N600)",
+        expected: "Benchmark 1 (W200x27 + 2x 150x10 plates): Atot=6390mm², Ix=61.14×10⁶mm⁴, Zx=617.609×10³mm³, Mrx=179.31kNm, q=2.662kN/mm, Lend=225mm, L300=450mm.",
+        actual: "All 9 native Node tests passed; 100% exact parity verified across all 6 Halcrow Yolles workbook benchmarks (BM1 through BM6) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "74b648e23ba49e8705e36fe7128e7dd11f3030ec",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Cover plate termination fatigue category E/E' cyclic range stress checks and Class 4 slender web post-buckling effective section reductions.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/i-section-with-top-and-bottom-cover-plates.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

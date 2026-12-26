@@ -1559,6 +1559,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add web crippling and localized flange yielding checks for concentrated bearing loads.",
     ],
   },
+  {
+    slug: "i-section-with-top-and-bottom-cover-plates",
+    title: "I-Section with Top and Bottom Cover Plates — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with top and bottom cover plates.",
+    engineFiles: ["lib/linkoteq-modules/i-section-with-top-and-bottom-cover-plates.ts"],
+    engineBlobSha: "74b648e23ba49e8705e36fe7128e7dd11f3030ec",
+    testSuite: "tests/linkoteq-modules-i-section-with-top-and-bottom-cover-plates.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 6 Halcrow Yolles workbook benchmarks (PLATED-I-SECTION-TOPANDBOTTOM.xls).",
+    limitations: [
+      "Applies to I-sections with rectangular cover plates; for inverted tee reinforcement refer to i-section-with-inverted-tee-properties.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add fatigue category E/E' stress range verification for cover plate termination details under cyclic crane/bridge loading.",
+      "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
