@@ -199,9 +199,9 @@ export function buildEngineeringCalculationReport(
 
   const readinessNote =
     m.engineeringReadiness === "VALIDATED"
-      ? "Engine classification: VALIDATED (Development Preview — benchmarked numerical engine; independent PE/P.Eng. verification required)."
+      ? "Engine classification: VALIDATED (benchmarked numerical engine; independent PE/P.Eng. verification required)."
       : m.engineeringReadiness === "BETA"
-        ? "Engine classification: BETA (Development Preview — limited scope / normative review pending; do not rely on outputs as approved design)."
+        ? "Engine classification: BETA (limited scope / normative review pending; do not rely on outputs as approved design)."
         : "Engine classification: INCOMPLETE — calculations disabled.";
 
   const traceabilityChain = [

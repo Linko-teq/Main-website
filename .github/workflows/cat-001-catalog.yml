@@ -6,6 +6,8 @@ on:
       - 'lib/module-registry.ts'
       - 'lib/linkoteq-modules/catalog.ts'
       - 'lib/linkoteq-modules/readiness.ts'
+      - 'lib/linkoteq-modules/public-beta-cohort.ts'
+      - 'tests/linkoteq-modules-readiness.test.ts'
       - 'lib/workbooks/**'
       - 'lib/tool-access/catalog.ts'
       - 'lib/tool-discovery.ts'
@@ -39,5 +41,5 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --experimental-strip-types --test tests/cat-001-catalog.test.mjs tests/cat-001-reconciliation.test.mjs tests/module-lifecycle.test.mjs tests/runtime-acceptance.test.mjs
+      - run: node --experimental-strip-types --test tests/cat-001-catalog.test.mjs tests/cat-001-reconciliation.test.mjs tests/module-lifecycle.test.mjs tests/runtime-acceptance.test.mjs tests/linkoteq-modules-readiness.test.ts
       - run: npm run typecheck
