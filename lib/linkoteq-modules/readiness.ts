@@ -1462,6 +1462,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add support for stepped and sloped footing profiles.",
     ],
   },
+  {
+    slug: "concrete-wall-pier-cracking-example",
+    title: "Concrete Wall Pier Cracking Example — CAN/CSA A23.3 & NBCC Preview",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
+    supportedScope:
+      "Calculates in-plane flexural and axial stiffness modifiers (Ie/Ig and Ae/Ag) for cracked reinforced concrete wall piers per CAN/CSA-A23.3 Eqn 3.3 and MCFT tension softening for ETABS finite element building models.",
+    engineFiles: ["lib/linkoteq-modules/concrete-wall-pier-cracking-example.ts"],
+    engineBlobSha: "d5be3d53fa40357b239e2f998ce0ee68e9956a16",
+    testSuite: "tests/linkoteq-modules-concrete-wall-pier-cracking-example.test.ts",
+    testEvidence:
+      "10/10 native Node tests passed (2026-12-25); exact analytical parity verified against Yolles Partnership Pier 202 workbook across compression, tension, and uncracked benchmark load cases.",
+    limitations: [
+      "Applies to in-plane structural wall piers; out-of-plane plate bending and twisting stiffness use CSA A23.3 recommended nominal factors (0.25).",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add boundary element transverse confinement detailing generator per CSA A23.3 Cl 21.5.",
+      "Add automated batch ETABS e2k / text file stiffness modifier export helper.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

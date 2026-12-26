@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Concrete Wall Pier Cracking Example Application Artwork</title>
+  <desc id="description">Engineering schematic of multi-storey reinforced concrete shear wall pier cracked stiffness analysis per CAN/CSA-A23.3 and NBCC Part 4, illustrating in-plane overturning moment, axial compression and net tension, effective flexural moment of inertia Ie/Ig, and MCFT axial softening Ae/Ag for ETABS modeling.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="crackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowSky" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ CONCRETE STRUCTURES · CAN/CSA-A23.3 &amp; NBCC PART 4 (METRIC SI)</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Concrete Wall Pier Cracking: In-Plane Effective Stiffness (Ie/Ig &amp; Ae/Ag) for ETABS Finite Element Analysis</text>
+
+  <!-- Card 1: Tall Building Shear Wall Elevation & Section -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="66" y="112" width="503" height="34" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="82" y="133" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Elevation View: High-Rise Wall Pier &amp; Loading Demands</text>
+
+  <!-- Building Floor Slabs & Wall Pier -->
+  <!-- Floor Level 45TH -->
+  <line x1="85" y1="180" x2="550" y2="180" stroke="#475569" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="90" y="174" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">LEVEL 45TH (ROOF / TOP PIER)</text>
+
+  <!-- Floor Level 44TH -->
+  <line x1="85" y1="310" x2="550" y2="310" stroke="#475569" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="90" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">LEVEL 44TH</text>
+
+  <!-- Lower Storey Band -->
+  <line x1="85" y1="440" x2="550" y2="440" stroke="#475569" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="90" y="434" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">LEVEL 17TH (LOWER PODIUM PIER)</text>
+
+  <!-- Wall Pier 202 Body -->
+  <rect x="220" y="180" width="180" height="260" fill="url(#wallGrad)" stroke="#64748b" stroke-width="2"/>
+  <rect x="220" y="180" width="180" height="260" fill="url(#crackGrad)"/>
+
+  <!-- In-plane horizontal flexural cracks on tension side -->
+  <path d="M 220 220 L 290 222 M 220 250 L 310 248 M 220 280 L 320 282 M 220 310 L 330 309 M 220 340 L 325 342 M 220 370 L 315 368 M 220 400 L 295 402" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Neutral axis line -->
+  <line x1="335" y1="180" x2="335" y2="440" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,5"/>
+  <text x="340" y="270" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">N.A.</text>
+
+  <!-- Compression Zone -->
+  <rect x="335" y="180" width="65" height="260" fill="#38bdf8" fill-opacity="0.1"/>
+  <text x="338" y="380" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Compression</text>
+  <text x="338" y="394" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Toe Zone</text>
+
+  <!-- Tension Zone -->
+  <text x="235" y="380" fill="#f87171" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Flexural</text>
+  <text x="235" y="394" fill="#f87171" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Cracks</text>
+
+  <!-- Demands at top of pier: Axial Force P, Moment M, Shear V -->
+  <!-- Axial Force P arrow -->
+  <line x1="310" y1="130" x2="310" y2="175" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <text x="320" y="150" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700">P = -746 kN (Axial)</text>
+
+  <!-- In-plane Overturning Moment M curved arrow -->
+  <path d="M 180 160 A 35 35 0 0 1 240 145" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="120" y="160" fill="#f87171" font-family="system-ui, sans-serif" font-size="11" font-weight="700">M = 17,930 kN·m</text>
+
+  <!-- Wall dimension callouts -->
+  <!-- Length Lw -->
+  <line x1="220" y1="465" x2="400" y2="465" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="220" y1="455" x2="220" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="400" y1="455" x2="400" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="265" y="482" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Lw = 1300 mm</text>
+
+  <!-- Cross section inset at bottom -->
+  <rect x="85" y="505" width="465" height="115" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="100" y="525" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CROSS SECTION: Ag = 520,000 mm² · Ig = 73.23 × 10⁹ mm⁴</text>
+  <rect x="105" y="540" width="180" height="50" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Rebar dots -->
+  <circle cx="115" cy="552" r="3" fill="#38bdf8"/>
+  <circle cx="115" cy="578" r="3" fill="#38bdf8"/>
+  <circle cx="150" cy="552" r="3" fill="#38bdf8"/>
+  <circle cx="150" cy="578" r="3" fill="#38bdf8"/>
+  <circle cx="200" cy="552" r="3" fill="#38bdf8"/>
+  <circle cx="200" cy="578" r="3" fill="#38bdf8"/>
+  <circle cx="250" cy="552" r="3" fill="#38bdf8"/>
+  <circle cx="250" cy="578" r="3" fill="#38bdf8"/>
+  <circle cx="275" cy="552" r="3" fill="#38bdf8"/>
+  <circle cx="275" cy="578" r="3" fill="#38bdf8"/>
+  <text x="305" y="555" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Thickness h = 400 mm</text>
+  <text x="305" y="572" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Length Lw = 1300 mm</text>
+  <text x="305" y="589" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Concrete f&apos;c = 40 MPa · Ec = 28,682 MPa</text>
+
+  <!-- Card 2: Mechanics & Stiffness Reduction Formulation -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="631" y="112" width="503" height="34" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="647" y="133" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Mechanics: CSA A23.3 Eqn 3.3 &amp; MCFT Softening</text>
+
+  <!-- Formulation Panel: Compression Eqn 3.3 -->
+  <rect x="631" y="160" width="503" height="150" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="647" y="180" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1. NET COMPRESSION (P ≤ 0) — CAN/CSA-A23.3 EQN 3.3</text>
+  <text x="647" y="200" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Eccentricity: e/Lw = (|M| · 1000) / (|P| · Lw) | Cracking Moment: Mcr = fcr · Sg</text>
+  <text x="647" y="222" fill="#fde047" font-family="system-ui, sans-serif" font-size="11" font-weight="600">term1 = 0.27 + 0.63 · [ 1 / (6·e/Lw) + Mcr / |M| ]⁴</text>
+  <text x="647" y="242" fill="#fde047" font-family="system-ui, sans-serif" font-size="11" font-weight="600">term2 = 1.20 - 1.40 · (e/Lw)</text>
+  <text x="647" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">If term1 &gt; 1.0 or term2 &gt; 1.0: Section Uncracked → Ie/Ig = 1.0, Ae/Ag = 1.0</text>
+  <text x="647" y="282" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Else: Section Cracked in Compression → Ie/Ig = max(term1, term2), Ae/Ag = 1.0</text>
+  <text x="647" y="300" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Benchmark 1 Result: e/Lw = 18.49 → term1 = 0.2700, Ie/Ig = 0.2700 (73% flexural loss)</text>
+
+  <!-- Formulation Panel: Tension Softening -->
+  <rect x="631" y="322" width="503" height="145" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="647" y="342" fill="#f87171" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2. NET TENSION (P &gt; 0) — CURVATURE &amp; MCFT AREA SOFTENING</text>
+  <text x="647" y="362" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Flexural Stiffness from Curvature Demand: Ie = (|M| · 10¹²) / (Ec · φ)</text>
+  <text x="647" y="382" fill="#f87171" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Ie/Ig = min(1.0, [|M| · 10¹²] / [Ec · φ · Ig])</text>
+  <text x="647" y="402" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Tensile Strain: ecc = (|P| · 10⁶) / (Lw · h · Ec) (millistrain)</text>
+  <text x="647" y="422" fill="#f87171" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Ae/Ag = 1.0 / [ 1.0 + √(500 · ecc) ] (Vecchio-Collins / MCFT softening)</text>
+  <text x="647" y="442" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Benchmark 6 Result: P = +23 kN, φ = 0.025 → Ie/Ig = 0.1573, Ae/Ag = 0.5325</text>
+
+  <!-- Summary Table: ETABS FEM Modifiers -->
+  <rect x="631" y="478" width="503" height="142" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="645" y="498" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">3. ETABS PROPERTY MODIFIERS FOR CRACKED WALL PIERS</text>
+  <text x="645" y="520" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Modifier</text>
+  <text x="825" y="520" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Physical Action</text>
+  <text x="990" y="520" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Assigned Factor</text>
+  <line x1="645" y1="526" x2="1115" y2="526" stroke="#334155" stroke-width="1"/>
+
+  <text x="645" y="544" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">m22 (Major flexure)</text>
+  <text x="825" y="544" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Overturning resistance</text>
+  <text x="990" y="544" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Ie / Ig (0.15 to 1.00)</text>
+
+  <text x="645" y="562" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">f22 (Vertical axial)</text>
+  <text x="825" y="562" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Axial &amp; tension stiffness</text>
+  <text x="990" y="562" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Ae / Ag (0.14 to 1.00)</text>
+
+  <text x="645" y="580" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">f12 (In-plane shear)</text>
+  <text x="825" y="580" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Story shear transfer</text>
+  <text x="990" y="580" fill="#34d399" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Ae / Ag (0.14 to 1.00)</text>
+
+  <text x="645" y="598" fill="#fde047" font-family="system-ui, sans-serif" font-size="10">m11 / m12 (Out-of-plane)</text>
+  <text x="825" y="598" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Weak bending &amp; torsion</text>
+  <text x="990" y="598" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">0.25 (CSA standard)</text>
+</svg>
