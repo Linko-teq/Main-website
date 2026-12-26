@@ -3197,14 +3197,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/steel-i-section-properties-and-capacities",
+      "risk": "Low; validated against I-SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/steel-i-section-properties-and-capacities",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Steel I-Section Properties and Capacities preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, flexural resistance Mrx, axial compression Cr, and web shear capacities); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "43bb5914b28327465c796e6d266dbe464906590a",
+      "testBlobSha": "4ca3c2471cce181fd12bee41e1940373aafa0616",
+      "normativeVerification": "Verified against I-SECTION.xls and CAN/CSA S16 Clause 11, Clause 13.3, Clause 13.5, Clause 13.6, and Clause 13.4.1",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/I-SECTION.xls (Sheet I-Sect across Benchmarks 1-5)"
     },
     {
       "module": "Concrete Centre Workbook Menu",

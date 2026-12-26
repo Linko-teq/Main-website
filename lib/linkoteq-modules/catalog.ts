@@ -2781,6 +2781,57 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "steel-i-section-properties-and-capacities",
+    title: "Steel I-Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/I-SECTION.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and shear capacities for hot-rolled wide-flange shapes and welded plate girders.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/steel-i-section-properties-and-capacities-application.svg",
+      alt: "Steel I-Section Properties and Capacities Application Artwork",
+      caption: "Engineering schematic of structural hot-rolled and welded steel I-sections, illustrating CSA S16 section classification, flexural resistance, column buckling, and shear resistance.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties/Capacities of I-Sections (I-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/steel-i-section-properties-and-capacities",
+      referenceUrl: "/learning/workbooks/steel-i-section-properties-and-capacities",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.3 (Factored compression Cr), Clause 13.5 & 13.6 (Factored moment Mrx & LTB moment Mu with Cw and J), Clause 13.4.1 (Factored web shear resistances Vr,end & Vr,int)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, 10⁹ mm⁶, MPa, kN/m, kg/m",
+      assumptions: [
+        "Doubly symmetric structural steel I-section (hot-rolled W/S/M shapes or welded wide-flange girders).",
+        "Section classification evaluated per CAN/CSA S16 Clause 11 for flange unstiffened compression element and web under combined flexure and axial load.",
+        "Elastic lateral-torsional buckling moment Mu accounts for both St. Venant torsion J and flange warping Cw.",
+        "Web shear resistance evaluated for end panels without tension field action and internal panels with tension field action."
+      ],
+      limitations: [
+        "Applies to doubly symmetric I-sections; for monosymmetric sections refer to the asymmetric I-section module.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "I-SECTION.xls (Sheet I-Sect, Chad Urbshott / S. Smith / NP / Joseph Fu, Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (W310x129, Fy=300MPa): A=16315.7mm², Wt=1.256kN/m, Ix=304.19×10⁶mm⁴, Sx=1913.1×10³mm³, Iy=100.37×10⁶mm⁴, J=2002.4×10³mm⁴, Cw=2219.3×10⁹mm⁶, Mp=641.36kNm, My=573.94kNm, Mu=1615.71kNm, Mrx=577.22kNm, Cr=3216.21kN, Vr=742.35kN.",
+        actual: "All 9 native Node tests passed; exact analytical parity verified against 5 Halcrow Yolles workbook benchmarks across standard W, heavy W, welded WWF, and fabricated airport plate girders.",
+        tolerance: "2e-4 relative tolerance",
+        engineBlobSha: "43bb5914b28327465c796e6d266dbe464906590a",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Class 4 slender web post-buckling effective section modulus iterations and web crippling under concentrated point loads.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-i-section-properties-and-capacities.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
