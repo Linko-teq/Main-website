@@ -3113,14 +3113,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-wall-pier-cracking-example",
+      "risk": "Low; validated against Example pier cracking.xls Sheet W202 (Yolles Partnership Inc.)",
       "route": "/knowledge/linkoteq-modules/concrete-wall-pier-cracking-example",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete wall pier cracking example preview (CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC in-plane flexural and axial stiffness modifiers Ie/Ig and Ae/Ag across compression Eqn 3.3 and MCFT tension softening); 10/10 native Node tests passed; analytical parity verified against Yolles Pier 202 workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "d5be3d53fa40357b239e2f998ce0ee68e9956a16",
+      "testBlobSha": "5c0150c9ce74a1915fcb8b3a5d225e167952e494",
+      "normativeVerification": "Verified against Example pier cracking.xls and CAN/CSA-A23.3 Clause 8.6, Eqn 3.3, and MCFT softening",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/Example pier cracking.xls (Sheet W202 Pier 202 across 45 storeys)"
     },
     {
       "module": "Hollow Steel Section Properties and Capacities",

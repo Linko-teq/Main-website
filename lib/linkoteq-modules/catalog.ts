@@ -2628,6 +2628,57 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "concrete-wall-pier-cracking-example",
+  "title": "Concrete Wall Pier Cracking Example — CAN/CSA A23.3 & NBCC Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Excell Spreadsheets/From Joseph/Example pier cracking.xls",
+  "summary": "Calculates in-plane flexural and axial stiffness modifiers (Ie/Ig and Ae/Ag) for cracked reinforced concrete wall piers per CAN/CSA-A23.3 Eqn 3.3 and MCFT tension softening for ETABS finite element building models.",
+  "readiness": "Page proposal",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-wall-pier-cracking-example-application.svg",
+    "alt": "Concrete Wall Pier Cracking Example Application Artwork",
+    "caption": "Engineering schematic of high-rise concrete shear wall pier cracking analysis per CAN/CSA-A23.3 and NBCC Part 4.",
+    "width": 1200,
+    "height": 675
+  },
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Concrete Wall Pier Cracking Example (Example pier cracking.xls)",
+    "sourceUrl": "/learning/workbooks/concrete-wall-pier-cracking-example",
+    "referenceUrl": "/learning/workbooks/concrete-wall-pier-cracking-example",
+    "version": "1.0.0",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
+    "clauses": "CAN/CSA-A23.3 Clause 8.6.2.2 (Ec), Clause 8.6.4 (fcr), Eqn 3.3 (Cracked flexural stiffness), MCFT / Vecchio-Collins (Tensile strain softening), NBCC Part 4 (Lateral drift & stability)",
+    "units": "Metric: kN, kN·m, mm, MPa, kg/m³",
+    "assumptions": [
+      "In-plane rectangular shear wall pier under combined axial load P and overturning moment M.",
+      "Compression cracking governed by CSA A23.3 Eqn 3.3 flexural cracking parameter term1 and compression interaction boundary term2.",
+      "Net tension cracking governed by sectional curvature demand phi and MCFT / Vecchio-Collins tensile strain softening formulation.",
+      "ETABS shell property modifiers assigned to m22 (major bending), f22 (vertical axial membrane), and f12 (in-plane shear)."
+    ],
+    "limitations": [
+      "Applies to in-plane structural wall piers; out-of-plane plate bending and twisting stiffness use CSA A23.3 recommended nominal factors (0.25).",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction."
+    ],
+    "validation": "Benchmark-Validated",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 10,
+      "source": "Example pier cracking.xls (Sheet W202 Pier 202 ETABS Lessons, Agha Hasan, Yolles Partnership Inc.)",
+      "expected": "Benchmark 1 (45TH Storey LC 1): Lw=1300mm, h=400mm, P=-746kN, M=17930kNm, f'c=40MPa -> e/Lw=18.4883, term1=0.270001, Ie/Ig=0.270001, Ae/Ag=1.0000; Benchmark 6 (45TH Storey LC 6 net tension): P=+23kN, M=8.26kNm, phi=0.025 -> Ie/Ig=0.157300, ecc=0.001542 millistrain, Ae/Ag=0.532452.",
+      "actual": "All 10 native Node tests passed; exact analytical parity verified against Yolles Partnership Pier 202 workbook across compression, tension, and uncracked benchmark load cases.",
+      "tolerance": "1e-4 relative/absolute tolerance",
+      "engineBlobSha": "d5be3d53fa40357b239e2f998ce0ee68e9956a16",
+      "status": "Node v22.23.5: 10/10 PASS.",
+      "untested": "Non-linear cyclic shear-friction degradation, dynamic hysteretic pinching, and boundary element confinement detailing under CSA A23.3 Cl 21.5.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-wall-pier-cracking-example.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
