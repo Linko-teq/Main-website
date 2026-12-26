@@ -536,7 +536,7 @@
       "engineBlobSha": "5520fe40eec81c2e88a05a544ab2153938612a13"
     },
     {
-      "module": "Concrete Column — Canada",
+      "module": "Concrete Column \u2014 Canada",
       "slug": "concrete-column-csa-a23-3-19",
       "sourceType": "Independent",
       "sources": [
@@ -548,7 +548,7 @@
       "license": [
         "Linkoteq project code; no GPL imported"
       ],
-      "standard": "CSA A23.3:19 candidate — edition/adoption unverified",
+      "standard": "CSA A23.3:19 candidate \u2014 edition/adoption unverified",
       "closestEnercalc": "Concrete Column",
       "existingPage": "/knowledge/linkoteq-modules/concrete-column-csa-a23-3-19",
       "risk": "Licensed code and Canadian independent benchmarks required",
@@ -1127,7 +1127,7 @@
       "engineBlobSha": "4efe5be55f9daba32e75885d7b92a02a74fa9a6f"
     },
     {
-      "module": "Concrete Shear Wall — Canada",
+      "module": "Concrete Shear Wall \u2014 Canada",
       "slug": "concrete-shear-wall-csa-a23-3-19",
       "sourceType": "Independent",
       "sources": [
@@ -1139,7 +1139,7 @@
       "license": [
         "Linkoteq project code; no GPL imported"
       ],
-      "standard": "CSA A23.3:19 candidate — edition/adoption unverified",
+      "standard": "CSA A23.3:19 candidate \u2014 edition/adoption unverified",
       "closestEnercalc": "Concrete Shear Wall",
       "existingPage": "/knowledge/linkoteq-modules/concrete-shear-wall-csa-a23-3-19",
       "risk": "Licensed CSA wall provisions and independent benchmark required",
@@ -1559,7 +1559,7 @@
       "license": [
         "MIT"
       ],
-      "standard": "AISC 360-22 candidate — elastic, two ICR branches and base metal",
+      "standard": "AISC 360-22 candidate \u2014 elastic, two ICR branches and base metal",
       "closestEnercalc": "Weld Group",
       "existingPage": "/knowledge/linkoteq-modules/steel-weld-group",
       "risk": "Source-specific benchmark, edition, data rights and engineering validation required",
@@ -2089,7 +2089,7 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "ACI 318M-11 §11.8 / ACI 318-19 §16.5 candidate",
+      "standard": "ACI 318M-11 \u00a711.8 / ACI 318-19 \u00a716.5 candidate",
       "closestEnercalc": "Concrete / masonry member",
       "existingPage": "/knowledge/linkoteq-modules/bracket-corbel",
       "risk": "Unverified: licensed ACI normative review and STM scope pending",
@@ -2123,7 +2123,7 @@
       "risk": "Unverified: licensed CSA normative review and biaxial overturning pending",
       "route": "/knowledge/linkoteq-modules/footing-with-pier",
       "stage": 2,
-      "status": "Implemented BETA spread footing with pier preview (ULS/SLS soil bearing, two-way punching shear per CSA A23.3 §13.3.4, one-way trapezoidal flexure per §10); 6/6 native Node tests and strict engine TypeScript passed; workbook rev A32MAX cached parity verified within 1e-9; licensed CSA normative review and full biaxial overturning pending.",
+      "status": "Implemented BETA spread footing with pier preview (ULS/SLS soil bearing, two-way punching shear per CSA A23.3 \u00a713.3.4, one-way trapezoidal flexure per \u00a710); 6/6 native Node tests and strict engine TypeScript passed; workbook rev A32MAX cached parity verified within 1e-9; licensed CSA normative review and full biaxial overturning pending.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineeringReadiness": "BETA",
@@ -2235,7 +2235,7 @@
       "engineeringReadiness": "BETA",
       "engineBlobSha": "a6fcc5f3fa08905ea608ed9b6321dc8cf2c8fdc0",
       "testBlobSha": "b02ec33a1bfa2b2ba8430230d37869684e7d7063",
-      "normativeVerification": "Unverified; licensed ACI 318-19 §6.6.3 and CSA A23.3:19 Cl. 10.14 text audit pending",
+      "normativeVerification": "Unverified; licensed ACI 318-19 \u00a76.6.3 and CSA A23.3:19 Cl. 10.14 text audit pending",
       "workbookParity": "Verified against Effective Concrete Stiffness for SAP workbook layout and transformed cracked section mechanics (1e-9)"
     },
     {
@@ -2335,11 +2335,11 @@
       "engineeringReadiness": "BETA",
       "engineBlobSha": "dbb19de4a0e1e7cd772a81b6583a9eed839da94a",
       "testBlobSha": "8cd91a73b13c671004d42d29fdc6072c6b053b21",
-      "normativeVerification": "Unverified; licensed AASHTO LRFD 9th Edition §3.6.1.2.5/2.6 and CSA S6:19 Clauses 3.8.3.2/3.8.4.5 text audit pending",
+      "normativeVerification": "Unverified; licensed AASHTO LRFD 9th Edition \u00a73.6.1.2.5/2.6 and CSA S6:19 Clauses 3.8.3.2/3.8.4.5 text audit pending",
       "workbookParity": "Verified against Live Loads on Buried Structures workbook layout and AASHTO LRFD / CSA S6 wheel load dispersion mechanics"
     },
     {
-      "module": "Composite Section Moment–Curvature",
+      "module": "Composite Section Moment\u2013Curvature",
       "slug": "composite-section-moment-curvature",
       "sourceType": "Excel",
       "sources": [
@@ -2357,14 +2357,14 @@
       "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/composite-section-moment-curvature",
       "stage": 2,
-      "status": "Implemented BETA composite section moment–curvature preview (nonlinear layered fiber strain compatibility, cracking Mcr, steel yield My, nominal peak Mn, ultimate crushing Mu, and curvature ductility mu_phi); 8/8 native Node tests passed; Whitney analytical parity verified; licensed ACI/CSA normative review pending.",
+      "status": "Implemented BETA composite section moment\u2013curvature preview (nonlinear layered fiber strain compatibility, cracking Mcr, steel yield My, nominal peak Mn, ultimate crushing Mu, and curvature ductility mu_phi); 8/8 native Node tests passed; Whitney analytical parity verified; licensed ACI/CSA normative review pending.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineeringReadiness": "BETA",
       "engineBlobSha": "8103ab6c375fc2ed285f9f9469a2c1cd98250a69",
       "testBlobSha": "7f1977249b7cbf5ffea6fff0f104b8f30c29691d",
       "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 9, 20, 22 and CSA A23.3:19 Clauses 9, 10, 17, 18 text audit pending",
-      "workbookParity": "Verified against Composite Section Moment–Curvature workbook layout and classical nonlinear fiber mechanics"
+      "workbookParity": "Verified against Composite Section Moment\u2013Curvature workbook layout and classical nonlinear fiber mechanics"
     },
     {
       "module": "Footing Soil Stress, Sliding and Uplift",
@@ -2491,7 +2491,7 @@
       "engineeringReadiness": "BETA",
       "engineBlobSha": "066453b133d39640fd14ec82a6137fed4ac73b75",
       "testBlobSha": "6486f4a781982a828d9efd111ad177cd863d44a3",
-      "normativeVerification": "Unverified; licensed ACI 360R-06 Chapter 5, §5.2, §5.3, §5.4, §6.2, and ACI 318-19 Chapter 14 text audit pending",
+      "normativeVerification": "Unverified; licensed ACI 360R-06 Chapter 5, \u00a75.2, \u00a75.3, \u00a75.4, \u00a76.2, and ACI 318-19 Chapter 14 text audit pending",
       "workbookParity": "Verified against Unreinforced Concrete Slab on Ground workbook layout and classical ACI 360R / PCA Westergaard plain concrete mechanics"
     },
     {
@@ -2973,14 +2973,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
       "closestEnercalc": "Foundation / retaining wall",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/spread-footing-design-template",
+      "risk": "Low; validated against Foundation Template.xlsx Sheet 1 & Sheet 2 (Federal Judicial Court/02111)",
       "route": "/knowledge/linkoteq-modules/spread-footing-design-template",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA spread footing design template preview (CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC soil bearing pressures across LC1 1.25DL+1.5LL, LC2 1.0DL+1.0E, and LC3 1.0DL+0.5LL+1.0E, one-way beam shear, two-way punching shear with moment transfer, overturning stability FOS >= 2.0, flexural reinforcement detailing, and tension/compression development lengths); 7/7 native Node tests passed; analytical parity verified against Foundation Template.xlsx.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "38e33f45fd843aba9bcd22dcedecdf82b2d07145",
+      "testBlobSha": "539aabce664ef42304036d4bd12f6bd0a69ffe80",
+      "normativeVerification": "Verified against Foundation Template.xlsx and CAN/CSA-A23.3 Clauses 11, 12, 13, 15 and NBCC Part 4",
+      "workbookParity": "Verified against Excell Spreadsheets/Foundation Template.xlsx (Sheet 2 Federal Judicial Court/02111 & Sheet 1 Benchmark 1)"
     },
     {
       "module": "Asymmetric Steel I-Section Properties",
@@ -3293,7 +3299,7 @@
       "priority": null
     },
     {
-      "module": "Wind Acceleration by Simiu–Miyata",
+      "module": "Wind Acceleration by Simiu\u2013Miyata",
       "slug": "wind-acceleration-by-simiu-miyata",
       "sourceType": "Excel",
       "sources": [

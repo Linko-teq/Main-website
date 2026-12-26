@@ -300,6 +300,11 @@ export const modules = [
     "slug": "concrete-column-and-element-design-workbook",
     "title": "Concrete Column and Element Design Workbook — BS 8110 Preview",
     "category": "Concrete"
+  },
+  {
+    "slug": "spread-footing-design-template",
+    "title": "Spread Footing Design Template — CSA A23.3 & NBCC Preview",
+    "category": "Foundation"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

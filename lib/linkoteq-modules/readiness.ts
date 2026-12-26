@@ -1437,6 +1437,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add biaxial bending interaction surface generator and circular column geometry support.",
     ],
   },
+  {
+    slug: "spread-footing-design-template",
+    title: "Spread Footing Design Template — CSA A23.3 & NBCC Preview",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
+    supportedScope:
+      "Calculates soil bearing pressures across ULS combinations (LC1 1.25DL+1.5LL, LC2 1.0DL+1.0E, LC3 1.0DL+0.5LL+1.0E), one-way beam action shear, two-way punching shear with moment transfer (polar moment Jc and fraction gamma_v), overturning stability (FOS >= 2.0), and flexural reinforcement detailing for reinforced concrete spread footings per CAN/CSA-A23.3 and NBCC Part 4.",
+    engineFiles: ["lib/linkoteq-modules/spread-footing-design-template.ts"],
+    engineBlobSha: "38e33f45fd843aba9bcd22dcedecdf82b2d07145",
+    testSuite: "tests/linkoteq-modules-spread-footing-design-template.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-25); exact analytical parity verified for soil bearing pressures, overturning stability, one-way and punching shear resistances, moment transfer, flexural reinforcement, and development lengths.",
+    limitations: [
+      "Rigid footing assumption with planar soil bearing distribution; flexible soil-structure interaction requires numerical analysis.",
+      "Footing is assumed symmetric about the y-axis (pier centered along y); eccentricities along x are handled via parallel axis theorem.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add biaxial eccentricity combined kern geometry visualization.",
+      "Add support for stepped and sloped footing profiles.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
