@@ -235,6 +235,86 @@ export const modules = [
     "slug": "steel-and-aluminum-member-capacity-archive-1",
     "title": "Steel and Aluminum Member Capacity — CSA S16, AISC 360 & CSA S157 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "unreinforced-concrete-slab-on-ground",
+    "title": "Unreinforced Concrete Slab on Ground — ACI 360R-06 & PCA Plain Concrete Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "concrete-section-and-material-variables",
+    "title": "Concrete Section and Material Variables — ACI 318-19 & CSA A23.3:19 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "concrete-corbel-design-and-detailing",
+    "title": "Concrete Corbel Design and Detailing — ACI 318, CSA A23.3 & STM Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "straight-bar-development-length",
+    "title": "Straight Bar Development Length — ACI 318 & CSA A23.3 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "steel-plate-compression",
+    "title": "Steel Plate Compression — CSA S16 & AISC 360 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "shelf-angle-support-checks",
+    "title": "Shelf Angle Support Checks — CSA S16, CSA S304 & AISC 360 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "equal-leg-angle-bending",
+    "title": "Equal-Leg Angle Bending — AISC 360 & CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "nbcc-2005-basic-snow-and-drift",
+    "title": "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
+    "category": "Loads"
+  },
+  {
+    "slug": "steel-beam-web-stiffeners-archive-1",
+    "title": "Steel Beam Web Stiffeners (Archive 1) — CSA S16 & AISC 360 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "nbcc-2005-roof-snow-accumulation",
+    "title": "NBCC 2005 Roof Snow Accumulation — Canadian Code Preview",
+    "category": "Loads"
+  },
+  {
+    "slug": "canadian-column-base-plate-design",
+    "title": "Canadian Column Base Plate Design — CSA S16 & CSA A23.3 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "asymmetric-steel-i-section-properties",
+    "title": "Asymmetric Steel I-Section Properties — CAN/CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "concrete-column-and-element-design-workbook",
+    "title": "Concrete Column and Element Design Workbook — BS 8110 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "spread-footing-design-template",
+    "title": "Spread Footing Design Template — CSA A23.3 & NBCC Preview",
+    "category": "Foundation"
+  },
+  {
+    "slug": "concrete-wall-pier-cracking-example",
+    "title": "Concrete Wall Pier Cracking Example — CAN/CSA A23.3 & NBCC Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "i-section-with-inverted-tee-properties",
+    "title": "I-Section with Inverted Tee Properties — CAN/CSA S16 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

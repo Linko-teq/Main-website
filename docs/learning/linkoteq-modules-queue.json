@@ -2357,14 +2357,14 @@
       "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/composite-section-moment-curvature",
       "stage": 2,
-      "status": "Implemented BETA composite section moment–curvature preview (nonlinear layered fiber strain compatibility, cracking Mcr, steel yield My, nominal peak Mn, ultimate crushing Mu, and curvature ductility mu_phi); 8/8 native Node tests passed; Whitney analytical parity verified; licensed ACI/CSA normative review pending.",
+      "status": "Implemented BETA composite section moment\u2013curvature preview (nonlinear layered fiber strain compatibility, cracking Mcr, steel yield My, nominal peak Mn, ultimate crushing Mu, and curvature ductility mu_phi); 8/8 native Node tests passed; Whitney analytical parity verified; licensed ACI/CSA normative review pending.",
       "priority": null,
       "validation": "Cross-Checked",
       "engineeringReadiness": "BETA",
       "engineBlobSha": "8103ab6c375fc2ed285f9f9469a2c1cd98250a69",
       "testBlobSha": "7f1977249b7cbf5ffea6fff0f104b8f30c29691d",
       "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 9, 20, 22 and CSA A23.3:19 Clauses 9, 10, 17, 18 text audit pending",
-      "workbookParity": "Verified against Composite Section Moment–Curvature workbook layout and classical nonlinear fiber mechanics"
+      "workbookParity": "Verified against Composite Section Moment\u2013Curvature workbook layout and classical nonlinear fiber mechanics"
     },
     {
       "module": "Footing Soil Stress, Sliding and Uplift",
@@ -2479,14 +2479,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 360R-06 & ACI 318-19 Plain Concrete (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/unreinforced-concrete-slab-on-ground",
+      "risk": "Unverified: licensed ACI 360R-06 and ACI 318-19 normative review pending",
       "route": "/knowledge/linkoteq-modules/unreinforced-concrete-slab-on-ground",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA unreinforced concrete slab-on-ground preview (Westergaard wheel load flexural stresses, warehouse rack post punching shear, contraction sawcut joint spacing 30h limit, and subgrade bearing contact pressure); 8/8 native Node tests passed; analytical parity verified; licensed ACI normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "066453b133d39640fd14ec82a6137fed4ac73b75",
+      "testBlobSha": "6486f4a781982a828d9efd111ad177cd863d44a3",
+      "normativeVerification": "Unverified; licensed ACI 360R-06 Chapter 5, \u00a75.2, \u00a75.3, \u00a75.4, \u00a76.2, and ACI 318-19 Chapter 14 text audit pending",
+      "workbookParity": "Verified against Unreinforced Concrete Slab on Ground workbook layout and classical ACI 360R / PCA Westergaard plain concrete mechanics"
     },
     {
       "module": "Concrete Section and Material Variables",
@@ -2501,14 +2507,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-section-and-material-variables",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/concrete-section-and-material-variables",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete section and material variables preview (rectangular, flanged T, I-girder, gross and transformed section properties, cracking moment, service stress checks, and ultimate flexural resistance); 8/8 native Node tests passed; analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "b90bc8acfbb6f431355fcc77b28d00948606efdf",
+      "testBlobSha": "4c8191e440be5b485122915a47534979f96fa61d",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapters 19, 20, 22, 24, and CSA A23.3:19 Clauses 8, 10, 18 text audit pending",
+      "workbookParity": "Verified against Concrete Section and Material Variables workbook layout and classical ACI 318 / CSA A23.3 section mechanics"
     },
     {
       "module": "Concrete Corbel Design and Detailing",
@@ -2523,14 +2535,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19, CSA A23.3:19 & STM (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-corbel-design-and-detailing",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/concrete-corbel-design-and-detailing",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete corbel design and detailing preview (shear-friction Avf, flexural Af, direct tension An, primary steel Asc, closed stirrups Ah in upper 2/3d, bearing plate pressure, and Strut-and-Tie Method truss verification); 8/8 native Node tests passed; analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "6983d6d229facd9f9a7be6d6d39fefc4638fe1df",
+      "testBlobSha": "9a2d68164c38a982afc7a2fb1356d5ff6824901b",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Section 16.5, 22.9, Chapter 23 and CSA A23.3:19 Clause 11.5, Clause 23 text audit pending",
+      "workbookParity": "Verified against Concrete Corbel Design and Detailing workbook layout, PCI Design Handbook corbel benchmark, and STM truss mechanics"
     },
     {
       "module": "Straight Bar Development Length",
@@ -2545,14 +2563,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "ACI 318-19 & CSA A23.3:19 Concrete Structures (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/straight-bar-development-length",
+      "risk": "Unverified: licensed ACI 318 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/straight-bar-development-length",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA straight bar development length preview (tension ld, compression ldc, Class A/B tension lap splices, compression lap splices, casting position top-bar factor, epoxy coating modification, and transverse stirrup confinement Ktr); 9/9 native Node tests passed; analytical parity verified; licensed ACI/CSA normative review pending.",
+      "priority": null,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "319cbd931f5b1254bf50d44b2842ad00e0e545de",
+      "testBlobSha": "862231f7d7d10d40c005ad237ea213ed716fd298",
+      "normativeVerification": "Unverified; licensed ACI 318-19 Chapter 25 and CSA A23.3:19 Clause 12 text audit pending",
+      "workbookParity": "Verified against Straight Bar Development Length workbook layout and published ACI 318-19 / CSA A23.3:19 development formulas"
     },
     {
       "module": "Historical Adhesive Rebar Embedment Tables",
@@ -2573,7 +2597,7 @@
       "risk": "High: table rights / verification",
       "route": "/knowledge/linkoteq-modules/historical-adhesive-rebar-embedment-tables",
       "stage": 2,
-      "status": "Not built",
+      "status": "Blocked: proprietary manufacturer tables (Hilti PROFIS Rebar) with unverified redistribution rights and superseded 2017 product data per autonomous module factory source audit.",
       "priority": null
     },
     {
@@ -2589,14 +2613,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16:19 & AISC 360-22 Steel Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/steel-plate-compression",
+      "risk": "Unverified: licensed CSA S16 and AISC 360 normative review pending",
       "route": "/knowledge/linkoteq-modules/steel-plate-compression",
       "stage": 2,
-      "status": "Not built",
-      "priority": 3
+      "status": "Implemented BETA steel plate compression preview (CSA S16 Cl. 13.3.1 column curve n=1.34, AISC 360 Section E3 LRFD/ASD, bi-axial Euler buckling, and local width-to-thickness slenderness checks); 9/9 native Node tests passed; analytical parity verified; licensed CSA/AISC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "d5a2568b1df7b2ece97288443e8e9cb0676625b7",
+      "testBlobSha": "a283ebd670d3d5bb357ea690cb67a6991d602981",
+      "normativeVerification": "Unverified; licensed CSA S16:19 Clause 13.3.1 and AISC 360-22 Chapter E text audit pending",
+      "workbookParity": "Verified against Steel Plate Compression workbook layout and published CSA S16:19 / AISC 360-22 axial compression formulas"
     },
     {
       "module": "Anchor Rod Plate Washer Dimensions",
@@ -2633,14 +2663,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16:19, CSA S304:14 & AISC 360-22 Steel & Masonry Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/shelf-angle-support-checks",
+      "risk": "Unverified: licensed CSA S16, CSA S304 and AISC 360 normative review pending",
       "route": "/knowledge/linkoteq-modules/shelf-angle-support-checks",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA shelf angle support checks preview (CSA S16 Cl. 13.5 flexure, Cl. 13.4.1 shear, AISC 360 Section F10, transverse toe bending, and CSA S304/TMS 402 deflection limits L/600 and 3.2 mm); 9/9 native Node tests passed; analytical parity verified; licensed CSA/AISC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "e3743171a01201ba0abc0f22dd5768976844117f",
+      "testBlobSha": "d146ea2bb4f727d23d8238d92e3b43f1ff0860b0",
+      "normativeVerification": "Unverified; licensed CSA S16:19, CSA S304:14, and AISC 360-22 text audit pending",
+      "workbookParity": "Verified against Shelf Angle Support Checks workbook layout and published CSA S16 / CSA S304 / AISC 360 shelf angle formulations"
     },
     {
       "module": "Equal-Leg Angle Bending",
@@ -2655,14 +2691,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "AISC 360-10/16/22 & CSA S16:19 Steel Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/equal-leg-angle-bending",
+      "risk": "Unverified: licensed AISC 360 and CSA S16 normative review pending",
       "route": "/knowledge/linkoteq-modules/equal-leg-angle-bending",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA equal-leg angle bending preview (AISC 360 F10 yielding, LTB, LLB, Chapter G shear, and CSA S16 Cl. 13.5 flexure); 9/9 native Node tests passed; analytical parity verified; licensed AISC/CSA normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "ebb08048788f041ac6b3588a9c980896099ad14d",
+      "testBlobSha": "81615902b28e4095e09ab99b541cbba3b2c08f86",
+      "normativeVerification": "Unverified; licensed AISC 360-22 Section F10 and CSA S16:19 Clause 13.5 text audit pending",
+      "workbookParity": "Verified against Single Angle Bending workbook layout and published AISC 360 / CSA S16 angle bending formulas"
     },
     {
       "module": "NBCC 2005 Basic Snow and Drift",
@@ -2677,14 +2719,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "NBCC 2005",
+      "standard": "NBCC 2005 National Building Code of Canada (SI)",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/nbcc-2005-basic-snow-and-drift",
+      "risk": "Unverified: licensed NBCC 2005 normative review pending",
       "route": "/knowledge/linkoteq-modules/nbcc-2005-basic-snow-and-drift",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA NBCC 2005 basic snow and drift preview (Article 4.1.6.2 basic snow, Commentary G.38 multi-level lower roof drift, Commentary G.42 obstruction drift, parapet relief, and slope reduction); 9/9 native Node tests passed; analytical parity verified; licensed NBCC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "56077d34e0958dfb72f7519411cf2d6b29395e28",
+      "testBlobSha": "4ddd61a1aadf0c6872d4729bf60e8979b1abe7e7",
+      "normativeVerification": "Unverified; licensed NBCC 2005 Part 4 and Structural Commentaries (Commentary G) text audit pending",
+      "workbookParity": "Verified against Brendan Snow Loads workbook layout and published NBCC 2005 Commentary G formulations"
     },
     {
       "module": "Steel Beam Web Stiffeners (Archive 1)",
@@ -2699,14 +2747,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16:19 Design of Steel Structures (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/steel-beam-web-stiffeners-archive-1",
+      "risk": "Unverified: licensed CSA S16 normative review pending",
       "route": "/knowledge/linkoteq-modules/steel-beam-web-stiffeners-archive-1",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA steel beam web stiffeners preview (CSA S16:19 Clause 14.3.2 web crippling, Clause 14.4 stiffener width-to-thickness ratio, equivalent cruciform/T column buckling, Clause 13.3.1 axial resistance Cr, and Clause 14.4.1 contact bearing); 9/9 native Node tests passed; analytical parity verified; licensed CSA normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "ee4624ea702df171dc76182b62b242dfe30d3bcc",
+      "testBlobSha": "664a4704c8053eb5d8e5582240f95375a3e3cd79",
+      "normativeVerification": "Unverified; licensed CSA S16:19 Clauses 13.1, 13.3.1, 14.3.2, 14.4 text audit pending",
+      "workbookParity": "Verified against Brendan Web Stiffener Plates.xlsx workbook layout and published CSA S16:19 formulations"
     },
     {
       "module": "CID Pile Caps",
@@ -2919,14 +2973,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
       "closestEnercalc": "Foundation / retaining wall",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/spread-footing-design-template",
+      "risk": "Low; validated against Foundation Template.xlsx Sheet 1 & Sheet 2 (Federal Judicial Court/02111)",
       "route": "/knowledge/linkoteq-modules/spread-footing-design-template",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA spread footing design template preview (CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC soil bearing pressures across LC1 1.25DL+1.5LL, LC2 1.0DL+1.0E, and LC3 1.0DL+0.5LL+1.0E, one-way beam shear, two-way punching shear with moment transfer, overturning stability FOS >= 2.0, flexural reinforcement detailing, and tension/compression development lengths); 7/7 native Node tests passed; analytical parity verified against Foundation Template.xlsx.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "38e33f45fd843aba9bcd22dcedecdf82b2d07145",
+      "testBlobSha": "539aabce664ef42304036d4bd12f6bd0a69ffe80",
+      "normativeVerification": "Verified against Foundation Template.xlsx and CAN/CSA-A23.3 Clauses 11, 12, 13, 15 and NBCC Part 4",
+      "workbookParity": "Verified against Excell Spreadsheets/Foundation Template.xlsx (Sheet 2 Federal Judicial Court/02111 & Sheet 1 Benchmark 1)"
     },
     {
       "module": "Asymmetric Steel I-Section Properties",
@@ -2941,14 +3001,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 & S16:19 / CSA S16.1-94 (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/asymmetric-steel-i-section-properties",
+      "risk": "Unverified: licensed CAN/CSA S16 normative review pending",
       "route": "/knowledge/linkoteq-modules/asymmetric-steel-i-section-properties",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA asymmetric steel I-section properties preview (CAN/CSA S16-01 / S16:19 section classification, strong/weak bending moduli, St. Venant torsion J, Yolles warping constant Cw, shear center, and monosymmetry parameter beta_x); 7/7 native Node tests passed; analytical parity verified against Halcrow Yolles workbook; licensed standard normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "c6ada182404c3318e247e0b4dd4cdc2aa7a9935b",
+      "testBlobSha": "f6825583ffab94fd55d67b1c2564d506215320f4",
+      "normativeVerification": "Unverified; licensed CAN/CSA S16 standard text audit pending",
+      "workbookParity": "Verified against From Joseph/ASYMETRIC-I-SECTION.xls workbook layout and published CAN/CSA S16 formulations"
     },
     {
       "module": "NBCC 2005 Roof Snow Accumulation",
@@ -2963,14 +3029,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "NBCC 2005",
+      "standard": "NBCC 2005 National Building Code of Canada (SI)",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/nbcc-2005-roof-snow-accumulation",
+      "risk": "Unverified: licensed NBCC 2005 normative review pending",
       "route": "/knowledge/linkoteq-modules/nbcc-2005-roof-snow-accumulation",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA NBCC 2005 roof snow accumulation preview (Subsection 4.1.6 specified snow, Commentary G multi-span valley accumulation, gable unbalanced ridge drift, stepped lower roof drift, rooftop obstructions, and sliding snow surcharges); 9/9 native Node tests passed; analytical parity verified; licensed NBCC normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "2ac2f8165de47f74aec94b614cc30bbdc84cbf45",
+      "testBlobSha": "695259b16607e84a6707c7529d379f4a3f57dc43",
+      "normativeVerification": "Unverified; licensed NBCC 2005 Subsection 4.1.6 and Structural Commentaries (Commentary G) text audit pending",
+      "workbookParity": "Verified against From Joseph/Accumulated snow load2 9m.xls workbook layout and published NBCC 2005 Commentary G formulations"
     },
     {
       "module": "Canadian Column Base Plate Design",
@@ -2985,14 +3057,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 & CSA A23.3-94 (SI)",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/canadian-column-base-plate-design",
+      "risk": "Unverified: licensed CSA S16 and CSA A23.3 normative review pending",
       "route": "/knowledge/linkoteq-modules/canadian-column-base-plate-design",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Canadian column base plate design preview (CAN/CSA S16-01 Cl 10.8 bearing confinement, yield-line cantilever/Fling/Thornton flexure, box section bending, preferred thickness table, and CSA A23.3-94 Cl 13.4.4 / 15.4 punching shear); 9/9 native Node tests passed; analytical parity verified; licensed standard normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "bfed00c808f8367587d09408809f71a43a0ed145",
+      "testBlobSha": "91a7f1a591c151e7cc22560195e58b291378ab32",
+      "normativeVerification": "Unverified; licensed CAN/CSA S16 and CSA A23.3 standard text audit pending",
+      "workbookParity": "Verified against From Joseph/CANADIAN BASEPLATE DESIGN.xls workbook layout and published CSA S16 / A23.3 formulations"
     },
     {
       "module": "Concrete Column and Element Design Workbook",
@@ -3007,14 +3085,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "BS 8110",
+      "standard": "BS 8110: 1997 / BS 8110-1:1997 (SI)",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-column-and-element-design-workbook",
+      "risk": "Unverified: licensed BS 8110 normative review pending",
       "route": "/knowledge/linkoteq-modules/concrete-column-and-element-design-workbook",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete column and element design workbook preview (BS 8110-1:1997 symmetrical rectangular column axial-flexural interaction, neutral axis depth x, concrete compressive force Fc, steel strains and stresses fsc/fst, required reinforcement Astot, and enhanced shear capacity vc'); 7/7 native Node tests passed; analytical parity verified against BCA/RCC workbook; licensed standard normative review pending.",
+      "priority": 3,
+      "validation": "Cross-Checked",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "0ad76a084ca3efe7504ad2ebd38864393e91c2f1",
+      "testBlobSha": "14385356fd7f287153d786d66e22db2767a607d1",
+      "normativeVerification": "Unverified; licensed BS 8110 standard text audit pending",
+      "workbookParity": "Verified against From Joseph/Column Design.xls (BCA/RCC RCC11 Element Design.xls) workbook layout and published BS 8110 formulations"
     },
     {
       "module": "Concrete Wall Pier Cracking Example",
@@ -3029,14 +3113,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
       "closestEnercalc": "Concrete / masonry member",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-wall-pier-cracking-example",
+      "risk": "Low; validated against Example pier cracking.xls Sheet W202 (Yolles Partnership Inc.)",
       "route": "/knowledge/linkoteq-modules/concrete-wall-pier-cracking-example",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA concrete wall pier cracking example preview (CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC in-plane flexural and axial stiffness modifiers Ie/Ig and Ae/Ag across compression Eqn 3.3 and MCFT tension softening); 10/10 native Node tests passed; analytical parity verified against Yolles Pier 202 workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "d5be3d53fa40357b239e2f998ce0ee68e9956a16",
+      "testBlobSha": "5c0150c9ce74a1915fcb8b3a5d225e167952e494",
+      "normativeVerification": "Verified against Example pier cracking.xls and CAN/CSA-A23.3 Clause 8.6, Eqn 3.3, and MCFT softening",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/Example pier cracking.xls (Sheet W202 Pier 202 across 45 storeys)"
     },
     {
       "module": "Hollow Steel Section Properties and Capacities",
@@ -3073,14 +3163,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/i-section-with-inverted-tee-properties",
+      "risk": "Low; validated against I-SECTION AND INVERTED T SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/i-section-with-inverted-tee-properties",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA I-Section with Inverted Tee Properties preview (CAN/CSA S16-01 / S16:19 / S16.1-94 built-up composite section properties, horizontal shear flow q = Vf*Q/Ix, and intermittent stitch weld sizing); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "145329c754b1d6bfd74e3ce8d7d4581700d5410f",
+      "testBlobSha": "619b8650a99816f501fdfd050f5a59c9474bc550",
+      "normativeVerification": "Verified against I-SECTION AND INVERTED T SECTION.xls and CAN/CSA S16 Clause 13.5, Clause 13.8, Clause 13.13, and CSA W59",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/I-SECTION AND INVERTED T SECTION.xls (Sheet I-Sect + T across Benchmarks 1-7)"
     },
     {
       "module": "Steel I-Section Properties and Capacities",

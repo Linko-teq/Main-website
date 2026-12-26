@@ -34,7 +34,7 @@
   ],
   "publication": "Owner approval required; no automatic publishing in this initial implementation; verify actual permalink before recording publication",
   "seo": "GPT4 adds approved contextual tutorial and verified links to workbook page; GPT8 measures 7/28/90 days",
-  "storage": "private workbook_tutorial_drafts; one draft per scheduled week; never overwrite approved work",
+  "storage": "private workbook_tutorial_drafts; one draft per workbook per week; multiple distinct workbooks allowed for manual and automatic intake; never overwrite approved work",
   "prohibited": [
     "invented calculation results",
     "private workbook disclosure",
