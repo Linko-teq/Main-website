@@ -5,20 +5,23 @@ import vm from "node:vm";
 import ts from "typescript";
 import crypto from "node:crypto";
 import * as flow from "../lib/module-flow.ts";
-import {modules} from "../lib/public-review-catalog.ts";
 function load(file,deps,fetch){
  const exports={};
  const code=ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  vm.runInNewContext(code,{exports,require:key=>{if(!deps[key])throw Error(key);return deps[key]},process:{env:{SUPABASE_SERVICE_ROLE_KEY:"fixture",NEXT_PUBLIC_SUPABASE_URL:"https://example.invalid",ACCESS_REQUEST_FROM_EMAIL:"mock@example.invalid",ACCESS_REQUEST_OWNER_EMAIL:"owner@example.invalid",LINKOTEQ_SMTP_APP_PASSWORD:"fixture",VERCEL_ENV:"production",MODULE_CATALOG_READ_TOKEN:"fixture"}},fetch,AbortSignal,Response,Request,Buffer,URL,File});
  return exports;
 }
-test("catalog uses private GitHub data and drops unknown fields and unsafe links",async()=>{
- const api=load("lib/module-registry.ts",{"./public-review-catalog":{modules}},async url=>{
- assert.match(url,/dehghoon\/linkoteq-modules\/contents\/catalog.json/);
- return Response.json([{slug:"example",title:"Example",category:"Steel",status:"preview",secret:"private",url:"https://example.invalid"}]);
- });
+test("module registry exposes only validated records and never grants preview entitlement",async()=>{
+ const upstream={schemaVersion:1,synchronization:"live",sourceRevision:"a".repeat(40),lastSuccessfulSync:"2026-12-19T18:00:00Z",error:null,
+  products:[{id:"module:example",slug:"example",title:"Example",category:"Steel",
+    lifecycle:"Development Preview",url:null,canonicalUrl:null,entitlement:"unverified",liveVerification:"unverified",
+    sourceRevision:"a".repeat(40),secret:"must not leak"}]};
+ const api=load("lib/module-registry.ts",{"./unified-product-catalog-server":{unifiedCatalog:async()=>upstream}},async()=>{throw Error("unexpected network")});
  const [row]=await api.moduleRows();
- assert.equal(row.available,false);assert.ok(!row.secret&&!row.url);
+ assert.equal(row.available,false);assert.equal(row.synchronization,"live");
+ assert.equal(row.sourceRevision,"a".repeat(40));assert.equal(row.lifecycle,"Development Preview");
+ assert.ok(!row.secret&&!row.url&&!row.canonicalUrl);
+ assert.equal((await api.moduleCatalog()).synchronization,"live");
 });
 test("isolated submission, two notices, tracking, owner review, P1, validation and release",async()=>{
  const events=[],sent=[],row={id:crypto.randomUUID(),created_at:new Date().toISOString(),revision:0,module_request_events:events};

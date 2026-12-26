@@ -1,0 +1,43 @@
+name: CAT-001 sanitized catalog acceptance
+on:
+  pull_request:
+    paths:
+      - 'lib/unified-product-*.ts'
+      - 'lib/module-registry.ts'
+      - 'lib/linkoteq-modules/catalog.ts'
+      - 'lib/linkoteq-modules/readiness.ts'
+      - 'lib/workbooks/**'
+      - 'lib/tool-access/catalog.ts'
+      - 'lib/tool-discovery.ts'
+      - 'lib/catalog-chat.ts'
+      - 'app/components/home-agent.tsx'
+      - 'app/tools/**'
+      - 'app/knowledge/linkoteq-modules/**'
+      - 'app/learning/tutorials/**'
+      - 'app/api/admin/access-manager/**'
+      - 'app/admin/access-manager/ProductCatalogHealth.tsx'
+      - 'lib/command-center/runtime-acceptance.ts'
+      - 'app/api/product-catalog/**'
+      - 'app/api/catalog-chat/**'
+      - 'tests/cat-001-catalog.test.mjs'
+      - 'tests/cat-001-reconciliation.test.mjs'
+      - 'tests/runtime-acceptance.test.mjs'
+      - 'scripts/sync-catalog-observation.mjs'
+      - 'scripts/audit-catalog-workbooks.mjs'
+      - 'supabase/sql/cat_001_source_snapshot.sql'
+      - 'tests/module-lifecycle.test.mjs'
+      - '.github/workflows/cat-001-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --experimental-strip-types --test tests/cat-001-catalog.test.mjs tests/cat-001-reconciliation.test.mjs tests/module-lifecycle.test.mjs tests/runtime-acceptance.test.mjs
+      - run: npm run typecheck

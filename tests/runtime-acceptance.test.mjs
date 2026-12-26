@@ -7,7 +7,7 @@ import { computeCanonicalCatalogRevision, buildCatalogObservation } from "../scr
 
 const fixedNow = () => new Date("2026-12-25T04:30:00.000Z");
 const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
-const canonicalRev = computeCanonicalCatalogRevision(process.cwd());
+const canonicalRev = computeCanonicalCatalogRevision([]);
 
 const baseDeps = {
   authenticate: async () => ({ ok: true, identityKind: "scoped_role4", subjectId: "role4-emp-1" }),
@@ -34,6 +34,7 @@ test("schema & producer compatibility: SQL uses SECURITY INVOKER, no retired run
   assert.doesNotMatch(routeSrc, /x-linkoteq-executor/);
 
   const obs = buildCatalogObservation({
+    canonicalRevision:canonicalRev, businessAgentEvidence:"fixture:independent-host-readback",
     deployedRevision: canonicalRev,
     businessAgentRevision: canonicalRev,
     sourceProvenance: "github:test-sha",
@@ -114,8 +115,8 @@ test("unauthorized access, cross-role rejection, GPT-10 decoupling, and stale ca
 });
 
 test("fail-closed: missing observedAt, missing catalog inputs, no runner dependency, and SQL producers", async () => {
-  assert.throws(() => buildCatalogObservation({ deployedRevision: "", businessAgentRevision: canonicalRev, sourceProvenance: "github:abc" }), /missing_deployed_catalog_revision/);
-  assert.throws(() => buildCatalogObservation({ deployedRevision: canonicalRev, businessAgentRevision: "", sourceProvenance: "github:abc" }), /missing_business_agent_catalog_revision/);
+  assert.throws(() => buildCatalogObservation({ canonicalRevision:canonicalRev,businessAgentEvidence:"fixture",deployedRevision: "", businessAgentRevision: canonicalRev, sourceProvenance: "github:abc" }), /missing_deployed_catalog_revision/);
+  assert.throws(() => buildCatalogObservation({ canonicalRevision:canonicalRev,businessAgentEvidence:"fixture",deployedRevision: canonicalRev, businessAgentRevision: "", sourceProvenance: "github:abc" }), /missing_business_agent_catalog_revision/);
 
   const GETMissingCatTs = createRuntimeAcceptanceRoute(
     { ...baseDeps, readCatalogSync: async () => ({ canonicalRevision: canonicalRev, deployedRevision: canonicalRev, businessAgentRevision: canonicalRev, observedAt: null, error: null }) },

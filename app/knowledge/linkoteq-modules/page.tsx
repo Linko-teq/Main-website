@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { route } from "@/lib/public-review-catalog";
-import { moduleRows } from "@/lib/module-registry";
+import { moduleCatalog } from "@/lib/module-registry";
 import { isLinkoteqModuleCategory } from "@/lib/linkoteq-modules/catalog";
 import {
   getModuleReadiness,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical },
 };
 
-export const revalidate = 900;
+export const dynamic = "force-dynamic";
 
 function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
   if (readiness === "VALIDATED") return styles.pillValidated;
@@ -33,8 +33,9 @@ function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
 }
 
 export default async function LinkoteqModulesPage() {
-  const upstreamRows = await moduleRows();
-  const upstreamBySlug = new Map(upstreamRows.map((row) => [row.slug, row]));
+  const catalog = await moduleCatalog();
+  const moduleRows = catalog.products.filter((row) => row.id.startsWith("module:"));
+  const upstreamBySlug = new Map(moduleRows.map((row) => [row.slug, row]));
   const counts = summarizeReadinessCounts();
 
   const mergedModules = MODULE_READINESS_RECORDS.map((record) => {
@@ -72,6 +73,15 @@ export default async function LinkoteqModulesPage() {
             engineering readiness classification (<strong>VALIDATED</strong>, <strong>BETA</strong>,
             or <strong>INCOMPLETE</strong>). No module in this collection is approved for
             unrestricted professional structural design or search indexing.
+          </p>
+          <p>
+            Catalog synchronization: <strong>{catalog.synchronization}</strong>.{" "}
+            {catalog.lastSuccessfulSync
+              ? `Last successful sync: ${catalog.lastSuccessfulSync}.`
+              : "No successful upstream synchronization verified."}{" "}
+            Upstream module candidates: {catalog.reconciliation.upstream??"unverified"} (source revision:{" "}
+            <code>{catalog.sourceRevision ?? "Unverified"}</code>) vs {counts.total} classified
+            website routes. {catalog.reconciliation.websiteOnly??"unverified"} website-only and {catalog.reconciliation.upstreamOnly??"unverified"} upstream-only records.
           </p>
           <div className={styles.heroLinks}>
             <a className={styles.secondaryLink} href="/learning/workbooks">
