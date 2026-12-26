@@ -2575,6 +2575,59 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "spread-footing-design-template",
+  "title": "Spread Footing Design Template — CSA A23.3 & NBCC Preview",
+  "category": "Foundation",
+  "sourceWorkbook": "Excell Spreadsheets/Foundation Template.xlsx",
+  "summary": "Calculates soil bearing pressures across ULS combinations (LC1 1.25DL+1.5LL, LC2 1.0DL+1.0E, LC3 1.0DL+0.5LL+1.0E), one-way beam action shear, two-way punching shear with moment transfer (polar moment Jc and fraction gamma_v), overturning stability (FOS >= 2.0), and flexural reinforcement detailing for reinforced concrete spread footings per CAN/CSA-A23.3 and NBCC Part 4.",
+  "readiness": "Page proposal",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/spread-footing-design-template-application.svg",
+    "alt": "Spread Footing Design Template Application Artwork",
+    "caption": "Engineering schematic of reinforced concrete spread footing designed per CAN/CSA-A23.3 and NBCC Part 4.",
+    "width": 1200,
+    "height": 675
+  },
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Spread Footing Design Template (Foundation Template.xlsx)",
+    "sourceUrl": "/learning/workbooks/spread-footing-design-template",
+    "referenceUrl": "/learning/workbooks/spread-footing-design-template",
+    "version": "1.0.0",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
+    "clauses": "CSA A23.3 Clause 15 (Footings), Clause 13.4.4 (Punching shear), Clause 13.4.5 (Moment transfer), Clause 11.3 (One-way shear), Clause 12.2 & 12.3 (Development lengths), NBCC Part 4 (Load combinations)",
+    "units": "Metric: kN, kN·m, m, mm, kPa, MPa",
+    "assumptions": [
+      "Rigid footing behavior with linear or planar soil bearing reaction distribution.",
+      "Soil overburden and footing self-weight included as dead load in gross bearing and overturning resistance.",
+      "Critical section for one-way shear located at distance d from pier faces per CSA A23.3 Clause 11.3.",
+      "Critical perimeter for two-way punching shear located at distance d/2 from pier faces per Clause 13.4.4.",
+      "Unbalanced moment transfer by eccentric shear stress fraction gamma_v per Clause 13.4.5."
+    ],
+    "limitations": [
+      "Footing is assumed symmetric about the y-axis (pier centered along y); eccentricities along x are handled via parallel axis theorem.",
+      "Soil bearing capacity is assumed uniform under concentric axial load; gross pressures must remain positive (no uplift).",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction."
+    ],
+    "validation": "Benchmark-Validated",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 7,
+      "source": "Foundation Template.xlsx (Sheet 2 Federal Judicial Court/02111 & Sheet 1 Benchmark 1)",
+      "expected": "Benchmark 2 (4.0x6.0m, P_DL=1000kN, P_LL=200kN, Mx=-500kNm, My=100kNm): Af = 24.0 m², d = 535.5 mm, q_over = 30.4 kPa, LC1 q_gross = 102.58 kPa, LC2 edges [51.23, 82.48, 78.32, 65.82] kPa, LC2 FOS edge 2 = 8.38, edge 3 = 34.59, one-way Vf = 765.8 kN ≤ Vc = 1191.9 kN, punching b0 = 5642 mm, vc = 1.315 MPa, Vr = 3971.6 kN, Vf = 1422.5 kN, combined Vf = 1498.0 kN, flexure Mx = 1582.3 kNm -> 33 No. 20 @ 118 mm c/c, My = 511.6 kNm -> 24 No. 20 @ 246 mm c/c, ld = 520 mm (no hooks req).",
+      "actual": "All 7 native Node tests passed; exact analytical parity verified for soil bearing pressures, overturning stability, one-way and punching shear resistances, moment transfer, flexural reinforcement, and development lengths.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "38e33f45fd843aba9bcd22dcedecdf82b2d07145",
+      "status": "Node v22.23.5: 7/7 PASS.",
+      "untested": "High groundwater uplift buoyant reduction, deep frost heave protection, and non-linear subgrade reaction finite element modeling.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/spread-footing-design-template.md"
+    }
+  }
+},
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
