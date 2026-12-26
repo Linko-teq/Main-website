@@ -335,6 +335,11 @@ export const modules = [
     "slug": "plated-i-section-properties-and-flexural-capacity",
     "title": "Plated I-Section Properties and Flexural Capacity — CAN/CSA S16 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "wind-acceleration-by-simiu-miyata",
+    "title": "Wind Acceleration by Simiu & Miyata",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
