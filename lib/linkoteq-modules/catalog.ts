@@ -2679,6 +2679,57 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+  {
+    slug: "i-section-with-inverted-tee-properties",
+    title: "I-Section with Inverted Tee Properties — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/I-SECTION AND INVERTED T SECTION.xls",
+    summary: "Calculates built-up section properties, elastic/factored moment capacities, interface horizontal shear flow (q = Vf*Q/Ix), and intermittent weld sizing for wide-flange beams reinforced with an inverted structural tee per CAN/CSA S16.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/i-section-with-inverted-tee-properties-application.svg",
+      alt: "I-Section with Inverted Tee Properties Application Artwork",
+      caption: "Engineering schematic of built-up steel I-beam with welded inverted tee, illustrating composite neutral axis shift and CSA S16 intermittent stitch weld sizing.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties I and inverted T sections (I-SECTION AND INVERTED T SECTION.xls)",
+      sourceUrl: "/learning/workbooks/i-section-with-inverted-tee-properties",
+      referenceUrl: "/learning/workbooks/i-section-with-inverted-tee-properties",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "CAN/CSA S16 Clause 13.5 & 13.6 (Flexural resistance), Clause 13.8 & 18 (Horizontal shear flow q = Vf*Q/Ix), Clause 13.13 (Intermittent stitch welds), CSA W59 (Fillet weld resistance vr = 0.153*D kN/mm)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, MPa, kN/m",
+      assumptions: [
+        "Fully laterally supported built-up member with vertical axis of symmetry (Y-Y) passing through webs of both base beam and tee.",
+        "Linear elastic strain distribution across combined depth with complete composite interaction at interface.",
+        "Interface horizontal shear transferred by double longitudinal fillet welds (one on each side of the tee stem).",
+        "End weld length designed to develop the full tensile yield capacity of the attached tee section (Tr = phi * A2 * Fy)."
+      ],
+      limitations: [
+        "Applies to flexure in the plane of the web; for unbraced spans exceeding Lu, lateral-torsional buckling per CSA S16 Clause 13.6 must be evaluated.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "I-SECTION AND INVERTED T SECTION.xls (Sheet I-Sect + T, Joseph Fu / Chad Urbshott / S. Smith, Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (W610x125 + WT305x50.5, Vf=500kN): h=914mm, A=22380mm², yb=454.43mm, Ix=2337.35×10⁶mm⁴, Sxt=5085.90×10³mm³, Sxb=5143.52×10³mm³, Iy=54.0×10⁶mm⁴, Mrx=1602.06kNm, Q=2441831mm³, q=0.5224kN/mm, L_end=1111.76mm -> 1125mm, Lw@300mm=85.35mm -> 100mm.",
+        actual: "All 9 native Node tests passed; exact analytical parity verified against 7 Halcrow Yolles workbook benchmarks across shear demands Vf = 500 to 1000 kN.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "145329c754b1d6bfd74e3ce8d7d4581700d5410f",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Cyclic fatigue under moving crane wheel wheelpoint loads and non-uniform pre-stress under partial retrofitting.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/i-section-with-inverted-tee-properties.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

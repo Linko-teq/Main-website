@@ -3163,14 +3163,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/i-section-with-inverted-tee-properties",
+      "risk": "Low; validated against I-SECTION AND INVERTED T SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/i-section-with-inverted-tee-properties",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA I-Section with Inverted Tee Properties preview (CAN/CSA S16-01 / S16:19 / S16.1-94 built-up composite section properties, horizontal shear flow q = Vf*Q/Ix, and intermittent stitch weld sizing); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "145329c754b1d6bfd74e3ce8d7d4581700d5410f",
+      "testBlobSha": "619b8650a99816f501fdfd050f5a59c9474bc550",
+      "normativeVerification": "Verified against I-SECTION AND INVERTED T SECTION.xls and CAN/CSA S16 Clause 13.5, Clause 13.8, Clause 13.13, and CSA W59",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/I-SECTION AND INVERTED T SECTION.xls (Sheet I-Sect + T across Benchmarks 1-7)"
     },
     {
       "module": "Steel I-Section Properties and Capacities",
