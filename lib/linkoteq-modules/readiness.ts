@@ -1535,6 +1535,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add web crippling and bearing stiffener checks for concentrated point loads.",
     ],
   },
+  {
+    slug: "steel-i-section-properties-and-capacities",
+    title: "Steel I-Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and shear capacities for hot-rolled wide-flange shapes and welded plate girders.",
+    engineFiles: ["lib/linkoteq-modules/steel-i-section-properties-and-capacities.ts"],
+    engineBlobSha: "43bb5914b28327465c796e6d266dbe464906590a",
+    testSuite: "tests/linkoteq-modules-steel-i-section-properties-and-capacities.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 5 Halcrow Yolles workbook benchmarks (I-SECTION.xls).",
+    limitations: [
+      "Applies to doubly symmetric I-sections; for monosymmetric sections refer to the asymmetric I-section module.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add iterative effective section modulus algorithm for slender Class 4 web and flange elements.",
+      "Add web crippling and localized flange yielding checks for concentrated bearing loads.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

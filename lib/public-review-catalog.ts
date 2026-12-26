@@ -320,6 +320,11 @@ export const modules = [
     "slug": "hollow-steel-section-properties-and-capacities",
     "title": "Hollow Steel Section Properties and Capacities — CAN/CSA S16 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "steel-i-section-properties-and-capacities",
+    "title": "Steel I-Section Properties and Capacities — CAN/CSA S16 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

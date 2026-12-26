@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Steel I-Section Properties and Capacities Application Artwork</title>
+  <desc id="description">Engineering schematic of structural hot-rolled and welded steel I-sections illustrating CAN/CSA S16 section classification, flexural resistance, lateral-torsional buckling, column buckling, and shear resistance.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="steelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="flangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL STEEL · CANADIAN S16 LIMIT STATES DESIGN (METRIC)</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Steel I-Section Properties and Capacities: CSA S16 Classification, Flexure, Compression &amp; Shear</text>
+
+  <!-- Panel 1: I-Section Cross-Section Anatomy & S16 Classification -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. SECTION ANATOMY &amp; S16 CLASSIFICATION (CLASS 1–4)</text>
+
+  <!-- Section Drawing -->
+  <!-- Top Flange -->
+  <rect x="195" y="155" width="245" height="30" rx="3" fill="url(#flangeGrad)" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="317" y="174" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Top Flange: b × t</text>
+
+  <!-- Dimension line b -->
+  <line x1="195" y1="145" x2="440" y2="145" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="195" y1="140" x2="195" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="440" y1="140" x2="440" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="317" y="140" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Flange Width b</text>
+
+  <!-- Web -->
+  <rect x="307" y="185" width="21" height="240" fill="url(#steelGrad)" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="345" y="310" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Web w × h</text>
+
+  <!-- Bottom Flange -->
+  <rect x="195" y="425" width="245" height="30" rx="3" fill="url(#flangeGrad)" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="317" y="444" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Bottom Flange: b × t</text>
+
+  <!-- Dimension line d -->
+  <line x1="170" y1="155" x2="170" y2="455" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="165" y1="155" x2="175" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="165" y1="455" x2="175" y2="455" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="155" y="310" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" transform="rotate(-90 155 310)">Total Depth d</text>
+
+  <!-- Elastic & Plastic Neutral Axis -->
+  <line x1="140" y1="305" x2="495" y2="305" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="450" y="298" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10" font-weight="700">X-X Axis</text>
+
+  <!-- Slenderness Callout Badges -->
+  <rect x="75" y="480" width="485" height="65" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="90" y="502" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Flange Slenderness (Unstiffened Element in Compression):</text>
+  <text x="90" y="520" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Class 1: b/(2t) ≤ 145/√Fy  ·  Class 2: ≤ 170/√Fy  ·  Class 3: ≤ 200/√Fy</text>
+  <text x="90" y="535" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10">Web Slenderness: h/w ≤ (1100/√Fy)(1 - 0.39 Cf/Cy) for Class 1 plastic design</text>
+
+  <rect x="75" y="555" width="485" height="70" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="90" y="575" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Geometric Properties Formulations:</text>
+  <text x="90" y="593" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Ix = [2·(b·t³/12 + b·t·((d-t)/2)²) + w·h³/12] · 10⁻⁶  ·  Sx = 2·Ix·10³/d</text>
+  <text x="90" y="609" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Iy = [2·(t·b³/12) + h·w³/12] · 10⁻⁶  ·  Cw = (Iy·10⁶·(d-t)²/4) · 10⁻⁹</text>
+
+  <!-- Panel 2: S16 Design Capacities & Buckling States -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. LIMIT STATES CAPACITIES: FLEXURE, AXIAL &amp; SHEAR</text>
+
+  <!-- Box A: Flexure & LTB -->
+  <rect x="635" y="145" width="495" height="150" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="168" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="11" font-weight="700">A. FACTORED MOMENT RESISTANCE (Mrx, CSA S16 Cl. 13.5 &amp; 13.6)</text>
+  <text x="650" y="188" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10">Plastic Moment: Mp = Zx·Fy/1000 (kN·m)  ·  Yield: My = Sx·Fy/1000 (kN·m)</text>
+  <text x="650" y="206" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Lateral-Torsional Buckling Moment (Mu):</text>
+  <text x="665" y="224" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">Mu = (ω₂·π/Lu) · √[E·Iy·G·J + (π·E/Lu)²·Iy·Cw] · 10⁻⁶ (kN·m)</text>
+  <text x="650" y="246" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">For Class 1 &amp; 2: If Mu &gt; 0.67 Mp: Mrx = min[0.9 Mp, 1.15·0.9 Mp·(1 - 0.28 Mp/Mu)]</text>
+  <text x="650" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Else: Mrx = 0.90 Mu  ·  Fully braced (Lu = 0): Mrx = 0.90 Mp</text>
+  <text x="650" y="282" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">For Class 3: Yield moment transition My governs flexural resistance</text>
+
+  <!-- Box B: Compression & Column Buckling -->
+  <rect x="635" y="305" width="495" height="150" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="328" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">B. FACTORED AXIAL COMPRESSIVE RESISTANCE (Cr, CSA S16 Cl. 13.3)</text>
+  <text x="650" y="348" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Slenderness Parameter: λ = (K·Lu / ry) · √(Fy / (π²·E))</text>
+  <text x="650" y="366" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">Euler Buckling Load: Ce = π²·E·Iy·10⁶ / (Lu² · 1000) (kN)</text>
+  <text x="650" y="386" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10">Compressive Resistance: Cr = min[Ce, 0.90·A·Fy·(1 + λ²ⁿ)⁻¹/ⁿ / 1000]</text>
+  <text x="650" y="406" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Rolled Sections (Type R): n = 1.34  ·  Welded Plate Girders (Type G): n = 2.24</text>
+  <text x="650" y="424" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Class 4 slender sections require effective area reduction Ae per Cl. 13.3.3</text>
+  <text x="650" y="442" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Axial compression demand-to-capacity check: Cf / Cr ≤ 1.0</text>
+
+  <!-- Box C: Single Web Shear Resistance -->
+  <rect x="635" y="465" width="495" height="160" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="488" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">C. FACTORED WEB SHEAR RESISTANCE (Vr, CSA S16 Cl. 13.4.1)</text>
+  <text x="650" y="508" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Web Shear Area: Aw = d·w for hot-rolled shapes  ·  Aw = h·w for welded girders</text>
+  <text x="650" y="526" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Aspect Ratio a/h: kv = 4.0 + 5.34/(a/h)² if a/h &lt; 1, else 5.34 + 4.0/(a/h)²</text>
+  <text x="650" y="546" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">End Panel (Vr,end): No tension field action permitted (Ft = 0)</text>
+  <text x="650" y="564" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">Internal Panel (Vr,int): Post-buckling tension field reserve included (Ft &gt; 0)</text>
+  <text x="650" y="584" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10">Factored Resistance: Vr = 0.90 · Aw · Fs / 1000 (kN)</text>
+  <text x="650" y="602" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Transverse stiffener spacing: aEnd = 500 mm, aInt = 5000 mm (configurable)</text>
+</svg>
