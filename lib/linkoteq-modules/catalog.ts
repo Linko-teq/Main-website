@@ -2730,6 +2730,57 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "hollow-steel-section-properties-and-capacities",
+    title: "Hollow Steel Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/HOLLOW-SECTION.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and dual-web shear capacities for hollow structural sections and built-up box girders.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/hollow-steel-section-properties-and-capacities-application.svg",
+      alt: "Hollow Steel Section Properties and Capacities Application Artwork",
+      caption: "Engineering schematic of structural hollow steel box section, illustrating CSA S16 section classification, major/minor inertia, Bredt torsional constant, column buckling, and dual-web shear resistance.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties/Capacities of Hollow Sections (HOLLOW-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/hollow-steel-section-properties-and-capacities",
+      referenceUrl: "/learning/workbooks/hollow-steel-section-properties-and-capacities",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.3 (Factored compression Cr), Clause 13.5 & 13.6 (Factored moment Mrx & LTB moment Mu with Cw = 0), Clause 13.4.1.3 & 13.4.1.4 (Dual-web shear resistances Vr,end & Vr,int)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, MPa, kN/m, kg/m",
+      assumptions: [
+        "Closed prismatic rectangular hollow section or built-up steel box section with dual vertical webs.",
+        "Section classification evaluated per CAN/CSA S16 Clause 11 for flange under uniform compression and webs under combined flexure and axial load.",
+        "St. Venant torsional constant J evaluated using Bredt's thin-walled single-cell formula; warping constant Cw is zero.",
+        "Dual-web shear design distinguishes between end panels without tension field action (Ft = 0) and interior panels with tension field action."
+      ],
+      limitations: [
+        "Applies to doubly symmetric rectangular hollow sections; for Class 4 slender sections, effective width/modulus reduction per CSA S16 Clause 13.5 is required.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "HOLLOW-SECTION.xls (Sheet HSS_SECT, S. Smith / D. Tong / Joseph Fu, Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (HSS 305x203x12.7mm, Fy=350MPa): A=12258mm², Wt=0.944kN/m, Ix=156.33×10⁶mm⁴, Sx=1025.78×10³mm³, Iy=82.24×10⁶mm⁴, J=162967×10³mm⁴, Mp=437.33kNm, My=359.02kNm, Mu=18053.5kNm, Mrx=393.60kNm, Cr=3621.89kN, Vr=1475.42kN.",
+        actual: "All 9 native Node tests passed; exact analytical parity verified against 4 Halcrow Yolles workbook benchmarks across standard, heavy box, and box girder geometries.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "c90721b0ea7bd15895d284127f973f3cdde51e96",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Class 4 post-buckling effective width iterative iterations and localized web crippling under concentrated bearing loads.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/hollow-steel-section-properties-and-capacities.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

@@ -131,4 +131,3 @@ test("consumer routes share schema and revision contract",()=>{
  assert.match(code("app/learning/tutorials/page.tsx"),/unifiedCatalog\(/);
  assert.match(code("docs/SEO_COMMAND_CENTER.md"),/CAT-001 unified catalog consumption/);
 });
-

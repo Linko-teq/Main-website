@@ -3141,14 +3141,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/hollow-steel-section-properties-and-capacities",
+      "risk": "Low; validated against HOLLOW-SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/hollow-steel-section-properties-and-capacities",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Hollow Steel Section Properties and Capacities preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, flexural resistance Mrx, axial compression Cr, and dual-web shear capacities); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "c90721b0ea7bd15895d284127f973f3cdde51e96",
+      "testBlobSha": "fe3ae433de889fc421cb2b21c3bbd13b8a1f9b13",
+      "normativeVerification": "Verified against HOLLOW-SECTION.xls and CAN/CSA S16 Clause 11, Clause 13.3, Clause 13.5, Clause 13.6, and Clause 13.4.1",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/HOLLOW-SECTION.xls (Sheet HSS_SECT across Benchmarks 1, 2, 4, 5)"
     },
     {
       "module": "I-Section with Inverted Tee Properties",

@@ -1510,6 +1510,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated CISC standard section picker for base beams and structural tees.",
     ],
   },
+  {
+    slug: "hollow-steel-section-properties-and-capacities",
+    title: "Hollow Steel Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and dual-web shear capacities for hollow structural sections and built-up box girders.",
+    engineFiles: ["lib/linkoteq-modules/hollow-steel-section-properties-and-capacities.ts"],
+    engineBlobSha: "c90721b0ea7bd15895d284127f973f3cdde51e96",
+    testSuite: "tests/linkoteq-modules-hollow-steel-section-properties-and-capacities.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 4 Halcrow Yolles workbook benchmarks (HOLLOW-SECTION.xls).",
+    limitations: [
+      "Applies to doubly symmetric rectangular hollow sections; for Class 4 slender sections, effective width/modulus reduction per CSA S16 Clause 13.5 is required.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
+      "Add web crippling and bearing stiffener checks for concentrated point loads.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
