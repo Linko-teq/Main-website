@@ -1583,6 +1583,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
     ],
   },
+  {
+    slug: "plated-i-section-properties-and-flexural-capacity",
+    title: "Plated I-Section Properties and Flexural Capacity — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with four internal cover plates.",
+    engineFiles: ["lib/linkoteq-modules/plated-i-section-properties-and-flexural-capacity.ts"],
+    engineBlobSha: "3d4f8bb88a0cb8f50ead6126b8421e540d977c02",
+    testSuite: "tests/linkoteq-modules-plated-i-section-properties-and-flexural-capacity.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-26); exact analytical parity verified across all 5 Halcrow Yolles workbook benchmarks (PLATED-I-SECTION.xls).",
+    limitations: [
+      "Applies to I-sections with four internal flange reinforcing plates; for external cover plates refer to i-section-with-top-and-bottom-cover-plates.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add fatigue category E/E' stress range verification for cover plate termination details under cyclic crane/bridge loading.",
+      "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

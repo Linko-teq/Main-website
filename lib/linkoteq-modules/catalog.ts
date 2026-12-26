@@ -2883,6 +2883,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "plated-i-section-properties-and-flexural-capacity",
+    title: "Plated I-Section Properties and Flexural Capacity — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/PLATED-I-SECTION.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with four internal cover plates.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/plated-i-section-properties-and-flexural-capacity-application.svg",
+      alt: "Plated I-Section Properties and Flexural Capacity Application Artwork",
+      caption: "Engineering schematic of wide-flange steel beam reinforced with four internal cover plates, showing double symmetry, longitudinal shear flow q = Vf Q / Ix, and CSA S16 intermittent stitch and end development fillet weld detailing.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties Plated I Sections (PLATED-I-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/plated-i-section-properties-and-flexural-capacity",
+      referenceUrl: "/learning/workbooks/plated-i-section-properties-and-flexural-capacity",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.5 & 13.6 (Factored moment Mrx, multi-material Mp & My, LTB moment Mu with Cw and J), Clause 13.4.1 (Factored web shear resistances Vr,end & Vr,int), Clause 13.13 (Fillet weld shear resistance under horizontal shear flow q = Vf*Q/Ix), Clause 19 (Built-up member stitch weld detailing)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, 10⁹ mm⁶, MPa, kN/mm, kg/m",
+      assumptions: [
+        "Base beam is hot-rolled wide flange (W, S, M) or welded plate girder (WWF) reinforced with four internal rectangular plates inside the flanges.",
+        "Doubly symmetric cross-section preserves CNA and PNA at exact mid-depth (d/2) with zero vertical neutral axis shift.",
+        "Total section depth Dtot = d remains unchanged, maintaining architectural and service clearances.",
+        "Multi-material yield moments account for distinct steel grades between base beam (Fyb) and plates (Fyp).",
+        "Fillet welds designed for longitudinal shear flow q = Vf*Q/Ix with end development length Lend for full plate force transfer."
+      ],
+      limitations: [
+        "Applies to I-sections with four internal flange reinforcing plates; for external cover plates refer to i-section-with-top-and-bottom-cover-plates.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 8,
+        source: "PLATED-I-SECTION.xls (Halcrow Yolles / Joseph Fu / CEU / KAT, Project T02N600)",
+        expected: "Benchmark 1 (W610X341 + 4x 80x30 plates): Atot=53039.5mm², Ix=3880.00×10⁶mm⁴, Zx=13632.8×10³mm³, Mrx=4294.32kNm, q=0.1848kN/mm, Lend=425mm, L300=50mm.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 5 Halcrow Yolles workbook benchmarks (BM1 through BM5) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "3d4f8bb88a0cb8f50ead6126b8421e540d977c02",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Cover plate termination fatigue category E/E' cyclic range stress checks and Class 4 slender web post-buckling effective section reductions.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/plated-i-section-properties-and-flexural-capacity.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
