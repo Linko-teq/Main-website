@@ -3269,14 +3269,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/i-section-with-top-and-bottom-cover-plates",
+      "risk": "Low; validated against PLATED-I-SECTION-TOPANDBOTTOM.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/i-section-with-top-and-bottom-cover-plates",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA I-Section with Top and Bottom Cover Plates preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, multi-material plastic modulus Zx, flexural resistance Mrx, and interface shear weld detailing); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "74b648e23ba49e8705e36fe7128e7dd11f3030ec",
+      "testBlobSha": "5e7628beb21d433fd5d6bd8d7c70d6a85fe06310",
+      "normativeVerification": "Verified against PLATED-I-SECTION-TOPANDBOTTOM.xls and CAN/CSA S16 Clause 11, Clause 13.5, Clause 13.6, Clause 13.4.1, and Clause 13.13.2.2",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/PLATED-I-SECTION-TOPANDBOTTOM.xls (Project T02N600 across Benchmarks 1-6)"
     },
     {
       "module": "Plated I-Section Properties and Flexural Capacity",
