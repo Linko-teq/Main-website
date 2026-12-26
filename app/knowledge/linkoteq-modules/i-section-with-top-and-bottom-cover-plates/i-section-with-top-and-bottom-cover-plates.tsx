@@ -50,10 +50,10 @@ function toDraft(src: ISectionWithCoverPlatesInput): Record<ScalarDraftKey, stri
     baseBeamSy10e3Mm3: String(src.baseBeamSy10e3Mm3 ?? ""),
     baseBeamZy10e3Mm3: String(src.baseBeamZy10e3Mm3 ?? ""),
     beamYieldStrengthFyMpa: String(src.beamYieldStrengthFyMpa ?? 350),
-    topPlateWidthB1Mm: String(src.topPlateWidthB1Mm),
-    topPlateThicknessT1Mm: String(src.topPlateThicknessT1Mm),
-    bottomPlateWidthB2Mm: String(src.bottomPlateWidthB2Mm),
-    bottomPlateThicknessT2Mm: String(src.bottomPlateThicknessT2Mm),
+    topPlateWidthB1Mm: String(src.topPlateWidthB1Mm ?? 0),
+    topPlateThicknessT1Mm: String(src.topPlateThicknessT1Mm ?? 0),
+    bottomPlateWidthB2Mm: String(src.bottomPlateWidthB2Mm ?? 0),
+    bottomPlateThicknessT2Mm: String(src.bottomPlateThicknessT2Mm ?? 0),
     plateYieldStrengthFyMpa: String(src.plateYieldStrengthFyMpa ?? 300),
     filletWeldSizeDMm: String(src.filletWeldSizeDMm ?? 6),
     unsupportedLengthLuMm: String(src.unsupportedLengthLuMm ?? 0),
@@ -223,7 +223,7 @@ export default function ISectionWithCoverPlatesWorkspace() {
             className={selectedPresetId === key ? styles.presetBtnActive : styles.presetBtn}
             onClick={() => applyPreset(key)}
           >
-            {p.baseBeamDesignation} ({p.topPlateWidthB1Mm > 0 ? `${p.topPlateWidthB1Mm}x${p.topPlateThicknessT1Mm}` : "No Top"} / {p.bottomPlateWidthB2Mm}x{p.bottomPlateThicknessT2Mm})
+            {p.baseBeamDesignation} ({((p.topPlateWidthB1Mm ?? 0) > 0 && (p.topPlateThicknessT1Mm ?? 0) > 0) ? `${p.topPlateWidthB1Mm}x${p.topPlateThicknessT1Mm}` : "No Top"} / {p.bottomPlateWidthB2Mm ?? 0}x{p.bottomPlateThicknessT2Mm ?? 0})
           </button>
         ))}
       </div>
