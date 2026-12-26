@@ -3297,14 +3297,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/plated-i-section-properties-and-flexural-capacity",
+      "risk": "Low; validated against PLATED-I-SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/plated-i-section-properties-and-flexural-capacity",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Plated I-Section Properties and Flexural Capacity preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, multi-material plastic modulus Zx, flexural resistance Mrx, and interface shear weld detailing); 8/8 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "3d4f8bb88a0cb8f50ead6126b8421e540d977c02",
+      "testBlobSha": "2c0841db8505d18c54833979f12f367328ad0cbd",
+      "normativeVerification": "Verified against PLATED-I-SECTION.xls and CAN/CSA S16 Clause 11, Clause 13.5, Clause 13.6, Clause 13.4.1, and Clause 13.13",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/PLATED-I-SECTION.xls (Project T02N600 across Benchmarks 1-5)"
     },
     {
       "module": "CISC Steel Section Properties (2005 Archive)",
