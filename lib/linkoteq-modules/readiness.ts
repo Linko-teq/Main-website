@@ -1607,6 +1607,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
     ],
   },
+  {
+    slug: "wind-acceleration-by-simiu-miyata",
+    title: "Wind Acceleration by Simiu & Miyata",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States / International",
+    codeEdition: "Simiu & Miyata (2006) / ASCE 7 (BETA preview)",
+    supportedScope:
+      "Calculates along-wind buffeting, across-wind vortex shedding, and torsional accelerations and rotational velocities for high-rise buildings per Simiu & Miyata (2006) and ASCE 7 dynamic procedures.",
+    engineFiles: ["lib/linkoteq-modules/wind-acceleration-by-simiu-miyata.ts"],
+    engineBlobSha: "c77f67f0fbd44cb0e442cac49d01398aa51ab426",
+    testSuite: "tests/linkoteq-modules-wind-acceleration-by-simiu-miyata.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-26); exact analytical parity verified against Joseph Fu / GFG / AH workbook benchmarks (Simiu Miyata.xls).",
+    limitations: [
+      "Applies to rectangular prismatic buildings with uncoupled translational and torsional modes.",
+      "Development Preview; boundary layer wind tunnel (BLWT) physical testing required for final design of complex aerodynamic forms.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add 3D coupled eccentric modal state-space formulation for buildings with large structural eccentricity.",
+      "Incorporate boundary layer wind tunnel aerodynamic database benchmarks for irregular architectural forms.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

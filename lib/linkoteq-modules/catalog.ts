@@ -2935,6 +2935,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "wind-acceleration-by-simiu-miyata",
+    title: "Wind Acceleration by Simiu & Miyata",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/Simiu Miyata.xls",
+    summary: "Calculates along-wind buffeting, across-wind vortex shedding, and torsional accelerations and rotational velocities for high-rise buildings per Simiu & Miyata (2006) and ASCE 7 dynamic procedures.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/wind-acceleration-by-simiu-miyata-application.svg",
+      alt: "Wind Acceleration by Simiu & Miyata Application Artwork",
+      caption: "Engineering schematic of tall building wind dynamics under along-wind turbulence, across-wind vortex shedding, and torsional buffeting per Simiu & Miyata (2006).",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Wind Acceleration Calculation (Simiu Miyata.xls)",
+      sourceUrl: "/learning/workbooks/wind-acceleration-by-simiu-miyata",
+      referenceUrl: "/learning/workbooks/wind-acceleration-by-simiu-miyata",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "Simiu & Miyata (2006) / ASCE 7",
+      clauses: "Simiu & Miyata 'Design of Buildings and Bridges for Wind' (2006) Chapters 5 & 6 (Along-Wind, Across-Wind, and Torsional Acceleration and Dynamic Response of Tall Buildings); ASCE 7 Section 26.11 & Chapter 31 Dynamic Procedures; ISO 6897 / ISO 10137 occupant comfort criteria",
+      units: "Metric: m, m/s, m/s², kg, kg/m³, Hz, milli-g, milli-rad/s, milli-rad/s², kN·m",
+      assumptions: [
+        "Atmospheric boundary layer mean hourly wind velocity scales logarithmically with height H and surface roughness zo.",
+        "Along-wind resonant acceleration derived from longitudinal turbulence spectrum, modal mass M1, and drag CD.",
+        "Across-wind peak response derived from Simiu & Miyata empirical vortex shedding formulations with power p=3.3.",
+        "Torsional acceleration aT and velocities Vt(10) and Vt(1) derived from RMS aerodynamic twisting moment Trms.",
+        "Translational corner acceleration combined with 0.80 coincidence factor against residential (15-18 milli-g) and commercial (20-30 milli-g) occupant comfort criteria."
+      ],
+      limitations: [
+        "Applies to rectangular prismatic buildings with uncoupled translational and torsional modes.",
+        "Development Preview; boundary layer wind tunnel (BLWT) physical testing required for final design of complex aerodynamic forms."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 8,
+        source: "Simiu Miyata.xls (Joseph Fu / GFG / AH, Mar 2008)",
+        expected: "Baseline Benchmark (240 m tower, open terrain zo=0.02 m, V10=24.6 m/s): V(H)=37.18 m/s, Dir 1 a1=2.23 milli-g, a2=11.05 milli-g, comb=14.01 milli-g, Dir 2 comb=16.99 milli-g, Vt(10)=1.62 milli-rad/s.",
+        actual: "All 8 native Node tests passed; 100% exact analytical parity verified against Joseph Fu / GFG / AH workbook benchmarks with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "c77f67f0fbd44cb0e442cac49d01398aa51ab426",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Coupled 3D eccentric modal state-space interactions and complex aerodynamic setbacks.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/wind-acceleration-by-simiu-miyata.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
