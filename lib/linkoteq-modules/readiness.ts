@@ -1,4 +1,5 @@
 import type { LinkoteqModuleCategory } from "./catalog.ts";
+import { isOwnerApprovedPublicBeta } from "./public-beta-cohort.ts";
 
 export type EngineeringReadiness = "VALIDATED" | "BETA" | "INCOMPLETE";
 
@@ -1539,7 +1540,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
   ...record,
   route: `/knowledge/linkoteq-modules/${record.slug}`,
-  lifecycleStatus: "Development Preview",
+  lifecycleStatus: isOwnerApprovedPublicBeta(record.slug, record.engineeringReadiness) ? "Beta" : "Development Preview",
   sourceCommit: MODULE_BATCH_SOURCE_COMMIT,
   calculationsEnabled: record.engineeringReadiness !== "INCOMPLETE",
 }));

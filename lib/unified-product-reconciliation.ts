@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { sanitizeModules, type CatalogProduct, type CatalogProjection } from "./unified-product-catalog.ts";
 
-export type WebsiteModule = { slug: string; title: string; category: string; route: string };
+import { isOwnerApprovedPublicBeta } from "./linkoteq-modules/public-beta-cohort.ts";
+
+export type WebsiteModule = { slug: string; title: string; category: string; route: string; engineeringReadiness?: string; lifecycleStatus?: string };
 export type WorkbookMetadata = { id: string; title: string; category: string };
 export type Reconciliation = {
   upstream: number|null; classifiedWebsite: number; matched: number|null;
@@ -24,7 +26,8 @@ export function catalogRevision(products: readonly CatalogProduct[]): string {
 
 /**
  * The private upstream owns its generated candidates; Website owns its classified routes
- * (including regional variants). Neither source can assert access or elevate lifecycle.
+ * (including regional variants). Neither source can assert access. Product Beta is
+ * restricted to the explicit owner-approved Website cohort, never upstream metadata.
  * Workbook identity is namespaced, so related module/workbook IDs never collide.
  */
 export function reconcileCatalogue(
@@ -48,7 +51,12 @@ export function reconcileCatalogue(
   }).length;
   // Website metadata wins for an actual classified route; the upstream SHA is evidence,
   // not an indication that its metadata/engine authorizes the website module.
-  const modules = website.map(p=>({...p,sourceRevision:upstreamBySlug.get(p.slug)?.sourceRevision??null}));
+  const recordsBySlug = new Map(classified.map(record=>[record.slug,record]));
+  const modules: CatalogProduct[] = website.map(p=>{
+    const record=recordsBySlug.get(p.slug);
+    const beta=record?.lifecycleStatus==="Beta" && isOwnerApprovedPublicBeta(p.slug,record.engineeringReadiness??"");
+    return {...p,lifecycle:beta?"Beta":"Development Preview",sourceRevision:upstreamBySlug.get(p.slug)?.sourceRevision??null};
+  });
   const workbookProducts: CatalogProduct[] = workbooks.map(w=>{
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(w.id) || !w.title || !w.category) throw Error("invalid_workbook_metadata");
     return {id:"workbook:"+w.id,slug:w.id,title:w.title,category:w.category,

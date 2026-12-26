@@ -5,6 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { sanitizeModules } from "../lib/unified-product-catalog.ts";
 import { reconcileCatalogue, catalogRevision } from "../lib/unified-product-reconciliation.ts";
 import { decodeSourceSnapshot, refreshSharedSource } from "../lib/unified-product-snapshot.ts";
+import { OWNER_APPROVED_PUBLIC_BETA_SLUGS } from "../lib/linkoteq-modules/public-beta-cohort.ts";
 import { MODULE_READINESS_RECORDS } from "../lib/linkoteq-modules/readiness.ts";
 import { LINKOTEQ_MODULE_PROPOSALS } from "../lib/linkoteq-modules/catalog.ts";
 import { workbooks } from "../lib/workbooks/catalog.ts";
@@ -27,10 +28,10 @@ test("canonical inventory: every current and future classified route and workboo
   for(const r of LINKOTEQ_MODULE_PROPOSALS)assert.ok(p.products.find(x=>x.id==="module:"+r.slug));
   for(const w of workbooks)assert.ok(p.products.find(x=>x.id==="workbook:"+w.id));
   const ca=p.products.find(r=>r.id==="module:beam-ledge/csa");
-  assert.ok(ca);assert.equal(ca.lifecycle,"Development Preview");assert.equal(ca.url,null);
+  assert.ok(ca);assert.equal(ca.lifecycle,OWNER_APPROVED_PUBLIC_BETA_SLUGS.includes(ca.slug)?"Beta":"Development Preview");assert.equal(ca.url,null);
   assert.ok(p.products.some(r=>r.id==="module:beam-ledge"));
   for(const r of p.products.filter(r=>r.id.startsWith("module:"))){
-    assert.equal(r.lifecycle,"Development Preview");assert.equal(r.url,null);assert.equal(r.entitlement,"unverified");
+    assert.equal(r.lifecycle,OWNER_APPROVED_PUBLIC_BETA_SLUGS.includes(r.slug)?"Beta":"Development Preview");assert.equal(r.url,null);assert.equal(r.entitlement,"unverified");
   }
 });
 test("semantic revision stable across ordering/timestamps, changes on product additions and regional variants",()=>{
@@ -144,4 +145,22 @@ test("chat validates current revision for every ask and declares degraded source
   assert.doesNotMatch(chat,/900000|refreshed\.current/);
   const ci=fs.readFileSync(".github/workflows/cat-001-catalog.yml","utf8");
   for(const path of ["lib/linkoteq-modules/catalog.ts","lib/linkoteq-modules/readiness.ts","lib/workbooks/**","lib/tool-access/catalog.ts","lib/tool-discovery.ts","app/components/home-agent.tsx"]) assert.ok(ci.includes(path),path);
+});
+
+test("only the exact owner-approved website cohort has product Beta; future and incomplete products stay preview",()=>{
+  const a=MODULE_READINESS_RECORDS.find(r=>r.lifecycleStatus==="Beta");
+  assert.ok(a);
+  const unknown={...a,slug:"future-unapproved-beta",route:"/knowledge/linkoteq-modules/future-unapproved-beta"};
+  const upstream=source([raw(a.slug),raw("upstream-unverified-beta")]);
+  const p=reconcileCatalogue(upstream,[...MODULE_READINESS_RECORDS,unknown],workbooks,verifiedEvidenceProducts);
+  const beta=p.products.filter(r=>r.id.startsWith("module:")&&r.lifecycle==="Beta").map(r=>r.slug);
+  assert.deepEqual(beta.sort(),[...OWNER_APPROVED_PUBLIC_BETA_SLUGS].sort());
+  assert.equal(p.products.find(r=>r.slug===unknown.slug).lifecycle,"Development Preview");
+  assert.equal(p.products.find(r=>r.slug==="upstream-unverified-beta").lifecycle,"Development Preview");
+  const regressed=reconcileCatalogue(upstream,[{...a,engineeringReadiness:"INCOMPLETE"}],[],[]);
+  assert.equal(regressed.products.find(r=>r.slug===a.slug).lifecycle,"Development Preview");
+  assert.equal(regressed.products.find(r=>r.slug===a.slug).entitlement,"unverified");
+  assert.equal(regressed.products.find(r=>r.slug===a.slug).url,null);
+  const stale={...upstream,synchronization:"stale"};
+  assert.equal(reconcileCatalogue(stale,MODULE_READINESS_RECORDS,[],[]).products.filter(r=>r.lifecycle==="Beta").length,44);
 });

@@ -18,6 +18,7 @@ import {
   type ModuleReadinessRecord,
 } from "../lib/linkoteq-modules/readiness.ts";
 import { answer } from "../lib/catalog-chat.ts";
+import { OWNER_APPROVED_PUBLIC_BETA_SLUGS, isOwnerApprovedPublicBeta } from "../lib/linkoteq-modules/public-beta-cohort.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -46,7 +47,7 @@ test("engineering readiness stays strictly separate from canonical six-state pro
 
   for (const r of MODULE_READINESS_RECORDS) {
     assert.ok(validLifecycle.has(r.lifecycleStatus), `Invalid lifecycle status on ${r.slug}`);
-    assert.equal(r.lifecycleStatus, "Development Preview");
+    assert.equal(r.lifecycleStatus, isOwnerApprovedPublicBeta(r.slug, r.engineeringReadiness) ? "Beta" : "Development Preview");
     assert.ok(validReadiness.has(r.engineeringReadiness), `Invalid readiness on ${r.slug}`);
     assert.equal(r.calculationsEnabled, r.engineeringReadiness !== "INCOMPLETE");
     assert.ok(r.jurisdiction.length > 0);
@@ -54,6 +55,18 @@ test("engineering readiness stays strictly separate from canonical six-state pro
     assert.ok(r.supportedScope.length > 0);
     assert.ok(r.limitations.length > 0, `Expected explicit limitations on ${r.slug}`);
   }
+
+  // This immutable owner cohort, not future BETA readiness, authorizes product Beta.
+  assert.equal(OWNER_APPROVED_PUBLIC_BETA_SLUGS.length, 44);
+  assert.equal(new Set(OWNER_APPROVED_PUBLIC_BETA_SLUGS).size, 44);
+  assert.deepEqual(MODULE_READINESS_RECORDS.filter(r=>r.lifecycleStatus==="Beta").map(r=>r.slug).sort(),
+    [...OWNER_APPROVED_PUBLIC_BETA_SLUGS].sort());
+  for(const slug of OWNER_APPROVED_PUBLIC_BETA_SLUGS){
+    assert.equal(getModuleReadiness(slug)?.engineeringReadiness,"BETA");
+    assert.equal(isOwnerApprovedPublicBeta(slug,"INCOMPLETE"),false);
+    assert.equal(isOwnerApprovedPublicBeta(slug,"VALIDATED"),false);
+  }
+  assert.equal(isOwnerApprovedPublicBeta("future-unapproved-batch-module","BETA"),false);
 
   const counts = summarizeReadinessCounts();
   assert.deepEqual(counts, { total: 65, validated: 21, beta: 44, incomplete: 0 });
