@@ -499,7 +499,6 @@ export default function HollowSteelSectionWorkspace() {
                     </text>
                   </svg>
                 </div>
-              </div>
 
               {/* Key Results Summary Grid */}
               <div className={styles.metricGrid}>
