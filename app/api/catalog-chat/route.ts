@@ -1,6 +1,6 @@
 import {unifiedCatalog} from "@/lib/unified-product-catalog-server";
 import {selectCatalogItems} from "@/lib/unified-product-catalog";
-import { workbooks, workbookPath } from "@/lib/workbooks/catalog";
+import { workbooks } from "@/lib/workbooks/catalog";
 import { publishedTutorials } from "@/lib/workbooks/tutorials";
 import { getModuleReadiness, isCalculationEnabled } from "@/lib/linkoteq-modules/readiness";
 
@@ -23,6 +23,7 @@ async function articles() {
 export async function GET() {
   const [posts, tutorials, modules] = await Promise.all([articles().catch(()=>[]),publishedTutorials().catch(()=>[]),unifiedCatalog()]);
   const catalogRecords = selectCatalogItems(modules).map(item => {
+    if(item.kind==="workbook") return {...item,terms:workbooks.find(w=>("workbook:"+w.id)===item.id)?.keywords.join(" ")??""};
     if (item.kind !== "module") return item;
     const slug = item.id.slice("module:".length);
     const record = getModuleReadiness(slug);
@@ -35,13 +36,14 @@ export async function GET() {
   });
   const records=[
     ...catalogRecords,
-    ...workbooks.map(w=>({kind:"workbook",title:w.title,url:workbookPath(w.id),terms:w.keywords.join(" ")})),
     ...tutorials.map(t=>({kind:"tutorial",title:t.title,url:"/learning/tutorials"})),
     ...posts
   ];
   return Response.json(records,{headers:{
     "Cache-Control":"no-store, max-age=0",
-    "X-Catalog-Revision":modules.sourceRevision||"unavailable",
+    "X-Catalog-Revision":modules.revision,
+    "X-Linkoteq-Catalog-Revision":modules.revision,
+    "X-Catalog-Source-Revision":modules.sourceRevision||"unavailable",
     "X-Catalog-Synchronization":modules.synchronization
   }});
 }

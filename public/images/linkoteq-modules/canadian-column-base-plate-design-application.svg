@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Canadian Column Base Plate Design Application Artwork</title>
+  <desc id="description">Engineering schematics of CAN/CSA S16-01 column base plate flexure and bearing confinement, and CSA A23.3 two-way punching shear on concrete caps, footings, and slabs.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="steelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="concreteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL STEEL &amp; CONCRETE · CANADIAN CODES CSA S16-01 &amp; CSA A23.3</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Canadian Column Base Plate Design: Bearing Confinement, Yield-Line Flexure &amp; Punching Shear</text>
+
+  <!-- Card 1: Base Plate on Concrete Cap -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. BASE PLATE ON CONCRETE CAP (YOLLES DETAIL CF3)</text>
+
+  <!-- Cap Elevation Schematic -->
+  <!-- Pedestal / Cap -->
+  <rect x="110" y="270" width="415" height="150" fill="url(#concreteGrad)" stroke="#475569" stroke-width="1.5"/>
+  <!-- 45-deg Confinement Spread Lines -->
+  <polygon points="170,270 465,270 515,370 120,370" fill="#38bdf8" opacity="0.08"/>
+  <line x1="170" y1="270" x2="120" y2="370" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="465" y1="270" x2="515" y2="370" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Base Plate -->
+  <rect x="170" y="246" width="295" height="24" rx="2" fill="url(#plateGrad)" stroke="#b45309" stroke-width="1.5"/>
+
+  <!-- Steel Column Profile -->
+  <rect x="235" y="150" width="165" height="96" fill="url(#steelGrad)" stroke="#0369a1" stroke-width="1.5"/>
+  <!-- Flange / Web Accents -->
+  <rect x="235" y="150" width="22" height="96" fill="#0284c7"/>
+  <rect x="378" y="150" width="22" height="96" fill="#0284c7"/>
+
+  <!-- Force & Moment Arrows -->
+  <line x1="317" y1="135" x2="317" y2="155" stroke="#ef4444" stroke-width="3"/>
+  <polygon points="317,162 312,150 322,150" fill="#ef4444"/>
+  <text x="328" y="142" fill="#ef4444" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Cf, Mf</text>
+
+  <!-- Dimension Annotations -->
+  <text x="75" y="262" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Plate tp</text>
+  <line x1="125" y1="258" x2="165" y2="258" stroke="#f59e0b" stroke-width="1"/>
+
+  <text x="185" y="238" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">n = (B - beff)/2</text>
+  <line x1="170" y1="242" x2="235" y2="242" stroke="#64748b" stroke-width="1"/>
+
+  <text x="410" y="238" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">m = (D - deff)/2</text>
+  <line x1="400" y1="242" x2="465" y2="242" stroke="#64748b" stroke-width="1"/>
+
+  <text x="255" y="300" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Effective Area Ae1 = (D - 2e) * B</text>
+  <text x="250" y="325" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Bearing: br = 0.85 * phi_c * f'c * k</text>
+  <text x="270" y="350" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Confinement: 1.0 &lt;= k &lt;= 2.0</text>
+
+  <!-- Technical Spec Box -->
+  <rect x="75" y="445" width="485" height="175" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="95" y="475" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CSA S16-01 &amp; YIELD-LINE FLEXURAL THEORIES</text>
+  <text x="95" y="500" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Classical Cantilever: tp = max(m, n) * sqrt(2 * sigma / (phi * Fy))</text>
+  <text x="95" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Fling (1970) Solution: 45-deg corner yield-line interaction</text>
+  <text x="95" y="550" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Thornton (1990) Formulation: equivalent cantilever c = max(m, n, n')</text>
+  <text x="95" y="575" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Box Section Bending: Navier/Timoshenko Ca plate coefficients</text>
+  <text x="95" y="600" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Preferred Thickness: CISC Table 6-7 standard plate sizes</text>
+
+  <!-- Card 2: Base Plate on Footing or Slab -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. BASE PLATE DIRECTLY ON FOOTING OR SLAB</text>
+
+  <!-- Footing Schematic (Plan & Elevation Combo) -->
+  <!-- Concrete Footing Block -->
+  <rect x="655" y="155" width="455" height="260" rx="4" fill="url(#concreteGrad)" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Critical Punching Perimeter (bo) -->
+  <rect x="735" y="195" width="295" height="180" rx="2" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Base Plate Perimeter -->
+  <rect x="795" y="235" width="175" height="100" rx="2" fill="url(#plateGrad)" stroke="#b45309" stroke-width="1.5"/>
+
+  <!-- Column Section (Center) -->
+  <rect x="835" y="255" width="95" height="60" fill="url(#steelGrad)" stroke="#0369a1" stroke-width="1.5"/>
+
+  <!-- Dimension Labels for Punching Shear -->
+  <text x="750" y="185" fill="#ef4444" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Critical Perimeter bo = 2*(E + F) at dc/2</text>
+  <text x="805" y="225" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Effective Section (Cl 15.4.2c)</text>
+  <text x="840" y="288" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Column</text>
+
+  <text x="680" y="405" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Footing Width FB x FD (Effective depth dc = h_ftg - cover)</text>
+
+  <!-- Technical Spec Box 2 -->
+  <rect x="640" y="445" width="485" height="175" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="660" y="475" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CSA A23.3 TWO-WAY PUNCHING SHEAR PROVISIONS</text>
+  <text x="660" y="500" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Shear Resistance vc = min(vc1, vc2, vc3) per Clause 13.4.4</text>
+  <text x="660" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Axial Direct Shear: v_Cf = (Cf * 1000) / (bo * dc)</text>
+  <text x="660" y="550" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Moment Transfer Shear: v_Mf = gamma_v * Mf * (F/2) / Ixx</text>
+  <text x="660" y="575" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Combined Punching Stress: v = v_Cf + v_Mf &lt;= vc</text>
+  <text x="660" y="600" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Containment Check: All four perimeter sides within footing</text>
+</svg>

@@ -34,8 +34,8 @@ function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
 
 export default async function LinkoteqModulesPage() {
   const catalog = await moduleCatalog();
-  const upstreamRows = catalog.products.filter((row) => row.id.startsWith("module:"));
-  const upstreamBySlug = new Map(upstreamRows.map((row) => [row.slug, row]));
+  const moduleRows = catalog.products.filter((row) => row.id.startsWith("module:"));
+  const upstreamBySlug = new Map(moduleRows.map((row) => [row.slug, row]));
   const counts = summarizeReadinessCounts();
 
   const mergedModules = MODULE_READINESS_RECORDS.map((record) => {
@@ -79,9 +79,9 @@ export default async function LinkoteqModulesPage() {
             {catalog.lastSuccessfulSync
               ? `Last successful sync: ${catalog.lastSuccessfulSync}.`
               : "No successful upstream synchronization verified."}{" "}
-            Upstream module candidates: {upstreamRows.length} (source revision:{" "}
+            Upstream module candidates: {catalog.reconciliation.upstream??"unverified"} (source revision:{" "}
             <code>{catalog.sourceRevision ?? "Unverified"}</code>) vs {counts.total} classified
-            website routes.
+            website routes. {catalog.reconciliation.websiteOnly??"unverified"} website-only and {catalog.reconciliation.upstreamOnly??"unverified"} upstream-only records.
           </p>
           <div className={styles.heroLinks}>
             <a className={styles.secondaryLink} href="/learning/workbooks">

@@ -7,7 +7,7 @@ import { computeCanonicalCatalogRevision, buildCatalogObservation } from "../scr
 
 const fixedNow = () => new Date("2026-12-25T04:30:00.000Z");
 const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
-const canonicalRev = computeCanonicalCatalogRevision(process.cwd());
+const canonicalRev = computeCanonicalCatalogRevision([]);
 
 const baseDeps = {
   authenticate: async () => ({ ok: true, identityKind: "scoped_role4", subjectId: "role4-emp-1" }),
@@ -23,17 +23,18 @@ const baseDeps = {
   now: fixedNow,
 };
 
-test("schema & producer compatibility: SQL uses SECURITY INVOKER, pg_net_authorized_requests join, integer level=1, and no caller header trust", () => {
+test("schema & producer compatibility: SQL uses SECURITY INVOKER, no retired runner objects, integer level=1, and no caller header trust", () => {
   const sql = fs.readFileSync(path.resolve("supabase/sql/runtime_acceptance_health.sql"), "utf8");
   const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
   assert.doesNotMatch(sql, /security\s+definer/i);
-  assert.match(sql, /inner join public\.pg_net_authorized_requests/);
+  assert.doesNotMatch(sql, /pg_net_authorized_requests/);
   assert.match(sql, /create table if not exists public\.module_queue_freshness_snapshots/);
   assert.match(sql, /create table if not exists public\.catalog_sync_observations/);
   assert.match(routeSrc, /\.eq\("level",\s*1\)/);
   assert.doesNotMatch(routeSrc, /x-linkoteq-executor/);
 
   const obs = buildCatalogObservation({
+    canonicalRevision:canonicalRev, businessAgentEvidence:"fixture:independent-host-readback",
     deployedRevision: canonicalRev,
     businessAgentRevision: canonicalRev,
     sourceProvenance: "github:test-sha",
@@ -114,8 +115,8 @@ test("unauthorized access, cross-role rejection, GPT-10 decoupling, and stale ca
 });
 
 test("fail-closed: missing observedAt, missing catalog inputs, no runner dependency, and SQL producers", async () => {
-  assert.throws(() => buildCatalogObservation({ deployedRevision: "", businessAgentRevision: canonicalRev, sourceProvenance: "github:abc" }), /missing_deployed_catalog_revision/);
-  assert.throws(() => buildCatalogObservation({ deployedRevision: canonicalRev, businessAgentRevision: "", sourceProvenance: "github:abc" }), /missing_business_agent_catalog_revision/);
+  assert.throws(() => buildCatalogObservation({ canonicalRevision:canonicalRev,businessAgentEvidence:"fixture",deployedRevision: "", businessAgentRevision: canonicalRev, sourceProvenance: "github:abc" }), /missing_deployed_catalog_revision/);
+  assert.throws(() => buildCatalogObservation({ canonicalRevision:canonicalRev,businessAgentEvidence:"fixture",deployedRevision: canonicalRev, businessAgentRevision: "", sourceProvenance: "github:abc" }), /missing_business_agent_catalog_revision/);
 
   const GETMissingCatTs = createRuntimeAcceptanceRoute(
     { ...baseDeps, readCatalogSync: async () => ({ canonicalRevision: canonicalRev, deployedRevision: canonicalRev, businessAgentRevision: canonicalRev, observedAt: null, error: null }) },
@@ -127,7 +128,7 @@ test("fail-closed: missing observedAt, missing catalog inputs, no runner depende
 
   const sql = fs.readFileSync(path.resolve("supabase/sql/runtime_acceptance_health.sql"), "utf8");
   const routeSrc = fs.readFileSync(path.resolve("app/api/admin/access-manager/runtime-acceptance/route.ts"), "utf8");
-  assert.match(sql, /create or replace function public\.linkoteq_register_pg_net_request/);
+  assert.doesNotMatch(sql, /linkoteq_register_pg_net_request|linkoteq_latest_pg_net_health/);
   assert.match(sql, /create or replace function public\.linkoteq_record_queue_freshness_snapshot/);
   assert.doesNotMatch(routeSrc, /MARKETING_PUBLISHER_SERVICE_JWT/);
   assert.doesNotMatch(routeSrc, /marketing_runner_not_configured/);

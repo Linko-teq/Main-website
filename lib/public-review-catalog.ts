@@ -275,6 +275,46 @@ export const modules = [
     "slug": "nbcc-2005-basic-snow-and-drift",
     "title": "NBCC 2005 Basic Snow and Drift — Canadian Code Preview",
     "category": "Loads"
+  },
+  {
+    "slug": "steel-beam-web-stiffeners-archive-1",
+    "title": "Steel Beam Web Stiffeners (Archive 1) — CSA S16 & AISC 360 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "nbcc-2005-roof-snow-accumulation",
+    "title": "NBCC 2005 Roof Snow Accumulation — Canadian Code Preview",
+    "category": "Loads"
+  },
+  {
+    "slug": "canadian-column-base-plate-design",
+    "title": "Canadian Column Base Plate Design — CSA S16 & CSA A23.3 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "asymmetric-steel-i-section-properties",
+    "title": "Asymmetric Steel I-Section Properties — CAN/CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "concrete-column-and-element-design-workbook",
+    "title": "Concrete Column and Element Design Workbook — BS 8110 Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "spread-footing-design-template",
+    "title": "Spread Footing Design Template — CSA A23.3 & NBCC Preview",
+    "category": "Foundation"
+  },
+  {
+    "slug": "concrete-wall-pier-cracking-example",
+    "title": "Concrete Wall Pier Cracking Example — CAN/CSA A23.3 & NBCC Preview",
+    "category": "Concrete"
+  },
+  {
+    "slug": "i-section-with-inverted-tee-properties",
+    "title": "I-Section with Inverted Tee Properties — CAN/CSA S16 Preview",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

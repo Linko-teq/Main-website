@@ -20,7 +20,7 @@ export type CatalogProjection = {
 type SourceRow={slug?:unknown;title?:unknown;category?:unknown;status?:unknown;path?:unknown};
 const validText=(s:unknown)=>typeof s==="string" && s.length>0 && s.length<=150 &&
   !/[<>@]|https?:|private|secret|token|confidential/i.test(s);
-const validSlug=(s:unknown)=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=100;
+const validSlug=(s:unknown)=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(s) && s.length<=100;
 const revision=(s:string|null)=>s && /^[a-f0-9]{40}$/.test(s)?s:null;
 /** Returns only public metadata; ignores source summary, path, workbook or queue fields. */
 export function sanitizeModules(input:unknown, sourceRevision:string|null):CatalogProduct[] {
@@ -61,6 +61,7 @@ export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={
   };
   async function attempt(token:string|undefined,now:()=>string):Promise<CatalogProjection>{
     let error:CatalogProjection["error"]=null;
+    const startedAt=now();
     if(!token)error="missing_credentials";
     else try{
       const head=await fetcher("https://api.github.com/repos/Linko-teq/linkoteq-modules/git/ref/heads/main",{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(4000)});
@@ -80,7 +81,7 @@ export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={
         const sourceRevision=pinnedRevision;
         const products=sanitizeModules(JSON.parse(bytes),sourceRevision);
         const valid:CatalogProjection={schemaVersion:1,synchronization:"live",sourceRevision,
-          lastSuccessfulSync:now(),error:null,products};
+          lastSuccessfulSync:startedAt,error:null,products};
         cache.snapshot=valid;return valid;
       }
     }catch(e){if(error!=="http_error")error=e instanceof Error && (e.name==="TimeoutError"||e.name==="AbortError")?"timeout":"invalid_source";}
@@ -89,7 +90,7 @@ export function createCatalogSynchronizer(fetcher:CatalogFetch,cache:SyncCache={
   };
 }
 export const selectCatalogItems=(projection:CatalogProjection)=>projection.products.map(x=>({
-  kind:x.id.startsWith("module:")?"module":"tool",title:x.title,
+  kind:x.id.startsWith("module:")?"module":x.id.startsWith("workbook:")?"workbook":"tool",title:x.title,
   status:x.lifecycle||"Lifecycle pending verification",url:x.url||"",id:x.id,
   sourceRevision:x.sourceRevision
 }));

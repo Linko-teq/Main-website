@@ -1,4 +1,4 @@
-import { ENGINEERING_TOOLS, type EngineeringToolKey } from "./tool-access/catalog";
+import { ENGINEERING_TOOLS, type EngineeringToolKey } from "./tool-access/catalog.ts";
 
 const publicDetails = {
   snow_load: {

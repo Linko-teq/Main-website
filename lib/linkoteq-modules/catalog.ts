@@ -2315,6 +2315,421 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
     }
   }
 },
+{
+  "slug": "steel-beam-web-stiffeners-archive-1",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/steel-beam-web-stiffeners-archive-1-application.svg",
+    "alt": "Steel Beam Web Stiffeners Application Diagram",
+    "caption": "Canadian Standard CSA S16:19 Clause 14.3.2 web crippling and Clause 14.4 transverse bearing stiffener design under intermediate and end concentrated reactions.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Steel Beam Web Stiffeners (Archive 1) — CSA S16 & AISC 360 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "Web Stiffener Plates.xlsx",
+  "summary": "Calculates steel beam web crippling under heavy reactions and designs full-depth transverse bearing stiffeners acting as cruciform or T-shaped compression columns per CSA S16:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Web Stiffener Plates.xlsx",
+    "sourceUrl": "/learning/workbooks/steel-beam-web-stiffeners-archive-1",
+    "referenceUrl": "/learning/workbooks/steel-beam-web-stiffeners-archive-1",
+    "version": "Workbook catalog parity + CSA S16:19 Clauses 14.3.2 & 14.4 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CSA S16:19 Design of Steel Structures",
+    "clauses": "CSA S16:19 Clauses 13.1, 13.3.1, 14.3.2, 14.4; CISC 12th Ed. Section 5; AISC 360-22 Section J10",
+    "units": "SI: mm, MPa, kN, mm⁴",
+    "assumptions": [
+      "Hot-rolled W-shape or welded three-plate girder with standard CISC cross-section properties.",
+      "Full-depth bearing stiffeners fitted tightly to loaded flange with corner clips clearing k-zone.",
+      "Interior bearing evaluated with phi_bi = 0.80; end bearing evaluated with phi_be = 0.75.",
+      "Effective column cross-section includes effective web strip y = min(N, 25w) (interior) or min(N, 12w) (end)."
+    ],
+    "limitations": [
+      "Applies to orthogonal bearing reactions; does not model skewed bearing plates or coped beam webs.",
+      "Stiffener buckling modeled with column curve parameter n = 1.34 per CSA S16 Clause 13.3.1.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "Brendan Web Stiffener Plates.xlsx workbook benchmarks & CSA S16:19 published formulations",
+      "expected": "Brendan Sheet 1 Intermediate benchmark Bri = 1483.33 kN, t_min = 14.57 mm, A = 4656 mm², Ix = 29.17e6 mm⁴, Iy = 1.31e6 mm⁴, Cr = 1346.53 kN (PASS); Brendan End benchmark Bre = 798.80 kN, A = 7772 mm², Ix = 3.47e6 mm⁴, Iy = 58.30e6 mm⁴, Cr = 2335.18 kN (PASS); Plate slenderness limit b/t <= 200/sqrt(Fys) (PASS); Flange contact bearing (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for unstiffened web crippling, stiffener plate width-to-thickness ratio, equivalent column area and moments of inertia, Euler buckling, and compressive resistance.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "ee4624ea702df171dc76182b62b242dfe30d3bcc",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Normative audit against licensed CSA S16:19 commentary text, dynamic fatigue cyclic loading, and non-standard web penetrations.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-beam-web-stiffeners-archive-1.md"
+    }
+  }
+},
+{
+  "slug": "nbcc-2005-roof-snow-accumulation",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/nbcc-2005-roof-snow-accumulation-application.svg",
+    "alt": "NBCC 2005 Roof Snow Accumulation Application Diagram",
+    "caption": "Canadian Standard NBCC 2005 Subsection 4.1.6 and Commentary G roof snow accumulation scenarios across valley areas, gable and shed roofs, stepped multi-level roofs, and rooftop obstructions.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "NBCC 2005 Roof Snow Accumulation — Canadian Code Preview",
+  "category": "Loads",
+  "sourceWorkbook": "Accumulated snow load2 9m.xls",
+  "summary": "Calculates Canadian specified roof snow accumulation and drift distributions across valley areas, gable and shed roofs, stepped multi-level roofs, and rooftop obstructions per NBCC 2005 Subsection 4.1.6 and Commentary G.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Accumulated snow load2 9m.xls",
+    "sourceUrl": "/learning/workbooks/nbcc-2005-roof-snow-accumulation",
+    "referenceUrl": "/learning/workbooks/nbcc-2005-roof-snow-accumulation",
+    "version": "Workbook catalog parity + NBCC 2005 Subsection 4.1.6 & Commentary G alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "NBCC 2005 National Building Code of Canada (SI)",
+    "clauses": "NBCC 2005 Subsection 4.1.6 (Articles 4.1.6.1, 4.1.6.2, 4.1.6.3; Table 4.1.6.2.-A); User's Guide Commentary G (Figures G-1, G-2, G-4, G-5, G-8)",
+    "units": "SI: m, kPa, kN/m³, deg",
+    "assumptions": [
+      "Ground snow load Ss and associated rain load Sr evaluated for 1-in-50-year return period per NBCC 2005 Appendix C.",
+      "Snow density gamma_s assumed 3.0 kN/m³ (standard design density unless local climatic data dictates higher).",
+      "Rain load surcharge applied up to the ceiling of Ss * (Cb * Cw * Cs * Ca) per NBCC Article 4.1.6.2.",
+      "Importance factor Is evaluates Table 4.1.6.2.-A (ULS: Low 0.80, Normal 1.00, High 1.15, Post-Disaster 1.25; SLS: 0.90)."
+    ],
+    "limitations": [
+      "Governed by NBCC 2005; later code editions (2010, 2015, 2020) modified drift equations and climate tables.",
+      "Applies to orthogonal wind vectors; does not model complex 3D re-entrant corner or valley drifts.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "From Joseph/Accumulated snow load2 9m.xls workbook benchmarks & NBCC 2005 Commentary G published formulations",
+      "expected": "Stratford Data Center Valley Area benchmark Case I left ULS = 1.12 kPa, right ULS = 0.76 kPa, Case II valley ULS = 1.30 kPa, Case III peak ULS = 1.75 kPa, SLS = 1.575 kPa (PASS); Gable unbalanced drift Case I ULS = 3.179 kPa, Case II leeward ULS = 3.849 kPa (PASS); Lower roof drift UDL = 2.80 kPa, ASL = 1.075 kPa, Peak ULS = 3.875 kPa, xd = 1.433 m (PASS); Obstruction drift xd = 5.8 m, Ca(0) = 2.50, Peak ULS = 6.25 kPa (PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for multi-span valleys, gable unbalanced drifts, stepped lower roofs, rooftop obstructions, and sliding snow surcharges.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "2ac2f8165de47f74aec94b614cc30bbdc84cbf45",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed NBCC 2005 normative text audit, provincial variations, and physical wind tunnel snow drift data.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbcc-2005-roof-snow-accumulation.md"
+    }
+  }
+},
+{
+  "slug": "canadian-column-base-plate-design",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/canadian-column-base-plate-design-application.svg",
+    "alt": "Canadian Column Base Plate Design Application Diagram",
+    "caption": "Canadian Standard CAN/CSA S16-01 column base plate bearing confinement, yield-line flexure (Cantilever, Fling, Thornton, Box), and CSA A23.3 two-way punching shear on concrete caps and footings.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Canadian Column Base Plate Design — CSA S16 & CSA A23.3 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "CANADIAN BASEPLATE DESIGN.xls",
+  "summary": "Calculates Canadian column base plate bearing confinement, yield-line flexure (Cantilever, Fling, Thornton, Box), and CSA A23.3 two-way punching shear on concrete caps and footings per CAN/CSA S16-01 and CSA A23.3-94.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "CANADIAN BASEPLATE DESIGN.xls",
+    "sourceUrl": "/learning/workbooks/canadian-column-base-plate-design",
+    "referenceUrl": "/learning/workbooks/canadian-column-base-plate-design",
+    "version": "Workbook catalog parity + CAN/CSA S16-01 & CSA A23.3 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA S16-01 & CSA A23.3-94 (SI)",
+    "clauses": "CAN/CSA S16-01 Clause 10.8 (Bearing), Clause 13 (Flexure), Table 6-7 (Yield strength); CSA A23.3-94 Clause 10.8, Clause 13.4.4 & 13.4.5 (Punching shear), Clause 15.4.2(c) (Critical section offset)",
+    "units": "SI: kN, kN-m, mm, MPa",
+    "assumptions": [
+      "Column carries factored axial compression with small eccentricity (e <= D/6); bearing pressure remains compressive across contact length (D - 2*e).",
+      "Base plate is centered with respect to supporting concrete cap or footing footprint.",
+      "Concrete bearing confinement factor evaluated as 1.0 <= k = sqrt(A2/A1) <= 2.0 per CSA S16-01 Clause 10.8.",
+      "Steel yield strength Fy is reduced for plate thickness exceeding 65 mm in accordance with CSA S16 Table 6-7."
+    ],
+    "limitations": [
+      "Closed-form analytical equations govern small eccentricity (e <= D/6); larger eccentricity requires anchor bolt tension equilibrium.",
+      "Two-way punching shear check assumes the critical shear perimeter is contained within the footing footprint.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to fabrication."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 9,
+      "source": "From Joseph/CANADIAN BASEPLATE DESIGN.xls workbook benchmarks & CSA S16 / A23.3 published formulations",
+      "expected": "On Cap CF3 benchmark: e = 66.67 mm, Ae1 = 106,666.7 mm², A2 = 640,000 mm², k = 2.0, br = 30.60 MPa, sigma = 28.125 MPa (Ub = 0.919, PASS), t_cant = 35.05 mm, t_fling = 37.26 mm, t_thornton = 35.71 mm, governing tp = 37.26 mm, proposed PL 400x400x40 (PASS); On Footing benchmark: e = 50.00 mm, Ae1 = 157,500.0 mm², sigma = 22.222 MPa (Ub = 0.726, PASS), governing tp = 34.32 mm, proposed PL 450x450x35 (PASS), punching perimeter bo = 4400 mm, vc = 1.315 MPa, applied v = 1.193 MPa (Up = 0.907, PASS).",
+      "actual": "All 9 native Node tests passed; exact analytical parity verified for concrete cap bearing/flexure, footing punching shear, HSS 2-way box plate bending, and thickness > 65 mm yield reduction.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "0615c4da1c888ea904d8a619e4dff677bf580767",
+      "status": "Node v22.23.5: 9/9 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CSA S16 and CSA A23.3 normative text audit, provincial amendments, and seismic cyclic base plate testing.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/canadian-column-base-plate-design.md"
+    }
+  }
+},
+{
+  "slug": "asymmetric-steel-i-section-properties",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/asymmetric-steel-i-section-properties-application.svg",
+    "alt": "Asymmetric Steel I-Section Properties Application Diagram",
+    "caption": "Canadian Standard CAN/CSA S16 asymmetric and singly-symmetric steel I-sections for industrial crane runway girders with top caps and monorail hoist track systems.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Asymmetric Steel I-Section Properties — CAN/CSA S16 Preview",
+  "category": "Steel",
+  "sourceWorkbook": "ASYMETRIC-I-SECTION.xls",
+  "summary": "Calculates cross-sectional, bending, torsional, warping (Cw, J), and monosymmetric stability properties for asymmetric and singly-symmetric steel I-sections per CAN/CSA S16-01 / S16:19.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "ASYMETRIC-I-SECTION.xls",
+    "sourceUrl": "/learning/workbooks/asymmetric-steel-i-section-properties",
+    "referenceUrl": "/learning/workbooks/asymmetric-steel-i-section-properties",
+    "version": "Workbook catalog parity + CAN/CSA S16-01 & S16:19 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA S16-01 & S16:19 / CSA S16.1-94 (SI)",
+    "clauses": "CAN/CSA S16 Clause 11 & Table 1 (Classification), Clause 13.5 & 13.6 (Flexural Resistance, LTB & Warping Cw, J, beta_x)",
+    "units": "SI: kN, kN·m, mm, MPa",
+    "assumptions": [
+      "Open thin-walled cross-section composed of three rectangular plates (top flange, web, bottom flange) welded or rolled together.",
+      "Flanges and web are symmetrically arranged about the vertical centerline of the web.",
+      "Warping constant Cw evaluated based on flange weak-axis inertia partition about the shear center per Halcrow Yolles formulation.",
+      "Factored moment capacities represent flexural strength for a fully laterally supported member (phi = 0.90)."
+    ],
+    "limitations": [
+      "Reported moment capacities assume full lateral bracing; unbraced lengths require lateral-torsional buckling evaluation per Clause 13.6.",
+      "Does not model transverse flange bending under wheel point loads without separate local check.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to fabrication."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 7,
+      "source": "From Joseph/ASYMETRIC-I-SECTION.xls workbook benchmarks & CAN/CSA S16 published formulations",
+      "expected": "Benchmark 1 (W530x138 mod): A = 16,380 mm², Wt = 1.26093 kN/m, d = 544 mm, y1 = 297.311 mm, y2 = 246.689 mm, Ix = 750.206x10⁶ mm⁴, Sxb = 2,523.30x10³ mm³, Sxt = 3,041.10x10³ mm³, rx = 214.01 mm, Iy = 31.157x10⁶ mm⁴, Sy1 = 283.24x10³ mm³, Sy2 = 346.18x10³ mm³, ry = 43.61 mm, J = 2,056.26x10³ mm⁴, Cw = 1,810.32x10⁹ mm⁶, Mrx,bot = 681.29 kNm, Mrx,top = 821.10 kNm; Benchmark 2 (W360 cap): A = 7,900 mm², Wt = 0.60814 kN/m, d = 372 mm, y1 = 233.304 mm, y2 = 138.696 mm, Ix = 176.746x10⁶ mm⁴, Sxb = 757.58x10³ mm³, Sxt = 1,274.34x10³ mm³, rx = 149.58 mm, Iy = 29.827x10⁶ mm⁴, Sy1 = 198.85x10³ mm³, Sy2 = 397.70x10³ mm³, ry = 61.45 mm, J = 282.53x10³ mm⁴, Cw = 331.78x10⁹ mm⁶, Mrx,bot = 238.64 kNm, Mrx,top = 401.42 kNm.",
+      "actual": "All 7 native Node tests passed; exact analytical parity verified for section areas, neutral axes, Ix/Iy, section moduli, rx/ry, J, Cw, and factored moment capacities.",
+      "tolerance": "1e-4 scaled relative/absolute tolerance",
+      "engineBlobSha": "c6ada182404c3318e247e0b4dd4cdc2aa7a9935b",
+      "status": "Node v22.23.5: 7/7 PASS; strict TypeScript check exit 0.",
+      "untested": "Licensed CAN/CSA S16 normative text audit, provincial amendments, and experimental cyclic testing.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/asymmetric-steel-i-section-properties.md"
+    }
+  }
+},
+{
+  "slug": "concrete-column-and-element-design-workbook",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-column-and-element-design-workbook-application.svg",
+    "alt": "Concrete Column and Element Design Workbook Application Artwork",
+    "caption": "British Standard BS 8110-1:1997 symmetrical rectangular concrete column axial-flexural interaction, neutral axis depth, and enhanced shear capacity.",
+    "width": 1200,
+    "height": 675
+  },
+  "title": "Concrete Column and Element Design Workbook — BS 8110 Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Column Design.xls",
+  "summary": "Calculates cross-sectional axial-flexural interaction, neutral axis depth, symmetrical longitudinal reinforcement, and enhanced shear resistance for rectangular concrete columns per BS 8110-1:1997.",
+  "readiness": "Page proposal",
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Column Design.xls",
+    "sourceUrl": "/learning/workbooks/concrete-column-and-element-design-workbook",
+    "referenceUrl": "/learning/workbooks/concrete-column-and-element-design-workbook",
+    "version": "Workbook catalog parity + BS 8110:1997 alignment",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "BS 8110: 1997 (SI)",
+    "clauses": "BS 8110-1:1997 Clause 3.8 (Columns), Clause 3.4.4.1 (Sections), Table 2.2 (Safety Factors), Clause 3.4.5.12 & Table 3.8 (Shear), Clause 3.12.5 & 3.12.7 (Detailing)",
+    "units": "SI: kN, kN·m, mm, N/mm²",
+    "assumptions": [
+      "Symmetrical longitudinal reinforcement with identical steel bars placed along opposing compression and tension faces.",
+      "Plane sections remain plane under bending (linear strain compatibility).",
+      "Equivalent rectangular concrete compressive stress block of depth dc = min(h, 0.9x) and design stress 0.67 fcu / gamma_mc.",
+      "Containment links prevent longitudinal rebar buckling prior to concrete crushing."
+    ],
+    "limitations": [
+      "Slenderness additional moments (Madd) for slender columns (le/h > 15) per Clause 3.8.3 must be evaluated separately.",
+      "Biaxial bending requires magnification to an equivalent uniaxial moment per Clause 3.8.4.5.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) or Chartered Engineer (CEng) review required prior to construction."
+    ],
+    "validation": "Cross-Checked",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 7,
+      "source": "From Joseph/Column Design.xls workbook benchmarks & BS 8110-1:1997 published formulations",
+      "expected": "Benchmark 1 (External 300x300, N=1654kN, M=125kNm): Ac = 90,000 mm², d' = 54 mm, d = 246 mm, x = 225.82 mm, dc = 203.24 mm, Fc = 1089.36 kN, eps_sc = 0.002663, eps_st = 0.000313, fsc = 438.10 MPa, fst = 62.65 MPa, As = 1503.92 mm², Astot = 3007.84 mm² (3.34%), provided 4xØ32 = 3217.41 mm² (3.57%), vc = 1.082 MPa, vc' = 4.589 MPa, Vc,max = 338.69 kN.",
+      "actual": "All 7 native Node tests passed; exact analytical parity verified for neutral axis depth, concrete force, steel strains/stresses, reinforcement areas, and enhanced shear resistance.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "0ad76a084ca3efe7504ad2ebd38864393e91c2f1",
+      "status": "Node v22.23.5: 7/7 PASS.",
+      "untested": "Licensed BS 8110 normative text audit, high-strength concrete amendments, and experimental cyclic testing.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-column-and-element-design-workbook.md"
+    }
+  }
+},
+{
+  "slug": "spread-footing-design-template",
+  "title": "Spread Footing Design Template — CSA A23.3 & NBCC Preview",
+  "category": "Foundation",
+  "sourceWorkbook": "Excell Spreadsheets/Foundation Template.xlsx",
+  "summary": "Calculates soil bearing pressures across ULS combinations (LC1 1.25DL+1.5LL, LC2 1.0DL+1.0E, LC3 1.0DL+0.5LL+1.0E), one-way beam action shear, two-way punching shear with moment transfer (polar moment Jc and fraction gamma_v), overturning stability (FOS >= 2.0), and flexural reinforcement detailing for reinforced concrete spread footings per CAN/CSA-A23.3 and NBCC Part 4.",
+  "readiness": "Page proposal",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/spread-footing-design-template-application.svg",
+    "alt": "Spread Footing Design Template Application Artwork",
+    "caption": "Engineering schematic of reinforced concrete spread footing designed per CAN/CSA-A23.3 and NBCC Part 4.",
+    "width": 1200,
+    "height": 675
+  },
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Spread Footing Design Template (Foundation Template.xlsx)",
+    "sourceUrl": "/learning/workbooks/spread-footing-design-template",
+    "referenceUrl": "/learning/workbooks/spread-footing-design-template",
+    "version": "1.0.0",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
+    "clauses": "CSA A23.3 Clause 15 (Footings), Clause 13.4.4 (Punching shear), Clause 13.4.5 (Moment transfer), Clause 11.3 (One-way shear), Clause 12.2 & 12.3 (Development lengths), NBCC Part 4 (Load combinations)",
+    "units": "Metric: kN, kN·m, m, mm, kPa, MPa",
+    "assumptions": [
+      "Rigid footing behavior with linear or planar soil bearing reaction distribution.",
+      "Soil overburden and footing self-weight included as dead load in gross bearing and overturning resistance.",
+      "Critical section for one-way shear located at distance d from pier faces per CSA A23.3 Clause 11.3.",
+      "Critical perimeter for two-way punching shear located at distance d/2 from pier faces per Clause 13.4.4.",
+      "Unbalanced moment transfer by eccentric shear stress fraction gamma_v per Clause 13.4.5."
+    ],
+    "limitations": [
+      "Footing is assumed symmetric about the y-axis (pier centered along y); eccentricities along x are handled via parallel axis theorem.",
+      "Soil bearing capacity is assumed uniform under concentric axial load; gross pressures must remain positive (no uplift).",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction."
+    ],
+    "validation": "Benchmark-Validated",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 7,
+      "source": "Foundation Template.xlsx (Sheet 2 Federal Judicial Court/02111 & Sheet 1 Benchmark 1)",
+      "expected": "Benchmark 2 (4.0x6.0m, P_DL=1000kN, P_LL=200kN, Mx=-500kNm, My=100kNm): Af = 24.0 m², d = 535.5 mm, q_over = 30.4 kPa, LC1 q_gross = 102.58 kPa, LC2 edges [51.23, 82.48, 78.32, 65.82] kPa, LC2 FOS edge 2 = 8.38, edge 3 = 34.59, one-way Vf = 765.8 kN ≤ Vc = 1191.9 kN, punching b0 = 5642 mm, vc = 1.315 MPa, Vr = 3971.6 kN, Vf = 1422.5 kN, combined Vf = 1498.0 kN, flexure Mx = 1582.3 kNm -> 33 No. 20 @ 118 mm c/c, My = 511.6 kNm -> 24 No. 20 @ 246 mm c/c, ld = 520 mm (no hooks req).",
+      "actual": "All 7 native Node tests passed; exact analytical parity verified for soil bearing pressures, overturning stability, one-way and punching shear resistances, moment transfer, flexural reinforcement, and development lengths.",
+      "tolerance": "1e-3 scaled relative/absolute tolerance",
+      "engineBlobSha": "38e33f45fd843aba9bcd22dcedecdf82b2d07145",
+      "status": "Node v22.23.5: 7/7 PASS.",
+      "untested": "High groundwater uplift buoyant reduction, deep frost heave protection, and non-linear subgrade reaction finite element modeling.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/spread-footing-design-template.md"
+    }
+  }
+},
+{
+  "slug": "concrete-wall-pier-cracking-example",
+  "title": "Concrete Wall Pier Cracking Example — CAN/CSA A23.3 & NBCC Preview",
+  "category": "Concrete",
+  "sourceWorkbook": "Excell Spreadsheets/From Joseph/Example pier cracking.xls",
+  "summary": "Calculates in-plane flexural and axial stiffness modifiers (Ie/Ig and Ae/Ag) for cracked reinforced concrete wall piers per CAN/CSA-A23.3 Eqn 3.3 and MCFT tension softening for ETABS finite element building models.",
+  "readiness": "Page proposal",
+  "applicationImage": {
+    "src": "/images/linkoteq-modules/concrete-wall-pier-cracking-example-application.svg",
+    "alt": "Concrete Wall Pier Cracking Example Application Artwork",
+    "caption": "Engineering schematic of high-rise concrete shear wall pier cracking analysis per CAN/CSA-A23.3 and NBCC Part 4.",
+    "width": 1200,
+    "height": 675
+  },
+  "identity": {
+    "sourceType": "Excel",
+    "sourceName": "Concrete Wall Pier Cracking Example (Example pier cracking.xls)",
+    "sourceUrl": "/learning/workbooks/concrete-wall-pier-cracking-example",
+    "referenceUrl": "/learning/workbooks/concrete-wall-pier-cracking-example",
+    "version": "1.0.0",
+    "sourceCommit": "",
+    "license": "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+    "licenseUrl": "",
+    "standard": "CAN/CSA-A23.3-94 / CSA A23.3-04 & NBCC",
+    "clauses": "CAN/CSA-A23.3 Clause 8.6.2.2 (Ec), Clause 8.6.4 (fcr), Eqn 3.3 (Cracked flexural stiffness), MCFT / Vecchio-Collins (Tensile strain softening), NBCC Part 4 (Lateral drift & stability)",
+    "units": "Metric: kN, kN·m, mm, MPa, kg/m³",
+    "assumptions": [
+      "In-plane rectangular shear wall pier under combined axial load P and overturning moment M.",
+      "Compression cracking governed by CSA A23.3 Eqn 3.3 flexural cracking parameter term1 and compression interaction boundary term2.",
+      "Net tension cracking governed by sectional curvature demand phi and MCFT / Vecchio-Collins tensile strain softening formulation.",
+      "ETABS shell property modifiers assigned to m22 (major bending), f22 (vertical axial membrane), and f12 (in-plane shear)."
+    ],
+    "limitations": [
+      "Applies to in-plane structural wall piers; out-of-plane plate bending and twisting stiffness use CSA A23.3 recommended nominal factors (0.25).",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction."
+    ],
+    "validation": "Benchmark-Validated",
+    "lastValidation": "2026-12-25",
+    "evidence": {
+      "testCount": 10,
+      "source": "Example pier cracking.xls (Sheet W202 Pier 202 ETABS Lessons, Agha Hasan, Yolles Partnership Inc.)",
+      "expected": "Benchmark 1 (45TH Storey LC 1): Lw=1300mm, h=400mm, P=-746kN, M=17930kNm, f'c=40MPa -> e/Lw=18.4883, term1=0.270001, Ie/Ig=0.270001, Ae/Ag=1.0000; Benchmark 6 (45TH Storey LC 6 net tension): P=+23kN, M=8.26kNm, phi=0.025 -> Ie/Ig=0.157300, ecc=0.001542 millistrain, Ae/Ag=0.532452.",
+      "actual": "All 10 native Node tests passed; exact analytical parity verified against Yolles Partnership Pier 202 workbook across compression, tension, and uncracked benchmark load cases.",
+      "tolerance": "1e-4 relative/absolute tolerance",
+      "engineBlobSha": "d5be3d53fa40357b239e2f998ce0ee68e9956a16",
+      "status": "Node v22.23.5: 10/10 PASS.",
+      "untested": "Non-linear cyclic shear-friction degradation, dynamic hysteretic pinching, and boundary element confinement detailing under CSA A23.3 Cl 21.5.",
+      "contractUrl": "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-wall-pier-cracking-example.md"
+    }
+  }
+},
+  {
+    slug: "i-section-with-inverted-tee-properties",
+    title: "I-Section with Inverted Tee Properties — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/I-SECTION AND INVERTED T SECTION.xls",
+    summary: "Calculates built-up section properties, elastic/factored moment capacities, interface horizontal shear flow (q = Vf*Q/Ix), and intermittent weld sizing for wide-flange beams reinforced with an inverted structural tee per CAN/CSA S16.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/i-section-with-inverted-tee-properties-application.svg",
+      alt: "I-Section with Inverted Tee Properties Application Artwork",
+      caption: "Engineering schematic of built-up steel I-beam with welded inverted tee, illustrating composite neutral axis shift and CSA S16 intermittent stitch weld sizing.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties I and inverted T sections (I-SECTION AND INVERTED T SECTION.xls)",
+      sourceUrl: "/learning/workbooks/i-section-with-inverted-tee-properties",
+      referenceUrl: "/learning/workbooks/i-section-with-inverted-tee-properties",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "CAN/CSA S16 Clause 13.5 & 13.6 (Flexural resistance), Clause 13.8 & 18 (Horizontal shear flow q = Vf*Q/Ix), Clause 13.13 (Intermittent stitch welds), CSA W59 (Fillet weld resistance vr = 0.153*D kN/mm)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, MPa, kN/m",
+      assumptions: [
+        "Fully laterally supported built-up member with vertical axis of symmetry (Y-Y) passing through webs of both base beam and tee.",
+        "Linear elastic strain distribution across combined depth with complete composite interaction at interface.",
+        "Interface horizontal shear transferred by double longitudinal fillet welds (one on each side of the tee stem).",
+        "End weld length designed to develop the full tensile yield capacity of the attached tee section (Tr = phi * A2 * Fy)."
+      ],
+      limitations: [
+        "Applies to flexure in the plane of the web; for unbraced spans exceeding Lu, lateral-torsional buckling per CSA S16 Clause 13.6 must be evaluated.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "I-SECTION AND INVERTED T SECTION.xls (Sheet I-Sect + T, Joseph Fu / Chad Urbshott / S. Smith, Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (W610x125 + WT305x50.5, Vf=500kN): h=914mm, A=22380mm², yb=454.43mm, Ix=2337.35×10⁶mm⁴, Sxt=5085.90×10³mm³, Sxb=5143.52×10³mm³, Iy=54.0×10⁶mm⁴, Mrx=1602.06kNm, Q=2441831mm³, q=0.5224kN/mm, L_end=1111.76mm -> 1125mm, Lw@300mm=85.35mm -> 100mm.",
+        actual: "All 9 native Node tests passed; exact analytical parity verified against 7 Halcrow Yolles workbook benchmarks across shear demands Vf = 500 to 1000 kN.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "145329c754b1d6bfd74e3ce8d7d4581700d5410f",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Cyclic fatigue under moving crane wheel wheelpoint loads and non-uniform pre-stress under partial retrofitting.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/i-section-with-inverted-tee-properties.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

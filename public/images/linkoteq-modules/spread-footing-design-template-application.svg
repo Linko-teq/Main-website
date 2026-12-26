@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Spread Footing Design Template Application Artwork</title>
+  <desc id="description">Engineering schematic of reinforced concrete spread footing designed per CAN/CSA-A23.3-94 / CSA A23.3-04 and NBCC, illustrating soil overburden, eccentric column pier, one-way beam shear, two-way punching shear perimeter, flexural reinforcement detailing, and soil bearing pressure distribution.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="concGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="soilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#854d0e" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#713f12" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="shearGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#b91c1c" stop-opacity="0.1"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ FOUNDATION &amp; GEOTECHNICAL · CAN/CSA-A23.3-94 / CSA A23.3-04 &amp; NBCC (METRIC)</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Spread Footing Design Template: Soil Bearing, One-Way/Two-Way Punching Shear &amp; Flexural Detailing</text>
+
+  <!-- Card 1: Elevation & Soil-Structure Interaction -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="66" y="112" width="503" height="34" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="82" y="133" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Elevation View: Overburden, Eccentric Pier &amp; Soil Bearing</text>
+
+  <!-- Ground surface and overburden soil -->
+  <rect x="90" y="230" width="455" height="90" fill="url(#soilGrad)" stroke="#ca8a04" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="80" y1="230" x2="555" y2="230" stroke="#ca8a04" stroke-width="2"/>
+  <text x="100" y="250" fill="#fde047" font-family="system-ui, sans-serif" font-size="10" font-weight="600">GROUND SURFACE / SOIL OVERBURDEN (γ_soil = 20 kN/m³)</text>
+  <text x="100" y="266" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Total Soil Depth = a + b | Overburden q_over = (a+b)γ_s + c·γ_c</text>
+
+  <!-- Pier / Column -->
+  <rect x="250" y="170" width="80" height="150" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="262" y="205" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10" font-weight="700">PIER (g×h)</text>
+
+  <!-- Applied Loading Arrows (y=155 to y=185) -->
+  <line x1="290" y1="155" x2="290" y2="168" stroke="#ef4444" stroke-width="3" marker-end="url(#arrowRed)"/>
+  <text x="345" y="170" fill="#f87171" font-family="system-ui, sans-serif" font-size="10" font-weight="700">P_u (Axial)</text>
+  <text x="345" y="188" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="10" font-weight="700">M_x, M_y</text>
+
+  <!-- Footing concrete slab -->
+  <rect x="90" y="320" width="455" height="105" rx="2" fill="url(#concGrad)" stroke="#64748b" stroke-width="1.5"/>
+  <text x="105" y="345" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CONCRETE FOOTING SLAB (c = h_f)</text>
+  <text x="105" y="360" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="9">fc&apos; = 30 MPa · φ_c = 0.60 · φ_s = 0.85 · Clear Cover = 75 mm</text>
+
+  <!-- Rebar bottom layer -->
+  <line x1="100" y1="405" x2="535" y2="405" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="120" cy="405" r="3" fill="#38bdf8"/>
+  <circle cx="180" cy="405" r="3" fill="#38bdf8"/>
+  <circle cx="240" cy="405" r="3" fill="#38bdf8"/>
+  <circle cx="300" cy="405" r="3" fill="#38bdf8"/>
+  <circle cx="360" cy="405" r="3" fill="#38bdf8"/>
+  <circle cx="420" cy="405" r="3" fill="#38bdf8"/>
+  <circle cx="480" cy="405" r="3" fill="#38bdf8"/>
+  <text x="105" y="392" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="700">Bottom Rebar Mesh (As,x / As,y · fy = 400 MPa)</text>
+
+  <!-- Critical section for one-way shear -->
+  <line x1="375" y1="320" x2="375" y2="425" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="375" y="320" width="170" height="105" fill="url(#shearGrad)"/>
+  <text x="385" y="345" fill="#f87171" font-family="system-ui, sans-serif" font-size="9" font-weight="700">Critical Section @ d</text>
+  <text x="385" y="375" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="8">One-Way Beam Shear Vf</text>
+
+  <!-- Offset dimensions i and j -->
+  <line x1="90" y1="440" x2="290" y2="440" stroke="#38bdf8" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="175" y="435" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Left Offset i</text>
+  <line x1="290" y1="440" x2="545" y2="440" stroke="#38bdf8" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="415" y="435" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Right Offset j</text>
+  <line x1="90" y1="458" x2="545" y2="458" stroke="#94a3b8" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="317" y="454" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Total Footing Length f = i + j</text>
+
+  <!-- Soil Pressure Trapezoid -->
+  <polygon points="90,475 545,475 545,525 90,500" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="100" y="515" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="9" font-weight="700">q_edge2</text>
+  <text x="465" y="515" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="9" font-weight="700">q_edge1 (Max)</text>
+  <text x="317" y="545" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">Factored Soil Bearing Stress Distribution ≤ q_allow</text>
+
+  <!-- Technical badges at bottom of Card 1 -->
+  <rect x="66" y="590" width="503" height="38" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="78" y="605" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9" font-weight="700">CSA A23.3-94 / 04 CL. 15</text>
+  <text x="78" y="620" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Overburden Inclusion · Parallel Axis Inertia I&apos;x · FOS Overturning ≥ 2.0</text>
+  <text x="420" y="612" fill="#4ade80" font-family="system-ui, sans-serif" font-size="10" font-weight="700">✓ ULS &amp; SLS VERIFIED</text>
+
+  <!-- Card 2: Plan View & Punching Shear Perimeter -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="631" y="112" width="503" height="34" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="647" y="133" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Plan View: Punching Perimeter b0 &amp; Biaxial Flexure</text>
+
+  <!-- Footing Plan Outer Boundary (660 to 1100, width 440) -->
+  <rect x="660" y="175" width="440" height="280" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <text x="880" y="195" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">EDGE 4 (Top Face)</text>
+  <text x="880" y="445" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">EDGE 3 (Bottom Face)</text>
+  <text x="670" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">EDGE 2 (Left)</text>
+  <text x="1010" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">EDGE 1 (Right)</text>
+
+  <!-- Pier Plan in center/eccentric -->
+  <rect x="805" y="270" width="70" height="90" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="840" cy="315" r="4" fill="#f59e0b"/>
+  <text x="840" y="318" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">PIER (g×h)</text>
+
+  <!-- Critical Punching Perimeter (b0 at d/2 all sides) -->
+  <rect x="765" y="230" width="150" height="170" rx="4" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="880" y="225" fill="#f87171" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">PUNCHING CRITICAL PERIMETER b0 = 2(b1 + b2)</text>
+  <text x="880" y="418" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9" text-anchor="middle">Clause 13.4.4: vc = min(vc1, vc2, vc3) · Vr = vc·b0·d</text>
+
+  <!-- Orthogonal Rebar Mesh indication -->
+  <line x1="680" y1="250" x2="1080" y2="250" stroke="#0284c7" stroke-width="1" stroke-opacity="0.5"/>
+  <line x1="680" y1="380" x2="1080" y2="380" stroke="#0284c7" stroke-width="1" stroke-opacity="0.5"/>
+  <line x1="730" y1="185" x2="730" y2="445" stroke="#0284c7" stroke-width="1" stroke-opacity="0.5"/>
+  <line x1="960" y1="185" x2="960" y2="445" stroke="#0284c7" stroke-width="1" stroke-opacity="0.5"/>
+
+  <!-- Plan dimension lines -->
+  <line x1="660" y1="470" x2="1100" y2="470" stroke="#38bdf8" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="880" y="485" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Footing Plan: Length f (X-axis) × Width e (Y-axis)</text>
+
+  <!-- Technical badges at bottom of Card 2 -->
+  <rect x="631" y="540" width="503" height="88" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="647" y="558" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">MOMENT TRANSFER &amp; REINFORCEMENT ANCHORAGE:</text>
+  <text x="647" y="574" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">• Biaxial Moment Transfer: γ_vx = 1 - 1/(1 + 2/3√(b1/b2)) with polar inertia Jx &amp; Jy</text>
+  <text x="647" y="590" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">• Flexure: As,min = 0.002·Ac | As,req = Mf·10⁶/(0.85·fy·0.9·d) | Spacing: 1.4db ≤ s ≤ 500 mm</text>
+  <text x="647" y="606" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">• Development Length: Tension ld per Cl. 12.2 &amp; Compression ldc per Cl. 12.3</text>
+  <text x="647" y="622" fill="#4ade80" font-family="system-ui, sans-serif" font-size="9" font-weight="600">✓ Full Parity: Federal Judicial Court/02111 (Sheet 2) &amp; Sheet 1</text>
+</svg>

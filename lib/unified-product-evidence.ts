@@ -1,6 +1,6 @@
-import type {CatalogProduct,Lifecycle} from "./unified-product-catalog";
-import {ENGINEERING_TOOLS} from "./tool-access/catalog";
-import {PUBLIC_TOOLS,toolPreviewPath} from "./tool-discovery";
+import type {CatalogProduct,Lifecycle} from "./unified-product-catalog.ts";
+import {ENGINEERING_TOOLS} from "./tool-access/catalog.ts";
+import {PUBLIC_TOOLS} from "./tool-discovery.ts";
 /**
  * CAT-001 owner-supplied product evidence, NOT access authorization.
  * Never add a functioning app link merely because a source repository exists.
@@ -29,7 +29,7 @@ const publicToolUrl=(key:string)=>{
 export const verifiedEvidenceProducts:ReadonlyArray<CatalogProduct>=Object.freeze([
  ...ENGINEERING_TOOLS.map(t=>({
    id:"tool:"+t.key,slug:t.key,title:descriptions[t.key]||t.name,
-   category:"Engineering Tool",lifecycle:lifecycleByKey[t.key],
+   category:"Engineering Tool",lifecycle:lifecycleByKey[t.key]??null,
    url:publicToolUrl(t.key),canonicalUrl:t.url||null,entitlement:"unverified" as const,
    liveVerification:"unverified" as const,sourceRevision:sourceRevisions[t.key]||null
  })),
@@ -48,6 +48,9 @@ export const verifiedEvidenceProducts:ReadonlyArray<CatalogProduct>=Object.freez
  {id:"product:structural-labeling",slug:"structural-labeling",title:"Structural Labeling Studio",
    category:"Detection",lifecycle:null,url:null,canonicalUrl:null,entitlement:"unverified",
    liveVerification:"unverified",sourceRevision:null},
+ {id:"product:structural-drawing",slug:"structural-drawing",title:"Structural Drawing / BIM",
+   category:"Drawing",lifecycle:null,url:null,canonicalUrl:null,entitlement:"unverified",
+   liveVerification:"unverified",sourceRevision:"720704d99655c473883c9806645265edc9a27003"},
  ...["etabs","sap2000","staad-pro"].map(slug=>({
    id:"importer:"+slug,slug,title:slug==="etabs"?"ETABS Importer":slug==="sap2000"?"SAP2000 Importer":"STAAD.Pro Importer",
    category:"Importer",lifecycle:null,url:null,canonicalUrl:null,entitlement:"unverified" as const,
