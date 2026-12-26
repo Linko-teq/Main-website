@@ -176,6 +176,7 @@ export default function Home() {
           <nav className="homeFooterLinks" aria-label="Footer">
             <a href="/contact">Contact</a>
             <a href="/tools">Tools</a>
+            <a href="/pricing">Pricing</a>
             <a href="#roadmap">Roadmap</a>
             <a href="/privacy-policy">Privacy Policy</a>
             <a href="/terms-of-service">Terms of Service</a>
@@ -183,6 +184,32 @@ export default function Home() {
           <span>© 2026 Linkoteq. All rights reserved.</span>
         </div>
       </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                name: "Linkoteq",
+                legalName: "Linkoteq Technology Inc.",
+                url: "https://www.linkoteq.com/",
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  email: "admin@linkoteq.com",
+                  contactType: "customer support",
+                },
+              },
+              {
+                "@type": "WebSite",
+                name: "Linkoteq",
+                url: "https://www.linkoteq.com/",
+              },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }

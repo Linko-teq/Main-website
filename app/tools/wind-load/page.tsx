@@ -30,6 +30,21 @@ export default function WindPreviewPage() {
         <ToolPreviewAnalytics toolKey="wind_load" trialDays={null} url={INTERNAL_CALCULATOR_URLS.wind_load} internalLabel="Open Wind Load Calculator" />
       <p><a href="/knowledge/ai-structural-engineering">Structural engineering workflow roadmap</a> · <a href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer">Linkoteq AI</a></p>
       </header>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Canadian Wind Load Calculator",
+            url: canonical,
+            description,
+            applicationCategory: "EngineeringApplication",
+            operatingSystem: "Web browser",
+            provider: { "@type": "Organization", name: "Linkoteq", url: `${SITE_ORIGIN}/` },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }

@@ -16,5 +16,21 @@ export default function Preview() {
       <p>Limited component checks only. The Canadian profile requires continuous lateral restraint and listed standard depths. Connections, built-up members and engineered wood products are excluded. A passing component check is not whole-member approval.</p>
       <p>{BETA_WARNING}</p>
     <p>Explore our <a href="/knowledge/ai-structural-engineering">connected structural engineering workflow roadmap</a> and <a href="/learning/workbooks">related calculation workbooks</a>.</p>
-    </header><WoodCalculator /></main>;
+    </header><WoodCalculator />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Wood Beam Design Calculator",
+          url: canonical,
+          description,
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web browser",
+          provider: { "@type": "Organization", name: "Linkoteq", url: "https://www.linkoteq.com/" },
+        }).replace(/</g, "\\u003c"),
+      }}
+    />
+  </main>;
 }

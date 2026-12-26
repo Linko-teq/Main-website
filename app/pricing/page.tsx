@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 
+const pricingTitle = "Pricing & Planned Engineering Software Plans | Linkoteq";
+const pricingDescription = "Explore Linkoteq's proposed engineering software plans. Features and availability are under development; confirm access before relying on any engineering workflow.";
+const pricingCanonical = "https://www.linkoteq.com/pricing";
+
 export const metadata: Metadata = {
-  title: "Pricing & Planned Engineering Software Plans | Linkoteq",
-  description: "Explore Linkoteq's proposed engineering software plans. Features and availability are under development; confirm access before relying on any engineering workflow.",
-  alternates: { canonical: "https://www.linkoteq.com/pricing" },
+  title: pricingTitle,
+  description: pricingDescription,
+  alternates: { canonical: pricingCanonical },
+  openGraph: { title: pricingTitle, description: pricingDescription, url: pricingCanonical },
+  twitter: { card: "summary", title: pricingTitle, description: pricingDescription },
 };
 
 const plans = [

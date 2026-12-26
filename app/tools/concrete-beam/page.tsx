@@ -15,5 +15,21 @@ export default function Preview() {
       <p>Approved users can rotate and zoom the reinforced section model and run component checks. CSA 2024 flexure remains unavailable pending source verification. These Beta results do not approve a complete member design.</p>
       <a className="primaryButton" href="/customer-login">Sign in to your workspace</a>
     <p>Explore our <a href="/knowledge/ai-structural-engineering">connected structural engineering workflow roadmap</a> and <a href="/learning/workbooks">related calculation workbooks</a>.</p>
-    </header><ConcreteCalculator /></main>;
+    </header><ConcreteCalculator />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Reinforced Concrete Beam Calculator",
+          url: canonical,
+          description,
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web browser",
+          provider: { "@type": "Organization", name: "Linkoteq", url: "https://www.linkoteq.com/" },
+        }).replace(/</g, "\\u003c"),
+      }}
+    />
+  </main>;
 }

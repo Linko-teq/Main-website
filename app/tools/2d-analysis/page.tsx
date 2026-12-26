@@ -26,5 +26,20 @@ export default function Analysis2DPreview() {
       <Analysis2DLaunch />
       <p><a href="/knowledge/documentation">Engineering documentation</a></p>
     </header>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "2D Structural Analysis",
+          url: canonical,
+          description,
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web browser",
+          provider: { "@type": "Organization", name: "Linkoteq", url: "https://www.linkoteq.com/" },
+        }).replace(/</g, "\\u003c"),
+      }}
+    />
   </main>;
 }

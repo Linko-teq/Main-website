@@ -83,6 +83,22 @@ export default async function ToolPreviewPage({ params }: Props) {
       {tool.slug === "w-section" && <section className={styles.example}><h2>Steel beam and W-section verification</h2><p>Review member inputs and utilization under the stated CSA S16 benchmark. Member verification is not a universal beam span sizing table; loading, restraint and applicable limit states must be considered separately.</p><a href="/tools/2d-analysis">Explore structural analysis and internal forces</a></section>}
       <section className={styles.example}><h2>Questions about this engineering tool?</h2><p>Ask the Linkoteq information assistant about documented inputs, outputs, access and limitations. It does not certify engineering designs.</p><a href="https://chatgpt.com/b/linkoteq" target="_blank" rel="noopener noreferrer">Linkoteq AI</a></section>
       <SeoSocialLinks path={toolPreviewPath(tool)} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: tool.name,
+            url: SITE_ORIGIN + toolPreviewPath(tool),
+            description: tool.description,
+            image: `${SITE_ORIGIN}/tools/${tool.slug}-preview.jpg`,
+            applicationCategory: "EngineeringApplication",
+            operatingSystem: "Web browser",
+            provider: { "@type": "Organization", name: "Linkoteq", url: `${SITE_ORIGIN}/` },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }
