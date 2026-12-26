@@ -57,8 +57,8 @@ export default function SteelISectionWorkspace() {
     const p = STANDARD_STEEL_I_SECTIONS[idx];
     if (!p) return;
     setSelectedPresetIdx(idx);
-    setDesignation(p.designation ?? `I-Sect ${p.totalDepthDMm}x${p.flangeWidthBMm}`);
-    setSectionType(p.sectionType ?? "R");
+    setDesignation(p.designation);
+    setSectionType(p.sectionType);
     setDrafts(toDraft(p));
   };
 
