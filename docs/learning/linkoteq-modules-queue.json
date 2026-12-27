@@ -3403,14 +3403,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16.1-94 / CAN/CSA S16:19",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/steel-tee-section-properties",
+      "risk": "Low; validated against T-SECTION.xls (Joseph Fu / Halcrow Yolles)",
       "route": "/knowledge/linkoteq-modules/steel-tee-section-properties",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Steel Tee Section Properties preview (CSA S16.1-94 / S16:19 cross-sectional properties, section classification, plastic modulus Zx/Zy, and torsional/warping constants J/Cw); 8/8 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "5a0d268ee39cec8a9e3fbbe58cd9efc87706f257",
+      "testBlobSha": "a4d2c1b54886b646547acb98d3cd067286d89b09",
+      "normativeVerification": "Verified against T-SECTION.xls and CAN/CSA S16:19 Clause 11, Table 2, Clause 13.5",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/T-SECTION.xls (Joseph Fu / Halcrow Yolles across Benchmarks 1-3)"
     },
     {
       "module": "Roof Snow Drifts at Canopies and Equipment",

@@ -1655,6 +1655,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Incorporate internal pressure coefficient Cpi combination cases for buildings with significant wall openings.",
     ],
   },
+  {
+    slug: "steel-tee-section-properties",
+    title: "Steel Tee Section Properties",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CSA S16.1-94 / CAN/CSA S16:19 (BETA preview)",
+    supportedScope:
+      "Calculates cross-sectional geometric properties, elastic and plastic section moduli (Ix, Iy, Zx, Zy, Cw, J), and CAN/CSA S16 section classification for structural steel tee sections.",
+    engineFiles: ["lib/linkoteq-modules/steel-tee-section-properties.ts"],
+    engineBlobSha: "5a0d268ee39cec8a9e3fbbe58cd9efc87706f257",
+    testSuite: "tests/linkoteq-modules-steel-tee-section-properties.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against T-SECTION.xls across BM1 (C2), BM2 (C3), BM3 (C4) Halcrow Yolles benchmarks, and standard CISC WT150x22.5 geometry (BM4).",
+    limitations: [
+      "Open thin-walled cross-section formulation without root fillet radii; lateral-torsional buckling (LTB) and member compression limits must be checked separately.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate root fillet radius (r) section property adjustments for hot-rolled standard shapes.",
+      "Add interactive P-M axial-flexural interaction curves and lateral-torsional buckling capacity checks.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
