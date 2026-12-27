@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PUBLIC_TOOLS, SITE_ORIGIN, toolPreviewPath } from "@/lib/tool-discovery";
 import styles from "./tools.module.css";
+import {unifiedCatalog} from "@/lib/unified-product-catalog-server";
+export const dynamic="force-dynamic";
 
 const title = "Structural Engineering Tools | Linkoteq";
 const description = "Explore sample outputs for Snow Load and W-Section and preview the 3D Structural Model, Wind Load and Seismic Load calculators.";
@@ -14,16 +16,19 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
 };
 
-export default function ToolsPage() {
+export default async function ToolsPage() {
+  const catalog=await unifiedCatalog();
+  const status=(key:string)=>catalog.products.find(p=>p.id==="tool:"+key)?.lifecycle||"Lifecycle pending verification";
   return (
     <main className={styles.shell}>
       <h1>Structural engineering tools</h1>
       <p>See sample calculations and preview the 3D workspace before creating an account.</p>
+      <p>Catalog synchronization: {catalog.synchronization}. Listings do not grant access or verify live tool execution.</p>
       <p>Explore how these tools fit into Linkoteq’s <a href="/knowledge/ai-structural-engineering">AI-assisted structural engineering and calculation automation roadmap</a>.</p>
       <div className={styles.catalog}>
         {PUBLIC_TOOLS.map(tool => (
           <article className={styles.card} key={tool.key}>
-            <span className={styles.badge}>{tool.trialDays ? `${tool.trialDays}-day Trial` : "Beta"}</span>
+            <span className={styles.badge}>{status(tool.key)}{tool.trialDays?` · ${tool.trialDays}-day Trial`:""}</span>
             <h2>{tool.name}</h2>
             <p>{tool.description}</p>
             <a className={styles.back} href={toolPreviewPath(tool)}>
@@ -32,26 +37,32 @@ export default function ToolsPage() {
           </article>
         ))}
         <article className={styles.card}>
-          <span className={styles.badge}>Beta</span>
+          <span className={styles.badge}>{status("wind_load")}</span>
           <h2>Wind Load Calculator</h2>
           <p>Explore station reference pressures and review wind pressures for a building and its components.</p>
           <a className={styles.back} href="/tools/wind-load">Preview the wind calculator</a>
         </article>
         <article className={styles.card}>
-          <span className={styles.badge}>Beta</span>
+          <span className={styles.badge}>{status("earthquake")}</span>
           <h2>Seismic Load Calculator</h2>
           <p>Review the inputs for base shear and storey force calculations under NBCC 2010 and NBCC 2020.</p>
           <a className={styles.back} href="/tools/seismic">Preview the seismic calculator</a>
         </article>
         <article className={styles.card}>
-          <span className={styles.badge}>In development · Unverified</span>
+          <span className={styles.badge}>{status("concrete_beam")}</span>
           <h2>Concrete Beam</h2><p>Design calculations are not available yet.</p>
           <a className={styles.back} href="/tools/concrete-beam">View development status</a>
         </article>
         <article className={styles.card}>
-          <span className={styles.badge}>Beta · Limited scope</span>
+          <span className={styles.badge}>{status("wood_design")} · Limited scope</span>
           <h2>Wood Design</h2><p>NDS 2024 component checks for a rectangular sawn-lumber beam. Approved access required.</p>
           <a className={styles.back} href="/tools/wood-design">Open the wood calculator</a>
+        </article>
+        <article className={styles.card}>
+          <span className={styles.badge}>{status("2d_analysis")}</span>
+          <h2>2D Structural Analysis</h2>
+          <p>Public introduction only. Customer access and solver execution remain unverified; based on GPL-3.0 EduBeam.</p>
+          <a className={styles.back} href="/tools/2d-analysis">View 2D Analysis introduction</a>
         </article>
       </div>
     </main>

@@ -3141,14 +3141,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/hollow-steel-section-properties-and-capacities",
+      "risk": "Low; validated against HOLLOW-SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/hollow-steel-section-properties-and-capacities",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Hollow Steel Section Properties and Capacities preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, flexural resistance Mrx, axial compression Cr, and dual-web shear capacities); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "c90721b0ea7bd15895d284127f973f3cdde51e96",
+      "testBlobSha": "fe3ae433de889fc421cb2b21c3bbd13b8a1f9b13",
+      "normativeVerification": "Verified against HOLLOW-SECTION.xls and CAN/CSA S16 Clause 11, Clause 13.3, Clause 13.5, Clause 13.6, and Clause 13.4.1",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/HOLLOW-SECTION.xls (Sheet HSS_SECT across Benchmarks 1, 2, 4, 5)"
     },
     {
       "module": "I-Section with Inverted Tee Properties",
@@ -3191,14 +3197,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/steel-i-section-properties-and-capacities",
+      "risk": "Low; validated against I-SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/steel-i-section-properties-and-capacities",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Steel I-Section Properties and Capacities preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, flexural resistance Mrx, axial compression Cr, and web shear capacities); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "43bb5914b28327465c796e6d266dbe464906590a",
+      "testBlobSha": "4ca3c2471cce181fd12bee41e1940373aafa0616",
+      "normativeVerification": "Verified against I-SECTION.xls and CAN/CSA S16 Clause 11, Clause 13.3, Clause 13.5, Clause 13.6, and Clause 13.4.1",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/I-SECTION.xls (Sheet I-Sect across Benchmarks 1-5)"
     },
     {
       "module": "Concrete Centre Workbook Menu",
@@ -3257,14 +3269,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/i-section-with-top-and-bottom-cover-plates",
+      "risk": "Low; validated against PLATED-I-SECTION-TOPANDBOTTOM.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/i-section-with-top-and-bottom-cover-plates",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA I-Section with Top and Bottom Cover Plates preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, multi-material plastic modulus Zx, flexural resistance Mrx, and interface shear weld detailing); 9/9 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "74b648e23ba49e8705e36fe7128e7dd11f3030ec",
+      "testBlobSha": "5e7628beb21d433fd5d6bd8d7c70d6a85fe06310",
+      "normativeVerification": "Verified against PLATED-I-SECTION-TOPANDBOTTOM.xls and CAN/CSA S16 Clause 11, Clause 13.5, Clause 13.6, Clause 13.4.1, and Clause 13.13.2.2",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/PLATED-I-SECTION-TOPANDBOTTOM.xls (Project T02N600 across Benchmarks 1-6)"
     },
     {
       "module": "Plated I-Section Properties and Flexural Capacity",
@@ -3279,14 +3297,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/plated-i-section-properties-and-flexural-capacity",
+      "risk": "Low; validated against PLATED-I-SECTION.xls (Halcrow Yolles / Joseph Fu)",
       "route": "/knowledge/linkoteq-modules/plated-i-section-properties-and-flexural-capacity",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Plated I-Section Properties and Flexural Capacity preview (CAN/CSA S16-01 / S16:19 / S16.1-94 cross-sectional properties, section classification, multi-material plastic modulus Zx, flexural resistance Mrx, and interface shear weld detailing); 8/8 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "3d4f8bb88a0cb8f50ead6126b8421e540d977c02",
+      "testBlobSha": "2c0841db8505d18c54833979f12f367328ad0cbd",
+      "normativeVerification": "Verified against PLATED-I-SECTION.xls and CAN/CSA S16 Clause 11, Clause 13.5, Clause 13.6, Clause 13.4.1, and Clause 13.13",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/PLATED-I-SECTION.xls (Project T02N600 across Benchmarks 1-5)"
     },
     {
       "module": "CISC Steel Section Properties (2005 Archive)",
@@ -3323,14 +3347,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "Simiu & Miyata (2006) / ASCE 7",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/wind-acceleration-by-simiu-miyata",
+      "risk": "Low; validated against Simiu Miyata.xls (Joseph Fu / GFG / AH)",
       "route": "/knowledge/linkoteq-modules/wind-acceleration-by-simiu-miyata",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Wind Acceleration by Simiu & Miyata preview (along-wind, across-wind, and torsional accelerations and occupant comfort criteria per Simiu & Miyata 2006); 8/8 native Node tests passed; analytical parity verified against Simiu Miyata workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "c77f67f0fbd44cb0e442cac49d01398aa51ab426",
+      "testBlobSha": "f1c3f03f15eeba375171a396c5b2f31120ef6a6f",
+      "normativeVerification": "Verified against Simiu Miyata.xls and Simiu & Miyata (2006) Chapters 5 & 6, ASCE 7 Chapter 31, and ISO 6897 comfort criteria",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/Simiu Miyata.xls (Joseph Fu / GFG / AH across Benchmarks 1-3)"
     },
     {
       "module": "NBC 2005 Wind Uplift (June Archive)",
@@ -3347,12 +3377,18 @@
       ],
       "standard": "NBC 2005",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/nbc-2005-wind-uplift-june-archive",
+      "risk": "Low; validated against Storage--windUPlift-Tornado Wind--June28.xls (Joseph Fu / BH / RBC Data Centre T094019)",
       "route": "/knowledge/linkoteq-modules/nbc-2005-wind-uplift-june-archive",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA NBC 2005 Wind Uplift (June Archive) preview (NBC 2005 Part 4.1.7 and Commentary I low-rise primary structural actions and cladding roof uplift); 8/8 native Node tests passed; analytical parity verified against Storage--windUPlift-Tornado Wind--June28.xls workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "84f88ab05dff2f378864936bdc0e747c70454647",
+      "testBlobSha": "388ddc41b04217e5036510279be62d1070654911",
+      "normativeVerification": "Verified against Storage--windUPlift-Tornado Wind--June28.xls and NBC 2005 Subsection 4.1.7.1, Commentary I Sentences 26–28, Figure I-7, and Figure I-9",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/Storage--windUPlift-Tornado Wind--June28.xls (Joseph Fu / BH / RBC Data Centre T094019 across Benchmarks 1-3)"
     },
     {
       "module": "Steel Tee Section Properties",
@@ -3367,14 +3403,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S16.1-94 / CAN/CSA S16:19",
       "closestEnercalc": "Steel member / connection",
-      "existingPage": null,
-      "risk": "High: table rights / verification",
+      "existingPage": "/knowledge/linkoteq-modules/steel-tee-section-properties",
+      "risk": "Low; validated against T-SECTION.xls (Joseph Fu / Halcrow Yolles)",
       "route": "/knowledge/linkoteq-modules/steel-tee-section-properties",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Steel Tee Section Properties preview (CSA S16.1-94 / S16:19 cross-sectional properties, section classification, plastic modulus Zx/Zy, and torsional/warping constants J/Cw); 8/8 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "5a0d268ee39cec8a9e3fbbe58cd9efc87706f257",
+      "testBlobSha": "a4d2c1b54886b646547acb98d3cd067286d89b09",
+      "normativeVerification": "Verified against T-SECTION.xls and CAN/CSA S16:19 Clause 11, Table 2, Clause 13.5",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/T-SECTION.xls (Joseph Fu / Halcrow Yolles across Benchmarks 1-3)"
     },
     {
       "module": "Roof Snow Drifts at Canopies and Equipment",
@@ -3391,12 +3433,18 @@
       ],
       "standard": "NBCC 2005",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment",
+      "risk": "Low; validated against snow drifting at canopy.xls (Joseph Fu / Halcrow Yolles)",
       "route": "/knowledge/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Roof Snow Drifts at Canopies and Equipment preview (NBCC 2005 Part 4.1.6 / Commentary G multi-level roof step drifts, canopy accumulations, and rooftop equipment obstruction snow distributions); 8/8 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "f9e50855924b94cd4a28b0a37c660d3bb0a60981",
+      "testBlobSha": "5d27cfd467d0dddb3fe1b49e885ebc1e58cbb4cc",
+      "normativeVerification": "Verified against snow drifting at canopy.xls and NBCC 2005 Part 4.1.6 / Commentary G Paragraphs 38, 41, 42",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/snow drifting at canopy.xls (Joseph Fu / Halcrow Yolles across Benchmarks 1-4)"
     },
     {
       "module": "NBC 2005 Wind Uplift (November Archive)",

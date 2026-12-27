@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">I-Section with Top and Bottom Cover Plates Application Artwork</title>
+  <desc id="description">Engineering schematic of wide-flange steel beam reinforced with top and bottom cover plates, showing interface shear flow q = Vf Q / Ix, centroidal neutral axis CNA, plastic neutral axis PNA, and CSA S16 intermittent and end development fillet weld detailing.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="weldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL STEEL · CAN/CSA S16-01 / S16:19 (METRIC)</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">I-Section with Top &amp; Bottom Cover Plates: Parallel Axis Mechanics, Plastic Modulus Zx &amp; Weld Design</text>
+
+  <!-- Left Card: Built-up Cross-Sectional Geometry -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. BUILT-UP CROSS-SECTION &amp; NEUTRAL AXIS SHIFT</text>
+
+  <!-- Top Cover Plate -->
+  <rect x="220" y="155" width="200" height="16" rx="2" fill="url(#plateGrad)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="167" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Top Plate: b1 × t1</text>
+
+  <!-- Fillet Welds at Top Plate Interface -->
+  <polygon points="218,171 210,171 218,163" fill="url(#weldGrad)" stroke="#ef4444" stroke-width="1"/>
+  <polygon points="422,171 430,171 422,163" fill="url(#weldGrad)" stroke="#ef4444" stroke-width="1"/>
+
+  <!-- Base I-Beam: Top Flange -->
+  <rect x="235" y="171" width="170" height="18" rx="2" fill="url(#beamGrad)" stroke="#0369a1" stroke-width="1.5"/>
+  <!-- Base I-Beam: Web -->
+  <rect x="312" y="189" width="16" height="150" fill="url(#beamGrad)" stroke="#0369a1" stroke-width="1.5"/>
+  <!-- Base I-Beam: Bottom Flange -->
+  <rect x="235" y="339" width="170" height="18" rx="2" fill="url(#beamGrad)" stroke="#0369a1" stroke-width="1.5"/>
+
+  <!-- Fillet Welds at Bottom Plate Interface -->
+  <polygon points="218,357 210,357 218,365" fill="url(#weldGrad)" stroke="#ef4444" stroke-width="1"/>
+  <polygon points="422,357 430,357 422,365" fill="url(#weldGrad)" stroke="#ef4444" stroke-width="1"/>
+
+  <!-- Bottom Cover Plate -->
+  <rect x="220" y="357" width="200" height="16" rx="2" fill="url(#plateGrad)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="370" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Bottom Plate: b2 × t2</text>
+
+  <!-- Centroidal Neutral Axis (CNA) Line -->
+  <line x1="160" y1="264" x2="480" y2="264" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="420" y="248" width="110" height="20" rx="3" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+  <text x="427" y="262" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10" font-weight="600">CNA: Y1 = 258.6 mm</text>
+
+  <!-- Plastic Neutral Axis (PNA) Line -->
+  <line x1="160" y1="288" x2="480" y2="288" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="420" y="278" width="115" height="20" rx="3" fill="#3b0764" stroke="#7c3aed" stroke-width="1"/>
+  <text x="427" y="292" fill="#ddd6fe" font-family="system-ui, sans-serif" font-size="10" font-weight="600">PNA: YP1 = 173.6 mm</text>
+
+  <!-- Total Depth Dtot Marker -->
+  <line x1="185" y1="155" x2="185" y2="373" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="155" x2="190" y2="155" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="373" x2="190" y2="373" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="90" y="252" width="95" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="96" y="268" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Dtot = d+t1+t2</text>
+
+  <!-- Card 1 Bottom Summary Box -->
+  <rect x="70" y="445" width="495" height="175" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="85" y="470" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">HALCROW YOLLES BENCHMARK (CAN/CSA S16)</text>
+  <text x="85" y="492" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Asymmetrical Reinforcement: W610x101 + Bottom 200×15 mm plate</text>
+  <text x="85" y="512" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Total Cross-Sectional Area: Atot = 16,000 mm² (Mass = 125.6 kg/m)</text>
+  <text x="85" y="532" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Major Axis Moment of Inertia: Ix = 996.79×10⁶ mm⁴ (+30.5% over base)</text>
+  <text x="85" y="552" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">• Plastic Modulus: Zx = 4,458.50×10³ mm³ (5-layer slicing formulation)</text>
+  <text x="85" y="572" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">• Factored Flexural Resistance: Mrx = 1,334.30 kN·m (φs = 0.90)</text>
+  <text x="85" y="592" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Web Shear Resistance: Vr,end = Vr,int = 1,308.68 kN (CAN/CSA S16 Cl. 13.4.1)</text>
+
+  <!-- Right Card: Longitudinal Elevation & Weld Detailing -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. INTERFACE SHEAR FLOW &amp; WELD DETAILING</text>
+
+  <!-- Longitudinal Beam Elevation Graphic -->
+  <!-- Top Flange Line -->
+  <line x1="655" y1="180" x2="1105" y2="180" stroke="#0284c7" stroke-width="8"/>
+  <!-- Top Cover Plate -->
+  <rect x="715" y="166" width="330" height="10" rx="2" fill="url(#plateGrad)" stroke="#b45309" stroke-width="1"/>
+  <!-- Top Welds: End development and stitch welds -->
+  <rect x="715" y="174" width="60" height="4" fill="#ef4444"/>
+  <rect x="805" y="174" width="30" height="4" fill="#ef4444"/>
+  <rect x="885" y="174" width="30" height="4" fill="#ef4444"/>
+  <rect x="985" y="174" width="60" height="4" fill="#ef4444"/>
+
+  <!-- Web Field -->
+  <rect x="655" y="184" width="450" height="80" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="850" y="230" fill="#475569" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">BASE I-BEAM WEB</text>
+
+  <!-- Bottom Flange Line -->
+  <line x1="655" y1="268" x2="1105" y2="268" stroke="#0284c7" stroke-width="8"/>
+  <!-- Bottom Cover Plate -->
+  <rect x="700" y="272" width="360" height="10" rx="2" fill="url(#plateGrad)" stroke="#b45309" stroke-width="1"/>
+  <!-- Bottom Welds: End development and stitch welds -->
+  <rect x="700" y="268" width="70" height="4" fill="#ef4444"/>
+  <rect x="800" y="268" width="35" height="4" fill="#ef4444"/>
+  <rect x="880" y="268" width="35" height="4" fill="#ef4444"/>
+  <rect x="990" y="268" width="70" height="4" fill="#ef4444"/>
+
+  <!-- End Development Callout -->
+  <line x1="735" y1="290" x2="735" y2="330" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="655" y="330" width="165" height="36" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="663" y="345" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10" font-weight="700">End Development Length Lend</text>
+  <text x="663" y="358" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="9">Lend = φs·Ap·Fyp / (2·vr) mm</text>
+
+  <!-- Stitch Pitch Callout -->
+  <line x1="895" y1="290" x2="895" y2="330" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="830" y="330" width="220" height="36" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="838" y="345" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Stitch Weld Schedule Lweld,300</text>
+  <text x="838" y="358" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="9">Lweld = CEIL25(q·300 / (2·vr)) mm</text>
+
+  <!-- Right Card Engineering Mechanics Explanation Box -->
+  <rect x="635" y="390" width="495" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="415" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">DESIGN FORMULATION &amp; SHEAR INTERACTION</text>
+
+  <text x="650" y="437" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Horizontal Shear Flow at Plate Interface:</text>
+  <text x="670" y="455" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">q = (Vf · Qplate) / (Ix · 10⁶) [kN/mm]</text>
+
+  <text x="650" y="475" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• First Moment of Area Q about Centroidal Neutral Axis:</text>
+  <text x="670" y="493" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Qtop = b1·t1·(Y2 - t1/2)  |  Qbtm = b2·t2·(Y1 - t2/2) [mm³]</text>
+
+  <text x="650" y="513" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Fillet Weld Resistance (CAN/CSA S16 Cl. 13.13.2.2, E480XX):</text>
+  <text x="670" y="531" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">vr = 0.67 · φw · 0.67 · Xu · (D / √2) [kN/mm] (e.g. D=6mm → 0.914 kN/mm)</text>
+
+  <text x="650" y="551" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Multi-Material Plastic Moment Mp Capacity:</text>
+  <text x="670" y="569" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Mp = [Zxb · Fyb + (Zx - Zxb) · Fyp] · 10⁻³ [kN·m] (accounts for beam vs plate Fy)</text>
+
+  <text x="650" y="589" fill="#10b981" font-family="system-ui, sans-serif" font-size="11">• Lateral-Torsional Buckling (Lu &gt; 0, CAN/CSA S16 Cl. 13.6):</text>
+  <text x="670" y="607" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10">Mu = (ω2·π/Lu) · √[E·Iy·G·J + (π·E/Lu)²·Iy·Cw] with full intermediate transition</text>
+</svg>

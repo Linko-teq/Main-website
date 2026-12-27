@@ -15,8 +15,6 @@ export default function HomeAgent() {
   const [history,setHistory]=useState<(ReturnType<typeof answer>&{question:string})[]>([]);
   const [input,setInput]=useState("");
   const [busy,setBusy]=useState(false);
-  const data=useRef<Item[]|null>(null);
-  const refreshed=useRef(0);
   const log=useRef<HTMLDivElement>(null);
 
   async function ask(value:string) {
@@ -24,16 +22,19 @@ export default function HomeAgent() {
     if(!question || busy) return;
     setBusy(true);
     try {
-      if(!data.current || Date.now()-refreshed.current>900000) {
-        const r=await fetch("/api/catalog-chat",{signal:AbortSignal.timeout(10000)});
-        if(!r.ok) throw Error();
-        const rows=await r.json();
-        if(!Array.isArray(rows)) throw Error();
-        data.current=rows;
-        refreshed.current=Date.now();
-      }
-      const result=answer(question,data.current,history[history.length-1]?.topic);
-      setHistory(h=>[...h.slice(-19),{question,...result}]);
+      const r=await fetch("/api/catalog-chat",{cache:"no-store",signal:AbortSignal.timeout(10000)});
+      const revision=r.headers.get("X-Catalog-Revision");
+      const synchronization=r.headers.get("X-Catalog-Synchronization");
+      if(!r.ok || !revision || !/^[a-f0-9]{64}$/.test(revision) ||
+        revision!==r.headers.get("X-Linkoteq-Catalog-Revision") ||
+        !["live","stale","unavailable"].includes(synchronization??"")) throw Error("unverified catalog");
+      const rows:Item[]=await r.json();
+      if(!Array.isArray(rows)) throw Error("invalid catalog");
+      const result=answer(question,rows,history[history.length-1]?.topic);
+      const notice=synchronization==="live"?"": synchronization==="stale"
+        ?"Catalog synchronization is stale; results may not reflect recent changes. / فهرست ممکن است به‌روز نباشد. "
+        :"Source synchronization unavailable; only known catalog entries are shown. / همگام‌سازی منبع در دسترس نیست. ";
+      setHistory(h=>[...h.slice(-19),{question,...result,text:notice+result.text}]);
       setInput("");
     } catch {
       setHistory(h=>[...h.slice(-19),{question,text:"Catalog unavailable. Please try again. / دریافت فهرست ممکن نشد.",links:[],topic:""}]);

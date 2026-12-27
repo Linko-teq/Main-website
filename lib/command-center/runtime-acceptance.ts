@@ -43,7 +43,7 @@ function isFresh(tsStr: string | null | undefined, now: Date, maxAgeSeconds: num
 
 function evaluateCatalogSync(cat: CatalogSyncObservation, now: Date, maxAgeSeconds: number) {
   if (cat.error) return { synchronized: false, error: cat.error };
-  if (!cat.canonicalRevision || !cat.deployedRevision || !cat.businessAgentRevision) {
+  if (![cat.canonicalRevision,cat.deployedRevision,cat.businessAgentRevision].every(r=>typeof r==="string" && /^[a-f0-9]{64}$/.test(r))) {
     return { synchronized: false, error: "catalog_sync_unverified" };
   }
   if (!cat.observedAt || !isFresh(cat.observedAt, now, maxAgeSeconds)) {

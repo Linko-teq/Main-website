@@ -2730,6 +2730,416 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "hollow-steel-section-properties-and-capacities",
+    title: "Hollow Steel Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/HOLLOW-SECTION.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and dual-web shear capacities for hollow structural sections and built-up box girders.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/hollow-steel-section-properties-and-capacities-application.svg",
+      alt: "Hollow Steel Section Properties and Capacities Application Artwork",
+      caption: "Engineering schematic of structural hollow steel box section, illustrating CSA S16 section classification, major/minor inertia, Bredt torsional constant, column buckling, and dual-web shear resistance.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties/Capacities of Hollow Sections (HOLLOW-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/hollow-steel-section-properties-and-capacities",
+      referenceUrl: "/learning/workbooks/hollow-steel-section-properties-and-capacities",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.3 (Factored compression Cr), Clause 13.5 & 13.6 (Factored moment Mrx & LTB moment Mu with Cw = 0), Clause 13.4.1.3 & 13.4.1.4 (Dual-web shear resistances Vr,end & Vr,int)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, MPa, kN/m, kg/m",
+      assumptions: [
+        "Closed prismatic rectangular hollow section or built-up steel box section with dual vertical webs.",
+        "Section classification evaluated per CAN/CSA S16 Clause 11 for flange under uniform compression and webs under combined flexure and axial load.",
+        "St. Venant torsional constant J evaluated using Bredt's thin-walled single-cell formula; warping constant Cw is zero.",
+        "Dual-web shear design distinguishes between end panels without tension field action (Ft = 0) and interior panels with tension field action."
+      ],
+      limitations: [
+        "Applies to doubly symmetric rectangular hollow sections; for Class 4 slender sections, effective width/modulus reduction per CSA S16 Clause 13.5 is required.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "HOLLOW-SECTION.xls (Sheet HSS_SECT, S. Smith / D. Tong / Joseph Fu, Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (HSS 305x203x12.7mm, Fy=350MPa): A=12258mm², Wt=0.944kN/m, Ix=156.33×10⁶mm⁴, Sx=1025.78×10³mm³, Iy=82.24×10⁶mm⁴, J=162967×10³mm⁴, Mp=437.33kNm, My=359.02kNm, Mu=18053.5kNm, Mrx=393.60kNm, Cr=3621.89kN, Vr=1475.42kN.",
+        actual: "All 9 native Node tests passed; exact analytical parity verified against 4 Halcrow Yolles workbook benchmarks across standard, heavy box, and box girder geometries.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "c90721b0ea7bd15895d284127f973f3cdde51e96",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Class 4 post-buckling effective width iterative iterations and localized web crippling under concentrated bearing loads.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/hollow-steel-section-properties-and-capacities.md"
+      }
+    }
+  },
+  {
+    slug: "steel-i-section-properties-and-capacities",
+    title: "Steel I-Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/I-SECTION.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and shear capacities for hot-rolled wide-flange shapes and welded plate girders.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/steel-i-section-properties-and-capacities-application.svg",
+      alt: "Steel I-Section Properties and Capacities Application Artwork",
+      caption: "Engineering schematic of structural hot-rolled and welded steel I-sections, illustrating CSA S16 section classification, flexural resistance, column buckling, and shear resistance.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties/Capacities of I-Sections (I-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/steel-i-section-properties-and-capacities",
+      referenceUrl: "/learning/workbooks/steel-i-section-properties-and-capacities",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.3 (Factored compression Cr), Clause 13.5 & 13.6 (Factored moment Mrx & LTB moment Mu with Cw and J), Clause 13.4.1 (Factored web shear resistances Vr,end & Vr,int)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, 10⁹ mm⁶, MPa, kN/m, kg/m",
+      assumptions: [
+        "Doubly symmetric structural steel I-section (hot-rolled W/S/M shapes or welded wide-flange girders).",
+        "Section classification evaluated per CAN/CSA S16 Clause 11 for flange unstiffened compression element and web under combined flexure and axial load.",
+        "Elastic lateral-torsional buckling moment Mu accounts for both St. Venant torsion J and flange warping Cw.",
+        "Web shear resistance evaluated for end panels without tension field action and internal panels with tension field action."
+      ],
+      limitations: [
+        "Applies to doubly symmetric I-sections; for monosymmetric sections refer to the asymmetric I-section module.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "I-SECTION.xls (Sheet I-Sect, Chad Urbshott / S. Smith / NP / Joseph Fu, Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (W310x129, Fy=300MPa): A=16315.7mm², Wt=1.256kN/m, Ix=304.19×10⁶mm⁴, Sx=1913.1×10³mm³, Iy=100.37×10⁶mm⁴, J=2002.4×10³mm⁴, Cw=2219.3×10⁹mm⁶, Mp=641.36kNm, My=573.94kNm, Mu=1615.71kNm, Mrx=577.22kNm, Cr=3216.21kN, Vr=742.35kN.",
+        actual: "All 9 native Node tests passed; exact analytical parity verified against 5 Halcrow Yolles workbook benchmarks across standard W, heavy W, welded WWF, and fabricated airport plate girders.",
+        tolerance: "2e-4 relative tolerance",
+        engineBlobSha: "43bb5914b28327465c796e6d266dbe464906590a",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Class 4 slender web post-buckling effective section modulus iterations and web crippling under concentrated point loads.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-i-section-properties-and-capacities.md"
+      }
+    }
+  },
+  {
+    slug: "i-section-with-top-and-bottom-cover-plates",
+    title: "I-Section with Top and Bottom Cover Plates — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/PLATED-I-SECTION-TOPANDBOTTOM.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with top and bottom cover plates.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/i-section-with-top-and-bottom-cover-plates-application.svg",
+      alt: "I-Section with Top and Bottom Cover Plates Application Artwork",
+      caption: "Engineering schematic of wide-flange steel beam reinforced with top and bottom cover plates, illustrating CNA/PNA shifts, interface horizontal shear flow, and CSA S16 fillet weld detailing.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties Plated I Sections Top and Bottom (PLATED-I-SECTION-TOPANDBOTTOM.xls)",
+      sourceUrl: "/learning/workbooks/i-section-with-top-and-bottom-cover-plates",
+      referenceUrl: "/learning/workbooks/i-section-with-top-and-bottom-cover-plates",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.5 & 13.6 (Factored moment Mrx, multi-material Mp & My, LTB moment Mu with Cw and J), Clause 13.4.1 (Factored web shear resistances Vr,end & Vr,int), Clause 13.13.2.2 (Fillet weld shear resistance under horizontal shear flow q = Vf*Q/Ix), Clause 19 (Built-up member stitch weld detailing)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, 10⁹ mm⁶, MPa, kN/mm, kg/m",
+      assumptions: [
+        "Base beam is hot-rolled wide flange or welded plate girder with rectangular cover plates attached to top, bottom, or both flanges.",
+        "Neutral axes CNA (elastic) and PNA (plastic) are tracked independently using Halcrow Yolles 5-layer slicing.",
+        "Multi-material yield moments account for distinct steel grades between base beam (Fyb) and plates (Fyp).",
+        "Fillet welds designed for longitudinal shear flow q = Vf*Q/Ix with end development length Lend for full plate force transfer."
+      ],
+      limitations: [
+        "Applies to I-sections with rectangular cover plates; for inverted tee reinforcement refer to i-section-with-inverted-tee-properties.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 9,
+        source: "PLATED-I-SECTION-TOPANDBOTTOM.xls (Halcrow Yolles / Joseph Fu / C. Urbshott / KAT, Project T02N600)",
+        expected: "Benchmark 1 (W200x27 + 2x 150x10 plates): Atot=6390mm², Ix=61.14×10⁶mm⁴, Zx=617.609×10³mm³, Mrx=179.31kNm, q=2.662kN/mm, Lend=225mm, L300=450mm.",
+        actual: "All 9 native Node tests passed; 100% exact parity verified across all 6 Halcrow Yolles workbook benchmarks (BM1 through BM6) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "74b648e23ba49e8705e36fe7128e7dd11f3030ec",
+        status: "Node v22.23.5: 9/9 PASS.",
+        untested: "Cover plate termination fatigue category E/E' cyclic range stress checks and Class 4 slender web post-buckling effective section reductions.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/i-section-with-top-and-bottom-cover-plates.md"
+      }
+    }
+  },
+  {
+    slug: "plated-i-section-properties-and-flexural-capacity",
+    title: "Plated I-Section Properties and Flexural Capacity — CAN/CSA S16 Preview",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/PLATED-I-SECTION.xls",
+    summary: "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with four internal cover plates.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/plated-i-section-properties-and-flexural-capacity-application.svg",
+      alt: "Plated I-Section Properties and Flexural Capacity Application Artwork",
+      caption: "Engineering schematic of wide-flange steel beam reinforced with four internal cover plates, showing double symmetry, longitudinal shear flow q = Vf Q / Ix, and CSA S16 intermittent stitch and end development fillet weld detailing.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties Plated I Sections (PLATED-I-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/plated-i-section-properties-and-flexural-capacity",
+      referenceUrl: "/learning/workbooks/plated-i-section-properties-and-flexural-capacity",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+      clauses: "Clause 11 (Width-to-thickness limits & section classification), Clause 13.5 & 13.6 (Factored moment Mrx, multi-material Mp & My, LTB moment Mu with Cw and J), Clause 13.4.1 (Factored web shear resistances Vr,end & Vr,int), Clause 13.13 (Fillet weld shear resistance under horizontal shear flow q = Vf*Q/Ix), Clause 19 (Built-up member stitch weld detailing)",
+      units: "Metric: kN, kN·m, mm, mm², 10⁶ mm⁴, 10³ mm³, 10⁹ mm⁶, MPa, kN/mm, kg/m",
+      assumptions: [
+        "Base beam is hot-rolled wide flange (W, S, M) or welded plate girder (WWF) reinforced with four internal rectangular plates inside the flanges.",
+        "Doubly symmetric cross-section preserves CNA and PNA at exact mid-depth (d/2) with zero vertical neutral axis shift.",
+        "Total section depth Dtot = d remains unchanged, maintaining architectural and service clearances.",
+        "Multi-material yield moments account for distinct steel grades between base beam (Fyb) and plates (Fyp).",
+        "Fillet welds designed for longitudinal shear flow q = Vf*Q/Ix with end development length Lend for full plate force transfer."
+      ],
+      limitations: [
+        "Applies to I-sections with four internal flange reinforcing plates; for external cover plates refer to i-section-with-top-and-bottom-cover-plates.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 8,
+        source: "PLATED-I-SECTION.xls (Halcrow Yolles / Joseph Fu / CEU / KAT, Project T02N600)",
+        expected: "Benchmark 1 (W610X341 + 4x 80x30 plates): Atot=53039.5mm², Ix=3880.00×10⁶mm⁴, Zx=13632.8×10³mm³, Mrx=4294.32kNm, q=0.1848kN/mm, Lend=425mm, L300=50mm.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 5 Halcrow Yolles workbook benchmarks (BM1 through BM5) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "3d4f8bb88a0cb8f50ead6126b8421e540d977c02",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Cover plate termination fatigue category E/E' cyclic range stress checks and Class 4 slender web post-buckling effective section reductions.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/plated-i-section-properties-and-flexural-capacity.md"
+      }
+    }
+  },
+  {
+    slug: "wind-acceleration-by-simiu-miyata",
+    title: "Wind Acceleration by Simiu & Miyata",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/Simiu Miyata.xls",
+    summary: "Calculates along-wind buffeting, across-wind vortex shedding, and torsional accelerations and rotational velocities for high-rise buildings per Simiu & Miyata (2006) and ASCE 7 dynamic procedures.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/wind-acceleration-by-simiu-miyata-application.svg",
+      alt: "Wind Acceleration by Simiu & Miyata Application Artwork",
+      caption: "Engineering schematic of tall building wind dynamics under along-wind turbulence, across-wind vortex shedding, and torsional buffeting per Simiu & Miyata (2006).",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Wind Acceleration Calculation (Simiu Miyata.xls)",
+      sourceUrl: "/learning/workbooks/wind-acceleration-by-simiu-miyata",
+      referenceUrl: "/learning/workbooks/wind-acceleration-by-simiu-miyata",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "Simiu & Miyata (2006) / ASCE 7",
+      clauses: "Simiu & Miyata 'Design of Buildings and Bridges for Wind' (2006) Chapters 5 & 6 (Along-Wind, Across-Wind, and Torsional Acceleration and Dynamic Response of Tall Buildings); ASCE 7 Section 26.11 & Chapter 31 Dynamic Procedures; ISO 6897 / ISO 10137 occupant comfort criteria",
+      units: "Metric: m, m/s, m/s², kg, kg/m³, Hz, milli-g, milli-rad/s, milli-rad/s², kN·m",
+      assumptions: [
+        "Atmospheric boundary layer mean hourly wind velocity scales logarithmically with height H and surface roughness zo.",
+        "Along-wind resonant acceleration derived from longitudinal turbulence spectrum, modal mass M1, and drag CD.",
+        "Across-wind peak response derived from Simiu & Miyata empirical vortex shedding formulations with power p=3.3.",
+        "Torsional acceleration aT and velocities Vt(10) and Vt(1) derived from RMS aerodynamic twisting moment Trms.",
+        "Translational corner acceleration combined with 0.80 coincidence factor against residential (15-18 milli-g) and commercial (20-30 milli-g) occupant comfort criteria."
+      ],
+      limitations: [
+        "Applies to rectangular prismatic buildings with uncoupled translational and torsional modes.",
+        "Development Preview; boundary layer wind tunnel (BLWT) physical testing required for final design of complex aerodynamic forms."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 8,
+        source: "Simiu Miyata.xls (Joseph Fu / GFG / AH, Mar 2008)",
+        expected: "Baseline Benchmark (240 m tower, open terrain zo=0.02 m, V10=24.6 m/s): V(H)=37.18 m/s, Dir 1 a1=2.23 milli-g, a2=11.05 milli-g, comb=14.01 milli-g, Dir 2 comb=16.99 milli-g, Vt(10)=1.62 milli-rad/s.",
+        actual: "All 8 native Node tests passed; 100% exact analytical parity verified against Joseph Fu / GFG / AH workbook benchmarks with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "c77f67f0fbd44cb0e442cac49d01398aa51ab426",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Coupled 3D eccentric modal state-space interactions and complex aerodynamic setbacks.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/wind-acceleration-by-simiu-miyata.md"
+      }
+    }
+  },
+  {
+    slug: "nbc-2005-wind-uplift-june-archive",
+    title: "NBC 2005 Wind Uplift (June Archive)",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/Storage--windUPlift-Tornado Wind--June28.xls",
+    summary: "Formulates NBC 2005 low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7) and roof cladding uplift wind pressures (Figure I-9).",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/nbc-2005-wind-uplift-june-archive-application.svg",
+      alt: "NBC 2005 Wind Uplift Application Artwork",
+      caption: "Engineering schematic of low-rise building primary structural wind load distribution and roof cladding uplift zones per NBC 2005 Commentary I.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Storage Wind Uplift Tornado Wind (Storage--windUPlift-Tornado Wind--June28.xls)",
+      sourceUrl: "/learning/workbooks/nbc-2005-wind-uplift-june-archive",
+      referenceUrl: "/learning/workbooks/nbc-2005-wind-uplift-june-archive",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBC 2005 (Part 4, Section 4.1.7)",
+      clauses: "NBC 2005 Subsection 4.1.7.1, Commentary I Sentences 26–28, Figure I-7 (Primary Actions on Low-Rise Buildings Cases A & B), and Figure I-9 (Cladding and Secondary Structural Members CpCg Curves)",
+      units: "Metric: kPa, m, m², deg, kN",
+      assumptions: [
+        "Low-rise building with height-to-width ratio H/B <= 2.0 or H <= 20 m per NBC 2005 Part 4.",
+        "Primary structural wind pressures evaluated using Figure I-7 external peak pressure coefficients (CpCg) for load cases A and B (windward/leeward walls, roof edge, and interior roof surfaces).",
+        "Cladding and secondary member roof uplift pressures evaluated using Figure I-9 log-linear CpCg curves across tributary areas (1 to 100 m²) for corner zones (Zone 3 and 3o), edge strip (Zone 2), and interior field (Zone 1).",
+        "Exposure factor Ce computed using NBC boundary layer power laws for Open (0.90*(H/10)^0.28), Rough (0.70*(H/12)^0.50), and Intermediate/Mixed terrain."
+      ],
+      limitations: [
+        "Applies to low-rise buildings; tall or dynamically sensitive flexible structures require the Dynamic Procedure per Commentary I Sentence 29.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 8,
+        source: "Storage--windUPlift-Tornado Wind--June28.xls (Joseph Fu / BH / RBC Data Centre T094019)",
+        expected: "Benchmark 1 (RBC Data Centre T094019: q=0.48 kPa, Iw=1.25, Ce=0.936411, qeff=0.561847 kPa): primary Case A windward end +0.646124 kPa, roof edge end -1.123693 kPa, leeward end -0.561847 kPa; Benchmark 2 (Storage Tornado: q=3.35 kPa, Iw=1.0, Ce=0.90, qeff=3.015 kPa): Zone 2 P=-6.792568 kPa, Zone 3 P=-12.096132 kPa, Zone 3o P=-11.480710 kPa, Zone 1 P=-4.5225 kPa.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 3 workbook benchmarks (BM1 through BM3) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "84f88ab05dff2f378864936bdc0e747c70454647",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Curved barrel vaults, dominant internal openings with internal pressure coefficient Cpi > 0, and boundary layer wind tunnel (BLWT) physical test comparison.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbc-2005-wind-uplift-june-archive.md"
+      }
+    }
+  },
+  {
+    slug: "steel-tee-section-properties",
+    title: "Steel Tee Section Properties",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/T-SECTION.xls",
+    summary: "Calculates cross-sectional geometric properties, elastic and plastic section moduli (Ix, Iy, Zx, Zy, Cw, J), and CAN/CSA S16 section classification for structural steel tee sections.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/steel-tee-section-properties-application.svg",
+      alt: "Steel Tee Section Properties Application Artwork",
+      caption: "Engineering schematic of structural steel tee section cross-sectional properties, neutral axes, and CAN/CSA S16 classification.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties of Tee Sections (T-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/steel-tee-section-properties",
+      referenceUrl: "/learning/workbooks/steel-tee-section-properties",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CSA S16.1-94 / CAN/CSA S16:19",
+      clauses: "CSA S16.1-94 Clause 11, Clause 13; CAN/CSA S16:19 Clause 11 (Section Classification) and Clause 13.5 (Flexural Members)",
+      units: "Metric: mm, mm², mm³, mm⁴, mm⁶, kN/m, MPa, kN·m",
+      assumptions: [
+        "Homogeneous isotropic structural steel member with linear elastic and rigid-plastic material response.",
+        "Section is composed of two flat rectangular plates (flange and stem) with sharp corners; fillet radii omitted per baseline spreadsheet conventions.",
+        "Major axis (x-x) passes through the centroid parallel to the flange plate; minor axis (y-y) lies on the stem centerline of symmetry.",
+        "Plastic section modulus Zx evaluated across two equal-area zones assuming fully yielded stress distribution (tensile and compressive yield stress = Fy).",
+        "Section classification evaluated per CAN/CSA S16:19 Table 2 and Clause 11 limits."
+      ],
+      limitations: [
+        "Calculations reflect cross-sectional geometric and local classification limits; member lateral-torsional buckling (LTB) and web local crippling must be evaluated separately.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review and verification required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "T-SECTION.xls (Joseph Fu / Halcrow Yolles / Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (C2 tall slim tee: b=120, t=8, d=440, w=5): A=3120 mm², y=283.692 mm, Ix=65.765 10⁶ mm⁴, Sxt=420.740 10³ mm³, Sxb=231.817 10³ mm³, rx=145.184 mm, x'=312.0 mm, Zx=398.400 10³ mm³, Iy=1.1565 10⁶ mm⁴, Sy=19.275 10³ mm³, ry=19.253 mm, Zy=31.500 10³ mm³, J=38.480 10³ mm⁴, Cw=293.928 10⁶ mm⁶; Benchmark 2 (C3 heavy flange/web tee: b=120, t=16, d=440, w=10): A=6160 mm², y=280.571 mm, Ix=127.525 10⁶ mm⁴, Zx=779.680 10³ mm³; Benchmark 3 (C4 wide flange shallow tee: b=300, t=10, d=200, w=20): A=6800 mm², y=139.118 mm, Ix=28.221 10⁶ mm⁴, Zx=368.000 10³ mm³.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 3 Halcrow Yolles benchmarks (BM1 through BM3) and CISC WT geometry (BM4) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "5a0d268ee39cec8a9e3fbbe58cd9efc87706f257",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Root fillet radius transition stress concentration, member lateral-torsional buckling (LTB), and combined axial-flexural interaction P-M curves.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-tee-section-properties.md"
+      }
+    }
+  },
+  {
+    slug: "roof-snow-drifts-at-canopies-and-equipment",
+    title: "Roof Snow Drifts at Canopies and Equipment",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/snow drifting at canopy.xls",
+    summary: "Calculates multi-level roof step drifts, canopy accumulations, and rooftop equipment obstruction snow load distributions per NBCC 2005 Commentary G.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment-application.svg",
+      alt: "Roof Snow Drifts at Canopies and Equipment Application Artwork",
+      caption: "Engineering schematic of multi-level roof steps, canopy drifts, and equipment obstruction snow distributions per NBCC 2005 Commentary G.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Snow Accumulation Design Aid (snow drifting at canopy.xls)",
+      sourceUrl: "/learning/workbooks/roof-snow-drifts-at-canopies-and-equipment",
+      referenceUrl: "/learning/workbooks/roof-snow-drifts-at-canopies-and-equipment",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBCC 2005",
+      clauses: "NBCC 2005 Subsection 4.1.6; Commentary G Paragraphs 38, 41, 42; Figures H-4 and H-6",
+      units: "Metric: m, m², kPa, kN/m³, deg",
+      assumptions: [
+        "Snow load formulations follow NBCC 2005 Part 4.1.6 and User's Guide Commentary G (Figures H-4 and H-6).",
+        "Nominal snow density assumed as 3.0 kN/m³ per Commentary G Paragraph 34 unless project-specific density is provided.",
+        "Rain load Sr is combined with snow load per Clause 4.1.6.2 and capped at Ss(Cb·Cw·Cs·Ca)."
+      ],
+      limitations: [
+        "Applicable to multi-level steps, canopies, and rectangular obstructions; curved or complex roofs require wind tunnel test procedures.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "snow drifting at canopy.xls (Joseph Fu / Halcrow Yolles / Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (RBC Parapet): Ca(0)=2.3253, xd=3.0m, S(0)=2.129 kPa; Benchmark 2 (Canada Post Canopy): Ca(0)=5.8140, xd=6.21m, S(0)=4.900 kPa; Benchmark 3 (RTU): Ca(0)=2.3256, xd=1.71m, S(0)=2.200 kPa; Benchmark 4 (Condenser): Ca(0)=2.3256, xd=1.71m, S(0)=2.200 kPa.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 4 Halcrow Yolles benchmarks (BM1 through BM4) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "f9e50855924b94cd4a28b0a37c660d3bb0a60981",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Curved barrel vaults, dominant internal openings, and dynamic boundary layer wind tunnel (BLWT) physical model testing.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

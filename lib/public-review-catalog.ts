@@ -315,6 +315,46 @@ export const modules = [
     "slug": "i-section-with-inverted-tee-properties",
     "title": "I-Section with Inverted Tee Properties — CAN/CSA S16 Preview",
     "category": "Steel"
+  },
+  {
+    "slug": "hollow-steel-section-properties-and-capacities",
+    "title": "Hollow Steel Section Properties and Capacities — CAN/CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "steel-i-section-properties-and-capacities",
+    "title": "Steel I-Section Properties and Capacities — CAN/CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "i-section-with-top-and-bottom-cover-plates",
+    "title": "I-Section with Top and Bottom Cover Plates — CAN/CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "plated-i-section-properties-and-flexural-capacity",
+    "title": "Plated I-Section Properties and Flexural Capacity — CAN/CSA S16 Preview",
+    "category": "Steel"
+  },
+  {
+    "slug": "wind-acceleration-by-simiu-miyata",
+    "title": "Wind Acceleration by Simiu & Miyata",
+    "category": "Loads"
+  },
+  {
+    "slug": "nbc-2005-wind-uplift-june-archive",
+    "title": "NBC 2005 Wind Uplift (June Archive)",
+    "category": "Loads"
+  },
+  {
+    "slug": "steel-tee-section-properties",
+    "title": "Steel Tee Section Properties",
+    "category": "Steel"
+  },
+  {
+    "slug": "roof-snow-drifts-at-canopies-and-equipment",
+    "title": "Roof Snow Drifts at Canopies and Equipment",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { route } from "@/lib/public-review-catalog";
-import { moduleRows } from "@/lib/module-registry";
+import { moduleCatalog } from "@/lib/module-registry";
 import { isLinkoteqModuleCategory } from "@/lib/linkoteq-modules/catalog";
 import {
   getModuleReadiness,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical },
 };
 
-export const revalidate = 900;
+export const dynamic = "force-dynamic";
 
 function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
   if (readiness === "VALIDATED") return styles.pillValidated;
@@ -33,9 +33,11 @@ function readinessPillClass(readiness: "VALIDATED" | "BETA" | "INCOMPLETE") {
 }
 
 export default async function LinkoteqModulesPage() {
-  const upstreamRows = await moduleRows();
-  const upstreamBySlug = new Map(upstreamRows.map((row) => [row.slug, row]));
+  const catalog = await moduleCatalog();
+  const moduleRows = catalog.products.filter((row) => row.id.startsWith("module:"));
+  const upstreamBySlug = new Map(moduleRows.map((row) => [row.slug, row]));
   const counts = summarizeReadinessCounts();
+  const publicBetaCount = MODULE_READINESS_RECORDS.filter(record=>record.lifecycleStatus==="Beta").length;
 
   const mergedModules = MODULE_READINESS_RECORDS.map((record) => {
     const upstream = upstreamBySlug.get(record.slug);
@@ -62,16 +64,26 @@ export default async function LinkoteqModulesPage() {
       <header className={styles.hero}>
         <div>
           <span className={styles.eyebrow}>
-            Knowledge Center · Development Preview · Classified Batch (MODULE-BATCH-001)
+            Knowledge Center · Public Beta &amp; Development Preview · Classified Batch (MODULE-BATCH-001)
           </span>
           <h1>Linkoteq Modules</h1>
           <p>
             Explore {counts.total} classified engineering calculation routes hosted directly on stable
-            Linkoteq routes independent of expired Vercel preview deployments. Every module remains
-            in canonical <strong>Development Preview</strong> lifecycle and carries an independent
-            engineering readiness classification (<strong>VALIDATED</strong>, <strong>BETA</strong>,
-            or <strong>INCOMPLETE</strong>). No module in this collection is approved for
+            Linkoteq routes independent of expired Vercel preview deployments. {publicBetaCount}
+            owner-approved modules have product lifecycle <strong>Beta</strong>; the other{" "}
+            {counts.total-publicBetaCount} remain <strong>Development Preview</strong>.
+            Each carries a separate engineering readiness classification (<strong>VALIDATED</strong>,
+            <strong>BETA</strong>, or <strong>INCOMPLETE</strong>). No module in this collection is approved for
             unrestricted professional structural design or search indexing.
+          </p>
+          <p>
+            Catalog synchronization: <strong>{catalog.synchronization}</strong>.{" "}
+            {catalog.lastSuccessfulSync
+              ? `Last successful sync: ${catalog.lastSuccessfulSync}.`
+              : "No successful upstream synchronization verified."}{" "}
+            Upstream module candidates: {catalog.reconciliation.upstream??"unverified"} (source revision:{" "}
+            <code>{catalog.sourceRevision ?? "Unverified"}</code>) vs {counts.total} classified
+            website routes. {catalog.reconciliation.websiteOnly??"unverified"} website-only and {catalog.reconciliation.upstreamOnly??"unverified"} upstream-only records.
           </p>
           <div className={styles.heroLinks}>
             <a className={styles.secondaryLink} href="/learning/workbooks">
@@ -80,7 +92,7 @@ export default async function LinkoteqModulesPage() {
           </div>
         </div>
         <aside className={styles.heroAside}>
-          <strong>Non-indexed engineering previews</strong>
+          <strong>Non-indexed Beta and development previews</strong>
           <span>
             Numerical test passes do not constitute professional engineering approval or full
             normative compliance. Incomplete modules have calculations disabled.
@@ -98,7 +110,7 @@ export default async function LinkoteqModulesPage() {
           <strong>{counts.validated}</strong>
         </div>
         <div className={styles.summaryChip}>
-          <span>Beta</span>
+          <span>Engineering Beta</span>
           <strong>{counts.beta}</strong>
         </div>
         <div className={styles.summaryChip}>

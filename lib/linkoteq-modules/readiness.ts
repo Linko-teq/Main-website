@@ -1,4 +1,5 @@
 import type { LinkoteqModuleCategory } from "./catalog.ts";
+import { isOwnerApprovedPublicBeta } from "./public-beta-cohort.ts";
 
 export type EngineeringReadiness = "VALIDATED" | "BETA" | "INCOMPLETE";
 
@@ -1510,12 +1511,204 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated CISC standard section picker for base beams and structural tees.",
     ],
   },
+  {
+    slug: "hollow-steel-section-properties-and-capacities",
+    title: "Hollow Steel Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and dual-web shear capacities for hollow structural sections and built-up box girders.",
+    engineFiles: ["lib/linkoteq-modules/hollow-steel-section-properties-and-capacities.ts"],
+    engineBlobSha: "c90721b0ea7bd15895d284127f973f3cdde51e96",
+    testSuite: "tests/linkoteq-modules-hollow-steel-section-properties-and-capacities.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 4 Halcrow Yolles workbook benchmarks (HOLLOW-SECTION.xls).",
+    limitations: [
+      "Applies to doubly symmetric rectangular hollow sections; for Class 4 slender sections, effective width/modulus reduction per CSA S16 Clause 13.5 is required.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
+      "Add web crippling and bearing stiffener checks for concentrated point loads.",
+    ],
+  },
+  {
+    slug: "steel-i-section-properties-and-capacities",
+    title: "Steel I-Section Properties and Capacities — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, flexural resistance (Mrx), axial compressive resistance (Cr), and shear capacities for hot-rolled wide-flange shapes and welded plate girders.",
+    engineFiles: ["lib/linkoteq-modules/steel-i-section-properties-and-capacities.ts"],
+    engineBlobSha: "43bb5914b28327465c796e6d266dbe464906590a",
+    testSuite: "tests/linkoteq-modules-steel-i-section-properties-and-capacities.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 5 Halcrow Yolles workbook benchmarks (I-SECTION.xls).",
+    limitations: [
+      "Applies to doubly symmetric I-sections; for monosymmetric sections refer to the asymmetric I-section module.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add iterative effective section modulus algorithm for slender Class 4 web and flange elements.",
+      "Add web crippling and localized flange yielding checks for concentrated bearing loads.",
+    ],
+  },
+  {
+    slug: "i-section-with-top-and-bottom-cover-plates",
+    title: "I-Section with Top and Bottom Cover Plates — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with top and bottom cover plates.",
+    engineFiles: ["lib/linkoteq-modules/i-section-with-top-and-bottom-cover-plates.ts"],
+    engineBlobSha: "74b648e23ba49e8705e36fe7128e7dd11f3030ec",
+    testSuite: "tests/linkoteq-modules-i-section-with-top-and-bottom-cover-plates.test.ts",
+    testEvidence:
+      "9/9 native Node tests passed (2026-12-26); exact analytical parity verified against 6 Halcrow Yolles workbook benchmarks (PLATED-I-SECTION-TOPANDBOTTOM.xls).",
+    limitations: [
+      "Applies to I-sections with rectangular cover plates; for inverted tee reinforcement refer to i-section-with-inverted-tee-properties.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add fatigue category E/E' stress range verification for cover plate termination details under cyclic crane/bridge loading.",
+      "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
+    ],
+  },
+  {
+    slug: "plated-i-section-properties-and-flexural-capacity",
+    title: "Plated I-Section Properties and Flexural Capacity — CAN/CSA S16 Preview",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16:19 & CSA S16.1-94",
+    supportedScope:
+      "Calculates cross-sectional properties, CAN/CSA S16 section classification, multi-material plastic modulus Zx, factored moment resistance Mrx, web shear capacities, interface horizontal shear flows, and intermittent weld schedules for I-sections with four internal cover plates.",
+    engineFiles: ["lib/linkoteq-modules/plated-i-section-properties-and-flexural-capacity.ts"],
+    engineBlobSha: "3d4f8bb88a0cb8f50ead6126b8421e540d977c02",
+    testSuite: "tests/linkoteq-modules-plated-i-section-properties-and-flexural-capacity.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-26); exact analytical parity verified across all 5 Halcrow Yolles workbook benchmarks (PLATED-I-SECTION.xls).",
+    limitations: [
+      "Applies to I-sections with four internal flange reinforcing plates; for external cover plates refer to i-section-with-top-and-bottom-cover-plates.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add fatigue category E/E' stress range verification for cover plate termination details under cyclic crane/bridge loading.",
+      "Add iterative effective width reduction algorithm for slender Class 4 web/flange elements.",
+    ],
+  },
+  {
+    slug: "wind-acceleration-by-simiu-miyata",
+    title: "Wind Acceleration by Simiu & Miyata",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States / International",
+    codeEdition: "Simiu & Miyata (2006) / ASCE 7 (BETA preview)",
+    supportedScope:
+      "Calculates along-wind buffeting, across-wind vortex shedding, and torsional accelerations and rotational velocities for high-rise buildings per Simiu & Miyata (2006) and ASCE 7 dynamic procedures.",
+    engineFiles: ["lib/linkoteq-modules/wind-acceleration-by-simiu-miyata.ts"],
+    engineBlobSha: "c77f67f0fbd44cb0e442cac49d01398aa51ab426",
+    testSuite: "tests/linkoteq-modules-wind-acceleration-by-simiu-miyata.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-26); exact analytical parity verified against Joseph Fu / GFG / AH workbook benchmarks (Simiu Miyata.xls).",
+    limitations: [
+      "Applies to rectangular prismatic buildings with uncoupled translational and torsional modes.",
+      "Development Preview; boundary layer wind tunnel (BLWT) physical testing required for final design of complex aerodynamic forms.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add 3D coupled eccentric modal state-space formulation for buildings with large structural eccentricity.",
+      "Incorporate boundary layer wind tunnel aerodynamic database benchmarks for irregular architectural forms.",
+    ],
+  },
+  {
+    slug: "nbc-2005-wind-uplift-june-archive",
+    title: "NBC 2005 Wind Uplift (June Archive)",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBC 2005 (BETA preview)",
+    supportedScope:
+      "Calculates low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7) and roof cladding uplift wind pressures (Figure I-9).",
+    engineFiles: ["lib/linkoteq-modules/nbc-2005-wind-uplift-june-archive.ts"],
+    engineBlobSha: "84f88ab05dff2f378864936bdc0e747c70454647",
+    testSuite: "tests/linkoteq-modules-nbc-2005-wind-uplift-june-archive.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-26); exact analytical parity verified against Storage--windUPlift-Tornado Wind--June28.xls across RBC Data Centre (BM1), Storage Tornado Uplift (BM2), and Rough Exposure (BM3) benchmarks.",
+    limitations: [
+      "Applies to low-rise buildings with H/B <= 2.0 or H <= 20 m; dynamic along-wind and across-wind procedures per Commentary I Sentence 29 apply to taller structures.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed NBC 2005 standard text.",
+      "Incorporate internal pressure coefficient Cpi combination cases for buildings with significant wall openings.",
+    ],
+  },
+  {
+    slug: "steel-tee-section-properties",
+    title: "Steel Tee Section Properties",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CSA S16.1-94 / CAN/CSA S16:19 (BETA preview)",
+    supportedScope:
+      "Calculates cross-sectional geometric properties, elastic and plastic section moduli (Ix, Iy, Zx, Zy, Cw, J), and CAN/CSA S16 section classification for structural steel tee sections.",
+    engineFiles: ["lib/linkoteq-modules/steel-tee-section-properties.ts"],
+    engineBlobSha: "5a0d268ee39cec8a9e3fbbe58cd9efc87706f257",
+    testSuite: "tests/linkoteq-modules-steel-tee-section-properties.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against T-SECTION.xls across BM1 (C2), BM2 (C3), BM3 (C4) Halcrow Yolles benchmarks, and standard CISC WT150x22.5 geometry (BM4).",
+    limitations: [
+      "Open thin-walled cross-section formulation without root fillet radii; lateral-torsional buckling (LTB) and member compression limits must be checked separately.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate root fillet radius (r) section property adjustments for hot-rolled standard shapes.",
+      "Add interactive P-M axial-flexural interaction curves and lateral-torsional buckling capacity checks.",
+    ],
+  },
+  {
+    slug: "roof-snow-drifts-at-canopies-and-equipment",
+    title: "Roof Snow Drifts at Canopies and Equipment",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2005 Part 4.1.6 / Commentary G (BETA preview)",
+    supportedScope:
+      "Calculates multi-level roof step drifts, canopy accumulations, and rooftop equipment obstruction snow load distributions per NBCC 2005 Commentary G.",
+    engineFiles: ["lib/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment.ts"],
+    engineBlobSha: "f9e50855924b94cd4a28b0a37c660d3bb0a60981",
+    testSuite: "tests/linkoteq-modules-roof-snow-drifts-at-canopies-and-equipment.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against snow drifting at canopy.xls across Parapet (BM1), Canopy (BM2), RTU (BM3), and Condenser (BM4) Halcrow Yolles benchmarks.",
+    limitations: [
+      "Applies to standard multi-level roof steps, canopies, and rectangular rooftop equipment per Commentary G Figures H-4 and H-6; specialized geometry requires wind tunnel testing.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate automated wind tunnel test coefficient comparison module.",
+      "Add 3D finite-element drift accumulation surface mesh generation.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
   ...record,
   route: `/knowledge/linkoteq-modules/${record.slug}`,
-  lifecycleStatus: "Development Preview",
+  lifecycleStatus: isOwnerApprovedPublicBeta(record.slug, record.engineeringReadiness) ? "Beta" : "Development Preview",
   sourceCommit: MODULE_BATCH_SOURCE_COMMIT,
   calculationsEnabled: record.engineeringReadiness !== "INCOMPLETE",
 }));

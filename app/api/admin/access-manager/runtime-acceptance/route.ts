@@ -1,18 +1,10 @@
-import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import { unifiedCatalog } from "@/lib/unified-product-catalog-server";
 import { createClient } from "@supabase/supabase-js";
 import { privateHeaders } from "@/lib/seo/server";
 import { requireAuthenticatedUser } from "@/lib/structural-labeling/server";
 import { createRuntimeAcceptanceRoute } from "@/lib/command-center/runtime-acceptance";
 
 export const dynamic = "force-dynamic";
-
-function computeCanonicalCatalogDigest(): string {
-  const catalogPath = path.resolve(process.cwd(), "lib/linkoteq-modules/catalog.ts");
-  const raw = fs.readFileSync(catalogPath, "utf8");
-  return crypto.createHash("sha256").update(raw).digest("hex").slice(0, 16);
-}
 
 export async function GET(request: Request) {
   const root = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -107,13 +99,17 @@ export async function GET(request: Request) {
         };
       },
       readCatalogSync: async () => {
-        const canonicalRevision = computeCanonicalCatalogDigest();
+        const projection = await unifiedCatalog();
+        const canonicalRevision = projection.revision;
+        if(projection.synchronization !== "live" || projection.cacheScope !== "shared"){
+          return {canonicalRevision, deployedRevision:null,businessAgentRevision:null,observedAt:null,error:"catalog_source_unverified"};
+        }
         if (!db) {
           return { canonicalRevision, deployedRevision: null, businessAgentRevision: null, observedAt: null, error: "backend_not_configured" };
         }
         const { data, error } = await (db as any)
           .from("catalog_sync_observations")
-          .select("deployed_revision,business_agent_revision,observed_at")
+          .select("canonical_revision,deployed_revision,business_agent_revision,observed_at")
           .order("observed_at", { ascending: false })
           .limit(1);
         const row = Array.isArray(data) ? data[0] : null;
@@ -125,7 +121,7 @@ export async function GET(request: Request) {
           deployedRevision: typeof row.deployed_revision === "string" ? row.deployed_revision : null,
           businessAgentRevision: typeof row.business_agent_revision === "string" ? row.business_agent_revision : null,
           observedAt: typeof row.observed_at === "string" ? row.observed_at : null,
-          error: null,
+          error: row.canonical_revision === canonicalRevision ? null : "canonical_catalog_revision_mismatch",
         };
       },
 
