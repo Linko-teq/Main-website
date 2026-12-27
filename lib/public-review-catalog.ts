@@ -375,6 +375,11 @@ export const modules = [
     "slug": "concrete-pile-in-cohesive-soil",
     "title": "Concrete Pile in Cohesive Soil",
     "category": "Foundation"
+  },
+  {
+    "slug": "csa-s16-01-steel-beam-column-design",
+    "title": "CSA S16-01 Steel Beam-Column Design",
+    "category": "Steel"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

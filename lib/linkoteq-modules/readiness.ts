@@ -1799,6 +1799,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated calculation report export with custom geotechnical boring logs.",
     ],
   },
+  {
+    slug: "csa-s16-01-steel-beam-column-design",
+    title: "CSA S16-01 Steel Beam-Column Design",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16-14 / S16:19",
+    supportedScope:
+      "Calculates section classification (Class 1-4), factored axial compressive resistance Cr, lateral-torsional buckling moment resistance Mrx/Mry, moment magnification U1, and biaxial interaction ratios (Ratio A, B, C, D) per CAN/CSA S16-01.",
+    engineFiles: ["lib/linkoteq-modules/csa-s16-01-steel-beam-column-design.ts"],
+    engineBlobSha: "66af9e25510e6c8d3400a2286ed9b6610f32459b",
+    testSuite: "tests/linkoteq-modules-csa-s16-01-steel-beam-column-design.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against S16-01_column-beam_mp-design.2.xls; strict engine TypeScript check passed.",
+    limitations: [
+      "Class 4 slender sections require effective width or reduced section properties per Clause 13.5(c).",
+      "Severe axial compression approaching or exceeding Euler buckling loads (Cf >= Ce) triggers stability warnings.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review required prior to structural fabrication.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate second-order P-delta frame stability analysis directly from structural joint drift inputs.",
+      "Add automated calculation report export with custom CISC section summary tables.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

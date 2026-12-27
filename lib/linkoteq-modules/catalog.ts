@@ -3346,6 +3346,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "csa-s16-01-steel-beam-column-design",
+    applicationImage: {
+      src: "/images/linkoteq-modules/csa-s16-01-steel-beam-column-design-application.svg",
+      alt: "CAN/CSA S16-01 Steel Beam-Column Design Application Diagram",
+      caption: "Canadian Standard CAN/CSA S16-01 Limit States Design for structural steel beam-columns under combined axial compression and biaxial bending, evaluating cross-section classification, member stability, lateral-torsional buckling, and interaction checks.",
+      width: 1200,
+      height: 675,
+    },
+    title: "CSA S16-01 Steel Beam-Column Design",
+    category: "Steel",
+    sourceWorkbook: "S16-01_column-beam_mp-design.2.xls",
+    summary: "Calculates section classification (Class 1-4), factored axial compressive resistance Cr, lateral-torsional buckling moment resistance Mrx/Mry, moment magnification U1, and biaxial interaction ratios (Ratio A, B, C, D) per CAN/CSA S16-01.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "S16-01_column-beam_mp-design.2.xls",
+      sourceUrl: "/learning/workbooks/csa-s16-01-steel-beam-column-design",
+      referenceUrl: "/learning/workbooks/csa-s16-01-steel-beam-column-design",
+      version: "Workbook catalog parity + CAN/CSA S16-01 Limit States Design alignment",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16-14 / S16:19 (SI)",
+      clauses: "CAN/CSA S16-01 Clause 11 & Table 1 (Classification), Clause 13.3.1 (Compressive resistance Cr, column curve n=1.34), Clause 13.5 & 13.6 (Flexural resistance Mr & LTB Mu), Clause 13.8.1-13.8.3 (Interaction ratios A, B, C, D), Clause 13.8.5 (Magnification U1 & Euler load Ce)",
+      units: "SI: mm, m, kN, kN·m, MPa",
+      assumptions: [
+        "Structural steel member under combined factored axial compression and biaxial bending moments.",
+        "Section properties conform to CISC Handbook of Steel Construction or custom user-defined open I-shapes / rectangular HSS.",
+        "Column slenderness parameter evaluated using effective length factors kx and ky with unbraced lengths Lx and Ly.",
+        "Moment gradient factor omega2 and equivalent moment factor omega1 conform to CSA S16-01 Clause 13.6 and Clause 13.8.5."
+      ],
+      limitations: [
+        "Class 4 slender sections require effective width or reduced section properties per Clause 13.5(c).",
+        "Severe axial compression approaching or exceeding Euler buckling loads (Cf >= Ce) triggers stability warnings.",
+        "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to structural fabrication."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/S16-01_column-beam_mp-design.2.xls workbook benchmarks & CAN/CSA S16-01 published formulations",
+        expected: "Benchmark 1 (W360x990 base case): Mpx = 8505.0 kNm, Mux = 249575.1 kNm, Mrx = 8718.68 kNm, Cr = 39114.61 kN, Ratio B = 0.025816, Ratio C = 0.025816, Ratio D = 0.030372; exact 0.000% parity verified.",
+        actual: "All 8 native Node tests passed; exact mathematical parity verified for W360x990 workbook benchmark, heavy biaxial interaction, W310x97 strict phi*Mp capping, HSS203x203x13 LTB immunity, slenderness 200 threshold, sway frame vs braced frame, section classification, and input boundary validation.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "66af9e25510e6c8d3400a2286ed9b6610f32459b",
+        status: "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "Licensed CAN/CSA S16 standard text audit, provincial building code amendments, and physical cyclic testing.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/csa-s16-01-steel-beam-column-design.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
