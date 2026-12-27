@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">NBC 2005 Wind Uplift and Cladding Loading Application Artwork</title>
+  <desc id="description">Engineering schematic of low-rise building specified wind loading and cladding uplift zones under National Building Code of Canada 2005 Part 4 and Commentary I.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL ANALYSIS · NBC 2005 / NBCC 4.1.7 · COMMENTARY I</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Specified Wind Loading &amp; Roof Uplift: Primary Structural Actions &amp; Cladding Secondary Zones</text>
+
+  <!-- Left Card: Primary Structural Wind Actions -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. PRIMARY STRUCTURAL ACTIONS (FIGURE I-7)</text>
+
+  <!-- Windward and Leeward Building Elevation Sketch -->
+  <!-- Ground line -->
+  <line x1="80" y1="360" x2="550" y2="360" stroke="#475569" stroke-width="2"/>
+  <!-- Building Outline -->
+  <rect x="180" y="230" width="280" height="130" fill="#0369a1" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Flat / Low slope roof line -->
+  <line x1="180" y1="230" x2="460" y2="230" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- Dimensions labels -->
+  <text x="320" y="380" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Building Width B</text>
+  <text x="145" y="295" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Height H</text>
+
+  <!-- Wind arrow vectors -->
+  <line x1="90" y1="270" x2="160" y2="270" stroke="#22d3ee" stroke-width="3"/>
+  <polygon points="168,270 156,265 156,275" fill="#22d3ee"/>
+  <text x="90" y="255" fill="#22d3ee" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Wind Direction</text>
+
+  <!-- Primary Pressure Arrows -->
+  <!-- Windward positive pressure -->
+  <line x1="150" y1="310" x2="178" y2="310" stroke="#10b981" stroke-width="2.5"/>
+  <polygon points="178,310 168,306 168,314" fill="#10b981"/>
+  <text x="80" y="315" fill="#10b981" font-family="system-ui, sans-serif" font-size="10" font-weight="600">+1.15 to +0.75</text>
+
+  <!-- Leeward wall suction -->
+  <line x1="462" y1="290" x2="495" y2="290" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="495,290 485,286 485,294" fill="#ef4444"/>
+  <text x="500" y="295" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" font-weight="600">-1.0 to -0.55</text>
+
+  <!-- Roof Uplift Suction Vectors -->
+  <line x1="210" y1="228" x2="210" y2="180" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="210,172 206,182 214,182" fill="#ef4444"/>
+  <text x="210" y="165" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">-2.0 (End)</text>
+
+  <line x1="320" y1="228" x2="320" y2="190" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="320,182 316,192 324,192" fill="#f59e0b"/>
+  <text x="320" y="175" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">-0.8 (Int)</text>
+
+  <line x1="430" y1="228" x2="430" y2="185" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="430,177 426,187 434,187" fill="#ef4444"/>
+  <text x="430" y="170" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">-1.3 (Ridge)</text>
+
+  <!-- Code parameters box in left panel -->
+  <rect x="75" y="420" width="485" height="195" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="95" y="445" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">NBC 2005 Specified External Pressure Formula:</text>
+  <text x="95" y="470" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">p = Iw · q · Ce · (Cp · Cg)</text>
+  <text x="95" y="495" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Iw: ULS = 1.0 (Normal), 1.15 (High), 1.25 (Post-disaster); SLS = 0.75</text>
+  <text x="95" y="520" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Exposure Ce: Open = max((h/10)^0.2, 0.9); Rough = max(0.7(h/12)^0.3, 0.7)</text>
+  <text x="95" y="545" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Scale z = max(0.04 min(B,L), 1.0 m, min(0.1 min(B,L), 0.4 H))</text>
+  <text x="95" y="570" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· End Zone Width y = max(6.0 m, 2z) along windward edges and corners</text>
+  <text x="95" y="595" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600">· Case A (transverse wind) and Case B (longitudinal wind) checked simultaneously</text>
+
+  <!-- Right Card: Cladding Uplift Zones -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. CLADDING &amp; SECONDARY ROOF UPLIFT ZONES (FIGURE I-9)</text>
+
+  <!-- Roof Plan Schematic with Zones 1, 2, 3 -->
+  <rect x="655" y="155" width="455" height="230" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Zone 2 (Edge band of width y) -->
+  <rect x="655" y="155" width="455" height="230" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <!-- Zone 1 (Field / Interior) -->
+  <rect x="695" y="190" width="375" height="160" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="882" y="275" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Zone 1: Interior / Field</text>
+  <text x="882" y="295" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">CpCg = -1.8 to -1.5 (Uplift)</text>
+
+  <!-- Corner Zones (Zone 3) -->
+  <rect x="655" y="155" width="40" height="35" fill="#ef4444" fill-opacity="0.4" stroke="#ef4444" stroke-width="2"/>
+  <text x="675" y="177" fill="#fecaca" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Z3</text>
+
+  <rect x="1070" y="155" width="40" height="35" fill="#ef4444" fill-opacity="0.4" stroke="#ef4444" stroke-width="2"/>
+  <text x="1090" y="177" fill="#fecaca" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Z3</text>
+
+  <rect x="655" y="350" width="40" height="35" fill="#ef4444" fill-opacity="0.4" stroke="#ef4444" stroke-width="2"/>
+  <text x="675" y="372" fill="#fecaca" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Z3</text>
+
+  <rect x="1070" y="350" width="40" height="35" fill="#ef4444" fill-opacity="0.4" stroke="#ef4444" stroke-width="2"/>
+  <text x="1090" y="372" fill="#fecaca" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Z3</text>
+
+  <!-- Edge label -->
+  <text x="882" y="177" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Zone 2: Edge / Perimeter Band (CpCg = -3.2 to -2.0)</text>
+
+  <!-- Cladding Formula and Tributary Area Card -->
+  <rect x="640" y="420" width="485" height="195" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="660" y="445" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Specified Net Cladding Uplift Pressure:</text>
+  <text x="660" y="470" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="600">p_net = Iw · q · Ce · CpCg - Iw · q · Cei · Cgi · Cpi</text>
+  <text x="660" y="495" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Zone 3 Corner: CpCg = -5.4 (A &lt;= 1 m2) to -2.0 (A &gt; 10 m2)</text>
+  <text x="660" y="520" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Parapet &gt;= 1m: corner base CpCg reduced from -5.4 to -4.4</text>
+  <text x="660" y="545" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Internal Pressures Cpi: Cat 1 (0 / -0.15), Cat 2 (-0.45 / +0.30), Cat 3 (+-0.70)</text>
+  <text x="660" y="570" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9.5">· Internal Gust Factor Cgi = 2.0 default per Sentence 4.1.7.1.(6)</text>
+  <text x="660" y="595" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600">· Overhang Zone 3o evaluated under combined upper/lower wind action</text>
+</svg>

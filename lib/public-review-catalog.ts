@@ -340,6 +340,11 @@ export const modules = [
     "slug": "wind-acceleration-by-simiu-miyata",
     "title": "Wind Acceleration by Simiu & Miyata",
     "category": "Loads"
+  },
+  {
+    "slug": "nbc-2005-wind-uplift-june-archive",
+    "title": "NBC 2005 Wind Uplift (June Archive)",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
