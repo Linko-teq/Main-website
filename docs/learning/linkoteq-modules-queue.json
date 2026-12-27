@@ -3470,7 +3470,7 @@
       "validation": "Benchmark-Validated",
       "engineeringReadiness": "BETA",
       "engineBlobSha": "0c5d8b8c1c98c36668fcf78afc39475e58ec1c1d",
-      "testBlobSha": "65376bf66073323a1292dbb160e3689bb4b27e7b",
+      "testBlobSha": "ece28b19e2a2b25189644be3e99fbc3bf0920a37",
       "normativeVerification": "Verified against windUPlift-Tornado Wind--NOV10 2010.xls and NBC 2005 Subsection 4.1.7.1, Commentary I Sentences 22, 26–28, Figure I-7, Figure I-9, and Figure I-10",
       "workbookParity": "Verified against Excell Spreadsheets/From Joseph/windUPlift-Tornado Wind--NOV10 2010.xls (Joseph Fu / BH / RBC Data Centre T094019 across Benchmarks 1-3)"
     },

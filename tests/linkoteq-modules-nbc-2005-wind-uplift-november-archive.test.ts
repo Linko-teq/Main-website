@@ -16,105 +16,109 @@ function relDiff(actual: number, expected: number): number {
 
 test("Benchmark 1: 100% exact parity with November 10 2010 RBC Building baseline workbook", () => {
   const bm1 = NBC_2005_WIND_UPLIFT_NOVEMBER_BENCHMARKS[0];
+  if (!bm1.expected) {
+    throw new Error("Benchmark 1 expected data must be defined");
+  }
+  const exp = bm1.expected;
   const res = calculateNbc2005WindUpliftNovember(bm1.input);
 
   // Importance factor & Exposure Ce
-  assert.equal(res.importanceFactorIw, bm1.expected.importanceFactorIw);
+  assert.equal(res.importanceFactorIw, exp.importanceFactorIw);
   assert.ok(
-    relDiff(res.governingExposureCe, bm1.expected.governingCe) < 1e-5,
-    `Ce actual ${res.governingExposureCe} vs expected ${bm1.expected.governingCe}`,
+    relDiff(res.governingExposureCe, exp.governingCe) < 1e-5,
+    `Ce actual ${res.governingExposureCe} vs expected ${exp.governingCe}`,
   );
 
   // Base velocity pressure Iw * q * Ce
   assert.ok(
-    relDiff(res.baseVelocityPressureKPa, bm1.expected.baseVelocityPressureKPa) < 1e-5,
-    `Base pressure actual ${res.baseVelocityPressureKPa} vs expected ${bm1.expected.baseVelocityPressureKPa}`,
+    relDiff(res.baseVelocityPressureKPa, exp.baseVelocityPressureKPa) < 1e-5,
+    `Base pressure actual ${res.baseVelocityPressureKPa} vs expected ${exp.baseVelocityPressureKPa}`,
   );
 
   // Internal Cavity Dynamics (Helmholtz resonator response tau)
   assert.ok(
-    relDiff(res.cavityDynamics.responseParameterTau, bm1.expected.tau) < 1e-4,
-    `tau actual ${res.cavityDynamics.responseParameterTau} vs expected ${bm1.expected.tau}`,
+    relDiff(res.cavityDynamics.responseParameterTau, exp.tau) < 1e-4,
+    `tau actual ${res.cavityDynamics.responseParameterTau} vs expected ${exp.tau}`,
   );
   assert.equal(res.internalGustFactorCgi, 2.0);
-  assert.ok(relDiff(res.internalPressureKPaMin, bm1.expected.internalPressureKPaMin) < 1e-5);
-  assert.ok(relDiff(res.internalPressureKPaMax, bm1.expected.internalPressureKPaMax) < 1e-5);
+  assert.ok(relDiff(res.internalPressureKPaMin, exp.internalPressureKPaMin) < 1e-5);
+  assert.ok(relDiff(res.internalPressureKPaMax, exp.internalPressureKPaMax) < 1e-5);
 
   // Dimension scale and end zone width
   assert.ok(relDiff(res.primary.dimensionZM, 2.64) < 1e-5);
-  assert.equal(res.primary.endZoneWidthYM, bm1.expected.endZoneYM);
+  assert.equal(res.primary.endZoneWidthYM, exp.endZoneYM);
 
   // Cladding Zone 2 Edge (A = 323.9808 m2 -> CpCg = -2.0)
   const z2 = res.cladding.zone2Edge;
-  assert.equal(z2.externalCpCgUplift, bm1.expected.zone2Edge.cpCgUplift);
+  assert.equal(z2.externalCpCgUplift, exp.zone2Edge.cpCgUplift);
   assert.ok(
-    relDiff(z2.netUpliftMaxSuctionKPa, bm1.expected.zone2Edge.netUpliftMaxSuctionKPa) < 1e-5,
-    `z2 max suction actual ${z2.netUpliftMaxSuctionKPa} vs ${bm1.expected.zone2Edge.netUpliftMaxSuctionKPa}`,
+    relDiff(z2.netUpliftMaxSuctionKPa, exp.zone2Edge.netUpliftMaxSuctionKPa) < 1e-5,
+    `z2 max suction actual ${z2.netUpliftMaxSuctionKPa} vs ${exp.zone2Edge.netUpliftMaxSuctionKPa}`,
   );
   assert.ok(
-    relDiff(z2.netUpliftMinSuctionKPa, bm1.expected.zone2Edge.netUpliftMinSuctionKPa) < 1e-5,
-    `z2 min suction actual ${z2.netUpliftMinSuctionKPa} vs ${bm1.expected.zone2Edge.netUpliftMinSuctionKPa}`,
+    relDiff(z2.netUpliftMinSuctionKPa, exp.zone2Edge.netUpliftMinSuctionKPa) < 1e-5,
+    `z2 min suction actual ${z2.netUpliftMinSuctionKPa} vs ${exp.zone2Edge.netUpliftMinSuctionKPa}`,
   );
 
   // Cladding Zone 3 Corner (A = 6.9696 m2 -> CpCg = -2.533093)
   const z3 = res.cladding.zone3Corner;
   assert.ok(
-    relDiff(z3.externalCpCgUplift, bm1.expected.zone3Corner.cpCgUplift) < 1e-5,
-    `z3 CpCg actual ${z3.externalCpCgUplift} vs ${bm1.expected.zone3Corner.cpCgUplift}`,
+    relDiff(z3.externalCpCgUplift, exp.zone3Corner.cpCgUplift) < 1e-5,
+    `z3 CpCg actual ${z3.externalCpCgUplift} vs ${exp.zone3Corner.cpCgUplift}`,
   );
   assert.ok(
-    relDiff(z3.netUpliftMaxSuctionKPa, bm1.expected.zone3Corner.netUpliftMaxSuctionKPa) < 1e-5,
-    `z3 max suction actual ${z3.netUpliftMaxSuctionKPa} vs ${bm1.expected.zone3Corner.netUpliftMaxSuctionKPa}`,
+    relDiff(z3.netUpliftMaxSuctionKPa, exp.zone3Corner.netUpliftMaxSuctionKPa) < 1e-5,
+    `z3 max suction actual ${z3.netUpliftMaxSuctionKPa} vs ${exp.zone3Corner.netUpliftMaxSuctionKPa}`,
   );
   assert.ok(
-    relDiff(z3.netUpliftMinSuctionKPa, bm1.expected.zone3Corner.netUpliftMinSuctionKPa) < 1e-5,
-    `z3 min suction actual ${z3.netUpliftMinSuctionKPa} vs ${bm1.expected.zone3Corner.netUpliftMinSuctionKPa}`,
+    relDiff(z3.netUpliftMinSuctionKPa, exp.zone3Corner.netUpliftMinSuctionKPa) < 1e-5,
+    `z3 min suction actual ${z3.netUpliftMinSuctionKPa} vs ${exp.zone3Corner.netUpliftMinSuctionKPa}`,
   );
   assert.ok(
-    relDiff(z3.externalCpCgDownward, bm1.expected.zone3Corner.cpCgDownward) < 1e-5,
-    `z3 downward CpCg actual ${z3.externalCpCgDownward} vs ${bm1.expected.zone3Corner.cpCgDownward}`,
+    relDiff(z3.externalCpCgDownward, exp.zone3Corner.cpCgDownward) < 1e-5,
+    `z3 downward CpCg actual ${z3.externalCpCgDownward} vs ${exp.zone3Corner.cpCgDownward}`,
   );
   assert.ok(
-    relDiff(z3.netDownwardMaxPressureKPa, bm1.expected.zone3Corner.netDownwardMaxPressureKPa) < 1e-5,
-    `z3 downward max actual ${z3.netDownwardMaxPressureKPa} vs ${bm1.expected.zone3Corner.netDownwardMaxPressureKPa}`,
+    relDiff(z3.netDownwardMaxPressureKPa, exp.zone3Corner.netDownwardMaxPressureKPa) < 1e-5,
+    `z3 downward max actual ${z3.netDownwardMaxPressureKPa} vs ${exp.zone3Corner.netDownwardMaxPressureKPa}`,
   );
   assert.ok(
-    relDiff(z3.netDownwardMinPressureKPa, bm1.expected.zone3Corner.netDownwardMinPressureKPa) < 1e-5,
-    `z3 downward min actual ${z3.netDownwardMinPressureKPa} vs ${bm1.expected.zone3Corner.netDownwardMinPressureKPa}`,
+    relDiff(z3.netDownwardMinPressureKPa, exp.zone3Corner.netDownwardMinPressureKPa) < 1e-5,
+    `z3 downward min actual ${z3.netDownwardMinPressureKPa} vs ${exp.zone3Corner.netDownwardMinPressureKPa}`,
   );
 
   // Cladding Zone 3o Overhang Corner (A = 6.9696 m2 -> CpCg = -2.111489)
   const z3o = res.cladding.zone3oOverhangCorner;
   assert.ok(
-    relDiff(z3o.externalCpCgUplift, bm1.expected.zone3oOverhang.cpCgUplift) < 1e-5,
-    `z3o CpCg actual ${z3o.externalCpCgUplift} vs ${bm1.expected.zone3oOverhang.cpCgUplift}`,
+    relDiff(z3o.externalCpCgUplift, exp.zone3oOverhang.cpCgUplift) < 1e-5,
+    `z3o CpCg actual ${z3o.externalCpCgUplift} vs ${exp.zone3oOverhang.cpCgUplift}`,
   );
   assert.ok(
-    relDiff(z3o.netUpliftMaxSuctionKPa, bm1.expected.zone3oOverhang.netUpliftMaxSuctionKPa) < 1e-5,
-    `z3o max suction actual ${z3o.netUpliftMaxSuctionKPa} vs ${bm1.expected.zone3oOverhang.netUpliftMaxSuctionKPa}`,
+    relDiff(z3o.netUpliftMaxSuctionKPa, exp.zone3oOverhang.netUpliftMaxSuctionKPa) < 1e-5,
+    `z3o max suction actual ${z3o.netUpliftMaxSuctionKPa} vs ${exp.zone3oOverhang.netUpliftMaxSuctionKPa}`,
   );
   assert.ok(
-    relDiff(z3o.netUpliftMinSuctionKPa, bm1.expected.zone3oOverhang.netUpliftMinSuctionKPa) < 1e-5,
-    `z3o min suction actual ${z3o.netUpliftMinSuctionKPa} vs ${bm1.expected.zone3oOverhang.netUpliftMinSuctionKPa}`,
+    relDiff(z3o.netUpliftMinSuctionKPa, exp.zone3oOverhang.netUpliftMinSuctionKPa) < 1e-5,
+    `z3o min suction actual ${z3o.netUpliftMinSuctionKPa} vs ${exp.zone3oOverhang.netUpliftMinSuctionKPa}`,
   );
 
   // Cladding Zone 1 Field (A = 3725.7792 m2 -> CpCg = -1.5)
   const z1 = res.cladding.zone1Field;
-  assert.equal(z1.externalCpCgUplift, bm1.expected.zone1Field.cpCgUplift);
+  assert.equal(z1.externalCpCgUplift, exp.zone1Field.cpCgUplift);
   assert.ok(
-    relDiff(z1.netUpliftMaxSuctionKPa, bm1.expected.zone1Field.netUpliftMaxSuctionKPa) < 1e-5,
+    relDiff(z1.netUpliftMaxSuctionKPa, exp.zone1Field.netUpliftMaxSuctionKPa) < 1e-5,
   );
   assert.ok(
-    relDiff(z1.netUpliftMinSuctionKPa, bm1.expected.zone1Field.netUpliftMinSuctionKPa) < 1e-5,
+    relDiff(z1.netUpliftMinSuctionKPa, exp.zone1Field.netUpliftMinSuctionKPa) < 1e-5,
   );
   assert.ok(
-    relDiff(z1.externalCpCgDownward, bm1.expected.zone1Field.cpCgDownward) < 1e-5,
+    relDiff(z1.externalCpCgDownward, exp.zone1Field.cpCgDownward) < 1e-5,
   );
   assert.ok(
-    relDiff(z1.netDownwardMaxPressureKPa, bm1.expected.zone1Field.netDownwardMaxPressureKPa) < 1e-5,
+    relDiff(z1.netDownwardMaxPressureKPa, exp.zone1Field.netDownwardMaxPressureKPa) < 1e-5,
   );
   assert.ok(
-    relDiff(z1.netDownwardMinPressureKPa, bm1.expected.zone1Field.netDownwardMinPressureKPa) < 1e-5,
+    relDiff(z1.netDownwardMinPressureKPa, exp.zone1Field.netDownwardMinPressureKPa) < 1e-5,
   );
 
   // Load Case A Primary Pressures
