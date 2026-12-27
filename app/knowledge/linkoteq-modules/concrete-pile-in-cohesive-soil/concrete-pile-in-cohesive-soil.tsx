@@ -509,7 +509,7 @@ export function ConcretePileWorkspace() {
                   {/* Base Reveal / Pad */}
                   <rect x="230" y="125" width="140" height="25" fill="#b0bec5" stroke="#37474f" strokeWidth="1.5" />
                   <text x="380" y="140" fontSize="11" fill="#263238">
-                    Levelling &amp; Drainage ({parsedInput.levellingPadThicknessM + parsedInput.drainageRevealThicknessM} m)
+                    Levelling &amp; Drainage ({(((parsedInput.levellingPadThicknessM ?? 0.1) + (parsedInput.drainageRevealThicknessM ?? 0.2))).toFixed(2)} m)
                   </text>
 
                   {/* Rebar Cages */}
@@ -653,7 +653,7 @@ export function ConcretePileWorkspace() {
                     <tr>
                       <td className={styles.tdBold}>Factored Lateral Load (P_uls)</td>
                       <td>{results.loads.PulsKN.toFixed(2)} kN</td>
-                      <td>γ_ULS = {parsedInput.ulsLoadFactor}</td>
+                      <td>γ_ULS = {parsedInput.ulsLoadFactor ?? 1.3}</td>
                       <td className={styles.tdBold}>ULS Combination</td>
                     </tr>
                     <tr>
