@@ -3190,6 +3190,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "typical-structural-design-loads-reference",
+    title: "Typical Structural Design Loads Reference",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/Loading_sheet.xls",
+    summary: "Evaluates multi-layer structural dead load schedules, occupancy live loads, composite suspended floors, cavity walls, and limit states load combinations per OBC, NBCC Part 4, CPCA, and OCBA.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/typical-structural-design-loads-reference-application.svg",
+      alt: "Typical Structural Design Loads Reference Application Artwork",
+      caption: "Engineering schematic of building roof assemblies, composite suspended floors, cavity block walls, and limit state load combinations per OBC, NBCC Part 4, and CPCA.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Typical Structural Design Loads (Loading_sheet.xls)",
+      sourceUrl: "/learning/workbooks/typical-structural-design-loads-reference",
+      referenceUrl: "/learning/workbooks/typical-structural-design-loads-reference",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "OBC 2006/2012/2024 (Part 4) & NBCC (Part 4)",
+      clauses: "4.1.2, 4.1.3, 4.1.4, 4.1.5, Table 4.1.5.3, 4.1.6",
+      units: "SI (kPa, kN/m, kN) & Imperial (psf, plf, kips)",
+      assumptions: [
+        "Linear elastic tributary load distribution",
+        "Uniform dead and live load intensities across designated tributary areas",
+        "Exact workbook unit conversion 1 psf = 0.048 kPa",
+        "Standard building components conforming to CPCA, OCBA, Vicwest, and Coreslab catalogs"
+      ],
+      limitations: [
+        "Unreduced occupancy live load intensities; area-based live load reductions (LLRF) apply to framing design",
+        "Discrete masonry interior partitions require explicit line load modeling",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Loading_sheet.xls (Alireza Dehghani / Giffels Associates / GEI Design Build)",
+        expected: "Exact mathematical parity across Benchmarks 1-4 (0.000% error)",
+        actual: "BM1 Roof 1 DL=0.47088 kPa (9.81 psf), ULS=3.2886 kPa; BM2 Roof 2 DL=0.69792 kPa (14.54 psf), ULS=4.1724 kPa; BM3 Floor DL=4.6896 kPa (97.7 psf), ULS=10.902 kPa, Pf=588.708 kN; BM4 Cavity Wall 1 DL=3.5424 kPa (73.8 psf), wf=20.82931 kN/m",
+        tolerance: "1e-5 relative tolerance",
+        engineBlobSha: "202500a9f05c98e2446c5273d05e9597151bdf0d",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Dynamic walking floor vibration serviceability and complex non-orthogonal framing distributions.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/typical-structural-design-loads-reference.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

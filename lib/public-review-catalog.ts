@@ -360,6 +360,11 @@ export const modules = [
     "slug": "nbc-2005-wind-uplift-november-archive",
     "title": "NBC 2005 Wind Uplift (November Archive)",
     "category": "Loads"
+  },
+  {
+    "slug": "typical-structural-design-loads-reference",
+    "title": "Typical Structural Design Loads Reference",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

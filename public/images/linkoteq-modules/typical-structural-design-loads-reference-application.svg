@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Typical Structural Design Loads Reference and Assembly Takeoff Artwork</title>
+  <desc id="description">Engineering schematic of building roof assemblies, composite suspended floors, cavity block walls, and limit state load combinations per OBC, NBCC Part 4, and CPCA.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL ANALYSIS · OBC 2006/2012/2024 · NBCC PART 4 · CPCA / OCBA / VICWEST</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Typical Structural Design Loads Reference, Multi-Layer Assemblies &amp; Limit States Takeoff</text>
+
+  <!-- Left Card: Roof & Suspended Floor Cross-Sections -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. ROOF &amp; SUSPENDED FLOOR MULTI-LAYER ASSEMBLIES</text>
+
+  <!-- Sub-box A: Roof Composition 1 (4-Ply Built-up) -->
+  <rect x="70" y="148" width="495" height="110" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="85" y="170" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Typical Roof (1): Built-Up Bituminous with Gravel (0.471 kPa / 9.81 psf)</text>
+  <!-- Layer bars -->
+  <rect x="85" y="182" width="160" height="12" fill="#d97706" rx="2"/>
+  <text x="255" y="192" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">4-Ply Felt &amp; Gravel (0.322 kPa / 6.7 psf)</text>
+  <rect x="85" y="198" width="160" height="8" fill="#ca8a04" rx="2"/>
+  <text x="255" y="206" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">13mm Fibre Board (0.041 kPa / 0.85 psf)</text>
+  <rect x="85" y="210" width="160" height="16" fill="#0284c7" rx="2"/>
+  <text x="255" y="222" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">64mm Rigid Insulation (0.024 kPa / 0.50 psf)</text>
+  <rect x="85" y="230" width="160" height="10" fill="#64748b" rx="2"/>
+  <text x="255" y="239" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">22GA Steel Deck (0.084 kPa / 1.76 psf)</text>
+
+  <!-- Sub-box B: Roof Composition 2 (Ballasted EPDM) -->
+  <rect x="70" y="270" width="495" height="110" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="85" y="292" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Typical Roof (2): Ballasted Single-Ply EPDM (0.698 kPa / 14.54 psf)</text>
+  <rect x="85" y="304" width="160" height="18" fill="#78716c" rx="2"/>
+  <text x="255" y="317" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">River Stone Ballast (0.576 kPa / 12.0 psf)</text>
+  <rect x="85" y="326" width="160" height="6" fill="#475569" rx="2"/>
+  <text x="255" y="332" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">0.045" EPDM Membrane (0.013 kPa / 0.28 psf)</text>
+  <rect x="85" y="336" width="160" height="16" fill="#0284c7" rx="2"/>
+  <text x="255" y="348" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">64mm Rigid Insulation (0.024 kPa / 0.50 psf)</text>
+  <rect x="85" y="356" width="160" height="10" fill="#64748b" rx="2"/>
+  <text x="255" y="365" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">22GA Steel Deck (0.084 kPa / 1.76 psf)</text>
+
+  <!-- Sub-box C: Suspended Composite Office Floor -->
+  <rect x="70" y="392" width="495" height="235" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="85" y="414" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Suspended Floor: Composite Slab on Deck (4.690 kPa / 97.7 psf DL)</text>
+  <rect x="85" y="426" width="200" height="18" fill="#475569" rx="2"/>
+  <text x="295" y="439" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">50mm Concrete Topping (1.200 kPa / 25.0 psf)</text>
+  <rect x="85" y="448" width="200" height="24" fill="#334155" rx="2"/>
+  <text x="295" y="463" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">64mm Slab + 22GA Deck (1.906 kPa / 39.7 psf)</text>
+  <rect x="85" y="476" width="200" height="14" fill="#b45309" rx="2"/>
+  <text x="295" y="487" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Partitions Allowance (0.960 kPa / 20.0 psf)</text>
+  <rect x="85" y="494" width="200" height="12" fill="#059669" rx="2"/>
+  <text x="295" y="503" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Mechanical &amp; Electrical (0.144 kPa / 3.0 psf)</text>
+  <rect x="85" y="510" width="200" height="10" fill="#d97706" rx="2"/>
+  <text x="295" y="518" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Ceiling Below (0.096 kPa / 2.0 psf)</text>
+  <rect x="85" y="524" width="200" height="14" fill="#4f46e5" rx="2"/>
+  <text x="295" y="534" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Structural Steel Framing (0.384 kPa / 8.0 psf)</text>
+  <!-- Floor occupancy live loads callout -->
+  <rect x="85" y="546" width="465" height="65" rx="4" fill="#1e293b" stroke="#0284c7" stroke-width="1"/>
+  <text x="100" y="566" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Specified Occupancy Live Loads (OBC / NBCC Table 4.1.5.3):</text>
+  <text x="100" y="584" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Office Area: 2.40 kPa (50 psf) · With Partitions: 3.36 kPa (70 psf)</text>
+  <text x="100" y="600" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Mezzanine / Assembly Areas: 4.80 kPa (100 psf)</text>
+
+  <!-- Right Card: Cavity Walls & Limit States Load Combinations -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. CAVITY WALL ASSEMBLIES &amp; LIMIT STATES COMBINATIONS</text>
+
+  <!-- Sub-box D: Cavity Wall Compositions -->
+  <rect x="635" y="148" width="495" height="175" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="170" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Cavity Masonry Walls (OCBA / Ontario Building Code):</text>
+  <!-- Cavity 1 -->
+  <rect x="650" y="182" width="465" height="58" rx="4" fill="#1e293b"/>
+  <text x="665" y="200" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Cavity Wall (1): 90mm Veneer + 75mm Cavity + 190mm CMU</text>
+  <text x="665" y="217" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Dead Load: 1.354 kPa (90mm) + 2.189 kPa (190mm) = 3.542 kPa (73.8 psf)</text>
+  <text x="665" y="232" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">H = 4.2m Wall Line Load w = 14.88 kN/m (1,019 plf)</text>
+  <!-- Cavity 2 -->
+  <rect x="650" y="248" width="465" height="60" rx="4" fill="#1e293b"/>
+  <text x="665" y="266" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Cavity Wall (2): 90mm Veneer + 75mm Cavity + 240mm CMU</text>
+  <text x="665" y="283" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Dead Load: 1.354 kPa (90mm) + 2.640 kPa (240mm) = 3.994 kPa (83.2 psf)</text>
+  <text x="665" y="298" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">H = 4.2m Wall Line Load w = 16.77 kN/m (1,149 plf)</text>
+
+  <!-- Sub-box E: Limit States Load Combinations -->
+  <rect x="635" y="335" width="495" height="292" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="357" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">NBCC 2005/2010/2015/2020 &amp; OBC Part 4 Load Combinations:</text>
+
+  <rect x="650" y="369" width="465" height="48" rx="4" fill="#1e293b"/>
+  <text x="665" y="388" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ULS 1: 1.4 D (Permanent Dead Load Principal)</text>
+  <text x="665" y="405" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Governs masonry walls and heavy unreinforced foundations</text>
+
+  <rect x="650" y="423" width="465" height="48" rx="4" fill="#1e293b"/>
+  <text x="665" y="442" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ULS 2: 1.25 D + 1.5 L + 0.5 S (Occupancy Live Principal)</text>
+  <text x="665" y="459" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Governs floor beams, girders, interior columns, and foundations</text>
+
+  <rect x="650" y="477" width="465" height="48" rx="4" fill="#1e293b"/>
+  <text x="665" y="496" fill="#06b6d4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ULS 3: 1.25 D + 1.5 S + 0.5 L (Roof Snow Principal)</text>
+  <text x="665" y="513" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Governs roof joists, purlins, roof girders, and exterior roof columns</text>
+
+  <rect x="650" y="531" width="465" height="84" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="665" y="550" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Tributary Action Formulas (SI &amp; Imperial Parity):</text>
+  <text x="665" y="568" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Line Load w = q * s (kN/m = kPa * m; plf = psf * ft)</text>
+  <text x="665" y="586" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Point Load P = q * At (kN = kPa * m2; kips = 0.2248 * kN)</text>
+  <text x="665" y="602" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Serviceability SLS = 1.0 D + 1.0 (L or S) for deflection verification</text>
+</svg>
