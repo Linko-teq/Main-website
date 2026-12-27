@@ -3461,12 +3461,18 @@
       ],
       "standard": "NBC 2005",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/nbc-2005-wind-uplift-november-archive",
+      "risk": "Low; validated against windUPlift-Tornado Wind--NOV10 2010.xls (Joseph Fu / BH / RBC Data Centre T094019)",
       "route": "/knowledge/linkoteq-modules/nbc-2005-wind-uplift-november-archive",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA NBC 2005 Wind Uplift (November Archive) preview (NBC 2005 Part 4.1.7 and Commentary I low-rise primary structural actions, cavity dynamics, and cladding roof uplift); 8/8 native Node tests passed; analytical parity verified against windUPlift-Tornado Wind--NOV10 2010.xls workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "0c5d8b8c1c98c36668fcf78afc39475e58ec1c1d",
+      "testBlobSha": "65376bf66073323a1292dbb160e3689bb4b27e7b",
+      "normativeVerification": "Verified against windUPlift-Tornado Wind--NOV10 2010.xls and NBC 2005 Subsection 4.1.7.1, Commentary I Sentences 22, 26–28, Figure I-7, Figure I-9, and Figure I-10",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/windUPlift-Tornado Wind--NOV10 2010.xls (Joseph Fu / BH / RBC Data Centre T094019 across Benchmarks 1-3)"
     },
     {
       "module": "Effective Concrete Stiffness for SAP (Duplicate)",

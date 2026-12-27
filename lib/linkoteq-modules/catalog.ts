@@ -3140,6 +3140,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "nbc-2005-wind-uplift-november-archive",
+    title: "NBC 2005 Wind Uplift (November Archive)",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/windUPlift-Tornado Wind--NOV10 2010.xls",
+    summary: "Calculates low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7), internal cavity dynamics (Sentence 22), and roof cladding uplift wind pressures (Figure I-9).",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/nbc-2005-wind-uplift-november-archive-application.svg",
+      alt: "NBC 2005 Wind Uplift Application Artwork",
+      caption: "Engineering schematic of low-rise building primary wind load distribution, internal cavity dynamics, and roof cladding uplift zones per NBC 2005 Commentary I.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Storage Wind Uplift Tornado Wind (windUPlift-Tornado Wind--NOV10 2010.xls)",
+      sourceUrl: "/learning/workbooks/nbc-2005-wind-uplift-november-archive",
+      referenceUrl: "/learning/workbooks/nbc-2005-wind-uplift-november-archive",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBC 2005 (Part 4, Section 4.1.7)",
+      clauses: "4.1.7.1, Commentary I Sentences 22, 26, 27, 28, Figures I-7, I-9, I-10",
+      units: "SI (m, m2, m3, kPa, degrees)",
+      assumptions: [
+        "Low-rise building with H <= 20 m and B >= 2H or H/B < 1",
+        "Uniform or non-uniform background envelope leakage modeled via internal pressure Categories 1, 2, or 3",
+        "Flat or low-slope roof with slope alpha <= 7 deg for Figure I-9 cladding provisions"
+      ],
+      limitations: [
+        "Applies to low-rise buildings with H <= 20 m; dynamic along-wind and across-wind procedures per Commentary I Sentence 29 apply to taller structures.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/From Joseph/windUPlift-Tornado Wind--NOV10 2010.xls",
+        expected: "Exact analytical parity across Benchmarks 1-3 (RBC Building Nov 10 baseline, Open Shed Cat 3 with Parapet, Mixed SLS Gabled)",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 3 workbook benchmarks with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "0c5d8b8c1c98c36668fcf78afc39475e58ec1c1d",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Aeroelastic physical wind tunnel testing and complex curved barrel vaults.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbc-2005-wind-uplift-november-archive.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

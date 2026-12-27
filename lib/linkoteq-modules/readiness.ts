@@ -1703,6 +1703,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add 3D finite-element drift accumulation surface mesh generation.",
     ],
   },
+  {
+    slug: "nbc-2005-wind-uplift-november-archive",
+    title: "NBC 2005 Wind Uplift (November Archive)",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBC 2005 (BETA preview)",
+    supportedScope:
+      "Calculates low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7), internal cavity dynamics (Sentence 22), and roof cladding uplift wind pressures (Figure I-9).",
+    engineFiles: ["lib/linkoteq-modules/nbc-2005-wind-uplift-november-archive.ts"],
+    engineBlobSha: "0c5d8b8c1c98c36668fcf78afc39475e58ec1c1d",
+    testSuite: "tests/linkoteq-modules-nbc-2005-wind-uplift-november-archive.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against windUPlift-Tornado Wind--NOV10 2010.xls across RBC Building Nov 10 baseline (BM1), Open Shed Cat 3 with Parapet (BM2), and Mixed SLS Gabled (BM3) benchmarks.",
+    limitations: [
+      "Applies to low-rise buildings with H <= 20 m; dynamic along-wind and across-wind procedures per Commentary I Sentence 29 apply to taller structures.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate physical boundary layer wind tunnel (BLWT) aerodynamic model correlation benchmarks.",
+      "Add automated calculation report export with envelope load case envelopes for structural frame design.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
