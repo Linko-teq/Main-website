@@ -1727,6 +1727,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated calculation report export with envelope load case envelopes for structural frame design.",
     ],
   },
+  {
+    slug: "typical-structural-design-loads-reference",
+    title: "Typical Structural Design Loads Reference",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "OBC / NBCC Part 4 (BETA preview)",
+    supportedScope:
+      "Evaluates multi-layer structural dead load schedules, occupancy live loads, composite suspended floors, cavity walls, and limit states load combinations per OBC, NBCC Part 4, CPCA, and OCBA.",
+    engineFiles: ["lib/linkoteq-modules/typical-structural-design-loads-reference.ts"],
+    engineBlobSha: "202500a9f05c98e2446c5273d05e9597151bdf0d",
+    testSuite: "tests/linkoteq-modules-typical-structural-design-loads-reference.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against Loading_sheet.xls across Built-up Roof 1 (BM1), Ballasted Roof 2 (BM2), Composite Office Floor (BM3), and Cavity Wall 1 (BM4) benchmarks.",
+    limitations: [
+      "Unreduced occupancy live loads; live load reduction factors (LLRF) per OBC 4.1.5.8 apply to member frame analysis.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate dynamic floor walking vibration serviceability criteria per NBCC Commentary D.",
+      "Add automated calculation report export with custom multi-layer takeoff summaries.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
