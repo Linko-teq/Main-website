@@ -2987,6 +2987,57 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "nbc-2005-wind-uplift-june-archive",
+    title: "NBC 2005 Wind Uplift (June Archive)",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/Storage--windUPlift-Tornado Wind--June28.xls",
+    summary: "Formulates NBC 2005 low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7) and roof cladding uplift wind pressures (Figure I-9).",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/nbc-2005-wind-uplift-june-archive-application.svg",
+      alt: "NBC 2005 Wind Uplift Application Artwork",
+      caption: "Engineering schematic of low-rise building primary structural wind load distribution and roof cladding uplift zones per NBC 2005 Commentary I.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Storage Wind Uplift Tornado Wind (Storage--windUPlift-Tornado Wind--June28.xls)",
+      sourceUrl: "/learning/workbooks/nbc-2005-wind-uplift-june-archive",
+      referenceUrl: "/learning/workbooks/nbc-2005-wind-uplift-june-archive",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBC 2005 (Part 4, Section 4.1.7)",
+      clauses: "NBC 2005 Subsection 4.1.7.1, Commentary I Sentences 26–28, Figure I-7 (Primary Actions on Low-Rise Buildings Cases A & B), and Figure I-9 (Cladding and Secondary Structural Members CpCg Curves)",
+      units: "Metric: kPa, m, m², deg, kN",
+      assumptions: [
+        "Low-rise building with height-to-width ratio H/B <= 2.0 or H <= 20 m per NBC 2005 Part 4.",
+        "Primary structural wind pressures evaluated using Figure I-7 external peak pressure coefficients (CpCg) for load cases A and B (windward/leeward walls, roof edge, and interior roof surfaces).",
+        "Cladding and secondary member roof uplift pressures evaluated using Figure I-9 log-linear CpCg curves across tributary areas (1 to 100 m²) for corner zones (Zone 3 and 3o), edge strip (Zone 2), and interior field (Zone 1).",
+        "Exposure factor Ce computed using NBC boundary layer power laws for Open (0.90*(H/10)^0.28), Rough (0.70*(H/12)^0.50), and Intermediate/Mixed terrain."
+      ],
+      limitations: [
+        "Applies to low-rise buildings; tall or dynamically sensitive flexible structures require the Dynamic Procedure per Commentary I Sentence 29.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-26",
+      evidence: {
+        testCount: 8,
+        source: "Storage--windUPlift-Tornado Wind--June28.xls (Joseph Fu / BH / RBC Data Centre T094019)",
+        expected: "Benchmark 1 (RBC Data Centre T094019: q=0.48 kPa, Iw=1.25, Ce=0.936411, qeff=0.561847 kPa): primary Case A windward end +0.646124 kPa, roof edge end -1.123693 kPa, leeward end -0.561847 kPa; Benchmark 2 (Storage Tornado: q=3.35 kPa, Iw=1.0, Ce=0.90, qeff=3.015 kPa): Zone 2 P=-6.792568 kPa, Zone 3 P=-12.096132 kPa, Zone 3o P=-11.480710 kPa, Zone 1 P=-4.5225 kPa.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 3 workbook benchmarks (BM1 through BM3) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "84f88ab05dff2f378864936bdc0e747c70454647",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Curved barrel vaults, dominant internal openings with internal pressure coefficient Cpi > 0, and boundary layer wind tunnel (BLWT) physical test comparison.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbc-2005-wind-uplift-june-archive.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

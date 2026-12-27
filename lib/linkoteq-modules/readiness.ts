@@ -1631,6 +1631,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Incorporate boundary layer wind tunnel aerodynamic database benchmarks for irregular architectural forms.",
     ],
   },
+  {
+    slug: "nbc-2005-wind-uplift-june-archive",
+    title: "NBC 2005 Wind Uplift (June Archive)",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBC 2005 (BETA preview)",
+    supportedScope:
+      "Calculates low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7) and roof cladding uplift wind pressures (Figure I-9).",
+    engineFiles: ["lib/linkoteq-modules/nbc-2005-wind-uplift-june-archive.ts"],
+    engineBlobSha: "84f88ab05dff2f378864936bdc0e747c70454647",
+    testSuite: "tests/linkoteq-modules-nbc-2005-wind-uplift-june-archive.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-26); exact analytical parity verified against Storage--windUPlift-Tornado Wind--June28.xls across RBC Data Centre (BM1), Storage Tornado Uplift (BM2), and Rough Exposure (BM3) benchmarks.",
+    limitations: [
+      "Applies to low-rise buildings with H/B <= 2.0 or H <= 20 m; dynamic along-wind and across-wind procedures per Commentary I Sentence 29 apply to taller structures.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Complete normative audit against licensed NBC 2005 standard text.",
+      "Incorporate internal pressure coefficient Cpi combination cases for buildings with significant wall openings.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
