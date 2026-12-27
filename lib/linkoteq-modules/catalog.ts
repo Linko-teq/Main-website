@@ -3398,6 +3398,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "slab-on-grade-analysis-archive-2",
+    applicationImage: {
+      src: "/images/linkoteq-modules/slab-on-grade-analysis-archive-2-application.svg",
+      alt: "Slab-on-Grade Analysis Application Diagram",
+      caption: "Concrete slab-on-grade analysis under concentrated wheel/post loading, dowel joint shear transfer, continuous wall line loads, and uniform warehouse storage loading on Winkler elastic subgrade.",
+      width: 1200,
+      height: 675,
+    },
+    title: "Slab-on-Grade Analysis (Archive 2)",
+    category: "Concrete",
+    sourceWorkbook: "GRDSLAB.xls",
+    summary: "Calculates concrete slab-on-grade flexural, surface bearing, and punching shear stresses under concentrated post/wheel loads, subgrade drag shrinkage steel, dowel bar joint load transfer, continuous wall loads, and stationary uniform live loads per ACI 360R, PCA IS195.01D, and US Army TM 5-809-12.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "GRDSLAB.xls",
+      sourceUrl: "/learning/workbooks/slab-on-grade-analysis-archive-2",
+      referenceUrl: "/learning/workbooks/slab-on-grade-analysis-archive-2",
+      version: "Workbook catalog parity + ACI 360R / PCA IS195.01D / US Army TM 5-809-12 alignment",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "ACI 360R-06 / ACI 360R-10 / PCA IS195.01D / US Army TM 5-809-12 / Hetényi",
+      clauses: "ACI 360R Chapters 5, 6, 8 & Appendix 2 (Dowel bearing, concentrated loads, drag steel, critical aisle width); PCA IS195.01D (Industrial floor flexural & uniform loading); US Army TM 5-809-12 Chap. 15 (Wall line load & uniform storage); Hetényi (Elastic foundation lambda & Blx)",
+      units: "US Customary: in., ft., lbs., psi, psf, pci, pcf (with SI conversions)",
+      assumptions: [
+        "Thin concrete slab resting on continuous elastic Winkler subgrade with constant modulus of subgrade reaction k.",
+        "Concentrated loads applied via rectangular or circular contact footprints with Westergaard thick-plate shear radius correction b.",
+        "Load transfer across construction joints governed by smooth steel dowels embedded in concrete with modulus of support kc = 1.5x10^6 psi.",
+        "Continuous wall loading analyzed as unit 12-inch strip on elastic foundation per Hetényi formulation."
+      ],
+      limitations: [
+        "Subgrade modulus k must reflect site geotechnical conditions and plate load testing; non-uniform subgrade support requires advanced finite element modeling.",
+        "Does not account for curling stresses, slab warping, expansive soils, or severe chemical attack.",
+        "Development Preview; licensed Professional Engineer (PE / P.Eng.) review and sealed drawings required prior to construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Slab On Grade/GRDSLAB.xls workbook benchmarks & ACI 360R / PCA / US Army TM 5-809-12 published formulations",
+        expected: "Benchmark 1 (Base Case concentrated wheel load P=12,500 lbs, t=8\", k=100 pci): a = 6.0239 in., Ec = 4286826 psi, MR = 636.40 psi, Lr = 36.99 in., b = 5.65 in., fb1 = 267.58 psi, Fb = 318.20 psi, fp = 109.65 psi, fv = 20.91 psi, As = 0.0333 sq.in./ft, Ne = 3.1065, Pc = 2011.88 lbs, fd = 5299.09 psi, Fd = 5416.67 psi; exact 0.000% parity verified.",
+        actual: "All 8 native Node tests passed; exact mathematical parity verified for concentrated wheel load base case, continuous wall line load, stationary uniform storage load, AASHTO H-20 vehicle loading, corner/edge conditions, dowel joint gap exceedance, slender slab warning, and strict input validation.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "d0d8fc6073305580aea6aad8c9ea082e47941acb",
+        status: "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "Physical slab curling measurements, long-term soil settlement, and multi-wheel tandem axle influence surface integration.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/slab-on-grade-analysis-archive-2.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

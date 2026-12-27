@@ -380,6 +380,11 @@ export const modules = [
     "slug": "csa-s16-01-steel-beam-column-design",
     "title": "CSA S16-01 Steel Beam-Column Design",
     "category": "Steel"
+  },
+  {
+    "slug": "slab-on-grade-analysis-archive-2",
+    "title": "Slab-on-Grade Analysis (Archive 2)",
+    "category": "Concrete"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
