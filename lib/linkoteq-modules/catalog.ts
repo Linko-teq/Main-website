@@ -3090,6 +3090,56 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "roof-snow-drifts-at-canopies-and-equipment",
+    title: "Roof Snow Drifts at Canopies and Equipment",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/snow drifting at canopy.xls",
+    summary: "Calculates multi-level roof step drifts, canopy accumulations, and rooftop equipment obstruction snow load distributions per NBCC 2005 Commentary G.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment-application.svg",
+      alt: "Roof Snow Drifts at Canopies and Equipment Application Artwork",
+      caption: "Engineering schematic of multi-level roof steps, canopy drifts, and equipment obstruction snow distributions per NBCC 2005 Commentary G.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Snow Accumulation Design Aid (snow drifting at canopy.xls)",
+      sourceUrl: "/learning/workbooks/roof-snow-drifts-at-canopies-and-equipment",
+      referenceUrl: "/learning/workbooks/roof-snow-drifts-at-canopies-and-equipment",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBCC 2005",
+      clauses: "NBCC 2005 Subsection 4.1.6; Commentary G Paragraphs 38, 41, 42; Figures H-4 and H-6",
+      units: "Metric: m, m², kPa, kN/m³, deg",
+      assumptions: [
+        "Snow load formulations follow NBCC 2005 Part 4.1.6 and User's Guide Commentary G (Figures H-4 and H-6).",
+        "Nominal snow density assumed as 3.0 kN/m³ per Commentary G Paragraph 34 unless project-specific density is provided.",
+        "Rain load Sr is combined with snow load per Clause 4.1.6.2 and capped at Ss(Cb·Cw·Cs·Ca)."
+      ],
+      limitations: [
+        "Applicable to multi-level steps, canopies, and rectangular obstructions; curved or complex roofs require wind tunnel test procedures.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "snow drifting at canopy.xls (Joseph Fu / Halcrow Yolles / Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (RBC Parapet): Ca(0)=2.3253, xd=3.0m, S(0)=2.129 kPa; Benchmark 2 (Canada Post Canopy): Ca(0)=5.8140, xd=6.21m, S(0)=4.900 kPa; Benchmark 3 (RTU): Ca(0)=2.3256, xd=1.71m, S(0)=2.200 kPa; Benchmark 4 (Condenser): Ca(0)=2.3256, xd=1.71m, S(0)=2.200 kPa.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 4 Halcrow Yolles benchmarks (BM1 through BM4) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "f9e50855924b94cd4a28b0a37c660d3bb0a60981",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Curved barrel vaults, dominant internal openings, and dynamic boundary layer wind tunnel (BLWT) physical model testing.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

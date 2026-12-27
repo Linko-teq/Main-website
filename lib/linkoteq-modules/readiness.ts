@@ -1679,6 +1679,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add interactive P-M axial-flexural interaction curves and lateral-torsional buckling capacity checks.",
     ],
   },
+  {
+    slug: "roof-snow-drifts-at-canopies-and-equipment",
+    title: "Roof Snow Drifts at Canopies and Equipment",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2005 Part 4.1.6 / Commentary G (BETA preview)",
+    supportedScope:
+      "Calculates multi-level roof step drifts, canopy accumulations, and rooftop equipment obstruction snow load distributions per NBCC 2005 Commentary G.",
+    engineFiles: ["lib/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment.ts"],
+    engineBlobSha: "f9e50855924b94cd4a28b0a37c660d3bb0a60981",
+    testSuite: "tests/linkoteq-modules-roof-snow-drifts-at-canopies-and-equipment.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against snow drifting at canopy.xls across Parapet (BM1), Canopy (BM2), RTU (BM3), and Condenser (BM4) Halcrow Yolles benchmarks.",
+    limitations: [
+      "Applies to standard multi-level roof steps, canopies, and rectangular rooftop equipment per Commentary G Figures H-4 and H-6; specialized geometry requires wind tunnel testing.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate automated wind tunnel test coefficient comparison module.",
+      "Add 3D finite-element drift accumulation surface mesh generation.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

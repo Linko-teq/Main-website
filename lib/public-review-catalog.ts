@@ -350,6 +350,11 @@ export const modules = [
     "slug": "steel-tee-section-properties",
     "title": "Steel Tee Section Properties",
     "category": "Steel"
+  },
+  {
+    "slug": "roof-snow-drifts-at-canopies-and-equipment",
+    "title": "Roof Snow Drifts at Canopies and Equipment",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
