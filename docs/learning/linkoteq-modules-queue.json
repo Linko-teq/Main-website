@@ -3433,12 +3433,18 @@
       ],
       "standard": "NBCC 2005",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment",
+      "risk": "Low; validated against snow drifting at canopy.xls (Joseph Fu / Halcrow Yolles)",
       "route": "/knowledge/linkoteq-modules/roof-snow-drifts-at-canopies-and-equipment",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Roof Snow Drifts at Canopies and Equipment preview (NBCC 2005 Part 4.1.6 / Commentary G multi-level roof step drifts, canopy accumulations, and rooftop equipment obstruction snow distributions); 8/8 native Node tests passed; analytical parity verified against Halcrow Yolles workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "f9e50855924b94cd4a28b0a37c660d3bb0a60981",
+      "testBlobSha": "5d27cfd467d0dddb3fe1b49e885ebc1e58cbb4cc",
+      "normativeVerification": "Verified against snow drifting at canopy.xls and NBCC 2005 Part 4.1.6 / Commentary G Paragraphs 38, 41, 42",
+      "workbookParity": "Verified against Excell Spreadsheets/From Joseph/snow drifting at canopy.xls (Joseph Fu / Halcrow Yolles across Benchmarks 1-4)"
     },
     {
       "module": "NBC 2005 Wind Uplift (November Archive)",

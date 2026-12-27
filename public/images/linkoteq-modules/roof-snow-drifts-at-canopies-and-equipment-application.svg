@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Roof Snow Drifts at Canopies and Equipment Application Artwork</title>
+  <desc id="description">Engineering schematic of multi-level roof steps, canopy drifts, and equipment obstruction snow distributions per NBCC 2005 Commentary G.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL LOADS · NBCC 2005 COMMENTARY G · CANOPIES &amp; EQUIPMENT</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Roof Snow Drifts: Multi-Level Roof Steps, Canopies, and Equipment Obstructions (Fig H-4 &amp; Fig H-6)</text>
+
+  <!-- Left Card: Multi-Level Roof & Canopy Drift (Fig H-4) -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. MULTI-LEVEL ROOF &amp; CANOPY DRIFT (FIG H-4)</text>
+
+  <!-- Upper Roof & Wall Structure -->
+  <rect x="80" y="210" width="160" height="15" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="225" y="210" width="15" height="160" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="225" y="370" width="320" height="15" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Snow on Upper Roof -->
+  <rect x="80" y="185" width="145" height="25" fill="#bae6fd" fill-opacity="0.3" stroke="#38bdf8" stroke-dasharray="3 3"/>
+  <text x="140" y="202" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Upper Snow</text>
+
+  <!-- Snow on Lower Roof / Canopy (Triangular Drift + Uniform Base) -->
+  <polygon points="240,370 240,250 420,345 545,345 545,370" fill="#38bdf8" fill-opacity="0.25" stroke="#0284c7" stroke-width="1.5"/>
+  <polygon points="240,345 240,250 420,345" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Step Height h dimension -->
+  <line x1="205" y1="210" x2="205" y2="370" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="198" y1="210" x2="212" y2="210" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="198" y1="370" x2="212" y2="370" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="175" y="295" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Step h</text>
+
+  <!-- Drift Length xd dimension -->
+  <line x1="240" y1="395" x2="420" y2="395" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="240" y1="388" x2="240" y2="402" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="420" y1="388" x2="420" y2="402" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="330" y="415" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Drift Extent xd = min(5(h-CbSs/γ), 5(Ss/γ)(F-Cb))</text>
+
+  <!-- Aerodynamic shadow 10h' -->
+  <line x1="240" y1="435" x2="520" y2="435" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="240" y1="428" x2="240" y2="442" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="520" y1="428" x2="520" y2="442" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="452" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Aerodynamic Shadow Zone 10h&apos;</text>
+
+  <!-- Labels for Loads -->
+  <text x="250" y="240" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Peak S(0) = Is·[Ss·Cb·Cw·Cs·Ca(0) + Sr]</text>
+  <text x="250" y="335" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Uniform Base S = Is·[Ss·Cb·Cw·Cs + Sr]</text>
+
+  <!-- Left Table of Equations -->
+  <rect x="70" y="475" width="495" height="145" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="85" y="497" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CANOPY &amp; LOWER ROOF STEP EQUATIONS (NBCC 2005 G.38):</text>
+  <text x="85" y="520" fill="#cbd5e1" font-family="monospace" font-size="10">Supply Factor F = 0.35·√[γ·lcu/Ss - 6(γ·hp/Ss)²] + Cb  (2.0 ≤ F ≤ 5.0)</text>
+  <text x="85" y="542" fill="#cbd5e1" font-family="monospace" font-size="10">Peak Ca(0)      = min( γ·h / (Cb·Ss),  F / Cb )</text>
+  <text x="85" y="564" fill="#cbd5e1" font-family="monospace" font-size="10">Drift Length xd = min( 5(h - Cb·Ss/γ),  5(Ss/γ)(F - Cb) )</text>
+  <text x="85" y="586" fill="#cbd5e1" font-family="monospace" font-size="10">Clearance h&apos;    = h - (Cb·Cw·Ss / γ),  Shadow = 10h&apos;</text>
+  <text x="85" y="608" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10">Sliding Surcharge: Add 50% Case 1 snow if upper roof slopes toward lower (G.41)</text>
+
+  <!-- Right Card: Roof Obstruction & Equipment Drift (Fig H-6) -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. ROOF OBSTRUCTIONS &amp; EQUIPMENT (FIG H-6)</text>
+
+  <!-- Continuous Roof Surface -->
+  <rect x="640" y="370" width="485" height="15" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Rooftop Unit / Parapet Obstruction Block -->
+  <rect x="760" y="240" width="90" height="130" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="805" y="305" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">RTU / Unit</text>
+
+  <!-- Obstruction Dimensions: Height h and Width b -->
+  <line x1="740" y1="240" x2="740" y2="370" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="732" y1="240" x2="748" y2="240" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="732" y1="370" x2="748" y2="370" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="715" y="310" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Height h</text>
+
+  <line x1="760" y1="225" x2="850" y2="225" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="760" y1="218" x2="760" y2="232" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="850" y1="218" x2="850" y2="232" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="805" y="215" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Width b</text>
+
+  <!-- Drift Snow Tapers on Both Sides of Obstruction -->
+  <!-- Windward Drift (left) -->
+  <polygon points="670,370 760,285 760,370" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Leeward Drift (right) -->
+  <polygon points="850,370 850,285 1010,345 1090,345 1090,370" fill="#38bdf8" fill-opacity="0.25" stroke="#0284c7" stroke-width="1.5"/>
+  <polygon points="850,345 850,285 1010,345" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Obstruction Drift Extent xd = 2h -->
+  <line x1="850" y1="395" x2="1010" y2="395" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="850" y1="388" x2="850" y2="402" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="1010" y1="388" x2="1010" y2="402" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="930" y="415" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">xd = 2h  (3.0 m ≤ xd ≤ 9.0 m)</text>
+
+  <!-- Threshold Callout -->
+  <rect x="640" y="150" width="485" height="42" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="655" y="167" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">OBSTRUCTION DRIFT THRESHOLD (NBCC 2005 G.42):</text>
+  <text x="655" y="183" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">If width b ≤ 3·Ss/γ, obstruction is small &amp; drift is ignored (Ca = 1.0)</text>
+
+  <!-- Right Table of Equations -->
+  <rect x="635" y="475" width="495" height="145" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="650" y="497" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">OBSTRUCTION ACCUMULATION EQUATIONS (NBCC 2005 G.42):</text>
+  <text x="650" y="520" fill="#cbd5e1" font-family="monospace" font-size="10">Peak Factor Ca(0) = 0.67·γ·h / (Cb·Ss)  (1.0 ≤ Ca(0) ≤ 2.0/Cb)</text>
+  <text x="650" y="542" fill="#cbd5e1" font-family="monospace" font-size="10">Drift Length xd   = 2h  (3.0 m ≤ xd ≤ 9.0 m)</text>
+  <text x="650" y="564" fill="#cbd5e1" font-family="monospace" font-size="10">Distribution Ca(x)= Ca(0) - (Ca(0) - 1.0)·(x / xd) for 0 ≤ x ≤ xd</text>
+  <text x="650" y="586" fill="#cbd5e1" font-family="monospace" font-size="10">Clearance h&apos;      = h - (Cb·Cw·Ss / γ),  Shadow = 10h&apos;</text>
+  <text x="650" y="608" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10">Specified Load S  = Is·[ Ss·(Cb·Cw·Cs·Ca) + Sr ] (ULS: Is; SLS: 0.9)</text>
+</svg>
