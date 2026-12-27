@@ -365,6 +365,11 @@ export const modules = [
     "slug": "typical-structural-design-loads-reference",
     "title": "Typical Structural Design Loads Reference",
     "category": "Loads"
+  },
+  {
+    "slug": "seismic-retaining-wall-design",
+    "title": "Seismic Retaining Wall Design",
+    "category": "Foundation"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
