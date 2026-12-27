@@ -18,6 +18,8 @@ test("homepage publishes truthful Organization and WebSite JSON-LD without inven
   }
   assert.doesNotMatch(page, /aggregateRating|reviewCount|"offers"|priceCurrency/i);
   assert.ok(page.includes('href="/pricing"'), "Homepage footer must keep crawlable SSR link to /pricing");
+  assert.ok(page.includes('href="/news"'), "Homepage footer must keep crawlable SSR link to /news");
+  assert.ok(page.includes('href="/blog"'), "Homepage footer must keep crawlable SSR link to /blog");
 });
 
 test("public engineering tool landing pages emit safe WebApplication JSON-LD without invented pricing or ratings", () => {
@@ -37,6 +39,22 @@ test("public engineering tool landing pages emit safe WebApplication JSON-LD wit
     assert.ok(src.includes('.replace(/</g, "\\\\u003c")'), `${p} must escape < in JSON-LD`);
     assert.doesNotMatch(src, /aggregateRating|reviewCount|"offers"|priceCurrency/i, `${p} must not invent ratings/pricing`);
   }
+});
+
+test("tools index publishes CollectionPage JSON-LD and accurate Concrete Beam disclosure", () => {
+  const toolsIndex = read("app/tools/page.tsx");
+  assert.ok(toolsIndex.includes('"@type": "CollectionPage"'), "Tools index missing CollectionPage JSON-LD");
+  assert.ok(toolsIndex.includes('"@type": "ItemList"'), "Tools index missing ItemList JSON-LD");
+  assert.ok(toolsIndex.includes('.replace(/</g, "\\\\u003c")'), "Tools index must escape < in JSON-LD");
+  assert.doesNotMatch(toolsIndex, /Design calculations are not available yet\./, "Stale Concrete Beam card copy must not reappear");
+  assert.match(toolsIndex, /Limited ACI 318-19 and CSA A23\.3 component checks/, "Concrete Beam card must reflect limited scope accurately");
+  assert.doesNotMatch(toolsIndex, /aggregateRating|reviewCount|"offers"|priceCurrency/i, "Tools index must not invent ratings/pricing");
+});
+
+test("cover-plates module workspace does not emit a second H1 beneath ModuleProposalHeader", () => {
+  const src = read("app/knowledge/linkoteq-modules/i-section-with-top-and-bottom-cover-plates/i-section-with-top-and-bottom-cover-plates.tsx");
+  assert.doesNotMatch(src, /<h1\b/i, "Module workspace must not render a second H1");
+  assert.match(src, /<h2 className=\{styles\.cardTitle\}>/, "Module workspace card title should use H2");
 });
 
 test("customer-login route supplies unique metadata and blocks search indexing", () => {

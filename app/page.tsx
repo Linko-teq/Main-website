@@ -176,6 +176,8 @@ export default function Home() {
           <nav className="homeFooterLinks" aria-label="Footer">
             <a href="/contact">Contact</a>
             <a href="/tools">Tools</a>
+            <a href="/blog">Blog</a>
+            <a href="/news">News</a>
             <a href="/pricing">Pricing</a>
             <a href="#roadmap">Roadmap</a>
             <a href="/privacy-policy">Privacy Policy</a>

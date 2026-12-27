@@ -207,7 +207,7 @@ export default function ISectionWithCoverPlatesWorkspace() {
           <span className={styles.badge}>Halcrow Yolles Lineage</span>
           <span className={styles.badge}>Metric Engineering Units</span>
         </div>
-        <h1 className={styles.cardTitle}>I-Section with Top &amp; Bottom Cover Plates</h1>
+        <h2 className={styles.cardTitle}>I-Section with Top &amp; Bottom Cover Plates</h2>
         <p className={styles.cardSubtitle}>
           Compute cross-sectional geometric constants, parallel axis inertias, CSA S16 section slenderness classifications, multi-material plastic moment resistance <code>M<sub>rx</sub></code>, lateral-torsional buckling under unsupported spans, web shear capacity, interface horizontal shear flows <code>q</code>, and intermittent stitch weld schedules.
         </p>
