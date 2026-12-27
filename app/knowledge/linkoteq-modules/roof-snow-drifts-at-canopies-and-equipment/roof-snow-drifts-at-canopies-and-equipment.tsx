@@ -31,6 +31,21 @@ type ScalarDraftKey =
   | "basicSnowLoadFactorCb"
   | "evaluationDistanceXM";
 
+interface SvgDiagramView {
+  isObstruction: boolean;
+  groundY: number;
+  roofX: number;
+  roofW: number;
+  driftW: number;
+  obsX: number;
+  obsY: number;
+  obsW: number;
+  obsH: number;
+  upperRoofY: number;
+  wallX: number;
+  stepH: number;
+}
+
 function toDraft(src: RoofSnowDriftInput): Record<ScalarDraftKey, string> {
   return {
     groundSnowLoadSsKpa: String(src.groundSnowLoadSsKpa),
@@ -124,7 +139,7 @@ export default function RoofSnowDriftsWorkspace() {
   const result = output.data;
 
   // Compute dynamic SVG parameters
-  const svgView = useMemo(() => {
+  const svgView: SvgDiagramView | null = useMemo(() => {
     if (!result) return null;
     const isObstruction = result.mode === "OBSTRUCTION";
     const h = result.heightHM;
@@ -149,6 +164,9 @@ export default function RoofSnowDriftsWorkspace() {
         obsY,
         obsW,
         obsH,
+        upperRoofY: 0,
+        wallX: 0,
+        stepH: 0,
         driftW,
         roofX,
         roofW,
@@ -162,6 +180,10 @@ export default function RoofSnowDriftsWorkspace() {
       return {
         isObstruction: false,
         groundY,
+        obsX: 0,
+        obsY: 0,
+        obsW: 0,
+        obsH: 0,
         upperRoofY,
         wallX,
         stepH,
