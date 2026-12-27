@@ -1751,6 +1751,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated calculation report export with custom multi-layer takeoff summaries.",
     ],
   },
+  {
+    slug: "seismic-retaining-wall-design",
+    title: "Seismic Retaining Wall Design",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "International / Canada / US / Israel",
+    codeEdition: "CFEM 4th Ed. / AASHTO LRFD §11 / Eurocode 8 / SI 413 & SI 466",
+    supportedScope:
+      "Evaluates pseudo-static Mononobe-Okabe seismic active/passive earth pressure, Richards-Elms displacement criterion, sliding/overturning stability, and stem flexure/shear.",
+    engineFiles: ["lib/linkoteq-modules/seismic-retaining-wall-design.ts"],
+    engineBlobSha: "0310d274a7d6b92f832f042f80895eec48bf5200",
+    testSuite: "tests/linkoteq-modules-seismic-retaining-wall-design.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against 20180529_Retaling Wall.xlsx (Mike) across Benchmarks 1-4; strict engine TypeScript check passed.",
+    limitations: [
+      "Cohesionless granular soil formulation; cohesive soils (c > 0) require trial-wedge analysis.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate hydrodynamic liquefaction excess pore pressure assessment per Westergaard.",
+      "Add automated calculation report export with custom multi-limit-state stability summaries.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

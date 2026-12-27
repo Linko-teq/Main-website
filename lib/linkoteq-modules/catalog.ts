@@ -3242,6 +3242,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "seismic-retaining-wall-design",
+    title: "Seismic Retaining Wall Design",
+    category: "Foundation",
+    sourceWorkbook: "Excell Spreadsheets/Mike/20180529_Retaling Wall  .xlsx",
+    summary: "Evaluates pseudo-static Mononobe-Okabe seismic earth pressures, Richards-Elms displacement criterion, sliding/overturning stability, and stem flexure/shear.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/seismic-retaining-wall-design-application.svg",
+      alt: "Seismic Retaining Wall Design Application Artwork",
+      caption: "Engineering cross-section of cantilever retaining wall showing Mononobe-Okabe dynamic earth pressure, Richards-Elms displacement criterion, structural inertia, and stability limits.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Seismic Retaining Wall Design (20180529_Retaling Wall  .xlsx)",
+      sourceUrl: "/learning/workbooks/seismic-retaining-wall-design",
+      referenceUrl: "/learning/workbooks/seismic-retaining-wall-design",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CFEM 4th Ed. / AASHTO LRFD §11 / Eurocode 8 / SI 413 & SI 466",
+      clauses: "CFEM Ch. 24, AASHTO 11.6.5, EN 1998-5 Annex E",
+      units: "SI (m, mm, kN, kN·m, kPa, MPa, cm²/m)",
+      assumptions: [
+        "Planar Coulomb / Mononobe-Okabe wedge failure mechanism",
+        "Cohesionless backfill soil obeying Mohr-Coulomb shear strength criterion",
+        "Pseudo-static seismic acceleration representation with inertial body force F_in = W * kh",
+        "Displacement-based seismic coefficient kh per Richards & Elms (1979)"
+      ],
+      limitations: [
+        "Cohesive clayey soils (c > 0) require trial-wedge or generalized limit equilibrium analysis",
+        "Extreme seismic acceleration where kh >= (1 - kv)*tan(phi - i) causes active wedge instability",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Mike/20180529_Retaling Wall  .xlsx (Alireza Dehghani / Michael Sheinin)",
+        expected: "Exact mathematical parity across Benchmarks 1-4 (0.000% error)",
+        actual: "BM1 Static Ka=0.333, FS_over=6.1441, FS_slide=1.8919, q_max=41.74 kPa; Seismic kh=0.07318, theta=4.185 deg, Kae=0.3459, FS_slide=2.48; BM2 Kae=0.594135, Eae=647.01 kN, Ww=575.38 kN; BM3 kh=0.1841, theta=10.43 deg; BM4 kh=0.1016, FS_over=2.62",
+        tolerance: "1e-5 relative tolerance",
+        engineBlobSha: "0310d274a7d6b92f832f042f80895eec48bf5200",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Excess hydrodynamic liquefaction pore pressures and flexible soil-structure dynamic interaction.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/seismic-retaining-wall-design.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
