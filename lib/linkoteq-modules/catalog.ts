@@ -3038,6 +3038,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "steel-tee-section-properties",
+    title: "Steel Tee Section Properties",
+    category: "Steel",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/T-SECTION.xls",
+    summary: "Calculates cross-sectional geometric properties, elastic and plastic section moduli (Ix, Iy, Zx, Zy, Cw, J), and CAN/CSA S16 section classification for structural steel tee sections.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/steel-tee-section-properties-application.svg",
+      alt: "Steel Tee Section Properties Application Artwork",
+      caption: "Engineering schematic of structural steel tee section cross-sectional properties, neutral axes, and CAN/CSA S16 classification.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Properties of Tee Sections (T-SECTION.xls)",
+      sourceUrl: "/learning/workbooks/steel-tee-section-properties",
+      referenceUrl: "/learning/workbooks/steel-tee-section-properties",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CSA S16.1-94 / CAN/CSA S16:19",
+      clauses: "CSA S16.1-94 Clause 11, Clause 13; CAN/CSA S16:19 Clause 11 (Section Classification) and Clause 13.5 (Flexural Members)",
+      units: "Metric: mm, mm², mm³, mm⁴, mm⁶, kN/m, MPa, kN·m",
+      assumptions: [
+        "Homogeneous isotropic structural steel member with linear elastic and rigid-plastic material response.",
+        "Section is composed of two flat rectangular plates (flange and stem) with sharp corners; fillet radii omitted per baseline spreadsheet conventions.",
+        "Major axis (x-x) passes through the centroid parallel to the flange plate; minor axis (y-y) lies on the stem centerline of symmetry.",
+        "Plastic section modulus Zx evaluated across two equal-area zones assuming fully yielded stress distribution (tensile and compressive yield stress = Fy).",
+        "Section classification evaluated per CAN/CSA S16:19 Table 2 and Clause 11 limits."
+      ],
+      limitations: [
+        "Calculations reflect cross-sectional geometric and local classification limits; member lateral-torsional buckling (LTB) and web local crippling must be evaluated separately.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review and verification required prior to structural fabrication or construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "T-SECTION.xls (Joseph Fu / Halcrow Yolles / Yolles Partnership Inc.)",
+        expected: "Benchmark 1 (C2 tall slim tee: b=120, t=8, d=440, w=5): A=3120 mm², y=283.692 mm, Ix=65.765 10⁶ mm⁴, Sxt=420.740 10³ mm³, Sxb=231.817 10³ mm³, rx=145.184 mm, x'=312.0 mm, Zx=398.400 10³ mm³, Iy=1.1565 10⁶ mm⁴, Sy=19.275 10³ mm³, ry=19.253 mm, Zy=31.500 10³ mm³, J=38.480 10³ mm⁴, Cw=293.928 10⁶ mm⁶; Benchmark 2 (C3 heavy flange/web tee: b=120, t=16, d=440, w=10): A=6160 mm², y=280.571 mm, Ix=127.525 10⁶ mm⁴, Zx=779.680 10³ mm³; Benchmark 3 (C4 wide flange shallow tee: b=300, t=10, d=200, w=20): A=6800 mm², y=139.118 mm, Ix=28.221 10⁶ mm⁴, Zx=368.000 10³ mm³.",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 3 Halcrow Yolles benchmarks (BM1 through BM3) and CISC WT geometry (BM4) with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "5a0d268ee39cec8a9e3fbbe58cd9efc87706f257",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Root fillet radius transition stress concentration, member lateral-torsional buckling (LTB), and combined axial-flexural interaction P-M curves.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/steel-tee-section-properties.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
