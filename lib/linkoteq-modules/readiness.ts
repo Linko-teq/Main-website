@@ -1824,6 +1824,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated calculation report export with custom CISC section summary tables.",
     ],
   },
+  {
+    slug: "slab-on-grade-analysis-archive-2",
+    title: "Slab-on-Grade Analysis (Archive 2)",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States / International",
+    codeEdition: "ACI 360R-06 / ACI 360R-10 / PCA IS195.01D / US Army TM 5-809-12",
+    supportedScope:
+      "Calculates concrete slab-on-grade flexural, surface bearing, and punching shear stresses under concentrated post/wheel loads, subgrade drag shrinkage steel, dowel bar joint load transfer, continuous wall loads, and stationary uniform live loads on elastic foundation.",
+    engineFiles: ["lib/linkoteq-modules/slab-on-grade-analysis-archive-2.ts"],
+    engineBlobSha: "d0d8fc6073305580aea6aad8c9ea082e47941acb",
+    testSuite: "tests/linkoteq-modules-slab-on-grade-analysis-archive-2.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against GRDSLAB.xls across Benchmarks 1-8 (concentrated load, wall line load, uniform live load, AASHTO H-20 truck, corner/edge conditions, dowel bearing, and boundary rejection); strict engine TypeScript check passed.",
+    limitations: [
+      "Assumes uniform modulus of subgrade reaction k without localized soil voids or soft spots.",
+      "Does not account for curling due to differential moisture/temperature gradients or expansive clay subgrades.",
+      "Development Preview; licensed Professional Engineer (PE / P.Eng.) review required prior to structural slab construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add automated calculation report export with custom geotechnical subgrade boring logs.",
+      "Incorporate multi-wheel tandem axle influence chart integration.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
