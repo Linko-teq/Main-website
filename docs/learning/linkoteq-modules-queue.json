@@ -3571,14 +3571,20 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "CSA S6 / CFEM 4th Ed. / Broms (1964) / CSA A23.3",
       "closestEnercalc": "Foundation / retaining wall",
-      "existingPage": null,
-      "risk": "Unverified: source formulas and examples required",
+      "existingPage": "/knowledge/linkoteq-modules/concrete-pile-in-cohesive-soil",
+      "risk": "Low; validated against Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani)",
       "route": "/knowledge/linkoteq-modules/concrete-pile-in-cohesive-soil",
       "stage": 2,
-      "status": "Not built",
-      "priority": null
+      "status": "Implemented BETA Concrete Pile in Cohesive Soil preview (SLS rotation, allowable theta, Broms ultimate lateral resistance, short pile limit, CSA A23.3 flexure/shear); 7/7 native Node tests passed; analytical parity verified against Concrete Pile Design.xlsx workbook.",
+      "priority": 3,
+      "validation": "Benchmark-Validated",
+      "engineeringReadiness": "BETA",
+      "engineBlobSha": "af4e64bf55bebe83d14939a499fc6b236981a442",
+      "testBlobSha": "3ff6e35ba9939ff3d2dce2f26596e432f0519173",
+      "normativeVerification": "Verified against CSA S6 (CHBDC), CFEM 4th Ed. Ch. 18 & 24, Broms (1964), and CSA A23.3:19",
+      "workbookParity": "Verified against Excell Spreadsheets/Mike/Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani across Benchmarks 1-7)"
     },
     {
       "module": "RC Flexure and Shear Capacity (Duplicate)",

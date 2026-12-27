@@ -3294,6 +3294,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "concrete-pile-in-cohesive-soil",
+    title: "Concrete Pile in Cohesive Soil",
+    category: "Foundation",
+    sourceWorkbook: "Excell Spreadsheets/Mike/Concrete Pile Design.xlsx",
+    summary: "Evaluates laterally loaded concrete pile and drilled shaft design in cohesive soil with rotation limits, frost depth, and Broms lateral capacity.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/concrete-pile-in-cohesive-soil-application.svg",
+      alt: "Concrete Pile in Cohesive Soil Application Artwork",
+      caption: "Engineering cross-section of drilled concrete shaft in cohesive soil showing frost depth inactive zone, Broms lateral resistance, and rotation limits.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Concrete Pile in Cohesive Soil (Concrete Pile Design.xlsx)",
+      sourceUrl: "/learning/workbooks/concrete-pile-in-cohesive-soil",
+      referenceUrl: "/learning/workbooks/concrete-pile-in-cohesive-soil",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CSA S6 / CFEM 4th Ed. / Broms (1964) / CSA A23.3",
+      clauses: "CSA S6 Cl. 6.6 & Annex A.3.1.1, CFEM Ch. 18 & 24, CSA A23.3 Cl. 10 & 15",
+      units: "SI (m, mm, kN, kN·m, kPa, Pa, MPa)",
+      assumptions: [
+        "Homogeneous cohesive soil obeying undrained shear strength (c_u = Q_u / 2)",
+        "Rigid pile body rotation without in-ground plastic hinge mechanism",
+        "Inactive surface zone V_uls = max(F, 1.5*D) provides zero lateral resistance",
+        "Service load rotation governed by semi-empirical fixed-point formula"
+      ],
+      limitations: [
+        "Layered soils, sand strata, or high groundwater require layered p-y analysis",
+        "Shaft lengths exceeding rigid boundary (55*D/Qu^(2/7)) require flexible pile analysis",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 7,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Mike/Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani)",
+        expected: "Exact mathematical parity across Benchmark 1 (0.000% error)",
+        actual: "BM1 Psls=11.472 kN, Puls=21.306 kN, e=7.473 m, E=7.773 m, Vrot=0.60 m, Vuls=0.90 m, Lrot=2.784 m, L_embed=3.39 m, Mf=203.254 kN·m, Mr=1080 kN·m, theta(2m)=0.0114 rad; exact analytical parity verified",
+        tolerance: "1e-5 relative tolerance",
+        engineBlobSha: "af4e64bf55bebe83d14939a499fc6b236981a442",
+        status: "Node v22.23.5: 7/7 PASS.",
+        untested: "Layered stratigraphy and cyclic lateral p-y degradation under high-cycle dynamic loading.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-pile-in-cohesive-soil.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

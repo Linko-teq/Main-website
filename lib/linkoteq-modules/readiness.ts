@@ -1775,6 +1775,30 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated calculation report export with custom multi-limit-state stability summaries.",
     ],
   },
+  {
+    slug: "concrete-pile-in-cohesive-soil",
+    title: "Concrete Pile in Cohesive Soil",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada / International",
+    codeEdition: "CSA S6 / CFEM 4th Ed. / Broms (1964) / CSA A23.3",
+    supportedScope:
+      "Evaluates laterally loaded concrete pile and drilled shaft design in cohesive soil with rotation limits, frost depth, and Broms lateral capacity.",
+    engineFiles: ["lib/linkoteq-modules/concrete-pile-in-cohesive-soil.ts"],
+    engineBlobSha: "af4e64bf55bebe83d14939a499fc6b236981a442",
+    testSuite: "tests/linkoteq-modules-concrete-pile-in-cohesive-soil.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-27); exact analytical parity verified against Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani); strict engine TypeScript check passed.",
+    limitations: [
+      "Homogeneous cohesive soil formulation; layered soils require layered p-y analysis.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate cyclic lateral degradation and multi-layer soil profiles.",
+      "Add automated calculation report export with custom geotechnical boring logs.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
