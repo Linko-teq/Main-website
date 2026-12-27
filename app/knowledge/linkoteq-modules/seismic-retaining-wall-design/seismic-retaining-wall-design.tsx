@@ -2,13 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import styles from "../modules.module.css";
-import { normalizeNumericDraft } from "../../../../lib/linkoteq-modules/numeric-draft";
+import { normalizeNumericDraft } from "@/lib/linkoteq-modules/numeric-input";
 import {
   calculateSeismicRetainingWall,
   SEISMIC_RETAINING_WALL_BENCHMARKS,
   type SeismicRetainingWallInput,
   type BenchmarkPresetId,
-} from "../../../../lib/linkoteq-modules/seismic-retaining-wall-design";
+} from "@/lib/linkoteq-modules/seismic-retaining-wall-design";
 
 type ScalarDraftKey =
   | "wallHeightM"
