@@ -159,7 +159,7 @@ test("Benchmark 5: Broms ultimate lateral capacity and CSA A23.3 shear resistanc
   assert.equal(res.bromsCapacity.capacityStatus, "OK!");
 
   // CSA A23.3 concrete shear capacity Vc exceeds factored shear demand Vf = 1.1 * Puls
-  assert.ok(res.structural.shearCapacityVcKN > res.structural.factoredShearDemandVfKN);
+  assert.ok(res.structural.factoredConcreteShearVcKN > res.structural.factoredShearDemandVfKN);
   assert.equal(res.structural.shearStatus, "OK!");
 });
 

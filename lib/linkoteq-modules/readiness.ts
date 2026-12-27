@@ -1785,7 +1785,7 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
     supportedScope:
       "Evaluates laterally loaded concrete pile and drilled shaft design in cohesive soil with rotation limits, frost depth, and Broms lateral capacity.",
     engineFiles: ["lib/linkoteq-modules/concrete-pile-in-cohesive-soil.ts"],
-    engineBlobSha: "af4e64bf55bebe83d14939a499fc6b236981a442",
+    engineBlobSha: "41ea6574f85b1a3ce41bc172111e705671bb96b8",
     testSuite: "tests/linkoteq-modules-concrete-pile-in-cohesive-soil.test.ts",
     testEvidence:
       "7/7 native Node tests passed (2026-12-27); exact analytical parity verified against Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani); strict engine TypeScript check passed.",

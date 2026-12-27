@@ -479,7 +479,7 @@ export function calculateConcretePileInCohesiveSoil(input: ConcretePileInput): C
     flexuralUtilization,
     flexuralStatus,
     factoredShearDemandVfKN,
-    shearCapacityVcKN: concreteShearCapacityVcKN,
+    factoredConcreteShearVcKN: concreteShearCapacityVcKN,
     shearUtilization,
     shearStatus,
   };

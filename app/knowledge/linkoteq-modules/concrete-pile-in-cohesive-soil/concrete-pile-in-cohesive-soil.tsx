@@ -691,7 +691,7 @@ export function ConcretePileWorkspace() {
                     <tr>
                       <td className={styles.tdBold}>Factored Concrete Shear (V_f)</td>
                       <td>{results.structural.factoredShearDemandVfKN.toFixed(1)} kN</td>
-                      <td>V_c = {results.structural.shearCapacityVcKN.toFixed(1)} kN</td>
+                      <td>V_c = {results.structural.factoredConcreteShearVcKN.toFixed(1)} kN</td>
                       <td
                         className={
                           results.structural.shearStatus === "OK!" ? styles.statusPass : styles.statusWarn
