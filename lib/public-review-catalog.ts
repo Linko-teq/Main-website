@@ -385,6 +385,11 @@ export const modules = [
     "slug": "slab-on-grade-analysis-archive-2",
     "title": "Slab-on-Grade Analysis (Archive 2)",
     "category": "Concrete"
+  },
+  {
+    "slug": "building-gravity-loads-by-zone",
+    "title": "Building Gravity Loads by Zone",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

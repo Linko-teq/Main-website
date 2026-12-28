@@ -3450,6 +3450,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "building-gravity-loads-by-zone",
+    applicationImage: {
+      src: "/images/linkoteq-modules/building-gravity-loads-by-zone-application.svg",
+      alt: "Building Gravity Loads by Zone Application Diagram",
+      caption: "Multi-zone building gravity load takeoff, unfactored multi-layer dead/live/snow pressures, framing member line loads, and column axial takedowns per NBCC Part 4.",
+      width: 1200,
+      height: 675,
+    },
+    title: "Building Gravity Loads by Zone",
+    category: "Loads",
+    sourceWorkbook: "Structural Loading and Calculations(shatha).xlsm",
+    summary: "Calculates and organizes unfactored gravity dead, live, and snow loads by building zone, evaluates NBCC 4.1.3 limit states load combinations, distributes tributary line loads to framing members, and calculates column axial gravity load takedowns per NBCC Part 4 and CSA S16.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Structural Loading and Calculations(shatha).xlsm",
+      sourceUrl: "/learning/workbooks/building-gravity-loads-by-zone",
+      referenceUrl: "/learning/workbooks/building-gravity-loads-by-zone",
+      version: "Workbook catalog parity + NBCC 2015 / NBCC 2020 Part 4 & CSA S16 alignment",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBCC 2015 / NBCC 2020 Part 4 / CSA S16 / CSA A23.3",
+      clauses: "NBCC Cl. 4.1.3 (Limit states design load combinations), Cl. 4.1.4 (Dead load material buildups), Cl. 4.1.5 (Specified live loads & Cl. 4.1.5.3 non-coexistent roof live load), Cl. 4.1.6 (Specified roof snow & drift loads); CSA S16 Cl. 13 & 15 (Gravity framing member line loads & simple-span reactions)",
+      units: "SI Metric: kPa, m, m², kN/m, kN (with US Customary equivalents: psf, ft, sq.ft, plf, kips)",
+      assumptions: [
+        "Unfactored surface loads represent nominal specified loads per NBCC Part 4.",
+        "Limit states combinations evaluate 1.4D, 1.25D + 1.5L + 0.5S, and 1.25D + 1.5S + 0.5L (or non-coexistent roof live/snow per NBCC 4.1.5.3).",
+        "Framing line loads and simple-span shear reactions and moments assume uniform tributary width loading.",
+        "Column takedowns apply 2D tributary area methodology with 15% framing self-weight allowance (f_sw = 1.15)."
+      ],
+      limitations: [
+        "Assumes simple-span framing without continuous beam moments or frame sway redistribution.",
+        "Does not account for pattern live load envelope redistribution on multi-span two-way floor systems.",
+        "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and sealed drawings required prior to construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Structural Loading and Calculations(shatha).xlsm workbook benchmarks & NBCC Part 4 formulations",
+        expected: "Benchmark 1 (Summary sheet parity): Bus Garage SOG DL=1.0, LL=12.0, Factored=19.25 kPa; Bus Garage Roof DL=2.4, LL=1.0, SL=1.44, Factored=5.65 kPa; Office Roof DL=7.46, Factored=11.75 kPa. Benchmark 2 (Drive Aisle): Joist 1 wD=17.55, wL=9.75, wS=13.37, wf=46.86 kN/m; Joist 2 wD=33.75, wf=90.12 kN/m. Benchmark 3 (Joist Sections): Drift joist wf=15.425118 kN/m; Base snow joist wf=7.603161 kN/m. Benchmark 4 (Columns): Col A-7 Area=60.9 m², PD=126.063 kN, PS=77.952 kN, Pf=304.96 kN; Col A-9 Area=121.8 m², PD=252.126 kN. Exact 0.000% parity verified.",
+        actual: "All 8 native Node tests passed; exact mathematical parity verified for zone unfactored pressures, framing member line loads, joist sections limit states, column axial takedowns, mechanical loads, heavy vehicular/drift warnings, and strict input boundaries.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "67e509a93ba596b033d2f66b5d1a1f10f0eae2ac",
+        status: "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "Pattern live load skip-loading on continuous spans, lateral drift frame sway, and dynamic crane/monorail impact factors.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/building-gravity-loads-by-zone.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;
