@@ -1849,6 +1849,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Incorporate multi-wheel tandem axle influence chart integration.",
     ],
   },
+  {
+    slug: "building-gravity-loads-by-zone",
+    title: "Building Gravity Loads by Zone",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2015 / NBCC 2020 Part 4 / CSA S16 / CSA A23.3",
+    supportedScope:
+      "Calculates and organizes unfactored gravity dead, live, and snow loads by building zone, evaluates NBCC 4.1.3 limit states load combinations, distributes tributary line loads to framing members, and calculates column axial gravity load takedowns per NBCC Part 4 and CSA S16.",
+    engineFiles: ["lib/linkoteq-modules/building-gravity-loads-by-zone.ts"],
+    engineBlobSha: "67e509a93ba596b033d2f66b5d1a1f10f0eae2ac",
+    testSuite: "tests/linkoteq-modules-building-gravity-loads-by-zone.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against Structural Loading and Calculations(shatha).xlsm across Benchmarks 1-8 (zone surface pressures, joist line loads, joist sections limit states, column axial takedowns, mechanical loads, heavy vehicular/drift warnings, and strict input boundaries); strict engine TypeScript check passed.",
+    limitations: [
+      "Assumes simple-span framing without continuous beam moments or frame sway redistribution.",
+      "Does not account for pattern live load envelope redistribution on multi-span two-way floor systems.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate continuous beam multi-span pattern live load analysis.",
+      "Add automated calculation report export with custom building zone schedule tables.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({
