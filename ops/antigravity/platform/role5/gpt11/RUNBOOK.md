@@ -1,0 +1,10 @@
+# Platform / Role 5 / GPT-11
+Use the registered GPT-11 advisory subagent. The parent orchestrates only the weekly checkpoint. No implicit account access. Keep the existing monthly ChatGPT draft separate.
+
+## Setup
+Use a reviewed Main-website checkout opened as the Platform Role 5 workspace. After approval and rollout of the Accounting tab, run node ops/antigravity/platform/role5/gpt11/install.mjs there. This stages only the named global schedule and never edits other settings. Check Automations for duplicate titles and schedules, enable the single entry and select the Main-website root. Check that the project loads .agents/agents/gpt11-fundraising.md. Global schedules can run in a dedicated project. If the required project or subagent is absent, stop and report it. No unattended permissions are requested. Verify the first run with its actual project, run ID and a matching review timestamp. Disable this entry to roll back.
+[Google instructions](https://antigravity.google/docs/sidecars/)
+
+## Monday at 10 in Toronto
+Follow the verified current Core bootstrap, authentication standard, role boundaries and approval gates. If the agent, verified knowledge, owner session or accounting grant is missing, stop. Never extract a token. Open the owner tab and refresh. The server restricts readings to the Linkoteq GA4 property and the seven-day period ending at most nine days ago. The tab follows the existing direct Command Center collector. It cannot force collection. Do not use Windsor or trigger the SEO collection job. Do not expose lead names or notes. Ask the subagent for an aggregate review. Do not treat web traffic as revenue.
+If the current Toronto Monday is already saved, report that timestamp only. On a complete fresh report and READY response, use only the weekly review button. Refresh and verify the same week and timestamp. A timeout requires readback, no blind retry. No lead edits, change of permissions, external messages or investor distribution. Return a private Persian summary, or a specific blocker. The saved checkpoint stores metrics and pipeline counts. Narrative remains private in the automation conversation.
