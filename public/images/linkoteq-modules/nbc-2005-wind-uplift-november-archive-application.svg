@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">NBC 2005 Wind Uplift and Cavity Dynamics Application Artwork</title>
+  <desc id="description">Engineering schematic of low-rise building specified wind loading, cladding uplift zones, internal cavity dynamics, and stepped roof effects under National Building Code of Canada 2005 Part 4 and Commentary I.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Title Banner -->
+  <rect x="50" y="24" width="1100" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="75" y="47" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LINKOTEQ STRUCTURAL ANALYSIS · NBC 2005 / NBCC 4.1.7 · COMMENTARY I (NOVEMBER ARCHIVE)</text>
+  <text x="75" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Specified Wind Loading, Internal Cavity Dynamics, Cladding Uplift &amp; Stepped Roofs</text>
+
+  <!-- Left Card: Primary Structural Wind Actions & Cavity Dynamics -->
+  <rect x="50" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="50" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="70" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. PRIMARY ACTIONS &amp; CAVITY DYNAMICS (FIG I-7 &amp; SENT 22)</text>
+
+  <!-- Building Elevation Sketch -->
+  <!-- Ground line -->
+  <line x1="80" y1="330" x2="540" y2="330" stroke="#475569" stroke-width="2"/>
+  <!-- Building Outline -->
+  <rect x="180" y="210" width="280" height="120" fill="#0369a1" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Low-slope roof line -->
+  <line x1="180" y1="210" x2="460" y2="210" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- Dimensions labels -->
+  <text x="320" y="350" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Building Width B = 66 m · Length L = 128 m</text>
+  <text x="140" y="270" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">H = 5.6 m</text>
+
+  <!-- Wind arrow vectors -->
+  <line x1="85" y1="250" x2="155" y2="250" stroke="#22d3ee" stroke-width="3"/>
+  <polygon points="163,250 151,245 151,255" fill="#22d3ee"/>
+  <text x="85" y="235" fill="#22d3ee" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Wind Direction</text>
+
+  <!-- Primary Pressure Arrows -->
+  <!-- Windward positive pressure -->
+  <line x1="145" y1="290" x2="178" y2="290" stroke="#10b981" stroke-width="2.5"/>
+  <polygon points="178,290 168,286 168,294" fill="#10b981"/>
+  <text x="75" y="295" fill="#10b981" font-family="system-ui, sans-serif" font-size="10" font-weight="600">+1.15 to +0.75</text>
+
+  <!-- Leeward wall suction -->
+  <line x1="462" y1="270" x2="495" y2="270" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="495,270 485,266 485,274" fill="#ef4444"/>
+  <text x="500" y="275" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" font-weight="600">-1.0 to -0.55</text>
+
+  <!-- Roof Uplift Suction Vectors -->
+  <line x1="220" y1="208" x2="220" y2="165" stroke="#f43f5e" stroke-width="2.5"/>
+  <polygon points="220,157 215,169 225,169" fill="#f43f5e"/>
+  <text x="220" y="150" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">End: -2.0</text>
+
+  <line x1="320" y1="208" x2="320" y2="175" stroke="#f43f5e" stroke-width="2"/>
+  <polygon points="320,167 316,177 324,177" fill="#f43f5e"/>
+  <text x="320" y="160" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Int: -0.8</text>
+
+  <line x1="420" y1="208" x2="420" y2="175" stroke="#f43f5e" stroke-width="2"/>
+  <polygon points="420,167 416,177 424,177" fill="#f43f5e"/>
+  <text x="420" y="160" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Ridge: -1.3</text>
+
+  <!-- Lower Panel in Card 1: Internal Cavity Dynamics -->
+  <rect x="70" y="380" width="495" height="235" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="90" y="405" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">INTERNAL CAVITY DYNAMICS (COMMENTARY I, SENTENCE 22)</text>
+  <text x="90" y="430" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Internal Volume Vo = 47,309 m³ · Interior Area As = 10,621 m²</text>
+  <text x="90" y="450" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Openings Area A = 1.0 m² · Envelope Flexibility δ = 5×10⁻⁵ m³/N</text>
+  <text x="90" y="475" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Acoustic Resonator Response: τ = (Vo + Ka·As·δ) / (6950·A) = 17.657</text>
+  <text x="90" y="495" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Internal Gust Factor Cgi = 2.0 (standard default &amp; dynamic verification)</text>
+
+  <line x1="90" y1="515" x2="545" y2="515" stroke="#334155" stroke-width="1"/>
+  <text x="90" y="535" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Internal Pressure Categories (Commentary I, Table I-1):</text>
+  <text x="90" y="555" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">• Category 1 (Sealed, uniform leakage &lt; 0.1%): Cpi = -0.15 to 0.00</text>
+  <text x="90" y="575" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">• Category 2 (Standard closed doors): Cpi = -0.45 to +0.30 (pi = -0.42 to +0.28 kPa)</text>
+  <text x="90" y="595" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">• Category 3 (Dominant openings / open shed): Cpi = ±0.70 (pi = ±0.66 kPa)</text>
+
+  <!-- Right Card: Cladding Uplift Zones & Stepped Roofs -->
+  <rect x="615" y="96" width="535" height="545" rx="8" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="615" y="96" width="535" height="38" rx="8" fill="#1e293b"/>
+  <text x="635" y="121" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. CLADDING UPLIFT ZONES &amp; STEPPED ROOFS (FIG I-9 &amp; I-10)</text>
+
+  <!-- Roof Plan Diagram (Figure I-9) -->
+  <g transform="translate(640, 150)">
+    <!-- Main roof slab plan -->
+    <rect x="0" y="0" width="300" height="190" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <!-- Zone 2 Edge Band width y -->
+    <rect x="0" y="0" width="300" height="30" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="1"/>
+    <rect x="0" y="160" width="300" height="30" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="1"/>
+    <rect x="0" y="0" width="30" height="190" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="1"/>
+    <rect x="270" y="0" width="30" height="190" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="1"/>
+
+    <!-- Zone 3 Corner Boxes z x z -->
+    <rect x="0" y="0" width="30" height="30" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="270" y="0" width="30" height="30" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="0" y="160" width="30" height="30" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="270" y="160" width="30" height="30" fill="#ef4444" fill-opacity="0.45" stroke="#ef4444" stroke-width="1.5"/>
+
+    <!-- Zone labels in plan -->
+    <text x="15" y="18" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Z3</text>
+    <text x="285" y="18" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Z3</text>
+    <text x="15" y="178" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Z3</text>
+    <text x="285" y="178" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Z3</text>
+
+    <text x="150" y="18" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">Zone 2 (Edge Band width y)</text>
+    <text x="150" y="100" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Zone 1 (Field / Interior)</text>
+
+    <!-- Legend beside plan -->
+    <g transform="translate(320, 10)">
+      <rect x="0" y="0" width="160" height="170" rx="6" fill="#020617" stroke="#334155" stroke-width="1"/>
+      <text x="10" y="20" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">CLADDING CpCg</text>
+
+      <rect x="10" y="32" width="10" height="10" fill="#ef4444"/>
+      <text x="26" y="41" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9">Z3: -5.4 to -2.0</text>
+
+      <rect x="10" y="52" width="10" height="10" fill="#f43f5e"/>
+      <text x="26" y="61" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="9">Z3o: -5.4 to -1.5</text>
+
+      <rect x="10" y="72" width="10" height="10" fill="#3b82f6"/>
+      <text x="26" y="81" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="9">Z2: -3.2 to -2.0</text>
+
+      <rect x="10" y="92" width="10" height="10" fill="#64748b"/>
+      <text x="26" y="101" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="9">Z1: -1.8 to -1.5</text>
+
+      <line x1="10" y1="115" x2="150" y2="115" stroke="#334155" stroke-width="1"/>
+      <text x="10" y="132" fill="#10b981" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Downward CpCg:</text>
+      <text x="10" y="148" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="9">+0.50 to +0.33 (1/3)</text>
+    </g>
+  </g>
+
+  <!-- Lower Panel in Card 2: Stepped Roofs (Figure I-10) -->
+  <rect x="635" y="380" width="495" height="235" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="655" y="405" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">STEPPED ROOF LOCALIZED REFLECTION (FIGURE I-10)</text>
+
+  <!-- Stepped roof profile -->
+  <line x1="660" y1="520" x2="1100" y2="520" stroke="#475569" stroke-width="1.5"/>
+  <!-- Upper roof -->
+  <rect x="680" y="440" width="120" height="80" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Lower roof -->
+  <rect x="800" y="480" width="180" height="40" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Step height h1 dimension -->
+  <line x1="795" y1="440" x2="795" y2="480" stroke="#f59e0b" stroke-width="2"/>
+  <text x="775" y="465" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" font-weight="700">h1</text>
+
+  <!-- Lower roof reflection distance b = 1.5 h1 -->
+  <line x1="800" y1="475" x2="870" y2="475" stroke="#10b981" stroke-width="2.5"/>
+  <text x="835" y="470" fill="#10b981" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">b = 1.5·h1</text>
+
+  <text x="655" y="550" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">• Lower level receives positive wall pressure across band b = min(1.5·h1, 30 m)</text>
+  <text x="655" y="570" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">• Geometric applicability: h1 ≥ 0.3H, h1 ≥ 3.0 m, and 0.25W ≤ W1 ≤ 0.75W</text>
+  <text x="655" y="590" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">• Beyond distance b: standard flat roof cladding and suction provisions apply</text>
+</svg>

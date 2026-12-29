@@ -1,0 +1,24 @@
+{
+  "display_name": "Platform · Role 5 · GPT-11 Fundraising",
+  "description": "Weekly private review of the Accounting fundraising tab",
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/Toronto 0 10 * * 1",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Platform / Role 5. Run the weekly private fundraising review in the Main-website workspace at ${repo_dir}. Read ops/antigravity/platform/role5/gpt11/RUNBOOK.md and invoke gpt11-fundraising as the advisory subagent. Resolve Linko-teq/linkoteq-structural-core main via authorized GitHub. Follow its knowledge/COMMAND_CENTER_AUTH_STANDARD.md and knowledge/gpt11/HOST_BOOTSTRAP.md including the current investor-relations references. Verify role registration and record revision and file blob SHAs. Only with existing authorized Accounting owner context, open https://www.linkoteq.com/admin/access-manager → Accounting → Fundraising. Refresh once. Give GPT-11 only aggregate totals, dates and verified source status. If READY, record this week's review once via Save weekly review and verify the saved week and timestamp after refresh. If already saved, do not resubmit. No credentials, SQL, code edits, outreach, financial actions, CRM changes, monthly drafts or new spend. If blocked report the exact unmet prerequisite privately in Persian."
+  ],
+  "arguments": [
+    {
+      "key": "repo_dir",
+      "description": "Platform project • Main-website repository root",
+      "workspace_arg": {}
+    }
+  ],
+  "agent_permissions": {
+    "workspace_uris": [
+      "${repo_dir}"
+    ]
+  }
+}

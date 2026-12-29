@@ -6,7 +6,7 @@ type Platform='youtube'|'linkedin'|'facebook'|'instagram'|'reddit';
 type Kind='video'|'thumbnail';
 type Dispatch={id:string;tutorial_id:string;platform:Platform;description:string;video_url:string;status:string;approved_at:string|null;external_post_url:string|null;provider_state?:{community?:string}};
 type Media={id:string;tutorial_id:string;kind:Kind;status:'uploading'|'ready'|'removed';public_url:string;filename:string;byte_size:number;created_at:string};
-type Draft={id:string;week_start:string;workbook_id:string;title:string;package_text:string;status:'draft'|'approved'|'archived'};
+type Draft={id:string;week_start:string;workbook_id:string|null;title:string;package_text:string;status:'draft'|'approved'|'archived'};
 const platforms:Platform[]=['youtube','linkedin','facebook','instagram','reddit'];
 const group=/^(YOUTUBE|LINKEDIN|FACEBOOK|INSTAGRAM|REDDIT|Private publication checklist):/i;
 function fromPackage(t:Draft,platform:Platform){
@@ -17,7 +17,7 @@ function fromPackage(t:Draft,platform:Platform){
   if(active&&group.test(line))break;
   if(active)copy+='\n'+line;
  }
- return copy.trim()||`Linkoteq engineering training: ${t.title}. See the roof snow load calculator at https://snow.linkoteq.com/. Verify the governing code and project data.`;
+ return copy.trim()||`Linkoteq engineering training: ${t.title}.`;
 }
 function uploadWithProgress(url:string,file:File,progress:(percent:number)=>void){
  return new Promise<void>((resolve,reject)=>{
@@ -93,8 +93,8 @@ export default function WorkbookTutorials({token,preview}:{token:string;preview:
  }
  async function save(){
   await run(async()=>{
-   await api({week_start:week,workbook_id:workbook,title,package_text:body});
-   await load();setBody('');setMessage('Private draft saved');
+   await api({week_start:week,workbook_id:workbook.trim()||null,title,package_text:body});
+   await load();setBody('');setWorkbook('');setMessage('Private draft saved');
   });
  }
  async function approveScript(t:Draft){
@@ -135,10 +135,10 @@ export default function WorkbookTutorials({token,preview}:{token:string;preview:
   <p>GPT8 · Thursday 09:00 Toronto · English · 2–3 minutes</p>
   <p>Direct owner upload: MP4 up to 80 MB, 1280×720 JPEG thumbnail. Publishing requires explicit approval. Reddit is a community-approved <strong>link post</strong>, not a native uploaded Reddit video.</p>
   <label>Week starting (Monday)<input type="date" value={week} onChange={e=>setWeek(e.target.value)}/></label>
-  <label>Workbook ID<input value={workbook} onChange={e=>setWorkbook(e.target.value)}/></label>
+  <label>Workbook ID (optional)<input value={workbook} onChange={e=>setWorkbook(e.target.value)}/></label>
   <label>Title<input value={title} onChange={e=>setTitle(e.target.value)}/></label>
   <label>Script, storyboard, SEO and five captions<textarea rows={8} value={body} onChange={e=>setBody(e.target.value)}/></label>
-  <button type="button" disabled={preview||busy||!week||!workbook||!title||!body} onClick={()=>void save()}>Save private draft</button>
+  <button type="button" disabled={preview||busy||!week||!title.trim()||!body.trim()} onClick={()=>void save()}>Save private draft</button>
   {error&&<p role="alert">{error}</p>}
   {message&&<p role="status" style={{overflowWrap:'anywhere'}}>{message}</p>}
   {progress!==null&&<label>Upload progress <progress max={100} value={progress}>{progress}%</progress> {progress}%</label>}
@@ -148,7 +148,7 @@ export default function WorkbookTutorials({token,preview}:{token:string;preview:
    const videoUrl=previews[t.id+':video']||(video?.status==='ready'?video.public_url:'');
    const thumbnailUrl=previews[t.id+':thumbnail']||(thumbnail?.status==='ready'?thumbnail.public_url:'');
    return <details key={t.id}><summary>{t.week_start} · {t.title} · {t.status}</summary>
-    <p><a href={'/learning/workbooks/'+t.workbook_id}>Workbook page</a></p>
+    {t.workbook_id&&<p><a href={'/learning/workbooks/'+t.workbook_id}>Workbook page</a></p>}
     <details><summary>Scenario / SEO / captions</summary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{t.package_text}</pre></details>
     {t.status==='draft'&&<>
      <form onSubmit={e=>{e.preventDefault();const v=new FormData(e.currentTarget);void run(async()=>{await api({action:'edit',id:t.id,title:v.get('title'),package_text:v.get('body')});await load();setMessage('Draft updated');});}}>

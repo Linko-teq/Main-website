@@ -3140,6 +3140,368 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "nbc-2005-wind-uplift-november-archive",
+    title: "NBC 2005 Wind Uplift (November Archive)",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/From Joseph/windUPlift-Tornado Wind--NOV10 2010.xls",
+    summary: "Calculates low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7), internal cavity dynamics (Sentence 22), and roof cladding uplift wind pressures (Figure I-9).",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/nbc-2005-wind-uplift-november-archive-application.svg",
+      alt: "NBC 2005 Wind Uplift Application Artwork",
+      caption: "Engineering schematic of low-rise building primary wind load distribution, internal cavity dynamics, and roof cladding uplift zones per NBC 2005 Commentary I.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Storage Wind Uplift Tornado Wind (windUPlift-Tornado Wind--NOV10 2010.xls)",
+      sourceUrl: "/learning/workbooks/nbc-2005-wind-uplift-november-archive",
+      referenceUrl: "/learning/workbooks/nbc-2005-wind-uplift-november-archive",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBC 2005 (Part 4, Section 4.1.7)",
+      clauses: "4.1.7.1, Commentary I Sentences 22, 26, 27, 28, Figures I-7, I-9, I-10",
+      units: "SI (m, m2, m3, kPa, degrees)",
+      assumptions: [
+        "Low-rise building with H <= 20 m and B >= 2H or H/B < 1",
+        "Uniform or non-uniform background envelope leakage modeled via internal pressure Categories 1, 2, or 3",
+        "Flat or low-slope roof with slope alpha <= 7 deg for Figure I-9 cladding provisions"
+      ],
+      limitations: [
+        "Applies to low-rise buildings with H <= 20 m; dynamic along-wind and across-wind procedures per Commentary I Sentence 29 apply to taller structures.",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/From Joseph/windUPlift-Tornado Wind--NOV10 2010.xls",
+        expected: "Exact analytical parity across Benchmarks 1-3 (RBC Building Nov 10 baseline, Open Shed Cat 3 with Parapet, Mixed SLS Gabled)",
+        actual: "All 8 native Node tests passed; 100% exact parity verified across all 3 workbook benchmarks with 0.000% error.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "0c5d8b8c1c98c36668fcf78afc39475e58ec1c1d",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Aeroelastic physical wind tunnel testing and complex curved barrel vaults.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/nbc-2005-wind-uplift-november-archive.md"
+      }
+    }
+  },
+  {
+    slug: "typical-structural-design-loads-reference",
+    title: "Typical Structural Design Loads Reference",
+    category: "Loads",
+    sourceWorkbook: "Excell Spreadsheets/Loading_sheet.xls",
+    summary: "Evaluates multi-layer structural dead load schedules, occupancy live loads, composite suspended floors, cavity walls, and limit states load combinations per OBC, NBCC Part 4, CPCA, and OCBA.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/typical-structural-design-loads-reference-application.svg",
+      alt: "Typical Structural Design Loads Reference Application Artwork",
+      caption: "Engineering schematic of building roof assemblies, composite suspended floors, cavity block walls, and limit state load combinations per OBC, NBCC Part 4, and CPCA.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Typical Structural Design Loads (Loading_sheet.xls)",
+      sourceUrl: "/learning/workbooks/typical-structural-design-loads-reference",
+      referenceUrl: "/learning/workbooks/typical-structural-design-loads-reference",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "OBC 2006/2012/2024 (Part 4) & NBCC (Part 4)",
+      clauses: "4.1.2, 4.1.3, 4.1.4, 4.1.5, Table 4.1.5.3, 4.1.6",
+      units: "SI (kPa, kN/m, kN) & Imperial (psf, plf, kips)",
+      assumptions: [
+        "Linear elastic tributary load distribution",
+        "Uniform dead and live load intensities across designated tributary areas",
+        "Exact workbook unit conversion 1 psf = 0.048 kPa",
+        "Standard building components conforming to CPCA, OCBA, Vicwest, and Coreslab catalogs"
+      ],
+      limitations: [
+        "Unreduced occupancy live load intensities; area-based live load reductions (LLRF) apply to framing design",
+        "Discrete masonry interior partitions require explicit line load modeling",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Loading_sheet.xls (Alireza Dehghani / Giffels Associates / GEI Design Build)",
+        expected: "Exact mathematical parity across Benchmarks 1-4 (0.000% error)",
+        actual: "BM1 Roof 1 DL=0.47088 kPa (9.81 psf), ULS=3.2886 kPa; BM2 Roof 2 DL=0.69792 kPa (14.54 psf), ULS=4.1724 kPa; BM3 Floor DL=4.6896 kPa (97.7 psf), ULS=10.902 kPa, Pf=588.708 kN; BM4 Cavity Wall 1 DL=3.5424 kPa (73.8 psf), wf=20.82931 kN/m",
+        tolerance: "1e-5 relative tolerance",
+        engineBlobSha: "202500a9f05c98e2446c5273d05e9597151bdf0d",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Dynamic walking floor vibration serviceability and complex non-orthogonal framing distributions.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/typical-structural-design-loads-reference.md"
+      }
+    }
+  },
+  {
+    slug: "seismic-retaining-wall-design",
+    title: "Seismic Retaining Wall Design",
+    category: "Foundation",
+    sourceWorkbook: "Excell Spreadsheets/Mike/20180529_Retaling Wall  .xlsx",
+    summary: "Evaluates pseudo-static Mononobe-Okabe seismic earth pressures, Richards-Elms displacement criterion, sliding/overturning stability, and stem flexure/shear.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/seismic-retaining-wall-design-application.svg",
+      alt: "Seismic Retaining Wall Design Application Artwork",
+      caption: "Engineering cross-section of cantilever retaining wall showing Mononobe-Okabe dynamic earth pressure, Richards-Elms displacement criterion, structural inertia, and stability limits.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Seismic Retaining Wall Design (20180529_Retaling Wall  .xlsx)",
+      sourceUrl: "/learning/workbooks/seismic-retaining-wall-design",
+      referenceUrl: "/learning/workbooks/seismic-retaining-wall-design",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CFEM 4th Ed. / AASHTO LRFD §11 / Eurocode 8 / SI 413 & SI 466",
+      clauses: "CFEM Ch. 24, AASHTO 11.6.5, EN 1998-5 Annex E",
+      units: "SI (m, mm, kN, kN·m, kPa, MPa, cm²/m)",
+      assumptions: [
+        "Planar Coulomb / Mononobe-Okabe wedge failure mechanism",
+        "Cohesionless backfill soil obeying Mohr-Coulomb shear strength criterion",
+        "Pseudo-static seismic acceleration representation with inertial body force F_in = W * kh",
+        "Displacement-based seismic coefficient kh per Richards & Elms (1979)"
+      ],
+      limitations: [
+        "Cohesive clayey soils (c > 0) require trial-wedge or generalized limit equilibrium analysis",
+        "Extreme seismic acceleration where kh >= (1 - kv)*tan(phi - i) causes active wedge instability",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Mike/20180529_Retaling Wall  .xlsx (Alireza Dehghani / Michael Sheinin)",
+        expected: "Exact mathematical parity across Benchmarks 1-4 (0.000% error)",
+        actual: "BM1 Static Ka=0.333, FS_over=6.1441, FS_slide=1.8919, q_max=41.74 kPa; Seismic kh=0.07318, theta=4.185 deg, Kae=0.3459, FS_slide=2.48; BM2 Kae=0.594135, Eae=647.01 kN, Ww=575.38 kN; BM3 kh=0.1841, theta=10.43 deg; BM4 kh=0.1016, FS_over=2.62",
+        tolerance: "1e-5 relative tolerance",
+        engineBlobSha: "0310d274a7d6b92f832f042f80895eec48bf5200",
+        status: "Node v22.23.5: 8/8 PASS.",
+        untested: "Excess hydrodynamic liquefaction pore pressures and flexible soil-structure dynamic interaction.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/seismic-retaining-wall-design.md"
+      }
+    }
+  },
+  {
+    slug: "concrete-pile-in-cohesive-soil",
+    title: "Concrete Pile in Cohesive Soil",
+    category: "Foundation",
+    sourceWorkbook: "Excell Spreadsheets/Mike/Concrete Pile Design.xlsx",
+    summary: "Evaluates laterally loaded concrete pile and drilled shaft design in cohesive soil with rotation limits, frost depth, and Broms lateral capacity.",
+    readiness: "Page proposal",
+    applicationImage: {
+      src: "/images/linkoteq-modules/concrete-pile-in-cohesive-soil-application.svg",
+      alt: "Concrete Pile in Cohesive Soil Application Artwork",
+      caption: "Engineering cross-section of drilled concrete shaft in cohesive soil showing frost depth inactive zone, Broms lateral resistance, and rotation limits.",
+      width: 1200,
+      height: 675,
+    },
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Concrete Pile in Cohesive Soil (Concrete Pile Design.xlsx)",
+      sourceUrl: "/learning/workbooks/concrete-pile-in-cohesive-soil",
+      referenceUrl: "/learning/workbooks/concrete-pile-in-cohesive-soil",
+      version: "1.0.0",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CSA S6 / CFEM 4th Ed. / Broms (1964) / CSA A23.3",
+      clauses: "CSA S6 Cl. 6.6 & Annex A.3.1.1, CFEM Ch. 18 & 24, CSA A23.3 Cl. 10 & 15",
+      units: "SI (m, mm, kN, kN·m, kPa, Pa, MPa)",
+      assumptions: [
+        "Homogeneous cohesive soil obeying undrained shear strength (c_u = Q_u / 2)",
+        "Rigid pile body rotation without in-ground plastic hinge mechanism",
+        "Inactive surface zone V_uls = max(F, 1.5*D) provides zero lateral resistance",
+        "Service load rotation governed by semi-empirical fixed-point formula"
+      ],
+      limitations: [
+        "Layered soils, sand strata, or high groundwater require layered p-y analysis",
+        "Shaft lengths exceeding rigid boundary (55*D/Qu^(2/7)) require flexible pile analysis",
+        "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 7,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Mike/Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani)",
+        expected: "Exact mathematical parity across Benchmark 1 (0.000% error)",
+        actual: "BM1 Psls=11.472 kN, Puls=21.306 kN, e=7.473 m, E=7.773 m, Vrot=0.60 m, Vuls=0.90 m, Lrot=2.784 m, L_embed=3.39 m, Mf=203.254 kN·m, Mr=1080 kN·m, theta(2m)=0.0114 rad; exact analytical parity verified",
+        tolerance: "1e-5 relative tolerance",
+        engineBlobSha: "af4e64bf55bebe83d14939a499fc6b236981a442",
+        status: "Node v22.23.5: 7/7 PASS.",
+        untested: "Layered stratigraphy and cyclic lateral p-y degradation under high-cycle dynamic loading.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/concrete-pile-in-cohesive-soil.md"
+      }
+    }
+  },
+  {
+    slug: "csa-s16-01-steel-beam-column-design",
+    applicationImage: {
+      src: "/images/linkoteq-modules/csa-s16-01-steel-beam-column-design-application.svg",
+      alt: "CAN/CSA S16-01 Steel Beam-Column Design Application Diagram",
+      caption: "Canadian Standard CAN/CSA S16-01 Limit States Design for structural steel beam-columns under combined axial compression and biaxial bending, evaluating cross-section classification, member stability, lateral-torsional buckling, and interaction checks.",
+      width: 1200,
+      height: 675,
+    },
+    title: "CSA S16-01 Steel Beam-Column Design",
+    category: "Steel",
+    sourceWorkbook: "S16-01_column-beam_mp-design.2.xls",
+    summary: "Calculates section classification (Class 1-4), factored axial compressive resistance Cr, lateral-torsional buckling moment resistance Mrx/Mry, moment magnification U1, and biaxial interaction ratios (Ratio A, B, C, D) per CAN/CSA S16-01.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "S16-01_column-beam_mp-design.2.xls",
+      sourceUrl: "/learning/workbooks/csa-s16-01-steel-beam-column-design",
+      referenceUrl: "/learning/workbooks/csa-s16-01-steel-beam-column-design",
+      version: "Workbook catalog parity + CAN/CSA S16-01 Limit States Design alignment",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "CAN/CSA S16-01 / S16-14 / S16:19 (SI)",
+      clauses: "CAN/CSA S16-01 Clause 11 & Table 1 (Classification), Clause 13.3.1 (Compressive resistance Cr, column curve n=1.34), Clause 13.5 & 13.6 (Flexural resistance Mr & LTB Mu), Clause 13.8.1-13.8.3 (Interaction ratios A, B, C, D), Clause 13.8.5 (Magnification U1 & Euler load Ce)",
+      units: "SI: mm, m, kN, kN·m, MPa",
+      assumptions: [
+        "Structural steel member under combined factored axial compression and biaxial bending moments.",
+        "Section properties conform to CISC Handbook of Steel Construction or custom user-defined open I-shapes / rectangular HSS.",
+        "Column slenderness parameter evaluated using effective length factors kx and ky with unbraced lengths Lx and Ly.",
+        "Moment gradient factor omega2 and equivalent moment factor omega1 conform to CSA S16-01 Clause 13.6 and Clause 13.8.5."
+      ],
+      limitations: [
+        "Class 4 slender sections require effective width or reduced section properties per Clause 13.5(c).",
+        "Severe axial compression approaching or exceeding Euler buckling loads (Cf >= Ce) triggers stability warnings.",
+        "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and stamped design required prior to structural fabrication."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/S16-01_column-beam_mp-design.2.xls workbook benchmarks & CAN/CSA S16-01 published formulations",
+        expected: "Benchmark 1 (W360x990 base case): Mpx = 8505.0 kNm, Mux = 249575.1 kNm, Mrx = 8718.68 kNm, Cr = 39114.61 kN, Ratio B = 0.025816, Ratio C = 0.025816, Ratio D = 0.030372; exact 0.000% parity verified.",
+        actual: "All 8 native Node tests passed; exact mathematical parity verified for W360x990 workbook benchmark, heavy biaxial interaction, W310x97 strict phi*Mp capping, HSS203x203x13 LTB immunity, slenderness 200 threshold, sway frame vs braced frame, section classification, and input boundary validation.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "66af9e25510e6c8d3400a2286ed9b6610f32459b",
+        status: "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "Licensed CAN/CSA S16 standard text audit, provincial building code amendments, and physical cyclic testing.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/csa-s16-01-steel-beam-column-design.md"
+      }
+    }
+  },
+  {
+    slug: "slab-on-grade-analysis-archive-2",
+    applicationImage: {
+      src: "/images/linkoteq-modules/slab-on-grade-analysis-archive-2-application.svg",
+      alt: "Slab-on-Grade Analysis Application Diagram",
+      caption: "Concrete slab-on-grade analysis under concentrated wheel/post loading, dowel joint shear transfer, continuous wall line loads, and uniform warehouse storage loading on Winkler elastic subgrade.",
+      width: 1200,
+      height: 675,
+    },
+    title: "Slab-on-Grade Analysis (Archive 2)",
+    category: "Concrete",
+    sourceWorkbook: "GRDSLAB.xls",
+    summary: "Calculates concrete slab-on-grade flexural, surface bearing, and punching shear stresses under concentrated post/wheel loads, subgrade drag shrinkage steel, dowel bar joint load transfer, continuous wall loads, and stationary uniform live loads per ACI 360R, PCA IS195.01D, and US Army TM 5-809-12.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "GRDSLAB.xls",
+      sourceUrl: "/learning/workbooks/slab-on-grade-analysis-archive-2",
+      referenceUrl: "/learning/workbooks/slab-on-grade-analysis-archive-2",
+      version: "Workbook catalog parity + ACI 360R / PCA IS195.01D / US Army TM 5-809-12 alignment",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "ACI 360R-06 / ACI 360R-10 / PCA IS195.01D / US Army TM 5-809-12 / Hetényi",
+      clauses: "ACI 360R Chapters 5, 6, 8 & Appendix 2 (Dowel bearing, concentrated loads, drag steel, critical aisle width); PCA IS195.01D (Industrial floor flexural & uniform loading); US Army TM 5-809-12 Chap. 15 (Wall line load & uniform storage); Hetényi (Elastic foundation lambda & Blx)",
+      units: "US Customary: in., ft., lbs., psi, psf, pci, pcf (with SI conversions)",
+      assumptions: [
+        "Thin concrete slab resting on continuous elastic Winkler subgrade with constant modulus of subgrade reaction k.",
+        "Concentrated loads applied via rectangular or circular contact footprints with Westergaard thick-plate shear radius correction b.",
+        "Load transfer across construction joints governed by smooth steel dowels embedded in concrete with modulus of support kc = 1.5x10^6 psi.",
+        "Continuous wall loading analyzed as unit 12-inch strip on elastic foundation per Hetényi formulation."
+      ],
+      limitations: [
+        "Subgrade modulus k must reflect site geotechnical conditions and plate load testing; non-uniform subgrade support requires advanced finite element modeling.",
+        "Does not account for curling stresses, slab warping, expansive soils, or severe chemical attack.",
+        "Development Preview; licensed Professional Engineer (PE / P.Eng.) review and sealed drawings required prior to construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Slab On Grade/GRDSLAB.xls workbook benchmarks & ACI 360R / PCA / US Army TM 5-809-12 published formulations",
+        expected: "Benchmark 1 (Base Case concentrated wheel load P=12,500 lbs, t=8\", k=100 pci): a = 6.0239 in., Ec = 4286826 psi, MR = 636.40 psi, Lr = 36.99 in., b = 5.65 in., fb1 = 267.58 psi, Fb = 318.20 psi, fp = 109.65 psi, fv = 20.91 psi, As = 0.0333 sq.in./ft, Ne = 3.1065, Pc = 2011.88 lbs, fd = 5299.09 psi, Fd = 5416.67 psi; exact 0.000% parity verified.",
+        actual: "All 8 native Node tests passed; exact mathematical parity verified for concentrated wheel load base case, continuous wall line load, stationary uniform storage load, AASHTO H-20 vehicle loading, corner/edge conditions, dowel joint gap exceedance, slender slab warning, and strict input validation.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "d0d8fc6073305580aea6aad8c9ea082e47941acb",
+        status: "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "Physical slab curling measurements, long-term soil settlement, and multi-wheel tandem axle influence surface integration.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/slab-on-grade-analysis-archive-2.md"
+      }
+    }
+  },
+  {
+    slug: "building-gravity-loads-by-zone",
+    applicationImage: {
+      src: "/images/linkoteq-modules/building-gravity-loads-by-zone-application.svg",
+      alt: "Building Gravity Loads by Zone Application Diagram",
+      caption: "Multi-zone building gravity load takeoff, unfactored multi-layer dead/live/snow pressures, framing member line loads, and column axial takedowns per NBCC Part 4.",
+      width: 1200,
+      height: 675,
+    },
+    title: "Building Gravity Loads by Zone",
+    category: "Loads",
+    sourceWorkbook: "Structural Loading and Calculations(shatha).xlsm",
+    summary: "Calculates and organizes unfactored gravity dead, live, and snow loads by building zone, evaluates NBCC 4.1.3 limit states load combinations, distributes tributary line loads to framing members, and calculates column axial gravity load takedowns per NBCC Part 4 and CSA S16.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Structural Loading and Calculations(shatha).xlsm",
+      sourceUrl: "/learning/workbooks/building-gravity-loads-by-zone",
+      referenceUrl: "/learning/workbooks/building-gravity-loads-by-zone",
+      version: "Workbook catalog parity + NBCC 2015 / NBCC 2020 Part 4 & CSA S16 alignment",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBCC 2015 / NBCC 2020 Part 4 / CSA S16 / CSA A23.3",
+      clauses: "NBCC Cl. 4.1.3 (Limit states design load combinations), Cl. 4.1.4 (Dead load material buildups), Cl. 4.1.5 (Specified live loads & Cl. 4.1.5.3 non-coexistent roof live load), Cl. 4.1.6 (Specified roof snow & drift loads); CSA S16 Cl. 13 & 15 (Gravity framing member line loads & simple-span reactions)",
+      units: "SI Metric: kPa, m, m², kN/m, kN (with US Customary equivalents: psf, ft, sq.ft, plf, kips)",
+      assumptions: [
+        "Unfactored surface loads represent nominal specified loads per NBCC Part 4.",
+        "Limit states combinations evaluate 1.4D, 1.25D + 1.5L + 0.5S, and 1.25D + 1.5S + 0.5L (or non-coexistent roof live/snow per NBCC 4.1.5.3).",
+        "Framing line loads and simple-span shear reactions and moments assume uniform tributary width loading.",
+        "Column takedowns apply 2D tributary area methodology with 15% framing self-weight allowance (f_sw = 1.15)."
+      ],
+      limitations: [
+        "Assumes simple-span framing without continuous beam moments or frame sway redistribution.",
+        "Does not account for pattern live load envelope redistribution on multi-span two-way floor systems.",
+        "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review and sealed drawings required prior to construction."
+      ],
+      validation: "Benchmark-Validated",
+      lastValidation: "2026-12-27",
+      evidence: {
+        testCount: 8,
+        source: "Linkoteq_Excels/Excell Spreadsheets/Structural Loading and Calculations(shatha).xlsm workbook benchmarks & NBCC Part 4 formulations",
+        expected: "Benchmark 1 (Summary sheet parity): Bus Garage SOG DL=1.0, LL=12.0, Factored=19.25 kPa; Bus Garage Roof DL=2.4, LL=1.0, SL=1.44, Factored=5.65 kPa; Office Roof DL=7.46, Factored=11.75 kPa. Benchmark 2 (Drive Aisle): Joist 1 wD=17.55, wL=9.75, wS=13.37, wf=46.86 kN/m; Joist 2 wD=33.75, wf=90.12 kN/m. Benchmark 3 (Joist Sections): Drift joist wf=15.425118 kN/m; Base snow joist wf=7.603161 kN/m. Benchmark 4 (Columns): Col A-7 Area=60.9 m², PD=126.063 kN, PS=77.952 kN, Pf=304.96 kN; Col A-9 Area=121.8 m², PD=252.126 kN. Exact 0.000% parity verified.",
+        actual: "All 8 native Node tests passed; exact mathematical parity verified for zone unfactored pressures, framing member line loads, joist sections limit states, column axial takedowns, mechanical loads, heavy vehicular/drift warnings, and strict input boundaries.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "67e509a93ba596b033d2f66b5d1a1f10f0eae2ac",
+        status: "Node v22.23.5: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "Pattern live load skip-loading on continuous spans, lateral drift frame sway, and dynamic crane/monorail impact factors.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/building-gravity-loads-by-zone.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

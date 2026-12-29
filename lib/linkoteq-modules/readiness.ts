@@ -1703,6 +1703,177 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add 3D finite-element drift accumulation surface mesh generation.",
     ],
   },
+  {
+    slug: "nbc-2005-wind-uplift-november-archive",
+    title: "NBC 2005 Wind Uplift (November Archive)",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBC 2005 (BETA preview)",
+    supportedScope:
+      "Calculates low-rise building primary structural wind loads (Part 4, Section 4.1.7 and Commentary I Sentences 26–28, Figure I-7), internal cavity dynamics (Sentence 22), and roof cladding uplift wind pressures (Figure I-9).",
+    engineFiles: ["lib/linkoteq-modules/nbc-2005-wind-uplift-november-archive.ts"],
+    engineBlobSha: "0c5d8b8c1c98c36668fcf78afc39475e58ec1c1d",
+    testSuite: "tests/linkoteq-modules-nbc-2005-wind-uplift-november-archive.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against windUPlift-Tornado Wind--NOV10 2010.xls across RBC Building Nov 10 baseline (BM1), Open Shed Cat 3 with Parapet (BM2), and Mixed SLS Gabled (BM3) benchmarks.",
+    limitations: [
+      "Applies to low-rise buildings with H <= 20 m; dynamic along-wind and across-wind procedures per Commentary I Sentence 29 apply to taller structures.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate physical boundary layer wind tunnel (BLWT) aerodynamic model correlation benchmarks.",
+      "Add automated calculation report export with envelope load case envelopes for structural frame design.",
+    ],
+  },
+  {
+    slug: "typical-structural-design-loads-reference",
+    title: "Typical Structural Design Loads Reference",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "OBC / NBCC Part 4 (BETA preview)",
+    supportedScope:
+      "Evaluates multi-layer structural dead load schedules, occupancy live loads, composite suspended floors, cavity walls, and limit states load combinations per OBC, NBCC Part 4, CPCA, and OCBA.",
+    engineFiles: ["lib/linkoteq-modules/typical-structural-design-loads-reference.ts"],
+    engineBlobSha: "202500a9f05c98e2446c5273d05e9597151bdf0d",
+    testSuite: "tests/linkoteq-modules-typical-structural-design-loads-reference.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against Loading_sheet.xls across Built-up Roof 1 (BM1), Ballasted Roof 2 (BM2), Composite Office Floor (BM3), and Cavity Wall 1 (BM4) benchmarks.",
+    limitations: [
+      "Unreduced occupancy live loads; live load reduction factors (LLRF) per OBC 4.1.5.8 apply to member frame analysis.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate dynamic floor walking vibration serviceability criteria per NBCC Commentary D.",
+      "Add automated calculation report export with custom multi-layer takeoff summaries.",
+    ],
+  },
+  {
+    slug: "seismic-retaining-wall-design",
+    title: "Seismic Retaining Wall Design",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "International / Canada / US / Israel",
+    codeEdition: "CFEM 4th Ed. / AASHTO LRFD §11 / Eurocode 8 / SI 413 & SI 466",
+    supportedScope:
+      "Evaluates pseudo-static Mononobe-Okabe seismic active/passive earth pressure, Richards-Elms displacement criterion, sliding/overturning stability, and stem flexure/shear.",
+    engineFiles: ["lib/linkoteq-modules/seismic-retaining-wall-design.ts"],
+    engineBlobSha: "0310d274a7d6b92f832f042f80895eec48bf5200",
+    testSuite: "tests/linkoteq-modules-seismic-retaining-wall-design.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against 20180529_Retaling Wall.xlsx (Mike) across Benchmarks 1-4; strict engine TypeScript check passed.",
+    limitations: [
+      "Cohesionless granular soil formulation; cohesive soils (c > 0) require trial-wedge analysis.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate hydrodynamic liquefaction excess pore pressure assessment per Westergaard.",
+      "Add automated calculation report export with custom multi-limit-state stability summaries.",
+    ],
+  },
+  {
+    slug: "concrete-pile-in-cohesive-soil",
+    title: "Concrete Pile in Cohesive Soil",
+    category: "Foundation",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada / International",
+    codeEdition: "CSA S6 / CFEM 4th Ed. / Broms (1964) / CSA A23.3",
+    supportedScope:
+      "Evaluates laterally loaded concrete pile and drilled shaft design in cohesive soil with rotation limits, frost depth, and Broms lateral capacity.",
+    engineFiles: ["lib/linkoteq-modules/concrete-pile-in-cohesive-soil.ts"],
+    engineBlobSha: "41ea6574f85b1a3ce41bc172111e705671bb96b8",
+    testSuite: "tests/linkoteq-modules-concrete-pile-in-cohesive-soil.test.ts",
+    testEvidence:
+      "7/7 native Node tests passed (2026-12-27); exact analytical parity verified against Concrete Pile Design.xlsx (Mike Sheinin / Alireza Dehghani); strict engine TypeScript check passed.",
+    limitations: [
+      "Homogeneous cohesive soil formulation; layered soils require layered p-y analysis.",
+      "Development Preview; licensed Professional Engineer (P.Eng.) review required prior to structural construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate cyclic lateral degradation and multi-layer soil profiles.",
+      "Add automated calculation report export with custom geotechnical boring logs.",
+    ],
+  },
+  {
+    slug: "csa-s16-01-steel-beam-column-design",
+    title: "CSA S16-01 Steel Beam-Column Design",
+    category: "Steel",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "CAN/CSA S16-01 / S16-14 / S16:19",
+    supportedScope:
+      "Calculates section classification (Class 1-4), factored axial compressive resistance Cr, lateral-torsional buckling moment resistance Mrx/Mry, moment magnification U1, and biaxial interaction ratios (Ratio A, B, C, D) per CAN/CSA S16-01.",
+    engineFiles: ["lib/linkoteq-modules/csa-s16-01-steel-beam-column-design.ts"],
+    engineBlobSha: "66af9e25510e6c8d3400a2286ed9b6610f32459b",
+    testSuite: "tests/linkoteq-modules-csa-s16-01-steel-beam-column-design.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against S16-01_column-beam_mp-design.2.xls; strict engine TypeScript check passed.",
+    limitations: [
+      "Class 4 slender sections require effective width or reduced section properties per Clause 13.5(c).",
+      "Severe axial compression approaching or exceeding Euler buckling loads (Cf >= Ce) triggers stability warnings.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review required prior to structural fabrication.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate second-order P-delta frame stability analysis directly from structural joint drift inputs.",
+      "Add automated calculation report export with custom CISC section summary tables.",
+    ],
+  },
+  {
+    slug: "slab-on-grade-analysis-archive-2",
+    title: "Slab-on-Grade Analysis (Archive 2)",
+    category: "Concrete",
+    engineeringReadiness: "BETA",
+    jurisdiction: "United States / International",
+    codeEdition: "ACI 360R-06 / ACI 360R-10 / PCA IS195.01D / US Army TM 5-809-12",
+    supportedScope:
+      "Calculates concrete slab-on-grade flexural, surface bearing, and punching shear stresses under concentrated post/wheel loads, subgrade drag shrinkage steel, dowel bar joint load transfer, continuous wall loads, and stationary uniform live loads on elastic foundation.",
+    engineFiles: ["lib/linkoteq-modules/slab-on-grade-analysis-archive-2.ts"],
+    engineBlobSha: "d0d8fc6073305580aea6aad8c9ea082e47941acb",
+    testSuite: "tests/linkoteq-modules-slab-on-grade-analysis-archive-2.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against GRDSLAB.xls across Benchmarks 1-8 (concentrated load, wall line load, uniform live load, AASHTO H-20 truck, corner/edge conditions, dowel bearing, and boundary rejection); strict engine TypeScript check passed.",
+    limitations: [
+      "Assumes uniform modulus of subgrade reaction k without localized soil voids or soft spots.",
+      "Does not account for curling due to differential moisture/temperature gradients or expansive clay subgrades.",
+      "Development Preview; licensed Professional Engineer (PE / P.Eng.) review required prior to structural slab construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add automated calculation report export with custom geotechnical subgrade boring logs.",
+      "Incorporate multi-wheel tandem axle influence chart integration.",
+    ],
+  },
+  {
+    slug: "building-gravity-loads-by-zone",
+    title: "Building Gravity Loads by Zone",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2015 / NBCC 2020 Part 4 / CSA S16 / CSA A23.3",
+    supportedScope:
+      "Calculates and organizes unfactored gravity dead, live, and snow loads by building zone, evaluates NBCC 4.1.3 limit states load combinations, distributes tributary line loads to framing members, and calculates column axial gravity load takedowns per NBCC Part 4 and CSA S16.",
+    engineFiles: ["lib/linkoteq-modules/building-gravity-loads-by-zone.ts"],
+    engineBlobSha: "67e509a93ba596b033d2f66b5d1a1f10f0eae2ac",
+    testSuite: "tests/linkoteq-modules-building-gravity-loads-by-zone.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-27); exact analytical parity verified against Structural Loading and Calculations(shatha).xlsm across Benchmarks 1-8 (zone surface pressures, joist line loads, joist sections limit states, column axial takedowns, mechanical loads, heavy vehicular/drift warnings, and strict input boundaries); strict engine TypeScript check passed.",
+    limitations: [
+      "Assumes simple-span framing without continuous beam moments or frame sway redistribution.",
+      "Does not account for pattern live load envelope redistribution on multi-span two-way floor systems.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review required prior to structural fabrication or construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Incorporate continuous beam multi-span pattern live load analysis.",
+      "Add automated calculation report export with custom building zone schedule tables.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

@@ -355,6 +355,41 @@ export const modules = [
     "slug": "roof-snow-drifts-at-canopies-and-equipment",
     "title": "Roof Snow Drifts at Canopies and Equipment",
     "category": "Loads"
+  },
+  {
+    "slug": "nbc-2005-wind-uplift-november-archive",
+    "title": "NBC 2005 Wind Uplift (November Archive)",
+    "category": "Loads"
+  },
+  {
+    "slug": "typical-structural-design-loads-reference",
+    "title": "Typical Structural Design Loads Reference",
+    "category": "Loads"
+  },
+  {
+    "slug": "seismic-retaining-wall-design",
+    "title": "Seismic Retaining Wall Design",
+    "category": "Foundation"
+  },
+  {
+    "slug": "concrete-pile-in-cohesive-soil",
+    "title": "Concrete Pile in Cohesive Soil",
+    "category": "Foundation"
+  },
+  {
+    "slug": "csa-s16-01-steel-beam-column-design",
+    "title": "CSA S16-01 Steel Beam-Column Design",
+    "category": "Steel"
+  },
+  {
+    "slug": "slab-on-grade-analysis-archive-2",
+    "title": "Slab-on-Grade Analysis (Archive 2)",
+    "category": "Concrete"
+  },
+  {
+    "slug": "building-gravity-loads-by-zone",
+    "title": "Building Gravity Loads by Zone",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";

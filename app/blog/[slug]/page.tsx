@@ -135,7 +135,7 @@ export default async function ArticlePage({params}:Props){
  const {slug}=await params;
  const article=await getFullArticle(slug);
  if(!article)return <ArticleClient initialArticle={null}/>;
- const tutorials=(await publishedTutorials()).filter(t=>[article.calculator_url,article.body].some(value=>typeof value==='string'&&(value.includes('/learning/workbooks/'+t.workbookId)||value.includes('/knowledge/linkoteq-modules/'+t.workbookId))));
+ const tutorials=(await publishedTutorials()).filter(t=>t.workbookId&&[article.calculator_url,article.body].some(value=>typeof value==='string'&&(value.includes('/learning/workbooks/'+t.workbookId)||value.includes('/knowledge/linkoteq-modules/'+t.workbookId))));
  const canonical=`https://www.linkoteq.com/blog/${slug}`;
  const structuredData={
   "@context":"https://schema.org",

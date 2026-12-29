@@ -11,7 +11,7 @@ export async function publishedTutorials(workbookId?:string){
  if(error||!data)return [];
  const {data:articles}=await db.from('blog_posts').select('slug,title,calculator_url,body').eq('status','published');
  return data.flatMap(t=>{
-  if(!getWorkbook(t.workbook_id))return [];
+  if(t.workbook_id!==null&&!getWorkbook(t.workbook_id))return [];
   const links=(t.workbook_tutorial_dispatches||[]).flatMap(d=>{
    const url=d.status==='published'?publicSocialUrl(d.external_post_url,d.platform):null;
    return url?[{platform:d.platform,url}]:[];
@@ -28,6 +28,6 @@ export async function publishedTutorials(workbookId?:string){
   };
   const videoUrl=safeMedia('video','.mp4');
   const verifiedVideo=videoUrl&&(t.workbook_tutorial_dispatches||[]).some(d=>d.status==='published'&&d.video_url===videoUrl&&publicSocialUrl(d.external_post_url,d.platform))?videoUrl:null;
-  return links.length?[{id:t.id,title:t.title,workbookId:t.workbook_id,links,articles:(articles||[]).filter(a=>/^[a-z0-9-]+$/.test(a.slug)&&[a.calculator_url,a.body].some(v=>typeof v==='string'&&(v.includes('/learning/workbooks/'+t.workbook_id)||v.includes('/knowledge/linkoteq-modules/'+t.workbook_id)))).map(a=>({slug:a.slug,title:a.title})),videoUrl:verifiedVideo,thumbnailUrl:verifiedVideo?safeMedia('thumbnail','.jpg'):null}]:[];
+  return links.length?[{id:t.id,title:t.title,workbookId:t.workbook_id,links,articles:!t.workbook_id?[]:(articles||[]).filter(a=>/^[a-z0-9-]+$/.test(a.slug)&&[a.calculator_url,a.body].some(v=>typeof v==='string'&&(v.includes('/learning/workbooks/'+t.workbook_id)||v.includes('/knowledge/linkoteq-modules/'+t.workbook_id)))).map(a=>({slug:a.slug,title:a.title})),videoUrl:verifiedVideo,thumbnailUrl:verifiedVideo?safeMedia('thumbnail','.jpg'):null}]:[];
  });
 }

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="concreteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="soilGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ca8a04" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#a16207" stop-opacity="0.08"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#334155" stroke-width="0.5" stroke-opacity="0.3"/>
+    </pattern>
+    <marker id="arrowRed" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridPattern)"/>
+
+  <!-- Top Header Title Banner -->
+  <rect x="40" y="24" width="1120" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.5"/>
+  <text x="60" y="52" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">SEISMIC RETAINING WALL DESIGN</text>
+  <text x="60" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Pseudo-Static Mononobe-Okabe (M-O) &amp; Richards-Elms Displacement Stability per AASHTO / CFEM</text>
+  <rect x="990" y="42" width="150" height="28" rx="6" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1065" y="60" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">OBC / AASHTO / CFEM</text>
+
+  <!-- Left: Retaining Wall Engineering Cross-Section Diagram -->
+  <g transform="translate(40, 108)">
+    <rect x="0" y="0" width="560" height="540" rx="10" fill="#131e33" stroke="#334155" stroke-width="1"/>
+    <text x="24" y="32" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Cantilever Wall Cross-Section &amp; Dynamic Pressure</text>
+
+    <!-- Subgrade ground surface -->
+    <line x1="20" y1="420" x2="160" y2="420" stroke="#64748b" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="30" y="412" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Toe Ground Line</text>
+
+    <!-- Retained Soil Backfill Polygon -->
+    <polygon points="260,110 520,110 520,420 260,420" fill="url(#soilGrad)" stroke="#ca8a04" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="340" y="145" fill="#facc15" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Backfill Soil (gamma, phi, delta)</text>
+
+    <!-- Retaining Wall Stem & Footing Slab -->
+    <polygon points="
+      230,110
+      260,110
+      260,420
+      450,420
+      450,470
+      250,470
+      250,500
+      220,500
+      220,470
+      140,470
+      140,420
+      210,420
+      230,110
+    " fill="url(#concreteGrad)" stroke="#94a3b8" stroke-width="2"/>
+
+    <!-- Stem Dimensions Annotation -->
+    <line x1="230" y1="95" x2="260" y2="95" stroke="#94a3b8" stroke-width="1"/>
+    <text x="245" y="88" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">t1</text>
+    <line x1="210" y1="432" x2="260" y2="432" stroke="#94a3b8" stroke-width="1"/>
+    <text x="235" y="442" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">t2</text>
+
+    <!-- Wall Height H Dimension -->
+    <line x1="120" y1="110" x2="120" y2="470" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="114" y1="110" x2="126" y2="110" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="114" y1="470" x2="126" y2="470" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="110" y="295" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="end">H</text>
+
+    <!-- Footing Width B Dimension -->
+    <line x1="140" y1="518" x2="450" y2="518" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="140" y1="512" x2="140" y2="524" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="450" y1="512" x2="450" y2="524" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="295" y="534" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">B (Footing Base Width)</text>
+
+    <!-- Shear Key Annotation -->
+    <text x="195" y="495" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="10" text-anchor="end">Shear Key (h3)</text>
+
+    <!-- Static Active Earth Pressure Triangle (Blue) -->
+    <polygon points="510,110 510,420 400,420" fill="#0284c7" fill-opacity="0.3" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="480" y1="317" x2="400" y2="317" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <text x="395" y="310" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="end">Static Pa (H/3)</text>
+
+    <!-- Dynamic Seismic Thrust Increment (Red/Orange) -->
+    <polygon points="510,110 510,420 340,110" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <line x1="480" y1="234" x2="330" y2="234" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <text x="325" y="228" fill="#ef4444" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="end">Delta Pae (0.6H)</text>
+
+    <!-- Structural Inertia Vector -->
+    <line x1="290" y1="265" x2="190" y2="265" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+    <text x="185" y="258" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="end">Fin = W*kh</text>
+
+    <!-- Resultant & Eccentricity Annotation -->
+    <line x1="295" y1="470" x2="295" y2="485" stroke="#10b981" stroke-width="1.5"/>
+    <circle cx="275" cy="470" r="4" fill="#ef4444"/>
+    <line x1="275" y1="465" x2="275" y2="485" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="270" y="482" fill="#ef4444" font-family="system-ui, sans-serif" font-size="10" text-anchor="end">e</text>
+    <text x="300" y="482" fill="#10b981" font-family="system-ui, sans-serif" font-size="10">B/2</text>
+  </g>
+
+  <!-- Right: 4 Detailed Engineering Formulation Cards -->
+  <!-- Card 1: Mononobe-Okabe Formulation -->
+  <g transform="translate(620, 108)">
+    <rect x="0" y="0" width="540" height="124" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="14" y="24" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. MONONOBE-OKABE (M-O) SEISMIC ACTIVE COEFFICIENT</text>
+    <text x="14" y="46" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Kae = cos^2(phi - beta - theta) / [ cos(theta)*cos^2(beta)*D ]</text>
+    <text x="14" y="66" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">D = cos(delta + beta + theta) * (1 + sqrt(Omega))^2</text>
+    <text x="14" y="86" fill="#facc15" font-family="system-ui, sans-serif" font-size="11">theta = arctan(kh / (1 - kv)) | Dynamic Eae = 0.5*gamma*H^2*Kae</text>
+    <text x="14" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Seed-Whitman dynamic increment Delta Kae acting at 0.6*H</text>
+  </g>
+
+  <!-- Card 2: Richards-Elms Displacement Formulation -->
+  <g transform="translate(620, 246)">
+    <rect x="0" y="0" width="540" height="124" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+    <text x="14" y="24" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. RICHARDS &amp; ELMS (1979) DISPLACEMENT CRITERION</text>
+    <text x="14" y="46" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">kh = 0.86 * Z * (Z / d)^0.25 (Richards-Elms displacement criterion)</text>
+    <text x="14" y="66" fill="#facc15" font-family="system-ui, sans-serif" font-size="11">Ww = [ cos(delta+beta) - sin(delta+beta)*tan(phi) ] / Denom * 1.1 * Eae</text>
+    <text x="14" y="86" fill="#facc15" font-family="system-ui, sans-serif" font-size="11">Denom = tan(phi) - tan(theta) (Richards &amp; Elms 1979 Eq. 13)</text>
+    <text x="14" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Required gravity wall weight Ww prevents sliding displacement d (cm)</text>
+  </g>
+
+  <!-- Card 3: Multi-Limit-State Stability Matrix -->
+  <g transform="translate(620, 384)">
+    <rect x="0" y="0" width="540" height="124" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+    <text x="14" y="24" fill="#10b981" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. MULTI-LIMIT-STATE STABILITY CRITERIA</text>
+    <text x="14" y="46" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Sliding: Static FS &gt;= 1.50 | Seismic FS &gt;= 1.15 (with shear key Kp)</text>
+    <text x="14" y="66" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Overturning: Static FS &gt;= 2.00 | Seismic FS &gt;= 1.50 (M_stab / M_over)</text>
+    <text x="14" y="86" fill="#facc15" font-family="system-ui, sans-serif" font-size="11">Middle-Third Kern: Static e &lt;= B/6 | Seismic e &lt;= B/4 (no liftoff)</text>
+    <text x="14" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Foundation: q_max &lt;= q_allow (static); q_max &lt;= 1.5*q_allow (seismic)</text>
+  </g>
+
+  <!-- Card 4: Structural Reinforcement & Flexure Check -->
+  <g transform="translate(620, 522)">
+    <rect x="0" y="0" width="540" height="126" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+    <text x="14" y="24" fill="#a855f7" font-family="system-ui, sans-serif" font-size="13" font-weight="700">4. CROSS-SECTION DEMANDS &amp; REBAR DESIGN</text>
+    <text x="14" y="46" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="11">Stem Flexure: M1,d = 1.6*M1,s | Stem Shear: Vd = 1.6*Vs</text>
+    <text x="14" y="66" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Toe Slab: M2,d = 1.6*M2,s | Heel Slab: M3,d = 1.6*M3,s</text>
+    <text x="14" y="86" fill="#facc15" font-family="system-ui, sans-serif" font-size="11">Required Tensile Steel: As = Md / (0.9 * d * fsd) [cm2/m]</text>
+    <text x="14" y="106" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Verified parity with Israeli SI 413 / SI 466, CFEM 4th Ed., AASHTO</text>
+  </g>
+</svg>
