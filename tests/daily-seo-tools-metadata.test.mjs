@@ -69,3 +69,32 @@ test("customer-login route supplies unique metadata and blocks search indexing",
     assert.ok(layout.includes(token), `Missing customer-login metadata token: ${token}`);
   }
 });
+
+test("private and internal routes declare robots noindex, nofollow metadata", () => {
+  const layouts = [
+    "app/module-status/layout.tsx",
+    "app/employee/operations/layout.tsx",
+    "app/owner/access-requests/layout.tsx",
+    "app/structural-labeling/layout.tsx",
+  ];
+  for (const p of layouts) {
+    const src = read(p);
+    assert.ok(src.includes("robots: { index: false, follow: false }"), `${p} must block indexing and following`);
+    assert.ok(src.includes("title:"), `${p} should declare a distinct title`);
+  }
+});
+
+test("llms.txt lists public sitemap tool and learning routes accurately without preview module links", () => {
+  const llms = read("app/llms.txt/route.ts");
+  for (const url of [
+    "https://www.linkoteq.com/learning",
+    "https://www.linkoteq.com/learning/tutorials",
+    "https://www.linkoteq.com/tools/concrete-beam",
+    "https://www.linkoteq.com/tools/wood-design",
+  ]) {
+    assert.ok(llms.includes(url), `llms.txt missing public route ${url}`);
+  }
+  assert.match(llms, /concrete-beam[^\n]*in development, unverified/i, "concrete-beam must disclose unverified status");
+  assert.match(llms, /wood-design[^\n]*beta/i, "wood-design must disclose beta status");
+  assert.doesNotMatch(llms, /\/knowledge\/linkoteq-modules\b/, "llms.txt must not expose non-released module preview routes");
+});

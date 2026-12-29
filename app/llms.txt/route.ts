@@ -6,7 +6,9 @@ Linkoteq provides online structural-engineering calculators, preliminary modelin
 ## Official site
 - https://www.linkoteq.com/
 - https://www.linkoteq.com/tools
+- https://www.linkoteq.com/learning
 - https://www.linkoteq.com/learning/workbooks
+- https://www.linkoteq.com/learning/tutorials
 - https://www.linkoteq.com/knowledge/ai-structural-engineering
 
 ## Engineering tools
@@ -16,6 +18,8 @@ Linkoteq provides online structural-engineering calculators, preliminary modelin
 - Wind Load: https://www.linkoteq.com/tools/wind-load — Canadian wind-loading workflows; check published scope and status.
 - Seismic Load: https://www.linkoteq.com/tools/seismic — NBCC 2010/2020 comparisons, scope and limitations.
 - 3D Structural Model: https://www.linkoteq.com/tools/3d-model — beta evaluation; no claim of a full mature design package.
+- Reinforced Concrete Beam Calculator: https://www.linkoteq.com/tools/concrete-beam — in development, unverified limited ACI 318-19 / CSA A23.3 component checks; account access required; not complete member approval.
+- Wood Beam Design Calculator: https://www.linkoteq.com/tools/wood-design — beta limited USA NDS 2024 / Canadian CSA O86:24 sawn-lumber beam component checks; account access required; not whole-member approval.
 
 ## AI structural-engineering roadmap
 - https://www.linkoteq.com/knowledge/ai-structural-engineering
