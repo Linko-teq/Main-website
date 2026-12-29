@@ -1,3 +1,5 @@
+import {after} from 'next/server';
+import {followUp} from '@/lib/workbooks/tutorial-follow-up';
 import {seoContext,seoError,privateHeaders} from '@/lib/seo/server';
 import {getWorkbook,workbooks} from '@/lib/workbooks/catalog';
 import {credentials,postYoutube,postReddit,checkCommunity} from '@/lib/news/video-networks';
@@ -93,7 +95,44 @@ export async function POST(request:Request){try{
     .eq('id',job.id).eq('status','processing').select('id').maybeSingle();
    return Response.json(saved.data?{status:'submitted',external_post_url:url}:{error:'Receipt save uncertain'},{status:saved.error||!saved.data?502:200,headers:privateHeaders});
   }
+  const dispatch=()=>fetch(root+'/functions/v1/workbook-tutorial-publish',{method:'POST',headers:{Authorization:'Bearer '+key,apikey:key,'Content-Type':'application/json'},body:JSON.stringify({id:b.id}),cache:'no-store',signal:AbortSignal.timeout(60000)});
+  async function check(){
+   const {data:row}=await db.from('workbook_tutorial_dispatches').select('*').eq('id',job.id).maybeSingle();
+   const mode=followUp(row);
+   if(!mode||!row)return false;
+   if(mode==='youtube'){
+    const id=row.external_post_id;
+    if(!/^[\w-]{11}$/.test(id)||row.external_post_url!=='https://www.youtube.com/watch?v='+id)return false;
+    const response=await fetch('https://www.googleapis.com/youtube/v3/videos?part=status&id='+id,{headers:await credentials('youtube'),cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if(!response.ok)return false;
+    const video=(await response.json()).items?.[0];
+    if(video?.id!==id||video.status?.privacyStatus!=='public'||video.status?.uploadStatus!=='processed')return true;
+    await db.from('workbook_tutorial_dispatches').update({status:'published',updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','submitted').eq('external_post_id',id);
+    return false;
+   }
+   if(mode==='resume'){
+    const current=await readyTutorialMedia(db,root,row.tutorial_id,'video');
+    if(current.public_url!==row.video_url)return false;
+   }
+   const result=await dispatch();
+   return result.ok&&['processing','submitted'].includes((await result.json()).status);
+  }
+  function scheduleChecks(){
+   after(async()=>{
+    try{
+     for(const delay of [15000,30000,45000]){
+      await new Promise(resolve=>setTimeout(resolve,delay));
+      if(!await check())break;
+     }
+    }catch{console.warn('Tutorial follow-up requires review',job.id);}
+   });
+  }
   if(job.platform==='youtube'){
+   if(followUp(job)==='youtube'){
+    await check();
+    const {data}=await db.from('workbook_tutorial_dispatches').select('status').eq('id',job.id).maybeSingle();
+    return Response.json({status:data?.status??'submitted'},{headers:privateHeaders});
+   }
    const t=await db.from('workbook_tutorial_drafts').select('title,status').eq('id',job.tutorial_id).maybeSingle();
    if(t.error||t.data?.status!=='approved'||!job.approved_at||job.status!=='draft')return Response.json({error:'Approval or reconciliation required'},{status:409,headers:privateHeaders});
    // The submitted URL was pinned when the owner approved the dispatch; never replace it with an older fallback.
@@ -105,10 +144,13 @@ export async function POST(request:Request){try{
    try{url=await postYoutube(auth,t.data.title.slice(0,100),job.description,u.href);}
    catch{await db.from('workbook_tutorial_dispatches').update({status:'unknown',updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','processing');return Response.json({error:'Reconciliation required'},{status:502,headers:privateHeaders});}
    const saved=await db.from('workbook_tutorial_dispatches').update({status:'submitted',external_post_url:url,external_post_id:new URL(url).searchParams.get('v'),updated_at:new Date().toISOString()}).eq('id',job.id).eq('status','processing').select('id').maybeSingle();
+   if(saved.data&&!saved.error)scheduleChecks();
    return Response.json(saved.error||!saved.data?{error:'Receipt save uncertain'}:{status:'submitted',external_post_url:url},{status:saved.error||!saved.data?502:200,headers:privateHeaders});
   }
-  const r=await fetch(root+'/functions/v1/workbook-tutorial-publish',{method:'POST',headers:{Authorization:'Bearer '+key,apikey:key,'Content-Type':'application/json'},body:JSON.stringify({id:b.id}),cache:'no-store',signal:AbortSignal.timeout(60000)});
-  return Response.json({result:await r.json()},{status:r.status,headers:privateHeaders});
+  const r=await dispatch();
+  const result=await r.json();
+  if(r.ok&&['processing','submitted'].includes(result.status))scheduleChecks();
+  return Response.json({result},{status:r.status,headers:privateHeaders});
  }
  if(b.action==='approve'){
   if(typeof b.id!=='string'||!/^[0-9a-f-]{36}$/i.test(b.id))return Response.json({error:'Invalid ID'},{status:400,headers:privateHeaders});
