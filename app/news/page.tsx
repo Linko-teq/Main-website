@@ -20,11 +20,25 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+const newsSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Linkoteq",
+    url: SITE_ORIGIN,
+  },
+}).replace(/</g, "\\u003c");
+
 export default async function NewsPage() {
   const cards = await getNewsFeed();
 
   return (
     <main className={styles.shell}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: newsSchema }} />
       <header className={styles.intro}>
         <h1>News &amp; Updates</h1>
         <p>Read the latest on AI in engineering, BIM and construction, and find the original sources and Linkoteq posts.</p>

@@ -17,7 +17,22 @@ export const metadata: Metadata = {
   alternates: { canonical },
   robots: learningRobots(),
   openGraph: { title, description, url: canonical, type: 'website' },
+  twitter: { card: 'summary', title, description },
 };
+
+const workbooksSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  numberOfItems: workbooks.length,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Linkoteq',
+    url: SITE_ORIGIN,
+  },
+}).replace(/</g, '\\u003c');
 
 export default function WorkbooksPage() {
   const privatePreviews = Object.fromEntries(workbooks.flatMap(({ id }) => {
@@ -27,6 +42,7 @@ export default function WorkbooksPage() {
 
   return (
     <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: workbooksSchema }} />
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <Link href="/learning">Learning &amp; Resources</Link>
       </nav>

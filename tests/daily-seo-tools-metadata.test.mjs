@@ -98,3 +98,33 @@ test("llms.txt lists public sitemap tool and learning routes accurately without 
   assert.match(llms, /wood-design[^\n]*beta/i, "wood-design must disclose beta status");
   assert.doesNotMatch(llms, /\/knowledge\/linkoteq-modules\b/, "llms.txt must not expose non-released module preview routes");
 });
+
+test("admin routes block search engine indexing and link-following via root admin layout", () => {
+  const adminLayout = read("app/admin/layout.tsx");
+  assert.ok(adminLayout.includes("robots: { index: false, follow: false }"), "app/admin/layout.tsx must block indexing and following");
+  assert.ok(adminLayout.includes("return children;"), "app/admin/layout.tsx must not alter DOM layout");
+});
+
+test("public hub, contact, news, and cable-tray pages emit safe truthful JSON-LD and required social tags", () => {
+  const cases = [
+    ["app/contact/page.tsx", '"@type": "ContactPage"'],
+    ["app/news/page.tsx", '"@type": "CollectionPage"'],
+    ["app/learning/page.tsx", "'@type': 'CollectionPage'"],
+    ["app/learning/workbooks/page.tsx", "'@type': 'CollectionPage'"],
+    ["app/learning/tutorials/page.tsx", "'@type':'CollectionPage'"],
+    ["app/learning/cable-tray-support-design/page.tsx", "'@type': 'LearningResource'"],
+  ];
+  for (const [p, schemaType] of cases) {
+    const src = read(p);
+    assert.ok(src.includes('type="application/ld+json"'), `${p} missing JSON-LD script`);
+    assert.ok(src.includes(schemaType), `${p} missing ${schemaType}`);
+    assert.match(src, /\.replace\(\/<\/g,\s*['"]\\\\u003c['"]\)/, `${p} must escape < in JSON-LD`);
+    assert.doesNotMatch(src, /aggregateRating|reviewCount|"offers"|priceCurrency|datePublished|dateModified/i, `${p} must not invent ratings, pricing, or dates`);
+    assert.ok(src.includes("twitter:"), `${p} missing twitter card metadata`);
+  }
+  const learning = read("app/learning/page.tsx");
+  assert.ok(learning.includes('href="/learning/tutorials"'), "/learning must link SSR to /learning/tutorials");
+  const workbooks = read("app/learning/workbooks/page.tsx");
+  assert.ok(workbooks.includes("numberOfItems: workbooks.length"), "/learning/workbooks must derive count from live catalog");
+});
+
