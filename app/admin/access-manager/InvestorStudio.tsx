@@ -15,6 +15,8 @@ import {
 } from "@/lib/command-center/accounting/investor-kit";
 import { sources } from "@/lib/command-center/accounting/funding-sources";
 import { download, extract, deck } from "./fundraisingFiles";
+import InvestorRun from "./InvestorRun";
+import { researchItems } from "@/lib/command-center/accounting/run-investor";
 import css from "./fundraising.module.css";
 const path = "/api/admin/access-manager/accounting/fundraising/studio";
 const intents = [
@@ -47,11 +49,13 @@ export default function InvestorStudio({
   active,
   dashboard,
   addFirm,
+  updateDashboard,
 }: {
   fa: boolean;
   token: string;
   active: boolean;
   dashboard: Dashboard | null;
+  updateDashboard: (data: Dashboard) => void;
   addFirm: (firm: string, action: string) => void;
 }) {
   const t = (en: string, per: string) => (fa ? per : en);
@@ -60,6 +64,7 @@ export default function InvestorStudio({
     [q, next] = useState(0),
     [search, filter] = useState(""),
     [scenario, choose] = useState(0);
+  const [running, lock] = useState(false);
   const [dirty, mark] = useState(false),
     [busy, wait] = useState(false),
     [msg, say] = useState(""),
@@ -89,6 +94,13 @@ export default function InvestorStudio({
       cache: "no-store",
       headers,
     });
+    if (r.status === 503 && expected === undefined && !version) {
+      const body = await r.json();
+      if (body.error === "storage") {
+        status(t("JSON backup mode", "حالت پشتیبان JSON"));
+        return;
+      }
+    }
     if (!r.ok) throw Error(String(r.status));
     const s: Snapshot = await r.json();
     if (expected && s.item?.revision !== expected) throw Error("409");
@@ -445,6 +457,13 @@ export default function InvestorStudio({
     set(values);
     mark(true);
   }
+  const extras = (() => {
+    try {
+      return researchItems(JSON.parse(d.research || "[]"));
+    } catch {
+      return [];
+    }
+  })();
   const canSave = !!snapshot && dirty;
   return (
     <div className={css.studio}>
@@ -453,15 +472,28 @@ export default function InvestorStudio({
           {labels[page]} · {task.startsWith("/") ? task : "GPT-11"}
         </strong>
         <small>
-          {snapshot ? "v" + revision : t("Offline draft", "پیش‌نویس محلی")}{" "}
+          {snapshot ? "v" + revision : t("JSON backup", "پشتیبان JSON")}{" "}
           {dirty
             ? t("· Unsaved — save before leaving", "· پیش از خروج ذخیره کنید")
             : sync}
         </small>
       </header>
       <div role="status">{busy ? t("Working…", "در حال اجرا…") : msg}</div>
-      <fieldset disabled={busy}>
-        {btn(t("Save version", "ذخیره نسخه"), save, !canSave)}
+      <InvestorRun
+        token={token}
+        current={d}
+        fa={fa}
+        disabled={busy || running}
+        lock={lock}
+        apply={(draft, db) => {
+          updateDashboard(db);
+          set(draft);
+          mark(true);
+          say("");
+        }}
+      />
+      <fieldset disabled={busy || running}>
+        {snapshot && btn(t("Save version", "ذخیره نسخه"), save, !canSave)}
         {btn(t("Reload", "بازخوانی"), () => {
           if (confirmLoss()) void handle(() => load());
         })}
@@ -979,6 +1011,33 @@ export default function InvestorStudio({
               value={search}
               onChange={(e) => filter(e.target.value)}
             />
+            {extras
+              .filter(
+                (x) =>
+                  x.program === (page === 8) &&
+                  x.name.toLowerCase().includes(search.toLowerCase()),
+              )
+              .map((x) => (
+                <article key={x.name}>
+                  <a href={x.url} rel="noreferrer" target="_blank">
+                    {x.name} ↗
+                  </a>
+                  <p>{x.reason}</p>
+                  {!x.program &&
+                    btn(
+                      t("Review in pipeline", "بررسی در پیگیری"),
+                      () =>
+                        addFirm(
+                          x.name.slice(0, 100),
+                          t("Verify mandate and source", "بررسی منبع و شرایط"),
+                        ),
+                      !dashboard?.leads ||
+                        dashboard.leads.some(
+                          (y) => y.firm.toLowerCase() === x.name.toLowerCase(),
+                        ),
+                    )}
+                </article>
+              ))}
             {sources
               .filter(
                 (x) =>
@@ -1113,6 +1172,15 @@ export default function InvestorStudio({
               />
             </label>
           </>
+        )}
+        {d["auto" + page] && (
+          <details>
+            <summary>
+              {t("Last run", "آخرین اجرا")} · {d.runAt}
+            </summary>
+            <p>{d.runSource}</p>
+            <pre>{d["auto" + page]}</pre>
+          </details>
         )}
         <details open={page === 9}>
           <summary>GPT-11 · Antigravity</summary>
