@@ -27,3 +27,9 @@
 .studio :focus-visible{outline:3px solid #3682c2;outline-offset:2px}
 
 @media(max-width:620px){.studio nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.studio nav button{height:100%;margin:0;padding:.4rem}.studio fieldset{padding:.55rem}.studio .grid{grid-template-columns:1fr}}
+
+.studio .runBox{background:linear-gradient(130deg,#effaf8,#f5f8fc);border-inline-start:4px solid #12635f}
+.runBox .line{padding-top:0}
+.runBox p{font-size:.92rem}
+.runBox pre{background:white}
+.runBox a{font-weight:650}
