@@ -68,56 +68,72 @@ export type Slide = {
   proof: string;
   notes: string;
 };
-export async function deck(slides: Slide[], fa: boolean, board: boolean) {
-  const Pptx = (await import("pptxgenjs")).default;
-  const ppt = new Pptx();
-  ppt.layout = "LAYOUT_WIDE";
-  ppt.author = "Linkoteq";
+
+function xml(s: string) {
+  return s
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+export async function buildDeck(slides: Slide[], fa: boolean, board: boolean) {
+  if (slides.length !== (board ? 6 : 10)) throw Error("layout");
+  const [tpl, { zipSync, strToU8 }] = await Promise.all([
+    import("./slideTemplate.ts"),
+    import("fflate"),
+  ]);
+  const files: Record<string, Uint8Array> = {};
+  for (const [path, part] of Object.entries({
+    ...tpl.shared,
+    ...(board ? tpl.board : tpl.pitch),
+  }))
+    files[path] = strToU8(part);
   const label = board ? "BOARD" : "FUNDRAISING";
   slides.forEach((s, i) => {
-    const page = ppt.addSlide();
-    page.background = { color: i === 0 ? "102F3F" : "F4F8F7" };
-    const ink = i === 0 ? "FFFFFF" : "103344";
-    const add = (
-      str: string,
-      y: number,
-      h: number,
-      size: number,
-      bold = false,
-      color = ink,
-    ) => {
-      page.addText(str, {
-        x: 0.86,
-        y,
-        w: 11.55,
-        h,
-        fontFace: "Arial",
-        fontSize: size,
-        bold,
-        color,
-        align: fa ? "right" : "left",
-        rtlMode: fa,
-        fit: "shrink",
-        valign: "middle",
-        margin: 0,
-      });
+    const n = i + 1;
+    const replace = (part: string, text: string[]) => {
+      let k = 0;
+      return part.replace(
+        /<a:t>[\s\S]*?<\/a:t>/g,
+        () => "<a:t>" + xml(text[k++] || " ") + "</a:t>",
+      );
     };
-    add(
-      "LINKOTEQ     /     " +
-        label +
-        "     /     " +
-        (i + 1) +
-        "    •    CONFIDENTIAL",
-      0.45,
-      0.4,
-      13,
-      true,
-      i === 0 ? "6FE5CC" : "096456",
+    const content = (i ? tpl.body : tpl.first)
+      .replace(/name="Slide \d+"/, 'name="Slide ' + n + '"')
+      .replace(/algn="l"/g, fa ? 'algn="r" rtl="1"' : 'algn="l"');
+    files["ppt/slides/slide" + n + ".xml"] = strToU8(
+      replace(content, [
+        "LINKOTEQ     /     " +
+          label +
+          "     /     " +
+          n +
+          "    •    CONFIDENTIAL",
+        s.title,
+        s.point || "—",
+        s.proof || "—",
+      ]),
     );
-    add(s.title, 1.23, 1.1, 30, true);
-    add(s.point || "—", 2.57, 2.1, 24);
-    add(s.proof || "—", 5.04, 1.7, 17, false, i === 0 ? "B9E6E1" : "245E65");
-    page.addNotes(s.notes || " ");
+    files["ppt/notesSlides/notesSlide" + n + ".xml"] = strToU8(
+      replace(tpl.notes, [s.notes, String(n)]),
+    );
+    files["ppt/notesSlides/_rels/notesSlide" + n + ".xml.rels"] = strToU8(
+      tpl.noteRels.replace("slide1.xml", "slide" + n + ".xml"),
+    );
+    files["ppt/slides/_rels/slide" + n + ".xml.rels"] = strToU8(
+      tpl.slideRels.replace("notesSlide1.xml", "notesSlide" + n + ".xml"),
+    );
   });
-  await ppt.writeFile({ fileName: "Linkoteq-" + label + ".pptx" });
+  return zipSync(files);
+}
+export async function deck(slides: Slide[], fa: boolean, board: boolean) {
+  const bytes = await buildDeck(slides, fa, board);
+  const a = document.createElement("a");
+  a.download = "Linkoteq-" + (board ? "Board" : "Fundraising") + ".pptx";
+  a.href = URL.createObjectURL(
+    new Blob([new Uint8Array(bytes)], {
+      type: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
