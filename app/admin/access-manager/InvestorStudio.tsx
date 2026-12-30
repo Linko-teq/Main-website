@@ -15,7 +15,10 @@ import {
 } from "@/lib/command-center/accounting/investor-kit";
 import { sources } from "@/lib/command-center/accounting/funding-sources";
 import { download, extract, deck } from "./fundraisingFiles";
-import { validFrames } from "@/lib/command-center/accounting/investor-story";
+import {
+  planKeys,
+  validFrames,
+} from "@/lib/command-center/accounting/investor-story";
 import InvestorRun from "./InvestorRun";
 import { researchItems } from "@/lib/command-center/accounting/run-investor";
 import css from "./fundraising.module.css";
@@ -526,6 +529,69 @@ export default function InvestorStudio({
               "مبنای فرض‌های بخش مالی (۶ تا ۱۰۵ نویسه)",
             ),
           )}
+          {field(
+            "teamPlan",
+            t(
+              "Planned hires (10–240 characters)",
+              "استخدام‌های پیشنهادی (۱۰ تا ۲۴۰ نویسه)",
+            ),
+            "long",
+          )}
+          <details>
+            <summary>
+              {t(
+                "Funding budget instead of revenue projections",
+                "بودجه جذب به جای پیش‌بینی درآمد",
+              )}
+            </summary>
+            <p>
+              {t(
+                "Enter whole CAD amounts, including explicit zeros. Clear all budget fields to use the Finance model.",
+                "مبالغ را به دلار کامل کانادا وارد کنید. موارد صفر را هم بنویسید. برای استفاده از مدل مالی تمام ورودی‌های بودجه را پاک کنید.",
+              )}
+            </p>
+            {field(
+              "horizon",
+              t("Budget period in months (1–60)", "مدت بودجه به ماه (۱ تا ۶۰)"),
+              "number",
+            )}
+            {planKeys.map((key, i) =>
+              field(
+                key,
+                fa
+                  ? [
+                      "استخدام جدید",
+                      "بنیان‌گذار",
+                      "همکاران فعلی",
+                      "زیرساخت و آزمون",
+                      "پایلوت و بازاریابی",
+                      "ذخیره",
+                    ][i]
+                  : [
+                      "New hires",
+                      "Founder",
+                      "Existing collaborators",
+                      "Infrastructure and testing",
+                      "Pilots and marketing",
+                      "Reserve",
+                    ][i],
+                "number",
+              ),
+            )}
+            {field(
+              "budgetBasis",
+              t(
+                "Budget assumptions and sources (20–1800 characters)",
+                "فرض‌های بودجه و منابع (۲۰ تا ۱۸۰۰ نویسه)",
+              ),
+              "long",
+            )}
+            <p>
+              {t("Unallocated CAD", "مانده تخصیص به دلار کانادا")}{" "}
+              {Number(d.raise || 0) -
+                planKeys.reduce((n, k) => n + Number(d[k] || 0), 0)}
+            </p>
+          </details>
         </fieldset>
       </details>
       <InvestorRun

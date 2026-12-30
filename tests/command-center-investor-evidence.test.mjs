@@ -132,3 +132,28 @@ test("Billing excludes drafts and rejects duplicates, currency mismatches and pa
   invoice.total.currency.code = "USD";
   assert.equal(aggregateInvoices(page, day), null);
 });
+
+test("A reconciled plan can support the ask without inventing revenue", () => {
+  const a = {
+    raise: "10000",
+    horizon: "12",
+    budgetBasis: "Synthetic test plan for a new team",
+    hireBudget: "7000",
+    founderBudget: "0",
+    supportBudget: "0",
+    infraBudget: "1000",
+    pilotBudget: "1000",
+    reserveBudget: "1000",
+  };
+  const r = story(a, db, false, facts);
+  assert.match(r.frames[6].title, /12-month/);
+  assert.equal(r.needs.length, 2);
+  assert.equal(
+    story({ ...a, raise: "9999" }, db, false, facts).needs.length,
+    3,
+  );
+  assert.equal(
+    story({ ...a, founderBudget: "" }, db, false, facts).needs.length,
+    3,
+  );
+});

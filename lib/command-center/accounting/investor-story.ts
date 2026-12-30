@@ -53,6 +53,32 @@ export function validFrames(slides: Frame[]) {
     )
   );
 }
+export const planKeys = [
+  "hireBudget",
+  "founderBudget",
+  "supportBudget",
+  "infraBudget",
+  "pilotBudget",
+  "reserveBudget",
+] as const;
+export function fundedPlan(d: Draft) {
+  if (
+    !/^\d{1,2}$/.test(d.horizon) ||
+    +d.horizon < 1 ||
+    +d.horizon > 60 ||
+    !d.budgetBasis?.trim() ||
+    d.budgetBasis.length > 1800 ||
+    d.budgetBasis.trim().length < 20 ||
+    placeholder.test(d.budgetBasis) ||
+    !/^\d{1,10}$/.test(d.raise) ||
+    +d.raise <= 0
+  )
+    return false;
+  return (
+    planKeys.every((k) => /^\d{1,10}$/.test(d[k])) &&
+    planKeys.reduce((n, k) => n + Number(d[k]), 0) === Number(d.raise)
+  );
+}
 export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
   const t = (a: string, b: string) => (fa ? b : a);
   const inv = f.inventory,
@@ -75,6 +101,10 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
   const money = (n: number) =>
     "CAD " + n.toLocaleString("en-CA", { maximumFractionDigits: 2 });
   const model = forecast(d);
+  const planning = Boolean(
+    d.horizon || d.budgetBasis || planKeys.some((k) => d[k]),
+  );
+  const budget = fundedPlan(d);
   const needs: string[] = [];
   function need(ok: unknown, a: string, p: string) {
     if (!ok) needs.push(t(a, p));
@@ -103,9 +133,13 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
     "مرحله، مبلغ به دلار کانادا، محل مصرف و هدف عددی",
   );
   need(
-    model && has("modelRef", 6, 105),
-    "Finance assumptions and basis",
-    "فرض‌های مالی و مبنای آن‌ها",
+    planning ? budget : model && has("modelRef", 6, 105),
+    planning
+      ? "Complete budget and basis. Allocations must match the round."
+      : "Finance assumptions and basis or a funding budget",
+    planning
+      ? "بودجه و مبنا را تکمیل کنید. جمع باید برابر مبلغ دور باشد."
+      : "فرض‌های مالی و مبنای آن‌ها یا بودجه جذب",
   );
   const frames: Frame[] = [];
   function add(title: string, point: string, proof: string, notes: string) {
@@ -208,7 +242,27 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
         `جمع ناخالص ${b.count} صورتحساب در Wave برای ${b.month} برابر ${money(b.cents / 100)} است. این رقم وصولی یا درآمد تکرارشونده نیست.`,
       )
     : "";
-  if (model && has("modelRef", 6, 105) && +d.raise > 0) {
+  if (budget) {
+    add(
+      t(
+        `Proposed ${d.horizon}-month budget`,
+        `بودجه پیشنهادی ${d.horizon} ماهه`,
+      ),
+      t(
+        `Of ${money(+d.raise)}, new hires account for ${money(+d.hireBudget)}, founder costs for ${money(+d.founderBudget)} and existing collaborators for ${money(+d.supportBudget)}.`,
+        `از ${money(+d.raise)}، برای استخدام‌های جدید ${money(+d.hireBudget)}، هزینه بنیان‌گذار ${money(+d.founderBudget)} و همکاران فعلی ${money(+d.supportBudget)} پیشنهاد می‌شود.`,
+      ),
+      t(
+        `Infrastructure and testing receive ${money(+d.infraBudget)}, pilots and marketing ${money(+d.pilotBudget)}, and the reserve ${money(+d.reserveBudget)}.`,
+        `سهم زیرساخت و آزمون ${money(+d.infraBudget)}، پایلوت و بازاریابی ${money(+d.pilotBudget)} و ذخیره احتیاطی ${money(+d.reserveBudget)} است.`,
+      ),
+      d.budgetBasis +
+        "\\n" +
+        t("Average monthly allocation", "میانگین تخصیص ماهانه") +
+        " · " +
+        money(+d.raise / +d.horizon),
+    );
+  } else if (!planning && model && has("modelRef", 6, 105) && +d.raise > 0) {
     const low = forecast(d, -1)!,
       high = forecast(d, 1)!;
     add(
@@ -319,7 +373,7 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
     add(
       t("The team behind Linkoteq", "تیم لینکوتک"),
       d.teamBio,
-      d.teamRef,
+      has("teamPlan", 10, 240) ? d.teamPlan : d.teamRef,
       d.teamRef,
     );
   else
