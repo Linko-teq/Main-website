@@ -3710,13 +3710,13 @@
       "license": [
         "Private workbook; rights and redistribution unverified"
       ],
-      "standard": "Not stated by source / pending source audit",
+      "standard": "NBCC 2015 / NBCC 2020 Part 4, Cl. 4.1.7 (Static Procedure)",
       "closestEnercalc": "Loading",
-      "existingPage": null,
-      "risk": "High: engineering / workflow validation",
+      "existingPage": "/knowledge/linkoteq-modules/primary-building-wind-loads",
+      "risk": "Medium; independent NBCC Cl. 4.1.7 static procedure cross-checked, private workbook parity unverified",
       "route": "/knowledge/linkoteq-modules/primary-building-wind-loads",
       "stage": 2,
-      "status": "Not built",
+      "status": "Implemented BETA Primary Building Wind Loads preview (NBCC 2015 / NBCC 2020 Part 4 Cl. 4.1.7 static procedure external, internal, and net pressures, base shear, overturning moment, and roof uplift); 8/8 native Node tests passed.",
       "priority": null
     },
     {
