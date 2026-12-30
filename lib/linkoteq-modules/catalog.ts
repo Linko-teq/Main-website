@@ -3502,6 +3502,58 @@ export const LINKOTEQ_MODULE_PROPOSALS: readonly LinkoteqModuleProposal[] = [
       }
     }
   },
+  {
+    slug: "primary-building-wind-loads",
+    applicationImage: {
+      src: "/images/linkoteq-modules/primary-building-wind-loads-application.svg",
+      alt: "Primary Building Wind Loads Application Diagram",
+      caption: "Primary building external, internal, and net wind pressures, along-wind base shear, overturning moment, and roof uplift per NBCC Part 4 Cl. 4.1.7 Static Procedure.",
+      width: 1200,
+      height: 675,
+    },
+    title: "Primary Building Wind Loads",
+    category: "Loads",
+    sourceWorkbook: "Primary Building Wind Loads (NBCC Part 4 Cl. 4.1.7)",
+    summary: "Calculates specified external, internal, and net building wind pressures, along-wind base shear, overturning moment, and roof uplift for rectangular buildings per NBCC 2015 / NBCC 2020 Part 4 Cl. 4.1.7 Static Procedure.",
+    readiness: "Page proposal",
+    identity: {
+      sourceType: "Excel",
+      sourceName: "Primary Building Wind Loads (NBCC Part 4 Cl. 4.1.7)",
+      sourceUrl: "/learning/workbooks/primary-building-wind-loads",
+      referenceUrl: "/learning/workbooks/primary-building-wind-loads",
+      version: "Independent NBCC 2015 / NBCC 2020 Part 4 Cl. 4.1.7 Static Procedure implementation",
+      sourceCommit: "",
+      license: "Independent Linkoteq TypeScript implementation; private source workbook rights unverified",
+      licenseUrl: "",
+      standard: "NBCC 2015 / NBCC 2020 Part 4",
+      clauses: "NBCC Cl. 4.1.7.2 (Static procedure eligibility), Cl. 4.1.7.3 (Specified external wind pressure p = Iw*q*Ce*Ct*Cg*Cp, Table 4.1.7.3 Iw, Cl. 4.1.7.3(5) Ce), Cl. 4.1.7.4 (Topographic factor Ct), Cl. 4.1.7.7 (Internal pressure pi & Cpi), Cl. 4.1.3.2 (ULS wind load factor 1.4)",
+      units: "SI Metric: kPa, m, m², kN, kN·m",
+      assumptions: [
+        "Rectangular flat- or low-slope-roof building evaluated under NBCC Part 4 Cl. 4.1.7 Static Procedure.",
+        "Exposure factor Ce uses NBCC Cl. 4.1.7.3(5) open and rough terrain power-law profiles with statutory minimum floors (0.9 open, 0.7 rough).",
+        "External pressure coefficients Cp follow NBCC Commentary I Fig. I-15 interpolation over building aspect ratio H/D.",
+        "Internal pressures pi are evaluated at mid-height Ce(H/2) across both positive and negative Cpi limits."
+      ],
+      limitations: [
+        "Does not perform NBCC Dynamic Procedure (Cl. 4.1.7.8) for tall/slender buildings (H > 60 m or H/min(B,D) > 4.0) or torsional/partial wind loading cases (Cl. 4.1.7.9).",
+        "Does not compute local cladding and components (C&C) corner/edge suction zones.",
+        "Private source workbook parity is unverified; Development Preview only — licensed Canadian Professional Engineer (P.Eng.) review required prior to construction."
+      ],
+      validation: "Cross-Checked",
+      lastValidation: "2026-12-30",
+      evidence: {
+        testCount: 8,
+        source: "Hand-verified NBCC 2015 / NBCC 2020 Part 4 Cl. 4.1.7 analytical benchmarks",
+        expected: "BM1 Low-Rise Warehouse (Open, H=8m, D=20m, B=30m, q=0.45kPa): Ce(H)=0.95635, Ce(H/2)=0.900, Cp_w=0.64, Cp_l=-0.34, p_total=0.8261 kPa, V_W=198.26 kN, V_fW=277.57 kN. BM2 Medium-Rise Office (Rough, H=24m): Ce(H)=0.86180, Ce(H/2)=0.700, Cp_w=0.80, Cp_l=-0.50. BM3-BM8: Iw=1.25 scaling, SLS Iw=0.75, Ce floors, H/D interpolation, Cl. 4.1.7.2 warning, and boundary rejection.",
+        actual: "All 8/8 native Node tests passed within 1e-4 tolerance; strict engine TypeScript check exit 0.",
+        tolerance: "1e-4 relative tolerance",
+        engineBlobSha: "ce3977789dd3ee5ce2c5c1b44412ae885b6f3966",
+        status: "Node v22: 8/8 PASS; strict TypeScript check exit 0.",
+        untested: "NBCC Dynamic Procedure, torsional/partial loading cases, gable/hipped roof slopes, and cladding/components (C&C) local pressures.",
+        contractUrl: "https://github.com/Linko-teq/Main-website/blob/main/docs/learning/linkoteq-modules/primary-building-wind-loads.md"
+      }
+    }
+  },
 ];
 
 export const linkoteqModulePath = (slug: string) => `/knowledge/linkoteq-modules/${slug}`;

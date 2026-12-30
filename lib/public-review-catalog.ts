@@ -390,6 +390,11 @@ export const modules = [
     "slug": "building-gravity-loads-by-zone",
     "title": "Building Gravity Loads by Zone",
     "category": "Loads"
+  },
+  {
+    "slug": "primary-building-wind-loads",
+    "title": "Primary Building Wind Loads",
+    "category": "Loads"
   }
 ] as const satisfies readonly { slug: string; title: string; category: LinkoteqModuleCategory }[];
 export const previewOrigin = "https://main-website-git-feature-linkoteq-modules-prototypes-structara.vercel.app";
