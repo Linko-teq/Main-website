@@ -157,3 +157,18 @@ test("A reconciled plan can support the ask without inventing revenue", () => {
     3,
   );
 });
+
+test("Persian milestone digits work for funding rounds", () => {
+  const x = story(
+    {
+      raise: "100",
+      roundStage: "پیش‌بذری",
+      fundUse: "توسعه محصول و آزمون",
+      roundTarget: "۱۰ دفتر تا ماه ۱۸",
+    },
+    db,
+    true,
+    facts,
+  );
+  assert.match(x.frames[9].point, /CAD 100/);
+});

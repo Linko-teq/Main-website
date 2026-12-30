@@ -11,7 +11,7 @@ import {
 import { sources } from "./funding-sources.ts";
 import type { Dashboard } from "./fundraising.ts";
 
-import { story, type Facts } from "./investor-story.ts";
+import { fundedPlan, story, type Facts } from "./investor-story.ts";
 export type Candidate = {
   name: string;
   url: string;
@@ -172,41 +172,59 @@ export function prepare(
     t("Check model inputs", "ورودی‌های مدل را بررسی کنید") +
     " " +
     missing.join(", ");
-  const outlook = model
-    ? [-1, 0, 1]
-        .map((v, i) => {
-          const x = forecast(inputs, v)!;
-          return (
-            (fa
-              ? ["جذب مشتری کمتر", "پایه", "جذب مشتری بیشتر"]
-              : ["−25% acquisition", "Base", "+25% acquisition"])[i] +
-            " · " +
-            t("Year 5 ARR", "ARR سال پنجم") +
-            " " +
-            money(x.years[4].arr) +
-            " · " +
-            t("cash gap", "کسری") +
-            " " +
-            money(x.gap)
-          );
-        })
-        .join("\n") +
-      "\n" +
-      (Number(inputs.raise) > 0
-        ? model.equity
-            .map(
-              (x) =>
-                x.percent +
-                "% · " +
-                t("pre / post", "پیش / پس") +
-                " " +
-                money(x.pre) +
-                " / " +
-                money(x.post),
-            )
-            .join("\n")
-        : t("No equity raise", "بدون جذب سهام"))
-    : fallback;
+  const outlook = fundedPlan(inputs)
+    ? [
+        t("Proposed monthly allocation", "میانگین تخصیص ماهانه پیشنهادی") +
+          " · " +
+          money(+inputs.raise / +inputs.horizon),
+        t(
+          "Illustrative dilution · pre / post-money",
+          "سناریوی فرضی واگذاری · پیش و پس از سرمایه‌گذاری",
+        ),
+        ...[10, 15, 20].map(
+          (p) =>
+            p +
+            "% · " +
+            money((+inputs.raise * (100 - p)) / p) +
+            " / " +
+            money((+inputs.raise * 100) / p),
+        ),
+      ].join("\n")
+    : model
+      ? [-1, 0, 1]
+          .map((v, i) => {
+            const x = forecast(inputs, v)!;
+            return (
+              (fa
+                ? ["جذب مشتری کمتر", "پایه", "جذب مشتری بیشتر"]
+                : ["−25% acquisition", "Base", "+25% acquisition"])[i] +
+              " · " +
+              t("Year 5 ARR", "ARR سال پنجم") +
+              " " +
+              money(x.years[4].arr) +
+              " · " +
+              t("cash gap", "کسری") +
+              " " +
+              money(x.gap)
+            );
+          })
+          .join("\n") +
+        "\n" +
+        (Number(inputs.raise) > 0
+          ? model.equity
+              .map(
+                (x) =>
+                  x.percent +
+                  "% · " +
+                  t("pre / post", "پیش / پس") +
+                  " " +
+                  money(x.pre) +
+                  " / " +
+                  money(x.post),
+              )
+              .join("\n")
+          : t("No equity raise", "بدون جذب سهام"))
+      : fallback;
   const items = shortlist(d, dashboard, live);
   const list = (program: boolean) =>
     items

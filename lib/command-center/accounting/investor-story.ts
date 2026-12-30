@@ -119,7 +119,7 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
     Number(d.raise) > 0 &&
     has("fundUse", 10, 100) &&
     has("roundTarget", 10, 110) &&
-    /\d/.test(d.roundTarget);
+    /[0-9۰-۹٠-٩]/.test(d.roundTarget);
   need(inv, "Current product catalog", "کاتالوگ فعلی محصولات");
   need(
     usage,
