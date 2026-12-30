@@ -134,3 +134,25 @@ test("fail-closed: missing observedAt, missing catalog inputs, no runner depende
   assert.doesNotMatch(routeSrc, /marketing_runner_not_configured/);
 });
 
+
+test("Role 5 remains fail-closed without all three independently observed equal full revisions", async () => {
+  const observed=await baseDeps.readCatalogSync();
+  const variants=[
+    [{...observed,businessAgentRevision:null},"catalog_sync_unverified"],
+    [{...observed,deployedRevision:"a".repeat(64)},"catalog_revision_mismatch"],
+    [{...observed,businessAgentRevision:"b".repeat(64)},"catalog_revision_mismatch"],
+    [{...observed,error:"catalog_sync_unverified"},"catalog_sync_unverified"],
+    [{...observed,error:"catalog_source_unverified"},"catalog_source_unverified"],
+  ];
+  for(const [snapshot,expected] of variants){
+    const GET=createRuntimeAcceptanceRoute({...baseDeps,
+      authenticate:async()=>({ok:true,identityKind:"server_health_projection",subjectId:"server_health_projection"}),
+      readCatalogSync:async()=>snapshot},headers);
+    const res=await GET(new Request("https://www.linkoteq.com/api/admin/access-manager/runtime-acceptance?role=5"));
+    assert.equal(res.status,502);
+    const body=await res.json();
+    assert.equal(body.healthy,false);
+    assert.equal(body.catalog_synchronized,false);
+    assert.equal(body.source_error,expected);
+  }
+});

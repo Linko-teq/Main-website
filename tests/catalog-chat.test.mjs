@@ -59,3 +59,48 @@ test('registered bolt links survive missing upstream catalog',()=>{
   assert.match(result.text,/preview|پیش‌نمایش/i);
  }
 });
+
+test('catalog answers preserve owner-approved Beta vs preview and explicitly distinguish regional variants',()=>{
+ const items=[
+  {kind:'module',title:'Reinforced Concrete Beam Ledge — Mechanics Preview',url:'',status:'Beta',engineeringReadiness:'BETA'},
+  {kind:'module',title:'Reinforced Concrete Beam Ledge — CSA',url:'',status:'Beta',engineeringReadiness:'BETA'},
+  {kind:'module',title:'Concrete Shear Wall — ACI 318-19',url:'',status:'Development Preview',engineeringReadiness:'VALIDATED'},
+  {kind:'module',title:'Concrete Shear Wall — CSA A23.3:19',url:'',status:'Beta',engineeringReadiness:'BETA'},
+  {kind:'module',title:'Wind Acceleration by Simiu & Miyata',url:'',status:'Development Preview',engineeringReadiness:'BETA'},
+  {kind:'module',title:'Canadian Column Base Plate Design Code',url:'',status:'Development Preview'},
+ ];
+ const ledge=answer('Do you have Beam Ledge CSA and US modules?',items);
+ assert.match(ledge.text,/Mechanics Preview · Beta/);
+ assert.match(ledge.text,/CSA · Beta/);
+ assert.match(ledge.text,/No explicitly US-labelled match/);
+ assert.deepEqual(ledge.links,[]);
+ const ca=answer('ماژول دیوار برشی بتن کانادا دارید؟',items);
+ assert.match(ca.text,/CSA A23.3:19 · Beta/);
+ assert.doesNotMatch(ca.text,/ACI/);
+ const englishCa=answer("Canadian concrete shear wall",items);
+ assert.match(englishCa.text,/CSA A23.3:19 · Beta/);
+ assert.doesNotMatch(englishCa.text,/ACI/);
+ assert.match(answer("Concrete shear wall Canadian code",items).text,/CSA A23.3:19 · Beta/);
+ const comparison=answer("Do you support both the Canadian and US concrete shear wall?",items);
+ assert.match(comparison.text,/ACI 318-19 · Development Preview/);
+ assert.match(comparison.text,/CSA A23.3:19 · Beta/);
+ const absentUS=answer("Concrete shear wall ACI 318-25",items);
+ assert.match(absentUS.text,/No catalog module matches the requested code edition/);
+ assert.doesNotMatch(absentUS.text,/ACI 318-19/);
+ const absentCA=answer("Concrete shear wall CSA A23.3:24",items);
+ assert.match(absentCA.text,/No catalog module matches the requested code edition/);
+ assert.doesNotMatch(absentCA.text,/CSA A23.3:19/);
+ assert.match(answer("Concrete shear wall ACI 318-19",items).text,/ACI 318-19 · Development Preview/);
+ assert.match(answer("Concrete shear wall CSA A23.3:19",items).text,/CSA A23.3:19 · Beta/);
+ const mixed=answer('Concrete shear wall ACI and CSA',items);
+ assert.match(mixed.text,/ACI 318-19 · Development Preview/);
+ assert.match(mixed.text,/CSA A23.3:19 · Beta/);
+ const crowded=answer("Concrete shear wall CSA and US",[
+  ...Array.from({length:7},(_,n)=>({kind:"module",title:"Concrete Shear Wall CSA variant "+n,status:"Development Preview",url:""})),
+  ...items
+ ]);
+ assert.match(crowded.text,/ACI 318-19 · Development Preview/);
+ assert.doesNotMatch(crowded.text,/No explicitly US-labelled/);
+ assert.match(answer('Wind Acceleration Simiu Miyata',items).text,/Development Preview/);
+ assert.match(answer('Can you run or certify a concrete column design?',items).text,/cannot run or certify/);
+});

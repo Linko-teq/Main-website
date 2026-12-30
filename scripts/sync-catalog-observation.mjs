@@ -5,7 +5,7 @@
  */
 import { pathToFileURL } from "node:url";
 import { createCatalogSynchronizer } from "../lib/unified-product-catalog.ts";
-import { catalogRevision, reconcileCatalogue } from "../lib/unified-product-reconciliation.ts";
+import { catalogRevision, hasVerifiedLiveCatalogSource, reconcileCatalogue } from "../lib/unified-product-reconciliation.ts";
 import { MODULE_READINESS_RECORDS } from "../lib/linkoteq-modules/readiness.ts";
 import { workbooks } from "../lib/workbooks/catalog.ts";
 import { verifiedEvidenceProducts } from "../lib/unified-product-evidence.ts";
@@ -22,7 +22,7 @@ export async function fetchDeployedCatalogRevision(endpoint="https://www.linkote
   if(!res.ok)throw Error("deployed_catalog_http_"+res.status);
   const revision=res.headers.get("x-linkoteq-catalog-revision");
   const body=await res.json();
-  if(!isRevision(revision)||body.schemaVersion!==1||body.synchronization!=="live"||body.cacheScope!=="shared"
+  if(!isRevision(revision)||!hasVerifiedLiveCatalogSource(body)
       ||body.revision!==revision||!Array.isArray(body.products)||catalogRevision(body.products)!==revision)
     throw Error("deployed_catalog_revision_unverified");
   return revision;

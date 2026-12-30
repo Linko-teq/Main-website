@@ -15,6 +15,23 @@ export type UnifiedCatalogProjection = CatalogProjection & {
   reconciliation: Reconciliation;
   cacheScope: "shared" | "process" | "none";
 };
+/**
+ * Verify a fresh successful source read, independently of cache durability.
+ * Owner decision 2026-12-26: process-local cache is sufficient for CAT-001
+ * live observation. It is NOT evidence of cross-instance LKG availability.
+ * Missing, stale or failed live reads always fail closed.
+ */
+export function hasVerifiedLiveCatalogSource(projection: Pick<UnifiedCatalogProjection,
+  "schemaVersion" | "synchronization" | "cacheScope" | "sourceRevision" | "lastSuccessfulSync" | "error" | "reconciliation">,
+  now = Date.now()): boolean {
+  const observed = typeof projection.lastSuccessfulSync === "string" ? Date.parse(projection.lastSuccessfulSync) : NaN;
+  return projection.schemaVersion === 1 && projection.synchronization === "live" &&
+    (projection.cacheScope === "process" || projection.cacheScope === "shared") &&
+    typeof projection.sourceRevision === "string" && /^[a-f0-9]{40}$/.test(projection.sourceRevision) &&
+    projection.error === null && projection.reconciliation?.upstreamComplete === true &&
+    Number.isFinite(observed) && observed <= now + 60_000 && observed >= now - 86_400_000;
+}
+
 /** Hash the semantic, allowlisted projection; timestamps, errors and input order do not change the revision. */
 export function catalogRevision(products: readonly CatalogProduct[]): string {
   const rows = products.map(p => [

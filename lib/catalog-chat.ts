@@ -38,6 +38,37 @@ export function answer(input:string, items:Item[], context="") {
   const fa=/[\u0600-\u06ff]/.test(input);
   const say=(en:string,ir:string)=>fa?ir:en;
   const q=normalize(input).split(" ").map(correct).join(" ");
+  // Regional requests must not conflate named standards or infer an unnamed
+  // regional edition from a related mechanics-only module.
+  const caRequested=/\b(csa|canada|canadian|nbcc)\b|کانادا/i.test(input);
+  const usRequested=/\bUS\b/.test(input)||/\b(usa|u\.s\.?|united states|american|aisc|aci|asce|nds|sdpws)\b|آمریکا|امریکا/i.test(input);
+  const geographyTerms=new Set(["canada","canadian","usa","us","united","states","american"]);
+  const codeTerms=new Set(["csa","nbcc","aisc","aci","asce","nds","sdpws"]);
+  const caTitle=(i:Item)=>/\b(csa|canadian|canada|nbcc)\b/i.test(i.title);
+  const usTitle=(i:Item)=>/\b(aisc|aci|asce|nds|sdpws|american|usa)\b/i.test(i.title);
+  const regionalComparison=caRequested&&usRequested;
+  // An explicit standard/edition request must match the contiguous code tokens
+  // in the catalog title. An unknown edition is not silently replaced by one
+  // from the catalog vocabulary.
+  const qTokens=q.split(" ");
+  const editionRequests:{code:string;edition:string[]}[]=[];
+  for(let i=0;i<qTokens.length;i++){
+    if(!codeTerms.has(qTokens[i])) continue;
+    const edition:string[]=[];
+    for(let j=i+1;j<qTokens.length&&edition.length<4&&/^[a-z]?\d+[a-z]?$/.test(qTokens[j]);j++) edition.push(qTokens[j]);
+    if(edition.length)editionRequests.push({code:qTokens[i],edition});
+  }
+  const editionTokens=new Set(editionRequests.flatMap(r=>r.edition));
+  const editionMatch=(i:Item)=>{
+    if(!editionRequests.length)return true;
+    const tokens=normalize(i.title).split(" ");
+    const relevant=editionRequests.filter(r=>tokens.includes(r.code));
+    if(relevant.length)return relevant.some(r=>tokens.some((token,index)=>token===r.code&&r.edition.every((part,n)=>tokens[index+n+1]===part)));
+    if(!regionalComparison)return false;
+    const caCode=(code:string)=>code==="csa"||code==="nbcc";
+    return (caTitle(i)&&!editionRequests.some(r=>caCode(r.code)))||
+      (usTitle(i)&&!editionRequests.some(r=>!caCode(r.code)));
+  };
   const kind=/excel|workbook|spreadsheet|اکسل/i.test(input)?"workbook":/tutorial|video|آموزش/i.test(input)?"tutorial":/article|blog|مقاله|وبلاگ/i.test(input)?"article":"";
   const words=q.split(" ").filter(w=>/^(snow|wind|seismic|earthquake|wood|beam|3d|section|concrete|column|wall|shear|base|plate|footing|slab|steel|weld|bolt|truss|foundation|roof|drift|anchor|retaining|masonry|punching|timber|joist|stair|bridge|connection|deck|rebar|reinforcement|sap2000|etabs)$/.test(w));
   const follow=kind||/access|link|standard|دسترسی|لینک|استاندارد/i.test(input);
@@ -53,8 +84,8 @@ export function answer(input:string, items:Item[], context="") {
     return reply(say("Sign in and request access. Approval is required.","وارد حساب شوید و درخواست دسترسی بدهید. تأیید لازم است."),[link("Request access","/customer-login")]);
   if(!kind && /drawing|pdf|نقشه/i.test(input) && /3d|model|مدل/i.test(input))
     return reply(say("Drawing conversion is in development. The beta 3D workspace is separate.","تبدیل نقشه در حال توسعه است. محیط مدل‌سازی سه‌بعدی بتا و جداگانه است."),[link("3D Model","/tools/3d-model"),link("Roadmap","/knowledge/ai-structural-engineering")]);
-  if(!kind && /calculate|solve|design my|محاسبه کن|طراحی کن/i.test(input))
-    return reply(say("I can locate tools but cannot run engineering checks.","می‌توانم ابزار پیدا کنم، اما محاسبه مهندسی اجرا نمی‌کنم."),[link("Tools","/tools")]);
+  if(!kind && /calculate|solve|design my|certif(?:y|ication|ied)|\brun\b.*\b(design|calculation|checks?)\b|محاسبه کن|طراحی کن|تأیید مهندسی|گواهی/i.test(input))
+    return reply(say("I can locate tools but cannot run or certify engineering checks.","می‌توانم ابزار پیدا کنم، اما محاسبه مهندسی اجرا یا تأیید نمی‌کنم."),[link("Tools","/tools")]);
   const all=!kind&&!topic&&/which tools|available tools|public tools|what tools|ابزارها|چه ابزار/i.test(input);
   const keys=topic?topic.split(" "):[];
   const matches=items.filter(i=>i.kind===(kind||"tool")).filter(i=>{
@@ -66,10 +97,12 @@ export function answer(input:string, items:Item[], context="") {
   if(!kind&&!all){
     const modules=items.filter(i=>i.kind==="module");
     const vocab=new Set(modules.flatMap(i=>normalize(i.title).split(" ")));
-    const terms=[...new Set([...keys,...q.split(" ").filter(w=>w.length>2&&vocab.has(w)&&!["the","and","design","preview","checks"].includes(w))])];
+    const terms=[...new Set([...keys,...q.split(" ").filter(w=>w.length>2&&vocab.has(w)&&!["the","and","design","preview","checks","can","how","you","have","what","which","does","will","about","want","need","please","support","both","module","tool","code"].includes(w))])]
+      .filter(w=>!editionTokens.has(w)&&!((caRequested||usRequested)&&geographyTerms.has(w))&&!(regionalComparison&&codeTerms.has(w)));
     let hits=modules.filter(i=>{
       const tokens=normalize(i.title).split(" ");
-      return terms.length>0 && terms.every(k=>tokens.includes(k));
+      return terms.length>0 && terms.every(k=>tokens.includes(k)) &&
+        (regionalComparison||(!caRequested||caTitle(i))&&(!usRequested||usTitle(i)))&&editionMatch(i);
     }).sort((a,b)=>Number(/bolted/i.test(a.title))-Number(/bolted/i.test(b.title)));
     if(keys.includes("bolt") && !keys.includes("wood") && hits.some(i=>/Steel Bolt Group/i.test(i.title))) hits=hits.filter(i=>!/^Bolted Wood/i.test(i.title));
     const isAllowedModuleUrl=(url:string)=>{
@@ -82,19 +115,34 @@ export function answer(input:string, items:Item[], context="") {
     const reviews=(rows:Item[])=>rows.flatMap(row=>
       !isDisabledModule(row) && isAllowedModuleUrl(row.url)
         ? [link(say("Open preview · ","مشاهده پیش‌نمایش · ")+row.title,row.url)] : []);
+    const beta=(row:Item)=>row.status==="Beta"&&row.engineeringReadiness!=="INCOMPLETE";
+    const named=(row:Item)=>row.title+" · "+(beta(row)?"Beta":"Development Preview");
+    const regionNote=(rows:Item[])=>regionalComparison
+      ? (rows.some(caTitle)?"":say(" No explicitly Canadian-labelled match."," گزینه‌ای با عنوان صریح کانادایی پیدا نشد."))+
+        (rows.some(usTitle)?"":say(" No explicitly US-labelled match; a mechanics preview is not evidence of a US edition."," گزینه‌ای با عنوان صریح آمریکایی پیدا نشد؛ پیش‌نمایش مکانیکی مدرک نسخه آمریکا نیست."))
+      : "";
     if(hits.length){
-      const shown=hits.slice(0,5);
+      const regionalFirst=regionalComparison
+        ? [hits.find(caTitle),hits.find(usTitle)].filter((item):item is Item=>Boolean(item))
+        : [];
+      const shown=[...new Set([...regionalFirst,...hits])].slice(0,5);
       const scope=hits.length===1&&hits[0].terms?" "+hits[0].terms:"";
       const disabledNote=shown.some(isDisabledModule)
         ? say(" Incomplete modules have calculations disabled until defects are resolved."," محاسبات ماژول‌های ناقص تا رفع اشکالات غیرفعال است.")
         : "";
-      return reply(say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ")+shown.map(i=>i.title).join(" · ")+scope+disabledNote+
+      const intro=shown.some(beta)
+        ? say("Catalog matches; Beta and Development Preview are not design approval: ","نتایج کاتالوگ؛ بتا و پیش‌نمایش به معنی تأیید طراحی نیست: ")
+        : say("Development Preview only. Proposed scope, not validated for design: ","پیش‌نمایش توسعه، بدون تأیید برای طراحی: ");
+      return reply(intro+shown.map(named).join(" · ")+scope+disabledNote+regionNote(shown)+
         (links.length?say(" Separate public resources below."," منابع عمومی جداگانه در پایین آمده‌اند."):""),[...reviews(shown),...links]);
     }
-    if(!links.length && keys.length>1 && !/\b(aisc|csa|aci|nds|asce|nbcc|\d+)\b/.test(q)){
+    if(editionRequests.length && !hits.length) return reply(say(
+      "No catalog module matches the requested code edition. Other tools are separate resources; check their scope.",
+      "ماژولی مطابق ویرایش درخواستی استاندارد پیدا نشد. ابزارهای دیگر منابع جداگانه‌اند؛ دامنه آن‌ها را بررسی کنید."),links);
+    if(!links.length && keys.length>1 && !caRequested && !usRequested && !/\b(aisc|csa|aci|nds|asce|nbcc|\d+)\b/.test(q)){
       const related=modules.map(m=>({...m,n:keys.filter(k=>normalize(m.title).split(" ").includes(k)).length}))
         .filter(m=>m.n>=Math.max(1,keys.length-1)).sort((a,b)=>b.n-a.n);
-      if(related.length) return reply(say("No exact match. Related development previews only: ","تطابق دقیق پیدا نشد. پیش‌نمایش‌های مرتبط: ")+related.slice(0,3).map(m=>m.title).join(" · "),reviews(related.slice(0,3)));
+      if(related.length) return reply(say("No exact match. Related catalog entries, not design approval: ","تطابق دقیق پیدا نشد. موارد مرتبط کاتالوگ، بدون تأیید طراحی: ")+related.slice(0,3).map(named).join(" · "),reviews(related.slice(0,3)));
     }
     if(!modules.length&&!links.length&&/wall|column|plate/.test(topic))
       return reply(say("Development Preview catalog unavailable. Availability unconfirmed.","فهرست پیش‌نمایش در دسترس نیست. وضعیت تأیید نشد."));
