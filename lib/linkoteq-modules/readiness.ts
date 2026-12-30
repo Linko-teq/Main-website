@@ -1874,6 +1874,31 @@ const RAW_RECORDS: readonly Omit<ModuleReadinessRecord, "route" | "lifecycleStat
       "Add automated calculation report export with custom building zone schedule tables.",
     ],
   },
+  {
+    slug: "primary-building-wind-loads",
+    title: "Primary Building Wind Loads",
+    category: "Loads",
+    engineeringReadiness: "BETA",
+    jurisdiction: "Canada",
+    codeEdition: "NBCC 2015 / NBCC 2020 Part 4, Cl. 4.1.7 (Static Procedure)",
+    supportedScope:
+      "Calculates specified external, internal, and net building wind pressures, along-wind base shear, overturning moment, and roof uplift for rectangular buildings per NBCC Part 4 Cl. 4.1.7 Static Procedure.",
+    engineFiles: ["lib/linkoteq-modules/primary-building-wind-loads.ts"],
+    engineBlobSha: "ce3977789dd3ee5ce2c5c1b44412ae885b6f3966",
+    testSuite: "tests/linkoteq-modules-primary-building-wind-loads.test.ts",
+    testEvidence:
+      "8/8 native Node tests passed (2026-12-30); hand-verified NBCC Cl. 4.1.7 static procedure benchmarks across open/rough terrain, ULS/SLS, Iw categories, H/D Cp interpolation, dynamic procedure eligibility warning, and strict input boundaries; strict engine TypeScript check passed.",
+    limitations: [
+      "Does not perform NBCC Dynamic Procedure (Cl. 4.1.7.8) or torsional/partial wind loading cases (Cl. 4.1.7.9).",
+      "Does not compute cladding and components (C&C) local corner/edge pressures; private source workbook parity unverified.",
+      "Development Preview; licensed Canadian Professional Engineer (P.Eng.) review required prior to construction.",
+    ],
+    knownDefects: [],
+    pendingCorrectiveWork: [
+      "Add NBCC Cl. 4.1.7.9 partial/torsional wind load cases and sloped roof Cp tables.",
+      "Verify direct workbook parity once private workbook source rights are cleared.",
+    ],
+  },
 ];
 
 export const MODULE_READINESS_RECORDS: readonly ModuleReadinessRecord[] = RAW_RECORDS.map((record) => ({

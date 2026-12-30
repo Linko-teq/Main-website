@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Primary Building Wind Loads Application Diagram">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f6fc"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="bldgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="url(#skyGrad)"/>
+  <rect x="0" y="520" width="1200" height="155" fill="#e2e8f0"/>
+  <line x1="0" y1="520" x2="1200" y2="520" stroke="#64748b" stroke-width="3"/>
+
+  <!-- Header Banner -->
+  <rect x="40" y="28" width="1120" height="76" rx="12" fill="#0f172a" opacity="0.94"/>
+  <text x="72" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">Primary Building Wind Loads — NBCC Part 4 Cl. 4.1.7 Static Procedure</text>
+  <text x="72" y="88" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#cbd5e1">External &amp; Internal Pressures (p = Iw · q · Ce · Ct · Cg · Cp), Along-Wind Base Shear, Overturning Moment &amp; Roof Uplift</text>
+
+  <!-- Main Building Elevation -->
+  <rect x="430" y="260" width="340" height="260" fill="url(#bldgGrad)" stroke="#0f172a" stroke-width="3"/>
+  <!-- Structural grid lines -->
+  <line x1="515" y1="260" x2="515" y2="520" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="600" y1="260" x2="600" y2="520" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="685" y1="260" x2="685" y2="520" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="430" y1="346" x2="770" y2="346" stroke="#475569" stroke-width="1.5"/>
+  <line x1="430" y1="433" x2="770" y2="433" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Internal Pressure Label -->
+  <rect x="485" y="366" width="230" height="50" rx="8" fill="#0f172a" opacity="0.85"/>
+  <text x="600" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fde047">Internal Pressure pi</text>
+  <text x="600" y="406" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e2e8f0">Cpi (Cat 1 / Cat 2 / Cat 3)</text>
+
+  <!-- Windward Pressure Arrows (Left -> Right) -->
+  <line x1="250" y1="295" x2="415" y2="295" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <line x1="270" y1="355" x2="415" y2="355" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <line x1="290" y1="415" x2="415" y2="415" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <line x1="305" y1="475" x2="415" y2="475" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <polygon points="250,295 415,295 415,495 305,495" fill="#3b82f6" opacity="0.16"/>
+
+  <!-- Leeward Suction Arrows (Rightward away from wall) -->
+  <line x1="785" y1="310" x2="905" y2="310" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
+  <line x1="785" y1="390" x2="905" y2="390" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
+  <line x1="785" y1="470" x2="905" y2="470" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
+  <rect x="785" y="290" width="120" height="200" fill="#ef4444" opacity="0.14"/>
+
+  <!-- Roof Uplift Arrows (Upward) -->
+  <line x1="485" y1="248" x2="485" y2="168" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
+  <line x1="560" y1="248" x2="560" y2="178" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)"/>
+  <line x1="640" y1="248" x2="640" y2="195" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+  <line x1="715" y1="248" x2="715" y2="195" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Callout Cards -->
+  <rect x="44" y="275" width="188" height="92" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="60" y="303" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Windward Wall</text>
+  <text x="60" y="326" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Positive pressure (+Cp)</text>
+  <text x="60" y="348" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Ce(z) profile, z = H &amp; H/2</text>
+
+  <rect x="936" y="275" width="220" height="92" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="952" y="303" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#991b1b">Leeward Suction</text>
+  <text x="952" y="326" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Uniform suction (-Cp)</text>
+  <text x="952" y="348" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Evaluated at Ce(H/2)</text>
+
+  <rect x="455" y="118" width="290" height="36" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="600" y="141" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#991b1b">Roof Uplift Suction (-1.0 / -0.5 to -0.7)</text>
+
+  <!-- Bottom Summary Cards -->
+  <rect x="44" y="550" width="350" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="578" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1. Exposure &amp; Importance</text>
+  <text x="64" y="602" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Open / Rough terrain Ce(h) per Cl. 4.1.7.3(5)</text>
+  <text x="64" y="624" font-family="system-ui, sans-serif" font-size="13" fill="#475569">ULS (Iw = 0.80–1.25) &amp; SLS (Iw = 0.75)</text>
+
+  <rect x="425" y="550" width="350" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="445" y="578" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">2. Net Surface Pressures</text>
+  <text x="445" y="602" font-family="system-ui, sans-serif" font-size="13" fill="#475569">p_net = p_ext - p_int for +Cpi and -Cpi</text>
+  <text x="445" y="624" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Windward, leeward, side walls &amp; roof zones</text>
+
+  <rect x="806" y="550" width="350" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="826" y="578" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">3. Global Lateral &amp; Uplift</text>
+  <text x="826" y="602" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Base shear VW, overturning moment MOT</text>
+  <text x="826" y="624" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Factored ULS (1.4W) &amp; Cl. 4.1.7.2 check</text>
+</svg>
