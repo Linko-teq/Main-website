@@ -11,6 +11,7 @@ import {
 import { sources } from "./funding-sources.ts";
 import type { Dashboard } from "./fundraising.ts";
 
+import { story, type Facts } from "./investor-story.ts";
 export type Candidate = {
   name: string;
   url: string;
@@ -98,6 +99,7 @@ export function prepare(
   dashboard: Dashboard,
   fa: boolean,
   live: Candidate[] = [],
+  facts: Facts = {},
 ) {
   const t = (a: string, b: string) => (fa ? b : a);
   const report = dashboard.report;
@@ -232,18 +234,8 @@ export function prepare(
   ]
     .filter(Boolean)
     .join("\n");
-  const chunks = (d.pitch || "")
-    .split(/\n+/)
-    .map((x) => x.trim())
-    .filter(Boolean);
-  const line = (re: RegExp, otherwise: string) =>
-    chunks.find((x) => re.test(x))?.slice(0, 400) || otherwise;
-  const objective =
-    d.goal ||
-    t(
-      "Define the round, amount and milestone.",
-      "مرحله، مبلغ و هدف دور را تعیین کنید.",
-    );
+  const { frames, needs } = story(inputs, dashboard, fa, facts);
+  const objective = d.goal || frames[9].point;
   const draft: Draft = {};
   const put = (key: string, v: string) => {
     if (v && (!d[key]?.trim() || d[key] === d["generated_" + key])) {
@@ -251,121 +243,10 @@ export function prepare(
       draft["generated_" + key] = v;
     }
   };
-  const title = fa
-    ? [
-        "هدف لینکوتک",
-        "مسئله مهندس",
-        "راهکار",
-        "چرا اکنون",
-        "بازار",
-        "رقبا",
-        "نمایش محصول",
-        "شواهد استفاده",
-        "تیم",
-        "جذب سرمایه",
-      ]
-    : [
-        "Linkoteq",
-        "Buyer problem",
-        "Solution",
-        "Timing",
-        "Market",
-        "Competition",
-        "Demo",
-        "Usage evidence",
-        "Team",
-        "Financing",
-      ];
-  const points = [
-    chunks[0]?.slice(0, 320) ||
-      t(
-        "Engineering tools for structural design teams.",
-        "ابزارهای مهندسی برای تیم‌های طراحی سازه.",
-      ),
-    line(
-      /problem|pain|مسئله|مشکل/i,
-      t(
-        "Measure time spent re-entering structural data.",
-        "زمان ورود دوباره داده‌های سازه را اندازه بگیرید.",
-      ),
-    ),
-    line(
-      /solution|راهکار/i,
-      t(
-        "Demonstrate one verified workflow from model to review.",
-        "یک گردش کار تأییدشده از مدل تا بازبینی را نشان دهید.",
-      ),
-    ),
-    line(
-      /why now|چرا اکنون/i,
-      t(
-        "Supply a dated change in buyer demand.",
-        "تغییر تقاضای خریدار را با تاریخ مستند کنید.",
-      ),
-    ),
-    line(
-      /market|بازار/i,
-      t(
-        "Addressable firms × annual contract value.",
-        "تعداد شرکت‌های هدف × مبلغ قرارداد سالانه.",
-      ),
-    ),
-    line(
-      /compet|رقیب|رقبا/i,
-      t(
-        "Compare manual work and current alternatives on the same project.",
-        "فرایند دستی و ابزار موجود را روی یک پروژه مقایسه کنید.",
-      ),
-    ),
-    line(
-      /demo|نمایش/i,
-      t(
-        "Show inputs, output and engineer review.",
-        "ورودی، خروجی و بازبینی مهندس را نشان دهید.",
-      ),
-    ),
-    fresh
-      ? t(
-          "Weekly GA4, not paying customers",
-          "داده هفتگی GA4، مستقل از مشتری پرداخت‌کننده",
-        )
-      : traffic,
-    line(
-      /team|founder|تیم|بنیان/i,
-      t(
-        "Add founder experience and evidence.",
-        "تجربه بنیان‌گذاران را مستند کنید.",
-      ),
-    ),
-    objective,
-  ];
-  points.forEach((p, i) => {
-    if (
-      ["", "title", "proof", "notes"].some((s) => {
-        const k = "slide" + i + s;
-        return d[k]?.trim() && d[k] !== d["generated_" + k];
-      })
-    )
-      return;
-    put("slide" + i + "title", title[i]);
-    put("slide" + i, p);
-    put(
-      "slide" + i + "proof",
-      i === 7
-        ? analytics
-        : i === 9 && model
-          ? money(+inputs.raise)
-          : d.source || t("Draft · verify", "پیش‌نویس · نیازمند بررسی"),
-    );
-    put(
-      "slide" + i + "notes",
-      i === 7
-        ? t("Do not infer revenue.", "درآمد از بازدید قابل استنتاج نیست.")
-        : t(
-            "Check sources before sharing.",
-            "منابع را پیش از ارائه بررسی کنید.",
-          ),
-    );
+  const points = frames.map((x) => x.point);
+  frames.forEach((frame, i) => {
+    for (const [key, v] of Object.entries(frame))
+      put("slide" + i + (key === "point" ? "" : key), v);
   });
   const plan = [
     priorities,
@@ -454,6 +335,7 @@ export function prepare(
   });
   return {
     draft,
+    needs,
     sections,
     model,
     summary,

@@ -15,6 +15,7 @@ import {
 } from "@/lib/command-center/accounting/investor-kit";
 import { sources } from "@/lib/command-center/accounting/funding-sources";
 import { download, extract, deck } from "./fundraisingFiles";
+import { validFrames } from "@/lib/command-center/accounting/investor-story";
 import InvestorRun from "./InvestorRun";
 import { researchItems } from "@/lib/command-center/accounting/run-investor";
 import css from "./fundraising.module.css";
@@ -479,6 +480,54 @@ export default function InvestorStudio({
         </small>
       </header>
       <div role="status">{busy ? t("Working…", "در حال اجرا…") : msg}</div>
+      <details className={css.runBox}>
+        <summary>
+          {t(
+            "Investor facts · complete before running",
+            "اطلاعات جذب سرمایه · پیش از اجرا تکمیل کنید",
+          )}
+        </summary>
+        <fieldset disabled={busy || running}>
+          {field(
+            "teamBio",
+            t(
+              "Team, roles and track record (25–210 characters)",
+              "تیم، نقش‌ها و سابقه (۲۵ تا ۲۱۰ نویسه)",
+            ),
+            "long",
+          )}
+          {field(
+            "teamRef",
+            t(
+              "Shareable team source (6–150 characters)",
+              "منبع قابل ارائه برای تیم (۶ تا ۱۵۰ نویسه)",
+            ),
+          )}
+          {field(
+            "roundStage",
+            t("Round stage (3–40 characters)", "مرحله جذب (۳ تا ۴۰ نویسه)"),
+          )}
+          {field("raise", t("Target CAD", "مبلغ هدف به دلار کانادا"), "number")}
+          {field(
+            "fundUse",
+            t("Use of funds (10–100 characters)", "محل مصرف (۱۰ تا ۱۰۰ نویسه)"),
+          )}
+          {field(
+            "roundTarget",
+            t(
+              "Numeric milestone with timing (10–110 characters)",
+              "هدف عددی و زمان تحقق (۱۰ تا ۱۱۰ نویسه)",
+            ),
+          )}
+          {field(
+            "modelRef",
+            t(
+              "Basis for Finance inputs (6–105 characters)",
+              "مبنای فرض‌های بخش مالی (۶ تا ۱۰۵ نویسه)",
+            ),
+          )}
+        </fieldset>
+      </details>
       <InvestorRun
         token={token}
         current={d}
@@ -654,11 +703,21 @@ export default function InvestorStudio({
                     );
                   }
                 }),
-              !slides.some((s) => s.point.trim()),
+              board
+                ? !slides.some((s) => s.point.trim())
+                : !validFrames(slides),
             )}
             <strong>
               {slides.filter((s) => s.point.trim()).length} / {slides.length}
             </strong>
+            {!board && !validFrames(slides) && (
+              <p>
+                {t(
+                  "Complete each title, message, evidence and note. Replace placeholders. Limits are 82, 300, 285 and 4000 characters.",
+                  "عنوان، پیام، شواهد و یادداشت هر اسلاید را تکمیل و متن‌های راهنما را حذف کنید. سقف نویسه‌ها به ترتیب ۸۲، ۳۰۰، ۲۸۵ و ۴۰۰۰ است.",
+                )}
+              </p>
+            )}
             {slides.map((s, i) => (
               <details key={pre + i}>
                 <summary>
