@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {stages,type Dashboard,type Entry,type Prospect} from "@/lib/command-center/accounting/fundraising";
+import InvestorStudio from "./InvestorStudio";
 import css from "./fundraising.module.css";
 
 const blank:Prospect={firm:"",stage:"research",action:"",due:""};
@@ -8,6 +9,7 @@ const path="/api/admin/access-manager/accounting/fundraising";
 export default function Fundraising({token,language}:{token:string;language:"en"|"fa"}){
  const fa=language==="fa";
  const t=(en:string,per:string)=>fa?per:en;
+ const [studio,setStudio]=useState(false);
  const [data,setData]=useState<Dashboard|null>(null);
  const [lead,setLead]=useState<Prospect|Entry>(blank);
  const [error,setError]=useState(0);
@@ -40,6 +42,12 @@ export default function Fundraising({token,language}:{token:string;language:"en"
  return <section className={css.panel} dir={fa?"rtl":"ltr"} aria-busy={busy}>
    <div className={css.line}><h3>{t("Fundraising","جذب سرمایه‌گذار")}</h3>
    <button type="button" disabled={busy} onClick={()=>refresh(n=>n+1)}>{t("Refresh","به‌روزرسانی")}</button></div>
+   <nav className={css.line}>
+   <button type="button" aria-pressed={!studio} onClick={()=>setStudio(false)}>{t("Pipeline & weekly reviews","پیگیری و مرور هفتگی")}</button>
+   <button type="button" aria-pressed={studio} onClick={()=>setStudio(true)}>{t("GPT-11 · Pitch, finance & investors","GPT-11 · ارائه، مالی و سرمایه‌گذاران")}</button>
+   </nav>
+   <div hidden={!studio}><InvestorStudio token={token} fa={fa} active={studio} dashboard={data} addFirm={(firm,action)=>{if(lead.firm&&!window.confirm(t("Replace unsaved lead?","پیش‌نویس مؤسسه جایگزین شود؟")))return;setLead({...blank,firm,action});setStudio(false)}}/></div>
+   <div hidden={studio}>
    {error!==0&&<p role="alert">{error} · {error===409?t("Refresh and check for duplicate firms or changes.","اطلاعات را تازه کنید و نام تکراری یا تغییرات هم‌زمان را بررسی کنید."):t("Check owner access or storage. Refresh before retrying.","دسترسی مالک و ذخیره‌سازی را بررسی و پیش از تلاش مجدد صفحه را تازه کنید.")}</p>}
    {data&&<>
      <h4>{t("Weekly review","مرور هفتگی")} · <bdi>{data.week}</bdi></h4>
@@ -73,5 +81,5 @@ export default function Fundraising({token,language}:{token:string;language:"en"
        </article>)}
      </>}
    </>}
- </section>
+ </div></section>
 }
