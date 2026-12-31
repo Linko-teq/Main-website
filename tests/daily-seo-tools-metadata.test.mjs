@@ -128,3 +128,43 @@ test("public hub, contact, news, and cable-tray pages emit safe truthful JSON-LD
   assert.ok(workbooks.includes("numberOfItems: workbooks.length"), "/learning/workbooks must derive count from live catalog");
 });
 
+test("all workbook titles and summaries are unique across base and additional catalogs", () => {
+  for (const file of ["lib/workbooks/catalog.ts", "lib/workbooks/additional-workbooks.ts"]) {
+    const src = read(file);
+    const summaries = [...src.matchAll(/summary:\s*(?:"([^"]+)"|'([^']+)')/g)].map((m) => (m[1] ?? m[2]).trim().toLowerCase());
+    const titles = [...src.matchAll(/title:\s*(?:"([^"]+)"|'([^']+)')/g)].map((m) => (m[1] ?? m[2]).trim().toLowerCase());
+    assert.ok(summaries.length > 0, `${file} must expose workbook summaries`);
+    assert.equal(new Set(summaries).size, summaries.length, `${file} contains duplicate workbook summary text`);
+    assert.equal(new Set(titles).size, titles.length, `${file} contains duplicate workbook title text`);
+  }
+  const combinedSummaries = [
+    ...read("lib/workbooks/catalog.ts").matchAll(/summary:\s*(?:"([^"]+)"|'([^']+)')/g),
+    ...read("lib/workbooks/additional-workbooks.ts").matchAll(/summary:\s*(?:"([^"]+)"|'([^']+)')/g),
+  ].map((m) => (m[1] ?? m[2]).trim().toLowerCase());
+  assert.equal(new Set(combinedSummaries).size, combinedSummaries.length, "Combined workbook catalog contains duplicate summaries");
+});
+
+test("published learning resources and knowledge routes emit complete Twitter metadata and escaped JSON-LD", () => {
+  const resourcePage = read("app/learning/resources/[id]/page.tsx");
+  for (const token of [
+    "siteName: 'Linkoteq'",
+    "twitter: {",
+    "card: 'summary'",
+    "'@type': 'BreadcrumbList'",
+    ".replace(/</g, '\\\\u003c')",
+  ]) {
+    assert.ok(resourcePage.includes(token), `app/learning/resources/[id]/page.tsx missing ${token}`);
+  }
+  assert.doesNotMatch(resourcePage, /aggregateRating|reviewCount|"offers"|priceCurrency/i);
+
+  const knowledgePage = read("app/knowledge/[slug]/page.tsx");
+  for (const token of [
+    'siteName:"Linkoteq"',
+    'type:"website"',
+    'twitter:{card:"summary_large_image",title:aiOgTitle,description,images:[hero]}',
+    'twitter: { card: "summary", title: pageTitle, description: pageDescription }',
+    '.replace(/</g,"\\\\u003c")',
+  ]) {
+    assert.ok(knowledgePage.includes(token), `app/knowledge/[slug]/page.tsx missing ${token}`);
+  }
+});
