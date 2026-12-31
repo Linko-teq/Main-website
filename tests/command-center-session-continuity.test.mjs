@@ -6,17 +6,18 @@ import ts from 'typescript';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 
-function harness(){
+function harness(dedicated=false){
+ let options;const saved=new Map([['linkoteq.cc.owner-mode','1']]);
  const effects=[],values=[],changes=[],requests=[];
  let index=0,listener,disposed=false;
  const session=(id='owner',token='valid')=>({user:{id},access_token:token});
  const client={auth:{onAuthStateChange(fn){listener=fn;return {data:{subscription:{unsubscribe(){disposed=true;}}}};},getSession:async()=>({data:{session:session()}})}};
  const code=ts.transpileModule(fs.readFileSync('app/admin/access-manager/page.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
- const ctx={exports:{},process:{env:{NEXT_PUBLIC_SUPABASE_URL:'https://example.test',NEXT_PUBLIC_SUPABASE_ANON_KEY:'public'}},fetch:(url,options)=>new Promise(resolve=>requests.push({url,options,resolve})),require:name=>name==='react'?{useState(value){const slot=index++;values[slot]=value;return [value,next=>{values[slot]=next;changes.push({slot,value:next});}];},useRef(value){return {current:value};},useLayoutEffect(){},useEffect(fn){effects.push(fn);}}:name==='react/jsx-runtime'?require(name):name==='@supabase/supabase-js'?{createClient:()=>client}:name.includes('tool-access/catalog')?{ENGINEERING_TOOLS:[]}:{default:()=>null}};
+ const ctx={...(dedicated?{window:{},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)}}:{}),exports:{},process:{env:{NEXT_PUBLIC_SUPABASE_URL:'https://example.test',NEXT_PUBLIC_SUPABASE_ANON_KEY:'public'}},fetch:(url,options)=>new Promise(resolve=>requests.push({url,options,resolve})),require:name=>name==='react'?{useState(value){const slot=index++;values[slot]=value;return [value,next=>{values[slot]=next;changes.push({slot,value:next});}];},useRef(value){return {current:value};},useLayoutEffect(){},useEffect(fn){effects.push(fn);}}:name==='react/jsx-runtime'?require(name):name==='@supabase/supabase-js'?{createClient:(_url,_key,o)=>{options=o;return client;}}:name.includes('tool-access/catalog')?{ENGINEERING_TOOLS:[]}:{default:()=>null}};
  vm.runInNewContext(code,ctx);ctx.exports.default();const cleanup=effects[1]();
  const settle=()=>new Promise(resolve=>setImmediate(resolve));
  const respond=async(status=200,role='owner',request=requests.at(-1))=>{request.resolve({status,ok:status===200,json:async()=>({role})});await settle();};
- return {session,values,changes,requests,settle,respond,cleanup,emit:(event,value)=>listener(event,value),get disposed(){return disposed;}};
+ return {options,saved,session,values,changes,requests,settle,respond,cleanup,emit:(event,value)=>listener(event,value),get disposed(){return disposed;}};
 }
 
 test('returning from mobile file selection preserves the mounted workspace while rechecking access',async()=>{
@@ -43,4 +44,16 @@ test('a pending successful recheck cannot restore access after sign-out or unmou
  h.emit('SIGNED_OUT',null);await h.respond(200,'owner',pending);assert.equal(h.values[2],'denied');assert.equal(h.values[3],'');
  h.emit('SIGNED_IN',h.session());const last=h.requests.at(-1);h.cleanup();const before=h.changes.length;
  await h.respond(200,'owner',last);assert.equal(h.changes.length,before);assert(h.disposed);
+});
+
+test("owner mode has separate storage, rejects employee access and remembers only verified owner",async()=>{
+ const h=harness(true);await h.settle();
+ assert.equal(h.options.auth.storageKey,"linkoteq.cc.owner-session.v1");
+ assert.equal(h.options.auth.autoRefreshToken,true);
+ await h.respond(200,"employee");assert.equal(h.values[2],"denied");
+ assert.equal(h.saved.has("linkoteq.cc.owner-hint"),false);
+ h.emit("SIGNED_IN",{access_token:"valid",user:{id:"owner",email:"owner@example.org",email_confirmed_at:"2026-01-01"}});
+ await h.respond();assert.equal(h.values[2],"allowed");
+ assert.equal(h.saved.get("linkoteq.cc.owner-hint"),"owner@example.org");
+ h.emit("SIGNED_OUT",null);assert.equal(h.values[3],"");
 });
