@@ -56,7 +56,7 @@ test("owner scoped version storage and immutable grants",()=>{
 test("editable deck keeps XML escaping, count and separate speaker notes",async()=>{
  const {buildDeck}=await import("../app/admin/access-manager/fundraisingFiles.ts")
  const {unzipSync,strFromU8}=await import("fflate")
- for(const count of [6,10]){
+ for(const count of [6,12]){
  const bytes=await buildDeck(Array.from({length:count},(_,i)=>({title:"ارائه "+i,point:"A & <B>",proof:"CAD",notes:"Internal "+i})),true,count===6)
  const parts=unzipSync(bytes)
  assert.equal(Object.keys(parts).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).length,count)
