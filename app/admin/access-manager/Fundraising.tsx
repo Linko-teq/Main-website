@@ -46,7 +46,7 @@ export default function Fundraising({token,language}:{token:string;language:"en"
    <button type="button" aria-pressed={!studio} onClick={()=>setStudio(false)}>{t("Pipeline & weekly reviews","پیگیری و مرور هفتگی")}</button>
    <button type="button" aria-pressed={studio} onClick={()=>setStudio(true)}>{t("GPT-11 · Pitch, finance & investors","GPT-11 · ارائه، مالی و سرمایه‌گذاران")}</button>
    </nav>
-   <div hidden={!studio}><InvestorStudio token={token} fa={fa} active={studio} dashboard={data} addFirm={(firm,action)=>{if(lead.firm&&!window.confirm(t("Replace unsaved lead?","پیش‌نویس مؤسسه جایگزین شود؟")))return;setLead({...blank,firm,action});setStudio(false)}}/></div>
+   <div hidden={!studio}><InvestorStudio updateDashboard={setData} token={token} fa={fa} active={studio} dashboard={data} addFirm={(firm,action)=>{if(lead.firm&&!window.confirm(t("Replace unsaved lead?","پیش‌نویس مؤسسه جایگزین شود؟")))return;setLead({...blank,firm,action});setStudio(false)}}/></div>
    <div hidden={studio}>
    {error!==0&&<p role="alert">{error} · {error===409?t("Refresh and check for duplicate firms or changes.","اطلاعات را تازه کنید و نام تکراری یا تغییرات هم‌زمان را بررسی کنید."):t("Check owner access or storage. Refresh before retrying.","دسترسی مالک و ذخیره‌سازی را بررسی و پیش از تلاش مجدد صفحه را تازه کنید.")}</p>}
    {data&&<>

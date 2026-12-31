@@ -15,6 +15,65 @@ import { englishCopy } from "./translations";
 type Survey = { id:string; created_at:string; full_name:string|null; company_name:string|null; email:string|null; phone:string|null; response:unknown };
 type Result = {responses:Survey[];total:number;page:number};
 const sections = ["Owner Approval Inbox","Structural Core","Operations","Customer Discovery","Timesheet","Accounting","Weblog","Beta Access","Starter & Pro & Company","Pro Rewards"] as const;
+const ownerModeKey="linkoteq.cc.owner-mode";
+const ownerHintKey="linkoteq.cc.owner-hint";
+let ownerClient:ReturnType<typeof createClient>|undefined;
+function dedicatedClient(url:string,key:string){
+ return ownerClient??=createClient(url,key,{auth:{
+  storageKey:"linkoteq.cc.owner-session.v1",persistSession:true,autoRefreshToken:true,
+  flowType:"pkce",detectSessionInUrl:()=>false
+ }});
+}
+function switchMode(enabled:boolean){
+ try{
+  if(enabled)localStorage.setItem(ownerModeKey,"1");
+  else localStorage.removeItem(ownerModeKey);
+  location.replace("/admin/access-manager");
+ }catch{window.alert("Browser storage is required for separate sign-in.");}
+}
+function OwnerLogin(){
+ const [email,setEmail]=useState("");
+ const [google,setGoogle]=useState(false);
+ const [message,setMessage]=useState("");
+ const [busy,setBusy]=useState(false);
+ useEffect(()=>{
+  try{setEmail(localStorage.getItem(ownerHintKey)||"");}catch{}
+  const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if(!url||!key)return;
+  const controller=new AbortController();
+  void fetch(url+"/auth/v1/settings",{headers:{apikey:key},signal:controller.signal})
+   .then(r=>r.ok?r.json():null).then(data=>setGoogle(data?.external?.google===true)).catch(()=>{});
+  return ()=>controller.abort();
+ },[]);
+ async function login(password?:string){
+  if(!ownerClient||busy)return;
+  setBusy(true);setMessage("");
+  try{
+   const result=password===undefined
+    ?await ownerClient.auth.signInWithOAuth({provider:"google",options:{
+      redirectTo:location.origin+"/admin/access-manager",
+      queryParams:email.trim()?{login_hint:email.trim()}:{prompt:"select_account"}}})
+    :await ownerClient.auth.signInWithPassword({email:email.trim(),password});
+   if(result.error)throw result.error;
+  }catch{setMessage("Sign-in failed. Check your account and try again.");}
+  finally{setBusy(false);}
+ }
+ return <form onSubmit={event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const password=String(new FormData(form).get("password")??"");
+  form.reset();void login(password);
+ }}>
+  <h2>Command Center owner sign-in</h2>
+  <p>Use a trusted browser. Signing out of the public site leaves this session open. Sign out here to end it.</p>
+  <label>Owner email <input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)}/></label>
+  <label>Password <input type="password" name="password" autoComplete="current-password" required/></label>
+  <button disabled={busy}>Sign in as owner</button>
+  {google&&<button disabled={busy} type="button" onClick={()=>void login()}>Continue with Google</button>}
+  {message&&<p role="alert">{message}</p>}
+ </form>;
+}
+
 export default function AccessManager() {
  const [language,setLanguage]=useState<"en"|"fa">("en");
  const localeRoot=useRef<HTMLElement|null>(null);
@@ -25,6 +84,17 @@ export default function AccessManager() {
  const [state,setState]=useState<"loading"|"denied"|"allowed"|"error">("loading");
  const [token,setToken]=useState("");
  const [owner,setOwner]=useState(false);
+ const [separate,setSeparate]=useState(false);
+ const [wrongAccount,setWrongAccount]=useState(false);
+ async function leaveOwner(){
+  if(!ownerClient)return;
+  try{
+   const {error}=await ownerClient.auth.signOut({scope:"local"});
+   if(error)throw error;
+   localStorage.removeItem(ownerHintKey);
+   switchMode(false);
+  }catch{window.alert("Sign-out could not be confirmed. Please retry.");}
+ }
  const [accountingInitial,setAccountingInitial]=useState(0);
  const [data,setData]=useState<Result|null>(null);
  const [page,setPage]=useState(0);
@@ -156,8 +226,13 @@ export default function AccessManager() {
   let live=true,revision=0,verifiedUserId:string|undefined;
   const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if(!url||!key){setState("error");return;}
-  const auth=createClient(url,key);
-  async function check(session:{access_token:string;user:{id:string}}|null){
+  let dedicated=false;
+  if(typeof window!=="undefined"){
+   try{dedicated=localStorage.getItem(ownerModeKey)==="1";}catch{setState("error");return;}
+  }
+  setSeparate(dedicated);
+  const auth=dedicated?dedicatedClient(url,key):createClient(url,key);
+  async function check(session:{access_token:string;user:{id:string;email?:string;email_confirmed_at?:string}}|null){
    if(!live)return;
    const current=++revision;
    // Mobile file pickers blur/refocus the tab, which can emit SIGNED_IN again.
@@ -166,15 +241,22 @@ export default function AccessManager() {
    if(!session||session.user.id!==verifiedUserId){
     verifiedUserId=undefined;setState(session?"loading":"denied");setToken("");setOwner(false);
    }
-   if(!session)return;
+   if(!session){setWrongAccount(false);return;}
    try{
     // Identity and current scoped grants are always checked by the server.
     const response=await fetch("/api/admin/access-manager/me",{headers:{Authorization:"Bearer "+session.access_token},cache:"no-store"});
     if(!live||current!==revision)return;
-    if(response.status===401||response.status===403){verifiedUserId=undefined;setToken("");setOwner(false);setState("denied");return;}
+    if(response.status===401||response.status===403){setWrongAccount(dedicated&&response.status===403);verifiedUserId=undefined;setToken("");setOwner(false);setState("denied");return;}
     if(!response.ok)throw Error("access_unavailable");
     const access=await response.json();if(!live||current!==revision)return;
     if(!['owner','employee'].includes(access.role))throw Error("access_unavailable");
+    if(dedicated){
+     if(access.role!=="owner"||!session.user.email_confirmed_at){
+      verifiedUserId=undefined;setToken("");setOwner(false);setWrongAccount(true);setState("denied");return;
+     }
+     if(session.user.email)try{localStorage.setItem(ownerHintKey,session.user.email);}catch{}
+     setWrongAccount(false);
+    }
     verifiedUserId=session.user.id;
     setOwner(access.role==='owner');setToken(session.access_token);setState("allowed");
    }catch{if(live&&current===revision){verifiedUserId=undefined;setToken("");setOwner(false);setState("error");}}
@@ -234,7 +316,10 @@ export default function AccessManager() {
  return <main ref={localeRoot} data-command-center-language-root className={"authShell "+(section==="Accounting"?styles.accountingShell:"")} lang={language} dir={language==="fa"?"rtl":"ltr"} style={{padding:"0 16px 32px"}}><section className={"authCard "+(section==="Accounting"?styles.accountingCard:"")} style={{maxWidth:1240,width:"100%"}}>
  <a href="/">← Linkoteq</a>{!(state==="allowed"&&section==="Operations")&&<><span className="eyebrow">Administration</span><h1>Linkoteq Command Center</h1></>}
  {state==="loading"&&<p role="status">Checking Command Center access…</p>}
- {state==="denied"&&<p role="alert">You don't have access to this page. <a href="/customer-login">Sign in</a></p>}
+ {!separate&&state!=="loading"&&<button type="button" onClick={()=>switchMode(true)}>Use separate owner sign-in</button>}
+ {state==="denied"&&!separate&&<p role="alert">You don't have access to this page. <a href="/customer-login">Sign in</a></p>}
+ {separate&&state==="denied"&&(wrongAccount?<p role="alert">A verified owner account is required.</p>:<OwnerLogin/>)}
+ {separate&&state!=="loading"&&<button type="button" onClick={()=>void leaveOwner()}>{state==="allowed"?"Sign out of Command Center and forget owner":"Return to website account and forget owner"}</button>}
  {state==="error"&&<p role="alert">Unable to verify access. Please try again later.</p>}
  {state==="allowed"&&!owner&&<OperationsWorkspace token={token} employee language={language} onLanguageChange={chooseLanguage} />}
  {state==="allowed"&&owner&&<><nav aria-label="Command Center sections" className={styles.mainNav}>

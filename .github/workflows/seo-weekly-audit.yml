@@ -31,3 +31,22 @@ jobs:
           path: .seo-audit/summary.json
           retention-days: 90
           if-no-files-found: error
+
+  refresh-analytics:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.repository == 'Linko-teq/Main-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+    steps:
+      - name: Refresh and verify weekly GA4 and GSC report
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint='https://www.linkoteq.com/api/admin/access-manager/seo/scheduled'
+          token=$(curl --fail --silent --show-error --max-time 15 \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$endpoint" | jq -er '.value')
+          echo "::add-mask::$token"
+          curl --fail-with-body --silent --show-error --max-time 130 \
+            -X POST -H "Authorization: Bearer $token" "$endpoint" | jq -e '.status == "complete" or .status == "partial"'
