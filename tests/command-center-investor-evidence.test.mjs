@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  upgradePitch,
   inventory,
   story,
   validFrames,
@@ -48,11 +49,14 @@ test("An incomplete run produces substantiated background, not an investment ask
     const { frames, needs } = story({}, db, fa, facts);
     assert.equal(needs.length, 3);
     assert.ok(validFrames(frames));
-    assert.match(frames[7].proof, /50\.0[%٪]/);
-    assert.match(frames[7].proof, / 0 |0 رویداد/);
-    assert.match(frames[3].notes, /5413/);
+    assert.match(frames[5].proof, /50\.0[%٪]/);
+    assert.match(frames[5].proof, / 0 |0 رویداد/);
+    assert.match(frames[7].notes, /5413/);
     const parts = unzipSync(await buildDeck(frames, fa, false));
-    assert.match(strFromU8(parts["ppt/slides/slide8.xml"]), /10 → 20/);
+    assert.match(
+      strFromU8(parts["ppt/slides/slide6.xml"]),
+      fa ? /10 ← 20/ : /10 → 20/,
+    );
     frames[2].proof = "Draft · verify";
     assert.equal(validFrames(frames), false);
     frames[2].proof = "";
@@ -62,13 +66,13 @@ test("An incomplete run produces substantiated background, not an investment ask
 test("Missing or expired GA4 clears old evidence even when a title was edited", () => {
   const a = prepare({}, db, false);
   const b = prepare(
-    { ...a.draft, slide7title: "Manual title" },
+    { ...a.draft, slide5title: "Manual title" },
     { ...db, report: { ...db.report, stale: true } },
     false,
   );
-  assert.equal(b.draft.slide7title, undefined);
-  assert.doesNotMatch(b.draft.slide7notes, /activeUsers/);
-  assert.doesNotMatch(b.draft.slide7proof, /50\.0[%٪]/);
+  assert.equal(b.draft.slide5title, undefined);
+  assert.doesNotMatch(b.draft.slide5notes, /activeUsers/);
+  assert.doesNotMatch(b.draft.slide5proof, /50\.0[%٪]/);
 });
 test("Financing requires a basis, team and quantified milestone", () => {
   const inputs = {
@@ -90,8 +94,8 @@ test("Financing requires a basis, team and quantified milestone", () => {
   const r = story(inputs, db, false, facts);
   assert.ok(validFrames(r.frames));
   assert.equal(r.needs.length, 0);
-  assert.match(r.frames[6].point, /26,400/);
-  assert.match(r.frames[9].notes, /200,000/);
+  assert.match(r.frames[9].point, /26,400/);
+  assert.match(r.frames[11].notes, /200,000/);
   assert.equal(
     story({ ...inputs, modelRef: "" }, db, false, facts).needs.length,
     1,
@@ -146,7 +150,7 @@ test("A reconciled plan can support the ask without inventing revenue", () => {
     reserveBudget: "1000",
   };
   const r = story(a, db, false, facts);
-  assert.match(r.frames[6].title, /12-month/);
+  assert.match(r.frames[11].notes, /12-month/);
   assert.equal(r.needs.length, 2);
   assert.equal(
     story({ ...a, raise: "9999" }, db, false, facts).needs.length,
@@ -170,5 +174,64 @@ test("Persian milestone digits work for funding rounds", () => {
     true,
     facts,
   );
-  assert.match(x.frames[9].point, /CAD 100/);
+  assert.match(x.frames[11].point, /CAD 100/);
+});
+
+test("Legacy backups retain edits, move team and ask once and allow fresh metrics", () => {
+  const d = upgradePitch({
+    slide8: "Owner",
+    slide9notes: "Target",
+    slide7: "Old",
+    generated_slide7: "Old",
+    slide4title: "Competitors",
+    teamBio: "kept",
+  });
+  assert.deepEqual(d, {
+    slide10: "Owner",
+    slide11notes: "Target",
+    slide6title: "Competitors",
+    teamBio: "kept",
+    pitchSchema: "12",
+  });
+  assert.deepEqual(upgradePitch(d), d);
+});
+test("Both languages export twelve linked slides and notes with a separate scenario", async () => {
+  for (const fa of [false, true]) {
+    const { frames } = story({}, db, fa, facts);
+    assert.equal(frames.length, 12);
+    assert.match(frames[7].notes, /541330/);
+    assert.match(frames[9].point, /157,500/);
+    assert.match(frames[9].point, /210,000/);
+    const z = unzipSync(await buildDeck(frames, fa, false));
+    const ids = [
+      ...strFromU8(z["ppt/presentation.xml"]).matchAll(
+        /<p:sldId id="(\d+)" r:id="(rId\d+)"/g,
+      ),
+    ];
+    assert.equal(new Set(ids.map((m) => m[1])).size, 12);
+    const rels = strFromU8(z["ppt/_rels/presentation.xml.rels"]);
+    ids.forEach((m, i) => {
+      const name = "slides/slide" + (i + 1) + ".xml";
+      assert.ok(
+        rels.includes(
+          'Id="' +
+            m[2] +
+            '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="' +
+            name +
+            '"',
+        ),
+      );
+      for (const path of [
+        "ppt/" + name,
+        "ppt/notesSlides/notesSlide" + (i + 1) + ".xml",
+      ]) {
+        assert.ok(z[path]);
+        assert.ok(
+          strFromU8(z["[Content_Types].xml"]).includes(
+            'PartName="/' + path + '"',
+          ),
+        );
+      }
+    });
+  }
 });

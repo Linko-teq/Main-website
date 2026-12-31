@@ -18,9 +18,7 @@ import { buildDeck } from "./fundraisingFiles";
 import css from "./fundraising.module.css";
 type Reviewer = {
   availability(): Promise<string>;
-  create(options: {
-    signal: AbortSignal;
-  }): Promise<{
+  create(options: { signal: AbortSignal }): Promise<{
     prompt: (text: string, options: { signal: AbortSignal }) => Promise<string>;
     destroy: () => void;
   }>;
@@ -205,9 +203,9 @@ export default function InvestorRun({
       };
       if (!validDraft(merged)) throw Error("size");
       stage(
-        t("Building the ten-slide PowerPoint…", "ساخت پاورپوینت ده‌اسلایدی…"),
+        t("Building the 12-slide PowerPoint…", "ساخت پاورپوینت ۱۲اسلایدی…"),
       );
-      const slides = Array.from({ length: 10 }, (_, i) => ({
+      const slides = Array.from({ length: 12 }, (_, i) => ({
         title: merged["slide" + i + "title"] || String(i + 1),
         point: merged["slide" + i] || "",
         proof: merged["slide" + i + "proof"] || "",
@@ -363,8 +361,8 @@ export default function InvestorRun({
             </a>
           )}
           <details>
-            <summary>{t("Review all ten slides", "مرور هر ده اسلاید")}</summary>
-            {Array.from({ length: 10 }, (_, i) => (
+            <summary>{t("Review all 12 slides", "مرور هر ۱۲ اسلاید")}</summary>
+            {Array.from({ length: 12 }, (_, i) => (
               <div key={i}>
                 <strong>
                   {i + 1} · {current["slide" + i + "title"]}

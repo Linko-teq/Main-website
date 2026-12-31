@@ -77,7 +77,7 @@ function xml(s: string) {
     .replace(/>/g, "&gt;");
 }
 function renderPitch(s: Slide, i: number, fa: boolean, picture: boolean) {
-  const dark = i === 0 || i === 9,
+  const dark = i === 0 || i === 11,
     ink = dark ? "FFFFFF" : "102F42",
     accent = dark ? "64E8CD" : "007367",
     bg = dark ? "0B293C" : "F7FAFC";
@@ -124,7 +124,7 @@ function renderPitch(s: Slide, i: number, fa: boolean, picture: boolean) {
       false,
     ) + bar(0.7, 0.9, 11.9, 0.025, accent);
   const stats =
-    i === 7 && s.notes.startsWith("GA4")
+    i === 5 && s.notes.startsWith("GA4")
       ? Array.from(
           s.notes.matchAll(
             /(activeUsers|sessions|engagedSessions) · (\d+) → (\d+)/g,
@@ -143,15 +143,77 @@ function renderPitch(s: Slide, i: number, fa: boolean, picture: boolean) {
     ink,
     true,
   );
-  content += shape(
-    0.72,
-    2.4,
-    w,
-    2.08,
-    s.point,
-    split ? 18 : s.point.length > 210 ? 20 : 24,
-    ink,
-  );
+  const rows = s.point.split("\n"),
+    numbers = (n: number) => rows[n]?.split(/\s+\/\s+/) ?? [];
+  const timeline =
+    i === 3 &&
+    rows.length === 3 &&
+    rows.every((row) => /^[1-3۱-۳]\s+/.test(row) && row.length <= 110);
+  if (
+    i === 9 &&
+    rows.length === 4 &&
+    [1, 3].every(
+      (n) =>
+        numbers(n).length === 5 &&
+        numbers(n).every((x) => /^[\d,]{1,12}$/.test(x)),
+    ) &&
+    rows[0].length <= 35 &&
+    rows[2].length <= 42
+  ) {
+    for (let j = 0; j < 5; j++) {
+      const x = fa ? 8.83 - j * 2.02 : 2.76 + j * 2.02;
+      content += shape(
+        x,
+        2.36,
+        1.8,
+        0.42,
+        (fa ? "سال " : "Year ") + (j + 1),
+        15,
+        accent,
+        true,
+      );
+      for (const n of [1, 3])
+        content += shape(
+          x,
+          2.99 + (n - 1) * 0.4,
+          1.85,
+          0.62,
+          numbers(n)[j],
+          numbers(n)[j].length > 8 ? 15 : 20,
+          ink,
+          true,
+        );
+    }
+    for (const n of [0, 2])
+      content += shape(
+        fa ? 10.98 : 0.72,
+        2.91 + n * 0.4,
+        1.69,
+        0.74,
+        rows[n],
+        12,
+        accent,
+        true,
+      );
+    content += bar(0.72, 3.68, 11.8, 0.014, "C6D9DC");
+  } else if (timeline) {
+    rows.forEach((row, j) => {
+      const x = 0.72 + 4.04 * (fa ? 2 - j : j);
+      content +=
+        shape(x, 2.31, 3.63, 0.46, "0" + (j + 1), 23, accent, true) +
+        bar(x, 2.94, 3.64, 0.018, "AACBCB") +
+        shape(x, 3.1, 3.63, 1.38, row.slice(1).trim(), 16, ink);
+    });
+  } else
+    content += shape(
+      0.72,
+      2.4,
+      w,
+      2.08,
+      s.point,
+      i === 9 ? 20 : split ? 17 : s.point.length > 210 ? 20 : 24,
+      ink,
+    );
   content +=
     bar(0.72, 4.72, w, 0.035, accent) +
     shape(
@@ -160,7 +222,7 @@ function renderPitch(s: Slide, i: number, fa: boolean, picture: boolean) {
       w,
       1.68,
       s.proof,
-      split ? 15 : s.proof.length > 190 ? 17 : 19,
+      split ? 14 : s.proof.length > 190 ? 17 : 19,
       accent,
       true,
     );
@@ -192,7 +254,7 @@ function renderPitch(s: Slide, i: number, fa: boolean, picture: boolean) {
         y,
         4.32,
         0.36,
-        name + "    " + m[2] + " → " + m[3],
+        name + "    " + m[2] + (fa ? " ← " : " → ") + m[3],
         14,
         ink,
         true,
@@ -241,7 +303,7 @@ async function worksheet() {
   }
 }
 export async function buildDeck(slides: Slide[], fa: boolean, board: boolean) {
-  if (slides.length !== (board ? 6 : 10)) throw Error("layout");
+  if (slides.length !== (board ? 6 : 12)) throw Error("layout");
   const [tpl, { zipSync, strToU8 }] = await Promise.all([
     import("./slideTemplate.ts"),
     import("fflate"),

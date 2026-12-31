@@ -11,7 +11,12 @@ import {
 import { sources } from "./funding-sources.ts";
 import type { Dashboard } from "./fundraising.ts";
 
-import { fundedPlan, story, type Facts } from "./investor-story.ts";
+import {
+  upgradePitch,
+  fundedPlan,
+  story,
+  type Facts,
+} from "./investor-story.ts";
 export type Candidate = {
   name: string;
   url: string;
@@ -102,6 +107,7 @@ export function prepare(
   facts: Facts = {},
 ) {
   const t = (a: string, b: string) => (fa ? b : a);
+  d = upgradePitch(d);
   const report = dashboard.report;
   const fresh = report && !report.stale ? report : null;
   const week = fresh ? fresh.start + " – " + fresh.end : "";
@@ -253,8 +259,8 @@ export function prepare(
     .filter(Boolean)
     .join("\n");
   const { frames, needs } = story(inputs, dashboard, fa, facts);
-  const objective = d.goal || frames[9].point;
-  const draft: Draft = {};
+  const objective = d.goal || frames[11].point;
+  const draft: Draft = { pitchSchema: "12" };
   const put = (key: string, v: string) => {
     if (v && (!d[key]?.trim() || d[key] === d["generated_" + key])) {
       draft[key] = v;

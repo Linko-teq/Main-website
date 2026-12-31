@@ -53,8 +53,8 @@ test("dashboard to slides, 60 months, pricing and prioritized actions", () => {
   assert.match(r.summary, /1 \/ 1/);
   assert.match(r.analytics, /-7.4%/);
   assert.equal(
-    Object.keys(r.draft).filter((k) => /^slide\d$/.test(k)).length,
-    10,
+    Object.keys(r.draft).filter((k) => /^slide\d+$/.test(k)).length,
+    12,
   );
   assert.ok(!r.items.some((x) => x.name === "Building Ventures"));
   assert.ok(!r.draft.output4.includes("201"));
@@ -67,7 +67,7 @@ test("JSON re-run preserves owner changes and refreshes generated evidence", () 
     true,
   );
   assert.equal(next.draft.slide0, undefined);
-  assert.ok(!next.draft.slide7proof.includes("201"));
+  assert.ok(!next.draft.slide5proof.includes("201"));
   assert.ok(!next.model);
   assert.ok(!next.draft.output6.includes("NaN"));
 });

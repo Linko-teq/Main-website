@@ -39,7 +39,7 @@ export const placeholder =
   /draft\s*·\s*verify|measure time spent|demonstrate one verified|supply a dated|addressable firms ×|compare manual work|show inputs, output|add founder experience|define the round|پیش‌نویس · نیازمند بررسی|هدف دور را تعیین|تجربه بنیان‌گذاران را مستند|^(?:TBD|TODO|N\/A|—|-|\.{2,})$/i;
 export function validFrames(slides: Frame[]) {
   return (
-    slides.length === 10 &&
+    slides.length === 12 &&
     slides.every((s) =>
       ["title", "point", "proof", "notes"].every((k) => {
         const v = s[k as keyof Frame]?.trim();
@@ -78,6 +78,54 @@ export function fundedPlan(d: Draft) {
     planKeys.every((k) => /^\d{1,10}$/.test(d[k])) &&
     planKeys.reduce((n, k) => n + Number(d[k]), 0) === Number(d.raise)
   );
+}
+export const pitchTitles = (fa: boolean) =>
+  fa
+    ? [
+        "لینکوتک",
+        "هزینه بازسازی مدل",
+        "راهکار",
+        "از نقشه تا طراحی",
+        "کاربران و خریدار",
+        "وضعیت محصول",
+        "مقایسه ابزارها",
+        "بازار کانادا و آمریکا",
+        "مدل درآمد",
+        "سناریوی پنج‌ساله",
+        "تیم",
+        "سرمایه و اهداف",
+      ]
+    : [
+        "Linkoteq",
+        "Cost of revisions",
+        "Solution",
+        "Drawing to design",
+        "Users and buyer",
+        "Product evidence",
+        "Alternatives",
+        "Canada and US",
+        "Revenue model",
+        "Five-year scenario",
+        "Team",
+        "Funding and milestones",
+      ];
+export function upgradePitch(d: Draft): Draft {
+  if (d.pitchSchema || Object.keys(d).some((k) => /^slide1[01]/.test(k)))
+    return { ...d, pitchSchema: "12" };
+  const result: Draft = { ...d, pitchSchema: "12" };
+  for (const k of Object.keys(d)) {
+    const m = /^(generated_)?slide(\d)(title|proof|notes)?$/.exec(k);
+    if (!m) continue;
+    delete result[k];
+  }
+  for (const [i, j] of [0, 1, 2, 7, 6, 8, 9, 5, 10, 11].entries()) {
+    for (const suffix of ["", "title", "proof", "notes"]) {
+      const key = "slide" + i + suffix;
+      if (d[key] && d[key] !== d["generated_" + key])
+        result["slide" + j + suffix] = d[key];
+    }
+  }
+  return result;
 }
 export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
   const t = (a: string, b: string) => (fa ? b : a);
@@ -157,155 +205,106 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
         "The multi-span beam workbook documents how spans and loads enter a calculation.",
         "فایل تیر چنددهانه روش ورود دهانه‌ها و بارها را توضیح می‌دهد.",
       );
-  add(
-    "Linkoteq",
-    t(
-      "Structural engineers can start with a familiar Excel check and explore the same design problem in a web module.",
-      "مهندس سازه می‌تواند از یک محاسبه آشنا در اکسل شروع کند و همان مسئله را در ماژول وب بررسی کند.",
-    ),
-    totals,
-    inv ? source : sheet,
-  );
-  add(
-    t(
-      "A beam check starts with its assumptions",
-      "کنترل تیر از فرض‌های محاسبه شروع می‌شود",
-    ),
-    t(
-      "Two engineers can get different results for the same beam if they place a load on different spans. A reviewer needs the load pattern as well as the result.",
-      "اگر دو مهندس بار را روی دهانه‌های متفاوت بگذارند، نتیجه تحلیل یک تیر تغییر می‌کند. بازبین باید الگوی بار را هم ببیند.",
-    ),
-    t(
-      "The Linkoteq workbook distinguishes point loads, uniform loads and loads that vary along the span.",
-      "فایل لینکوتک بار متمرکز، گسترده یکنواخت و بار با تغییر خطی را جدا می‌کند.",
-    ),
-    sheet,
-  );
-  add(
-    t("A multi-span beam in Excel and on the web", "یک محاسبه در دو محیط"),
-    t(
-      "The Multi-Span Beam Analysis workbook starts with span lengths and load patterns. Its instructions describe shear, moment and deflection outputs.",
-      "در فایل تحلیل تیر چنددهانه، کار با طول دهانه و الگوی بار آغاز می‌شود. راهنما خروجی‌های برش، لنگر و خیز را توضیح می‌دهد.",
-    ),
-    t(
-      "The matching web module is a development preview. The workbook calculations remain unverified.",
-      "ماژول وب در مرحله پیش‌نمایش توسعه است. محاسبات فایل اکسل تأیید نشده‌اند.",
-    ),
-    sheet + "\n" + source,
-  );
-  add(
-    t(
-      "Our first target is structural design offices",
-      "بازار اولیه، دفاتر طراحی سازه است",
-    ),
-    t(
-      "Our first target is a Canadian structural design office where several engineers review recurring calculations.",
-      "فرض اولیه ما یک دفتر طراحی سازه کانادایی است که چند مهندس در آن محاسبات تکراری را بازبینی می‌کنند.",
-    ),
-    t(
-      "In 2025, Canada had 20,037 employer establishments in architecture, engineering and related services, including 6,764 in Ontario. Only a subset works in structural design.",
-      "در ۲۰۲۵ کانادا ۲۰٬۰۳۷ واحد دارای کارمند در معماری، مهندسی و خدمات مرتبط داشت که ۶٬۷۶۴ مورد در انتاریو بودند. دفاتر سازه زیرمجموعه این گروه‌اند.",
-    ),
-    "ISED · NAICS 5413 · 2025 · https://ised-isde.canada.ca/app/ixb/cis/businesses-entreprises/5413",
-  );
-  add(
-    t("Where Linkoteq fits in a design office", "جایگاه لینکوتک در دفتر طراحی"),
-    t(
-      "ETABS handles building modelling and analysis. ClearCalcs offers browser-based beam analysis. Linkoteq pairs familiar spreadsheet examples with a catalog of web checks.",
-      "ETABS برای مدل‌سازی و تحلیل ساختمان است. ClearCalcs تحلیل تیر در مرورگر دارد. لینکوتک مثال‌های اکسل را در کنار فهرست کنترل‌های تحت وب عرضه می‌کند.",
-    ),
-    t(
-      "The test for a pilot is whether a second engineer can reproduce the assumptions and review the result in less time.",
-      "در پایلوت می‌سنجیم آیا مهندس دوم می‌تواند فرض‌ها را بازسازی کند و نتیجه را سریع‌تر بازبینی کند.",
-    ),
-    "https://www.csiamerica.com/products/etabs\nhttps://app.clearcalcs.com/freetools/beam-analysis\n" +
-      sheet,
-  );
-  add(
-    t(
-      "A proposed path from free use to team plans",
-      "مسیر پیشنهادی از استفاده رایگان تا اشتراک تیمی",
-    ),
-    t(
-      "The proposed Starter plan gives engineers a free entry point. Pro targets individual users and Company targets teams.",
-      "طرح پیشنهادی Starter برای شروع رایگان است. Pro برای کاربران فردی و Company برای تیم‌ها در نظر گرفته شده است.",
-    ),
-    t(
-      "Published proposals list Pro at $15 monthly or $100 yearly and Company at $100 monthly or $700 yearly. Actual sales may differ.",
-      "قیمت پیشنهادی Pro ماهانه ۱۵ یا سالانه ۱۰۰ دلار و Company ماهانه ۱۰۰ یا سالانه ۷۰۰ دلار است. این ارقام فروش واقعی را نشان نمی‌دهند.",
-    ),
-    url + "/pricing",
-  );
   const billed = b
     ? t(
         `Wave recorded ${money(b.cents / 100)} in gross invoices for ${b.month}. This covers ${b.count} invoices and does not measure cash receipts or recurring revenue.`,
         `جمع ناخالص ${b.count} صورتحساب در Wave برای ${b.month} برابر ${money(b.cents / 100)} است. این رقم وصولی یا درآمد تکرارشونده نیست.`,
       )
     : "";
-  if (budget) {
-    add(
+
+  const pricing = url + "/pricing";
+  const vendors =
+    "https://www.autodesk.com/ca-en/compare/autocad-vs-revit\nhttps://www.bentley.com/en/products/staad-pro/\nhttps://www.csiamerica.com/sales";
+  const status = t(
+    "Snow Load and W-Section are released. Wind, Seismic and 3D Model are in beta for evaluation. PDF to Model is in development.",
+    "بار برف و مقاطع W منتشر شده‌اند. باد، زلزله و مدل سه‌بعدی برای ارزیابی در مرحله بتا هستند. تبدیل PDF به مدل در حال توسعه است.",
+  );
+  const limits = t(
+    "Check trial terms and permissions. Verify 2D execution separately. Independent validation is required before professional use. 3D analysis, standalone drafting and Revit exchange remain goals.",
+    "شرایط دوره آزمایشی و دسترسی را بررسی کنید. اجرای تحلیل دوبعدی نیازمند بررسی جداگانه است. استفاده حرفه‌ای نیاز به اعتبارسنجی مستقل دارد. تحلیل سه‌بعدی، ترسیم مستقل و تبادل با رویت از اهداف توسعه‌اند.",
+  );
+  add(
+    t("Linkoteq", "لینکوتک"),
+    t(
+      "From a 2D drawing to a 3D structural model, analysis and design in one online workspace.",
+      "از نقشه دوبعدی تا مدل سه‌بعدی سازه، تحلیل و طراحی در یک محیط آنلاین.",
+    ),
+    t(
+      "We are building this workflow for design offices that receive PDFs and need editable models. ",
+      "این مسیر را برای دفاتر طراحی می‌سازیم که نقشه PDF دریافت می‌کنند و به مدل قابل ویرایش نیاز دارند. ",
+    ) + (round ? d.roundStage + " · " + money(+d.raise) : ""),
+    source + "\n" + totals,
+  );
+  add(
+    t(
+      "A revised drawing can mean rebuilding the model",
+      "تغییر نقشه می‌تواند به بازسازی مدل بینجامد",
+    ),
+    t(
+      "When an architect moves a column on a PDF, an engineer may have to redraw the grid, update the analysis model and check every connected beam.",
+      "وقتی معمار ستونی را در نقشه PDF جابه‌جا می‌کند، مهندس ممکن است ناچار شود محورها را دوباره ترسیم کند، مدل تحلیل را تغییر دهد و تیرهای متصل را کنترل کند.",
+    ),
+    t(
+      "That work adds hours on top of software costs. Autodesk lists annual Canadian subscriptions around CAD 2,900 for AutoCAD and CAD 4,200 for Revit.",
+      "این کار علاوه بر هزینه نرم‌افزار، وقت مهندس را می‌گیرد. اشتراک سالانه اتوکد در کانادا حدود ۲٬۹۰۰ و رویت حدود ۴٬۲۰۰ دلار کاناداست.",
+    ),
+    vendors +
+      "\n2026-12 · " +
       t(
-        `Proposed ${d.horizon}-month budget`,
-        `بودجه پیشنهادی ${d.horizon} ماهه`,
+        "Separate subscription examples. Check current quotes. Measure labour on identical revisions and count only licences actually retired.",
+        "این‌ها نمونه قیمت دو اشتراک جداگانه‌اند. قیمت روز را استعلام کنید. زمان را روی تغییر یکسان بسنجید و فقط مجوزهای حذف‌شده را در صرفه‌جویی منظور کنید.",
       ),
+  );
+  add(
+    t(
+      "One beam check can lead to a whole project",
+      "از کنترل یک تیر تا مدل کل پروژه",
+    ),
+    t(
+      "Free modules help engineers check a member. The beam workbook shows the inputs. Our next step is to reuse that work in a shared model.",
+      "ماژول‌های رایگان به مهندس در کنترل یک عضو کمک می‌کنند. فایل تیر ورودی‌ها را نشان می‌دهد. گام بعدی استفاده از همان اطلاعات در مدل مشترک است.",
+    ),
+    t(
+      "We plan free early drafting and paid tools for PDF conversion, 3D modelling, 2D and 3D analysis and design reports.",
+      "ترسیم اولیه رایگان و تبدیل PDF، مدل‌سازی سه‌بعدی، تحلیل دوبعدی و سه‌بعدی و گزارش طراحی پولی در برنامه‌اند.",
+    ),
+    sheet + "\n" + pricing + "\n" + limits,
+  );
+  add(
+    t("How a drawing becomes a design", "از نقشه تا طراحی"),
+    t(
+      "1   Upload a PDF or import an existing model.\n2   Check grids, levels and uncertain members against the drawing.\n3   Approve editable 3D geometry before applying loads.",
+      "۱   نقشه یا مدل موجود را وارد کنید.\n۲   محورها، ترازها و اعضای مشکوک را با نقشه تطبیق دهید.\n۳   پیش از بارگذاری، هندسه سه‌بعدی قابل ویرایش را تأیید کنید.",
+    ),
+    t(
+      "4   Compare load cases, check members and export reports. This is the planned workflow. Each solver needs independent tests before design use.",
+      "۴   حالت‌های بار را مقایسه، اعضا را کنترل و گزارش تهیه کنید. این مسیر پیشنهادی است. هر موتور تحلیل پیش از استفاده در طراحی به آزمون مستقل نیاز دارد.",
+    ),
+    limits +
+      "\n" +
       t(
-        `Of ${money(+d.raise)}, new hires account for ${money(+d.hireBudget)}, founder costs for ${money(+d.founderBudget)} and existing collaborators for ${money(+d.supportBudget)}.`,
-        `از ${money(+d.raise)}، برای استخدام‌های جدید ${money(+d.hireBudget)}، هزینه بنیان‌گذار ${money(+d.founderBudget)} و همکاران فعلی ${money(+d.supportBudget)} پیشنهاد می‌شود.`,
+        "Test vector extraction and OCR against dimensions and grid intersections. Ask an engineer to resolve missing members, scale or ambiguous connections. File import alone proves no solver accuracy.",
+        "متن و هندسه استخراج‌شده را با ابعاد و تقاطع محورها بسنجید. مهندس باید ابهام در مقیاس، اعضای مفقود و اتصالات را رفع کند. ورود فایل دقت تحلیل را اثبات نمی‌کند.",
       ),
-      t(
-        `Infrastructure and testing receive ${money(+d.infraBudget)}, pilots and marketing ${money(+d.pilotBudget)}, and the reserve ${money(+d.reserveBudget)}.`,
-        `سهم زیرساخت و آزمون ${money(+d.infraBudget)}، پایلوت و بازاریابی ${money(+d.pilotBudget)} و ذخیره احتیاطی ${money(+d.reserveBudget)} است.`,
-      ),
-      d.budgetBasis +
-        "\\n" +
-        t("Average monthly allocation", "میانگین تخصیص ماهانه") +
-        " · " +
-        money(+d.raise / +d.horizon),
-    );
-  } else if (!planning && model && has("modelRef", 6, 105) && +d.raise > 0) {
-    const low = forecast(d, -1)!,
-      high = forecast(d, 1)!;
-    add(
-      t(
-        "How customer acquisition affects the forecast",
-        "اثر جذب مشتری بر پیش‌بینی مالی",
-      ),
-      t(
-        `At ${money(+d.price)} a month per account, the base case reaches ${money(model.years[0].arr)} in annual recurring revenue at month 12. Varying new accounts by 25% gives a range of ${money(low.years[0].arr)} to ${money(high.years[0].arr)}.`,
-        `با قیمت ماهانه ${money(+d.price)}، درآمد تکرارشونده سالانه در پایان سال اول در سناریوی پایه ${money(model.years[0].arr)} است. تغییر ۲۵ درصدی جذب مشتری، بازه ${money(low.years[0].arr)} تا ${money(high.years[0].arr)} را می‌دهد.`,
-      ),
-      billed ||
-        t(
-          `Before financing, the five-year model shows a peak cash shortfall of ${money(model.gap)}. This scenario uses management assumptions.`,
-          `در سناریوی پنج‌ساله و پیش از تأمین مالی، بیشترین کسری نقدی بر اساس فرض‌های مدیریت ${money(model.gap)} است.`,
-        ),
-      d.modelRef +
-        "\n" +
-        t(
-          "Starting accounts, monthly additions, churn %, margin %, monthly costs and cash",
-          "تعداد حساب، جذب ماهانه، ریزش درصدی، حاشیه سود درصدی، هزینه ماهانه و موجودی نقد",
-        ) +
-        " · " +
-        [d.accounts, d.adds, d.churn, d.margin, d.opex, d.cash].join(" / ") +
-        (b ? "\nWave · " + b.month : ""),
-    );
-  } else
-    add(
-      t(
-        "A pilot can test willingness to pay",
-        "پایلوت می‌تواند تمایل به پرداخت را بسنجد",
-      ),
-      t(
-        "The proposed pilot starts with one recurring beam check per office. The commercial signal is a team returning for another project and choosing a paid plan.",
-        "پایلوت پیشنهادی با یک کنترل تکراری تیر در هر دفتر شروع می‌شود. استفاده در پروژه بعدی و انتخاب اشتراک پولی نشانه تقاضای تجاری است.",
-      ),
-      billed ||
-        t(
-          "A team plan at the proposed annual price would generate $700 per year before discounts or cancellations.",
-          "یک اشتراک تیمی با قیمت پیشنهادی سالانه، پیش از تخفیف یا لغو، ۷۰۰ دلار در سال ارزش دارد.",
-        ),
-      b ? "Wave · " + b.month : url + "/pricing",
-    );
+  );
+  add(
+    t(
+      "Who uses the model and who pays?",
+      "چه کسی از مدل استفاده می‌کند و چه کسی می‌خرد؟",
+    ),
+    t(
+      "The project manager compares scope. The architect tests grids and column layouts. The structural engineer reviews geometry, loads and member checks.",
+      "مدیر پروژه گزینه‌های اجرایی را مقایسه می‌کند. معمار چیدمان محورها و ستون‌ها را می‌آزماید. مهندس سازه هندسه، بارها و کنترل اعضا را بازبینی می‌کند.",
+    ),
+    t(
+      "Our first buyer is the principal of a Canadian structural office. A second project tests whether the time saved justifies a team subscription.",
+      "خریدار هدف، مدیر دفتر طراحی سازه در کاناداست. در پروژه دوم می‌سنجیم که آیا زمان صرفه‌جویی‌شده هزینه اشتراک تیم را توجیه می‌کند.",
+    ),
+    t(
+      "Recruit offices with recurring PDF revisions. Compare time through independent review, missed members and corrections against manual modelling.",
+      "دفاتری را انتخاب کنید که مرتب نقشه اصلاحی دریافت می‌کنند. زمان تا پایان بازبینی مستقل، اعضای جاافتاده و اصلاحات را با مدل‌سازی دستی بسنجید.",
+    ),
+  );
   if (usage && report) {
     const growth =
       delta == null
@@ -327,23 +326,20 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
             `GA4 تعداد ${events.current} رویداد کلیدی ثبت کرد.`,
           )
         : "",
-      t(
-        "Site traffic alone cannot establish demand for paid plans.",
-        "بازدید سایت به‌تنهایی تقاضا برای اشتراک پولی را اثبات نمی‌کند.",
-      ),
+      t("Traffic does not prove sales.", "بازدید، فروش را اثبات نمی‌کند."),
     ]
       .filter(Boolean)
       .join(" ");
     add(
-      t(
-        "What a week of site traffic tells us",
-        "بازدید یک هفته چه چیزی نشان می‌دهد؟",
-      ),
+      t("Product availability and site traffic", "وضعیت محصول و بازدید سایت"),
       t(
         `From ${report.start} to ${report.end}, ${active.current} active users accounted for ${ses.current} sessions.`,
         `از ${report.start} تا ${report.end}، سایت ${active.current} کاربر فعال و ${ses.current} نشست داشت.`,
-      ) + growth,
-      details,
+      ) +
+        growth +
+        "\n" +
+        status,
+      totals + " " + details,
       "GA4 · " +
         report.start +
         " – " +
@@ -354,21 +350,162 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
             (v) =>
               v.key + " · " + (v.previous ?? "—") + " → " + (v.current ?? "—"),
           )
-          .join("\n"),
+          .join("\n") +
+        "\n" +
+        source +
+        "\n" +
+        limits,
     );
   } else
     add(
-      t("Which usage matters?", "کدام نوع استفاده اهمیت دارد؟"),
-      t(
-        "A return visit to run the same check on a different project would be stronger evidence than a single workbook download.",
-        "استفاده دوباره از یک کنترل در پروژه‌ای دیگر، نشانه قوی‌تری از دانلود یک‌باره فایل است.",
-      ),
-      t(
-        "The proposed pilot follows a calculation from first use to review by a second engineer.",
-        "پایلوت پیشنهادی مسیر محاسبه را از اولین استفاده تا بازبینی مهندس دوم دنبال می‌کند.",
-      ),
-      sheet,
+      t("Product availability", "وضعیت محصول"),
+      status,
+      totals,
+      source + "\n" + limits,
     );
+  add(
+    t(
+      "Where Linkoteq could replace a step",
+      "کدام مرحله را می‌توان در لینکوتک انجام داد؟",
+    ),
+    t(
+      "For an early layout, we plan free drafting so teams can test grids and framing before opening AutoCAD for detailed drawings or Revit for BIM coordination.",
+      "برای طرح اولیه، ابزار ترسیم رایگان را در نظر داریم تا تیم پیش از ترسیم جزئیات در اتوکد یا هماهنگی مدل در رویت، محورها و قاب‌بندی را بیازماید.",
+    ),
+    t(
+      "ETABS, SAP2000 and STAAD.Pro are benchmarks for analysis. We will compare reactions, drift and member forces on matched models before offering a substitute for a specific check.",
+      "برای تحلیل، واکنش‌ها، دریفت و نیروهای اعضا را روی مدل‌های یکسان با ETABS، SAP2000 و STAAD.Pro مقایسه می‌کنیم. جایگزینی هر کنترل به نتیجه همان آزمون وابسته است.",
+    ),
+    vendors + "\n" + limits,
+  );
+  add(
+    t("Which offices could buy?", "کدام دفاتر می‌توانند خریدار باشند؟"),
+    t(
+      "Canada had 20,037 employer locations in architecture, engineering and related services in 2025, including 6,764 in Ontario. The US had 63,233 engineering services employer establishments in 2023.",
+      "در سال ۲۰۲۵ کانادا ۲۰٬۰۳۷ واحد دارای کارمند در معماری، مهندسی و خدمات مرتبط داشت که ۶٬۷۶۴ واحد در انتاریو بودند. آمریکا در سال ۲۰۲۳ در خدمات مهندسی ۶۳٬۲۳۳ واحد دارای کارمند داشت.",
+    ),
+    t(
+      "These categories differ and include other disciplines. Start in Ontario, screen for structural teams handling repeated PDF revisions and test paid conversion office by office.",
+      "سال و دامنه دو آمار متفاوت است و رشته‌های دیگر را هم شامل می‌شود. از انتاریو شروع می‌کنیم و تمایل دفاتر سازه با اصلاحات مکرر PDF را به خرید می‌سنجیم.",
+    ),
+    "Canada 2025 NAICS 5413 https://ised-isde.canada.ca/app/ixb/cis/businesses-entreprises/5413\nUS 2023 NAICS 541330 https://data.census.gov/table/CBP2023.CB2300CBP?n=541330\n" +
+      t(
+        "Estimate annual opportunity as qualified offices × observed adoption × annual office price. Structural share is unknown.",
+        "فرصت سالانه برابر تعداد دفاتر واجد شرایط ضرب در نرخ خرید مشاهده‌شده و قیمت سالانه است. سهم سازه مشخص نیست.",
+      ),
+  );
+  add(
+    t("From a free check to a paid team", "از کنترل رایگان تا اشتراک تیمی"),
+    t(
+      "Free modules attract engineers. A pilot lets an office measure time saved on a real revision. Repeat projects could justify paying for model imports, exports and shared access.",
+      "ماژول رایگان مهندس را جذب می‌کند. دفتر طراحی در پایلوت زمان صرفه‌جویی‌شده را روی یک تغییر واقعی می‌سنجد. تکرار پروژه می‌تواند خرید اشتراک برای ورود و خروج مدل و کار تیمی را توجیه کند.",
+    ),
+    t(
+      "Proposed plans are inactive. Starter is free, Pro is $15 monthly or $100 annually and Company is $100 monthly or $700 annually. PDF processing needs a separate price test.",
+      "طرح‌ها هنوز فعال نیستند. استارتر رایگان، پرو ماهانه ۱۵ یا سالانه ۱۰۰ دلار و شرکتی ماهانه ۱۰۰ یا سالانه ۷۰۰ دلار پیشنهاد شده است. قیمت پردازش PDF باید جداگانه آزموده شود.",
+    ),
+    pricing +
+      "\n" +
+      t(
+        "Currency unspecified. Starter allows five imports per month. Pro proposes 100 monthly exports per calculator and 100 AI drawing exports with unlimited DXF and IFC imports. Company proposes unlimited users, imports and exports. Track compute, review and support cost per accepted model.",
+        "نوع دلار مشخص نیست. استارتر ماهانه پنج ورودی دارد. پرو ماهانه ۱۰۰ خروجی هر محاسبه‌گر و ۱۰۰ خروجی نقشه هوش مصنوعی با ورود نامحدود DXF و IFC پیشنهاد می‌کند. طرح شرکتی کاربر و ورود و خروج نامحدود دارد. هزینه پردازش، بازبینی و پشتیبانی هر مدل را بسنجید.",
+      ) +
+      "\n" +
+      billed,
+  );
+  const useModel = model && has("modelRef", 6, 105) ? model : null;
+  const teams = [0, 10, 30, 75, 150];
+  const years =
+    useModel?.years ??
+    teams.map((n, i) => ({
+      revenue: 700 * (n + (teams[i - 1] ?? 0)),
+      arr: n * 1400,
+    }));
+  const series = (key: "arr" | "revenue") =>
+    years
+      .map((x) => Math.round(x[key]).toLocaleString("en-CA"))
+      .join("   /   ");
+  const sensitivity = useModel
+    ? t(
+        "Year 5 ARR with 25% fewer or more new accounts",
+        "درآمد تکرارشونده پایان سال پنجم با ۲۵٪ کاهش یا افزایش جذب حساب",
+      ) +
+      " · " +
+      [-1, 1].map((i) => money(forecast(d, i)!.years[4].arr)).join(" – ")
+    : t(
+        "At CAD 700–2,800 per office, year 5 ARR ranges from CAD 105,000 to 420,000.",
+        "با قیمت سالانه ۷۰۰ تا ۲٬۸۰۰ دلار کانادا، درآمد تکرارشونده پایان سال پنجم بین ۱۰۵ تا ۴۲۰ هزار دلار است.",
+      );
+  add(
+    t("Five-year scenario in CAD", "سناریوی پنج‌ساله به دلار کانادا"),
+    t("Years 1–5 · Revenue", "درآمد سال‌های ۱ تا ۵") +
+      "\n" +
+      series("revenue") +
+      "\n" +
+      t(
+        "Year-end recurring revenue (ARR)",
+        "درآمد تکرارشونده سالانه در پایان هر سال",
+      ) +
+      "\n" +
+      series("arr"),
+    (useModel
+      ? t("Monthly price ", "قیمت ماهانه ") +
+        money(+d.price) +
+        " · " +
+        d.adds +
+        t(" new accounts per month. ", " حساب جدید در ماه. ")
+      : t(
+          "Illustration only. At CAD 1,400 per office per year, paying teams reach 0, 10, 30, 75 and 150. ",
+          "مثال فرضی با قیمت سالانه ۱٬۴۰۰ دلار کانادا و تعداد تیم‌های پرداخت‌کننده ۰، ۱۰، ۳۰، ۷۵ و ۱۵۰. ",
+        )) + sensitivity,
+    (useModel
+      ? d.modelRef +
+        "\n" +
+        t(
+          "Starting accounts, monthly churn %, gross margin %, monthly costs, opening cash",
+          "حساب اولیه، درصد ریزش ماهانه، درصد حاشیه ناخالص، هزینه ماهانه و نقد اولیه",
+        ) +
+        " · " +
+        [d.accounts, d.churn, d.margin, d.opex, d.cash].join(" / ")
+      : t(
+          "Hypothetical premium price independent of listed plans. Linear additions within each year, no churn. Annual revenue uses the average opening and closing team counts. Five offices at month 18 imply CAD 7,000 ARR. Operating costs and profitability are unknown.",
+          "قیمت فرضی خدمت پیشرفته مستقل از تعرفه سایت است. جذب طی سال یکنواخت و ریزش صفر است. درآمد از میانگین تعداد تیم ابتدا و انتهای سال محاسبه می‌شود. پنج دفتر در ماه ۱۸ معادل ۷ هزار دلار درآمد تکرارشونده سالانه است. هزینه و سود مشخص نیست.",
+        )) +
+      "\n" +
+      t(
+        "Financing excluded. Closing date unconfirmed.",
+        "جذب سرمایه لحاظ نشده است. تاریخ تأمین مالی مشخص نیست.",
+      ),
+  );
+  const allocation = budget
+    ? d.horizon +
+      t("-month plan", " ماه") +
+      " · " +
+      planKeys
+        .map(
+          (k, i) =>
+            (fa
+              ? [
+                  "استخدام",
+                  "بنیان‌گذار",
+                  "پشتیبانی",
+                  "زیرساخت",
+                  "پایلوت",
+                  "ذخیره",
+                ]
+              : [
+                  "Hires",
+                  "Founder",
+                  "Support",
+                  "Infrastructure",
+                  "Pilots",
+                  "Reserve",
+                ])[i] +
+            " " +
+            Number(d[k]).toLocaleString("en-CA"),
+        )
+        .join(" · ")
+    : "";
   if (team)
     add(
       t("The team behind Linkoteq", "تیم لینکوتک"),
@@ -393,13 +530,14 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
     add(
       t("The financing proposal", "پیشنهاد جذب سرمایه"),
       d.roundStage + " · " + money(+d.raise) + "\n" + d.fundUse,
-      d.roundTarget,
+      d.roundTarget + (budget ? "\n" + allocation : ""),
       t(
         "Illustrative pre-money valuation at 20% dilution, subject to negotiation",
         "ارزش فرضی پیش از سرمایه‌گذاری با واگذاری ۲۰ درصد، قابل مذاکره",
       ) +
         " · " +
-        money(+d.raise * 4),
+        money(+d.raise * 4) +
+        (budget ? "\n" + allocation + "\n" + d.budgetBasis : ""),
     );
   else
     add(
@@ -412,7 +550,7 @@ export function story(d: Draft, db: Dashboard, fa: boolean, f: Facts = {}) {
         "The proposed trial compares review time, discrepancies in load assumptions and repeat use on a second project.",
         "در این آزمایش زمان بازبینی، اختلاف فرض‌های بارگذاری و استفاده مجدد در پروژه دوم سنجیده می‌شود.",
       ),
-      url,
+      allocation || url,
     );
   return { frames, needs };
 }
