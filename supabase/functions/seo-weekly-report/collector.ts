@@ -71,6 +71,19 @@ export class Collector {
   });
   const result=await Promise.all([ga4,searchConsole,business]);return {ga4:result[0],searchConsole:result[1],business:result[2]};
  }
+ async inspect(inspectionUrl:string):Promise<Record<string,unknown>>{
+  // Google Search Console URL Inspection is not the indexing request API.
+  const url=new URL(inspectionUrl);
+  if(url.origin!=='https://www.linkoteq.com'||url.search||url.hash||url.username||url.password||url.port)throw Error('google_url_invalid');
+  const token=await this.token();
+  const response=await this.json('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',token,{inspectionUrl:url.href,siteUrl:this.c.site,languageCode:'en-US'});
+  const index=response?.inspectionResult?.indexStatusResult;
+  if(!index)throw Error('google_inspection_unavailable');
+  return {url:url.href,verdict:index.verdict??null,coverageState:index.coverageState??null,lastCrawlTime:index.lastCrawlTime??null,
+    googleCanonical:index.googleCanonical??null,userCanonical:index.userCanonical??null,robotsTxtState:index.robotsTxtState??null,
+    pageFetchState:index.pageFetchState??null,indexingState:index.indexingState??null,
+    inspectionResultLink:response.inspectionResult?.inspectionResultLink??null};
+ }
  async technical():Promise<Result>{
   const urls=new Set(auditUrls);
   let discovery='baseline_only';

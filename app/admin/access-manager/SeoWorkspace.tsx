@@ -1,5 +1,5 @@
 'use client';
-import {useCallback,useEffect,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import type {Audit} from '@/lib/seo/server';
 import styles from './seo.module.css';
 import { workbooks, workbookPath } from '@/lib/workbooks/catalog';
@@ -15,12 +15,38 @@ function number(value:unknown,percent=false){const locale=commandCenterLocale();
 function delta(current:unknown,previous:unknown){if(typeof current!=='number'||typeof previous!=='number'||!previous)return 'مبنای مقایسه کافی نیست';const locale=commandCenterLocale(),v=(current-previous)/previous*100;return `${v>0?'+':''}${new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(v)}${locale==='fa-IR'?'٪ نسبت به دورهٔ قبل':'% vs previous period'}`;}
 export default function SeoWorkspace({token,preview=false}:{token:string;preview?:boolean}){
  const [state,setState]=useState<State|null>(null),[selected,setSelected]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ const intakeAttempted=useRef(false);
  const load=useCallback(async()=>{if(preview)return;const r=await fetch('/api/admin/access-manager/seo',{headers:{Authorization:`Bearer ${token}`},cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error);setState(data);},[token,preview]);
- useEffect(()=>{void load().catch(e=>setMessage(errors[e.message]||'گزارش قابل دریافت نیست.'));},[load]);
+ useEffect(()=>{void load().then(async()=>{
+  // Owner-authenticated automatic intake on opening Command Center; never overwrites completed reviews.
+  if(preview||intakeAttempted.current)return;
+  intakeAttempted.current=true;
+  try{
+   const r=await fetch('/api/admin/access-manager/seo',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'sync-review-queue'})});
+   const result=await r.json();
+   if(!r.ok)throw Error(result.error||'seo_review_sync_failed');
+   if(result.status==='review_queue_synced_without_sitemap')setMessage('صف بازبینی ذخیره شد؛ Sitemap زنده قابل دریافت نبود و پوشش کامل هنوز تأیید نشده است.');
+   await load();
+  }catch(e){setMessage('همگام‌سازی صف بازبینی انجام نشد: '+(e instanceof Error?e.message:'request_failed'));}
+ }).catch(e=>setMessage(errors[e.message]||'گزارش قابل دریافت نیست.'));},[load,token,preview]);
  async function run(action:string){setBusy(true);setMessage('');try{const r=await fetch('/api/admin/access-manager/seo',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({action})});const data=await r.json();if(!r.ok)throw Error(data.error);setMessage(({manual_audit_required:'توکن سایت مجوز شروع اجرا ندارد؛ از لینک اجرای دستی در GitHub استفاده کنید. اجرای هفتگی خودکار برقرار است.',audit_started:'بررسی Lighthouse آغاز شد. پس از چند دقیقه «دریافت نتیجهٔ بررسی» را بزنید.',audit_saved:'گزارش Lighthouse ذخیره شد.',audit_not_ready:'هنوز نتیجه‌ای آماده نیست؛ چند دقیقه بعد دوباره بررسی کنید.',already_running_or_recent:'گزارش در حال تهیه است یا کمتر از ۱۰ دقیقه پیش به‌روز شده.',recent_audit_available:'بررسی فنی اخیراً درخواست شده؛ نتیجهٔ همان اجرا را دریافت کنید.'} as Record<string,string>)[data.status]||'گزارش ذخیره شد؛ منابع نیازمند اتصال جداگانه مشخص شده‌اند.');await load();}catch(e){const key=e instanceof Error?e.message:'';setMessage(errors[key]||'انجام درخواست ممکن نشد؛ بعداً دوباره تلاش کنید.');}finally{setBusy(false);}}
  const [group,setGroup]=useState('all'),[query,setQuery]=useState(''),[windowDays,setWindowDays]=useState('7');
+ const [inspections,setInspections]=useState<Record<string,{verdict:string|null;coverageState:string|null;lastCrawlTime:string|null;googleCanonical:string|null;userCanonical:string|null;robotsTxtState:string|null;pageFetchState:string|null;}>>({});
+ const [inspecting,setInspecting]=useState(false);
+ async function inspectSelected(){
+  if(!query||preview||inspecting)return;
+  setInspecting(true);setMessage('');
+  try{
+   const r=await fetch('/api/admin/access-manager/seo',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'inspect-url',websitePath:query})});
+   const result=await r.json();
+   if(!r.ok||!result.inspection)throw Error(result.error||'google_inspection_unavailable');
+   setInspections(prev=>({...prev,[query]:result.inspection}));
+  }catch(e){setMessage('بررسی زندهٔ گوگل ناموفق: '+(e instanceof Error?e.message:'request_failed'));}
+  finally{setInspecting(false);}
+ }
  const report=state?.reports.find(r=>r.period_start===selected)||state?.reports[0],audit=state?.audits[0];
- const inventory=[{path:'/',title:'Structural Engineering Software',group:'home'},{path:'/knowledge/ai-structural-engineering',title:'AI Structural Engineering Software',group:'home'},...([['snow-load','Canadian Roof Snow Load Calculator'],['w-section','CSA S16 Steel W-Section Design Calculator'],['3d-model','Online 3D Structural Modeling Software'],['wind-load','Canadian Wind Load Calculator'],['seismic','NBCC Seismic Load Calculator'],['2d-analysis','Online 2D Structural Analysis'],['wood-design','Wood Beam Design Calculator'],['concrete-beam','Reinforced Concrete Beam Calculator']] as const).map(([slug,title])=>({path:'/tools/'+slug,title,group:'tools'})),...workbooks.map(w=>({path:workbookPath(w.id),title:w.title+' Excel Workbook',group:'workbooks'})),{path:'/tools',title:'Structural Engineering Tools',group:'indexes'},{path:'/learning/workbooks',title:'Structural Engineering Excel Workbooks',group:'indexes'},{path:'/blog',title:'Engineering Blog',group:'indexes'},{path:'/news',title:'Engineering News',group:'indexes'},...(state?.articles||[]).map(a=>({path:'/blog/'+a.slug,title:a.title,group:'articles'}))];
+ const baseInventory=[{path:'/',title:'Structural Engineering Software',group:'home'},{path:'/knowledge/ai-structural-engineering',title:'AI Structural Engineering Software',group:'home'},...([['snow-load','Canadian Roof Snow Load Calculator'],['w-section','CSA S16 Steel W-Section Design Calculator'],['3d-model','Online 3D Structural Modeling Software'],['wind-load','Canadian Wind Load Calculator'],['seismic','NBCC Seismic Load Calculator'],['2d-analysis','Online 2D Structural Analysis'],['wood-design','Wood Beam Design Calculator'],['concrete-beam','Reinforced Concrete Beam Calculator']] as const).map(([slug,title])=>({path:'/tools/'+slug,title,group:'tools'})),...workbooks.map(w=>({path:workbookPath(w.id),title:w.title+' Excel Workbook',group:'workbooks'})),{path:'/tools',title:'Structural Engineering Tools',group:'indexes'},{path:'/learning/workbooks',title:'Structural Engineering Excel Workbooks',group:'indexes'},{path:'/blog',title:'Engineering Blog',group:'indexes'},{path:'/news',title:'Engineering News',group:'indexes'},...(state?.articles||[]).map(a=>({path:'/blog/'+a.slug,title:a.title,group:'articles'}))];
+ const inventory=[...new Map([...baseInventory,...(state?.reviewInventory||[])].map(p=>[p.path,p])).values()];
  const rows=inventory.filter(p=>(group==='all'||p.group===group)&&(!query||p.path===query));
  const gsc=report?.sources.searchConsole?.data;
  const searchPages=(windowDays==='28'?gsc?.pages28:windowDays==='90'?gsc?.pages90:gsc?.pages)??[];
@@ -29,9 +55,27 @@ export default function SeoWorkspace({token,preview=false}:{token:string;preview
   <p className={styles.note}>دورهٔ آماری ۷ روز است و برای تأخیر انتشار آمار گوگل، سه روز پیش پایان می‌یابد. دادهٔ ناموجود به‌صورت صفر نمایش داده نمی‌شود.</p>
   {preview&&<p>این تب به چیدمان قبلی اضافه شده است. آمار واقعی فقط پس از ورود مالک بارگذاری می‌شود.</p>}
   {message&&<p role="status" className={styles.message}>{message}</p>}
-  <details className={styles.box}><summary>فهرست صفحات و اهداف جستجو ({inventory.length})</summary><p>اهداف پیشنهادی بر اساس کاتالوگ؛ تأیید تحریریه و حجم جستجو هنوز ثبت نشده است. نبود ردیف در گزارش گوگل به معنی صفر یا عدم ایندکس نیست.</p>
-  <div className={styles.actions}><label>گروه <select value={group} onChange={e=>{setGroup(e.target.value);setQuery('');}}><option value="all">همه</option><option value="home">صفحات اصلی</option><option value="tools">ابزارها</option><option value="workbooks">اکسل‌ها</option><option value="articles">مقالات</option><option value="indexes">فهرست‌ها و اخبار</option></select></label><label>انتخاب صفحه <select value={query} onChange={e=>setQuery(e.target.value)}><option value="">همه صفحات</option>{inventory.filter(p=>group==='all'||p.group===group).map(p=><option key={p.path} value={p.path}>{p.title}</option>)}</select></label></div>
-  <label>بازه <select value={windowDays} onChange={e=>setWindowDays(e.target.value)}><option value="7">۷ روز</option><option value="28">۲۸ روز</option><option value="90">۹۰ روز</option></select></label><p>{rows.length} / {inventory.length} صفحه</p><div className={styles.scroll}><table><thead><tr><th>صفحه / هدف پیشنهادی</th><th>نمایش</th><th>کلیک</th><th>CTR</th><th>جایگاه</th><th>مسئول بازبینی</th></tr></thead><tbody>{rows.map(p=>{const m=searchPages.find((x:any)=>searchConsolePath(x.keys?.[0])===p.path);return <tr key={p.path}><td dir="ltr"><a href={'https://www.linkoteq.com'+p.path} target="_blank" rel="noreferrer">{p.title}</a><br/>{p.path}{gsc?.pageQueries&&<details><summary>عبارت‌های واقعی (۷ روز)</summary>{gsc.pageQueries.filter((q:any)=>searchConsolePath(q.keys?.[0])===p.path).slice(0,10).map((q:any)=><p key={q.keys[1]}>{q.keys[1]} · {number(q.impressions)} impressions · {number(q.clicks)} clicks · {number(q.position)} position</p>)}</details>}</td><td>{number(m?.impressions)}</td><td>{number(m?.clicks)}</td><td>{number(m?.ctr,true)}</td><td>{number(m?.position)}</td><td>GPT8 → GPT4</td></tr>})}</tbody></table></div></details>
+  <details className={styles.box}><summary>فهرست صفحات و اهداف جستجو ({inventory.length})</summary><p>کاندیدهای بازبینی از کاتالوگ، مقاله‌های منتشرشده و Sitemap زنده استخراج می‌شوند؛ ورود به صف برابر با تأیید تحریریه یا ایندکس شدن نیست. نبود دادهٔ گوگل به معنی صفر نیست.</p>
+  {state&&<p>پوشش صف ثبت‌شده: {state.reviewCoverage?.registered??0} / {state.reviewCoverage?.eligible??inventory.length}؛ تأییدهای واقعی: {state.reviewCoverage?.approved??0}. منبع Sitemap: {state.reviewDiscoveryStatus==='ready'?'دریافت‌شده':'ناموجود یا تأییدنشده'}.</p>}
+  <div className={styles.actions}><label>گروه <select value={group} onChange={e=>{setGroup(e.target.value);setQuery('');}}><option value="all">همه</option><option value="home">صفحات اصلی</option><option value="tools">ابزارها</option><option value="workbooks">اکسل‌ها</option><option value="learning">راهنماهای آموزشی</option><option value="articles">مقالات</option><option value="indexes">فهرست‌ها و اخبار</option></select></label><label>انتخاب صفحه <select value={query} onChange={e=>setQuery(e.target.value)}><option value="">همه صفحات</option>{inventory.filter(p=>group==='all'||p.group===group).map(p=><option key={p.path} value={p.path}>{p.title}</option>)}</select></label></div>
+  <div className={styles.actions}><button type="button" disabled={!query||preview||inspecting} onClick={()=>void inspectSelected()}>{inspecting?'در حال بررسی گوگل…':'بررسی زندهٔ ایندکس صفحهٔ انتخاب‌شده'}</button></div>
+  {query&&inspections[query]&&<details open className={styles.box}><summary>نتیجهٔ واقعی URL Inspection</summary>
+   <p>حکم: {inspections[query].verdict||'نامشخص'} · پوشش: {inspections[query].coverageState||'نامشخص'}</p>
+   <p>آخرین خزش: {inspections[query].lastCrawlTime||'ثبت نشده'} · robots: {inspections[query].robotsTxtState||'نامشخص'} · دریافت: {inspections[query].pageFetchState||'نامشخص'}</p>
+   <p dir="ltr">Google canonical: {inspections[query].googleCanonical||'unknown'}</p>
+   <p dir="ltr">Declared canonical: {inspections[query].userCanonical||'unknown'}</p>
+   <p>این وضعیت زنده است، در تاریخچهٔ رتبه‌بندی ذخیره نشده و درخواست ایندکس‌کردن نیست.</p>
+  </details>}
+  <label>بازه <select value={windowDays} onChange={e=>setWindowDays(e.target.value)}><option value="7">۷ روز</option><option value="28">۲۸ روز</option><option value="90">۹۰ روز</option></select></label><p>{rows.length} / {inventory.length} صفحه</p><div className={styles.scroll}><table><thead><tr><th>صفحه / هدف پیشنهادی</th><th>نمایش</th><th>کلیک</th><th>CTR</th><th>جایگاه</th><th>وضعیت بازبینی</th><th>ایندکس Google</th></tr></thead><tbody>{rows.map(p=>{const m=searchPages.find((x:any)=>searchConsolePath(x.keys?.[0])===p.path);return <tr key={p.path}><td dir="ltr"><a href={'https://www.linkoteq.com'+p.path} target="_blank" rel="noreferrer">{p.title}</a><br/>{p.path}{gsc?.pageQueries&&<details><summary>عبارت‌های واقعی (۷ روز)</summary>{gsc.pageQueries.filter((q:any)=>searchConsolePath(q.keys?.[0])===p.path).slice(0,10).map((q:any)=><p key={q.keys[1]}>{q.keys[1]} · {number(q.impressions)} impressions · {number(q.clicks)} clicks · {number(q.position)} position</p>)}</details>}</td><td>{number(m?.impressions)}</td><td>{number(m?.clicks)}</td><td>{number(m?.ctr,true)}</td><td>{number(m?.position)}</td><td>{state?.pageReviews.find(r=>r.website_path===p.path)?.review_status||'ثبت‌نشده'}</td><td>{inspections[p.path]?([inspections[p.path].verdict,inspections[p.path].coverageState].filter(Boolean).join(' · ')||'نامشخص'):'نامشخص؛ URL Inspection لازم است'}</td></tr>})}</tbody></table></div></details>
+  {state&&<details className={styles.box}><summary>روند تاریخی صفحهٔ انتخاب‌شده در گزارش‌های ذخیره‌شده</summary>
+   <p>داده‌های هر دوره فقط برای صفحهٔ انتخاب‌شده و بازهٔ ۷/۲۸/۹۰ روز ارائه می‌شود؛ ردیف ناموجود برابر صفر نیست. بازه‌های ۲۸/۹۰ روزه ممکن است با یکدیگر هم‌پوشانی داشته باشند.</p>
+   {!query?<p>برای مشاهدهٔ سابقه، یک صفحه از فهرست بالا انتخاب کنید.</p>:<div className={styles.scroll}><table><thead><tr><th>دورهٔ گزارش</th><th>بازه</th><th>نمایش</th><th>کلیک</th><th>CTR</th><th>جایگاه متوسط</th></tr></thead><tbody>{state.reports.map(r=>{
+    const d=r.sources.searchConsole?.data;
+    const ps=(windowDays==='28'?d?.pages28:windowDays==='90'?d?.pages90:d?.pages)||[];
+    const p=ps.find((x:any)=>searchConsolePath(x.keys?.[0])===query);
+    return <tr key={r.period_start}><td>{r.period_start} – {r.period_end}</td><td>{windowDays} روز</td><td>{number(p?.impressions)}</td><td>{number(p?.clicks)}</td><td>{number(p?.ctr,true)}</td><td>{number(p?.position)}</td></tr>;
+   })}</tbody></table></div>}
+  </details>}
   {state&&<SeoOperations token={token} preview={preview} data={state} inventory={inventory} onSaved={load}/>}
   <details className={styles.box}><summary>اتصال‌های گوگل</summary><p>چهار بخش راه‌اندازی؛ Google Cloud زیرساخت احراز هویت است و سه سرویس دیگر منابع آمار هستند. وضعیت تنظیمات با موفقیت دریافت داده یکسان نیست.</p>
    <div className={styles.grid}>

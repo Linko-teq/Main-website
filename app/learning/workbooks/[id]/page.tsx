@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { SITE_ORIGIN } from '@/lib/tool-discovery';
 import { learningRobots } from '@/lib/learning/seo';
 import { learningResources } from '@/lib/learning/catalog';
-import { getWorkbook, workbookCategories, workbookPath } from '@/lib/workbooks/catalog';
+import { getWorkbook, workbookCategories, workbookPath, workbooks } from '@/lib/workbooks/catalog';
 import { privateWorkbookPreview, workbookAsset } from '@/lib/workbooks/assets';
 import { localWorkbookPreview } from '@/lib/workbooks/previews';
 import {publishedTutorials} from '@/lib/workbooks/tutorials';
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const workbook = getWorkbook(id);
   if (!workbook) notFound();
   const title = `${workbook.title} Excel Workbook | Linkoteq`;
-  const description = `${workbook.title} Excel workbook. ${workbook.summary}`;
+  const description = `${workbook.summary} Review worksheet inputs, outputs and applicable limitations.`;
   const canonical = SITE_ORIGIN + workbookPath(id);
   const preview = localWorkbookPreview(id);
   const images = preview ? [{ url: SITE_ORIGIN + preview.src, alt: `${workbook.title} — ${preview.kind === 'worksheet' ? 'worksheet excerpt' : 'illustrated workbook guide'}` }] : undefined;
@@ -46,9 +46,11 @@ export default async function WorkbookPage({ params }: Props) {
   const configured = Boolean(process.env.WORKBOOK_GITHUB_TOKEN);
   const download = workbookAsset(id, 'workbook');
   const guides = learningResources.filter(({ id, guideHref }) => guideHref && workbook.guides.includes(id));
+  // Distinct, contextual links help discovery without implying the calculations are verified.
+  const relatedWorkbooks = workbooks.filter(other => other.id !== id && other.category === workbook.category).slice(0,3);
 
   const canonical = SITE_ORIGIN + workbookPath(id);
-  const schema = { "@context": "https://schema.org", "@type": "WebPage", name: `${workbook.title} Excel Workbook`, description: workbook.summary, url: canonical, isPartOf: { "@type": "CollectionPage", name: "Structural Engineering Excel Workbooks", url: SITE_ORIGIN + "/learning/workbooks" } };
+  const schema = { "@context": "https://schema.org", "@type": "WebPage", name: `${workbook.title} Excel Workbook`, description: workbook.summary, url: canonical, isPartOf: { "@type": "CollectionPage", name: "Structural Engineering Excel Workbooks", url: SITE_ORIGIN + "/learning/workbooks" }, breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Learning", item: SITE_ORIGIN + "/learning" }, { "@type": "ListItem", position: 2, name: "Calculation Workbooks", item: SITE_ORIGIN + "/learning/workbooks" }, { "@type": "ListItem", position: 3, name: workbook.title, item: canonical }] } };
   return (
     <main className={learningStyles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
@@ -74,12 +76,16 @@ export default async function WorkbookPage({ params }: Props) {
           <div className={styles.card}><h3>Where to find the results</h3><p>{workbook.outputs}</p></div>
         </div>}
         {workbook.note && <p>{workbook.note}</p>}
-        {!hasGuide && <p>Worksheet instructions are unavailable for this file.</p>}
+        {!hasGuide && <p>Worksheet instructions are unavailable for this file. Do not interpret this page as a verified calculation procedure.</p>}
         {hasGuide && workbook.category !== 'references' &&
           <p>Workbook calculations have not been verified. Check the applicable code edition and assumptions.</p>}
         <WorkbookDownload id={id} available={Boolean(download && configured)} />
       </section>
       <section className={styles.detail}><h2>Related engineering resources</h2><p><Link href="/learning/workbooks">Browse structural engineering Excel workbooks</Link> or explore our <Link href="/knowledge/ai-structural-engineering">engineering calculation automation roadmap</Link>.</p></section>
+      {relatedWorkbooks.length > 0 && <section className={styles.detail} aria-labelledby="related-workbooks">
+        <h2 id="related-workbooks">Related {workbookCategories[workbook.category]} workbooks</h2>
+        <ul>{relatedWorkbooks.map(other=><li key={other.id}><Link href={workbookPath(other.id)}>{other.title} Excel workbook</Link> — {other.summary}</li>)}</ul>
+      </section>}
       {guides.length > 0 && <section className={styles.detail} aria-labelledby="related-guides">
         <h2 id="related-guides">Related worked guides</h2>
         <ul>{guides.map((guide) => <li key={guide.id}><Link href={guide.guideHref!}>{guide.title}</Link></li>)}</ul>

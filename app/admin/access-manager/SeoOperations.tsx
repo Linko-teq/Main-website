@@ -7,7 +7,7 @@ export type SocialRow={id:string;website_path:string;platform:string;source_kind
 export type TaskRow={id:string;website_path:string;title:string;details:string;assigned_to:string;priority:string;source:string;status:string};
 export type Candidate={sourceKind:string;sourceRef:string;websitePath:string;anchor?:string;title:string;platform:string;status:string;permalink:string|null;publishedAt:string|null;hasExternalId:boolean};
 export type WorkflowSnapshot={
- pageReviews:ReviewRow[];socialLinks:SocialRow[];actionItems:TaskRow[];
+ pageReviews:ReviewRow[];reviewInventory?:{path:string;title:string;group:string;source?:string}[];reviewDiscoveryStatus?:'ready'|'unavailable';reviewCoverage?:{eligible:number;registered:number;approved:number};socialLinks:SocialRow[];actionItems:TaskRow[];
  articles:{slug:string;title:string}[];newsItems:{slug:string;title:string}[];
  socialCandidates:Candidate[];workflowAvailable:boolean;
  sourceAvailability:{articles:boolean;news:boolean;blogSocial:boolean;newsSocial:boolean};

@@ -1,5 +1,6 @@
 import {seoContext,seoError,privateHeaders,latestLighthouse,runLighthouse} from '@/lib/seo/server';
 import {seoPath,publicSocialUrl,seoChoice,shortText} from '@/lib/seo/workflows';
+import {buildSeoReviewInventory,fetchSeoSitemapUrls} from '@/lib/seo/review-inventory';
 export const maxDuration=120;
 export async function GET(request:Request){try{
  const {db,root,key}=await seoContext(request);
@@ -17,6 +18,10 @@ export async function GET(request:Request){try{
  ]);
  if(reports.error||audits.error||!health.ok)throw Error('seo_reports_unavailable');
  const status=await health.json();
+ const sitemap=await fetchSeoSitemapUrls();
+ const reviewInventory=buildSeoReviewInventory(articles.data||[],sitemap.urls);
+ const registered=new Set((reviews.data||[]).map((r:any)=>r.website_path));
+ const eligiblePaths=new Set(reviewInventory.map(r=>r.path));
  const articleById=new Map((articles.data||[]).map((a:any)=>[a.id,a]));
  const newsById=new Map((news.data||[]).map((n:any)=>[n.asset_id,n]));
  const socialCandidates:any[]=[];
@@ -27,7 +32,9 @@ export async function GET(request:Request){try{
   socialCandidates.push({sourceKind:'news',sourceRef:item.slug,websitePath:'/news',anchor:item.slug,title:item.title,platform:row.platform,status:row.status,permalink:publicSocialUrl(row.external_post_url,row.platform),publishedAt:row.published_at,hasExternalId:false});
  }
  return Response.json({reports:reports.data,audits:audits.data,connections:status.connections,
-  pageReviews:reviews.data||[],socialLinks:links.data||[],actionItems:tasks.data||[],
+  pageReviews:reviews.data||[],reviewInventory,reviewDiscoveryStatus:sitemap.status,
+  reviewCoverage:{eligible:reviewInventory.length,registered:reviewInventory.filter(r=>registered.has(r.path)).length,approved:(reviews.data||[]).filter((r:any)=>r.review_status==='approved'&&eligiblePaths.has(r.website_path)).length},
+  socialLinks:links.data||[],actionItems:tasks.data||[],
   articles:articles.data?.map((a:any)=>({slug:a.slug,title:a.title}))||[],
   newsItems:news.data?.map((n:any)=>({slug:n.slug,title:n.title}))||[],
   socialCandidates,workflowAvailable:!(reviews.error||links.error||tasks.error),
@@ -37,9 +44,39 @@ export async function GET(request:Request){try{
 export async function POST(request:Request){try{
  const b=await request.json().catch(()=>({}));
  const action=typeof b.action==='string'?b.action:'';
- const editorial=new Set(['save-page-review','create-seo-task','update-seo-task','create-social-link','update-social-link']).has(action);
+ const editorial=new Set(['inspect-url','sync-review-queue','save-page-review','create-seo-task','update-seo-task','create-social-link','update-social-link']).has(action);
  const {db,root,key}=await seoContext(request,!editorial);
  const bad=()=>Response.json({error:'seo_invalid_input'},{status:400,headers:privateHeaders});
+ if(action==='inspect-url'){
+  const path=seoPath(b.websitePath);
+  if(!path)return bad();
+  const source=await fetch(root+'/functions/v1/seo-weekly-report',{method:'POST',
+    headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},
+    body:JSON.stringify({inspectUrl:'https://www.linkoteq.com'+path}),cache:'no-store',signal:AbortSignal.timeout(35000)});
+  const result=await source.json().catch(()=>({error:'google_inspection_unavailable'}));
+  if(!source.ok)return Response.json({error:result.error||'google_inspection_unavailable'},{status:source.status,headers:privateHeaders});
+  return Response.json(result,{headers:privateHeaders});
+ }
+ if(action==='sync-review-queue'){
+  // Only an authenticated owner may persist the review intake. Never promote a page to approved.
+  const articles=await db.from('blog_posts').select('slug,title').eq('status','published').limit(500);
+  if(articles.error)throw Error('seo_review_inventory_unavailable');
+  const sitemap=await fetchSeoSitemapUrls();
+  const inventory=buildSeoReviewInventory(articles.data||[],sitemap.urls);
+  const paths=inventory.map(p=>p.path).filter(p=>seoPath(p)===p);
+  if(!paths.length)throw Error('seo_review_inventory_unavailable');
+  // ON CONFLICT DO NOTHING: approved or in-progress reviews are never overwritten.
+  const saved=await db.from('seo_page_reviews').upsert(paths.map(website_path=>({website_path})),{onConflict:'website_path',ignoreDuplicates:true});
+  if(saved.error)throw Error('seo_workflow_save_failed');
+  const persisted=new Set<string>();
+  for(let offset=0;offset<paths.length;offset+=100){
+   const verify=await db.from('seo_page_reviews').select('website_path').in('website_path',paths.slice(offset,offset+100));
+   if(verify.error)throw Error('seo_review_readback_failed');
+   for(const row of verify.data||[])persisted.add(row.website_path);
+  }
+  if(paths.some(path=>!persisted.has(path)))throw Error('seo_review_readback_incomplete');
+  return Response.json({status:sitemap.status==='ready'?'review_queue_synced':'review_queue_synced_without_sitemap',eligible:paths.length,persisted:persisted.size,sitemapStatus:sitemap.status},{headers:privateHeaders});
+ }
  if(action==='save-page-review'){
   const path=seoPath(b.websitePath),assigned=seoChoice(b.assignedTo,['GPT8','GPT4'] as const),review=seoChoice(b.reviewStatus,['pending','in_review','needs_changes','approved','not_applicable'] as const);
   const query=shortText(b.primaryQuery,180),notes=shortText(b.reviewerNotes,3000);
