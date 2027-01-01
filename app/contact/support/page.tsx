@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title: supportTitle,
   description: supportDescription,
   alternates: { canonical: supportCanonical },
-  openGraph: { title: supportTitle, description: supportDescription, url: supportCanonical },
+  robots: { index: false, follow: true },
+  openGraph: { type: "website", siteName: "Linkoteq", title: supportTitle, description: supportDescription, url: supportCanonical },
   twitter: { card: "summary", title: supportTitle, description: supportDescription },
 };
 

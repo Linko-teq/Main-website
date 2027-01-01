@@ -168,3 +168,40 @@ test("published learning resources and knowledge routes emit complete Twitter me
     assert.ok(knowledgePage.includes(token), `app/knowledge/[slug]/page.tsx missing ${token}`);
   }
 });
+
+test("blog, pricing, and about emit truthful escaped JSON-LD without invented pricing, offers, or ratings", () => {
+  const cases = [
+    ["app/blog/page.tsx", '"@type": "Blog"'],
+    ["app/pricing/page.tsx", '"@type": "WebPage"'],
+    ["app/about/page.tsx", '"@type": "AboutPage"'],
+  ];
+  for (const [p, schemaType] of cases) {
+    const src = read(p);
+    assert.ok(src.includes('type="application/ld+json"'), `${p} missing JSON-LD script`);
+    assert.ok(src.includes(schemaType), `${p} missing ${schemaType}`);
+    assert.ok(src.includes('"@type": "BreadcrumbList"'), `${p} missing BreadcrumbList`);
+    assert.ok(src.includes('siteName: "Linkoteq"'), `${p} missing OpenGraph siteName`);
+    assert.ok(src.includes('.replace(/</g, "\\\\u003c")'), `${p} must escape < in JSON-LD`);
+    assert.doesNotMatch(src, /aggregateRating|reviewCount|"offers"|priceCurrency|datePublished|dateModified/i, `${p} must not invent offers, ratings, or dates`);
+  }
+  const support = read("app/contact/support/page.tsx");
+  assert.ok(support.includes("robots: { index: false, follow: true }"), "placeholder /contact/support must declare noindex, follow");
+  for (const legal of ["app/privacy-policy/page.tsx", "app/terms-of-service/page.tsx"]) {
+    assert.ok(read(legal).includes('twitter: { card: "summary", title, description }'), `${legal} missing Twitter metadata`);
+  }
+});
+
+test("all workbook inputs and outputs descriptions are unique across base and additional catalogs", () => {
+  const combinedInputs = [
+    ...read("lib/workbooks/catalog.ts").matchAll(/inputs:\s*(?:"([^"]+)"|'([^']+)')/g),
+    ...read("lib/workbooks/additional-workbooks.ts").matchAll(/inputs:\s*(?:"([^"]+)"|'([^']+)')/g),
+  ].map((m) => (m[1] ?? m[2]).trim().toLowerCase());
+  const combinedOutputs = [
+    ...read("lib/workbooks/catalog.ts").matchAll(/outputs:\s*(?:"([^"]+)"|'([^']+)')/g),
+    ...read("lib/workbooks/additional-workbooks.ts").matchAll(/outputs:\s*(?:"([^"]+)"|'([^']+)')/g),
+  ].map((m) => (m[1] ?? m[2]).trim().toLowerCase());
+  assert.ok(combinedInputs.length > 100 && combinedOutputs.length > 100);
+  assert.equal(new Set(combinedInputs).size, combinedInputs.length, "Combined workbook catalog contains duplicate inputs descriptions");
+  assert.equal(new Set(combinedOutputs).size, combinedOutputs.length, "Combined workbook catalog contains duplicate outputs descriptions");
+});
+

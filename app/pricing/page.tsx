@@ -8,9 +8,30 @@ export const metadata: Metadata = {
   title: pricingTitle,
   description: pricingDescription,
   alternates: { canonical: pricingCanonical },
-  openGraph: { title: pricingTitle, description: pricingDescription, url: pricingCanonical },
+  openGraph: { type: "website", siteName: "Linkoteq", title: pricingTitle, description: pricingDescription, url: pricingCanonical },
   twitter: { card: "summary", title: pricingTitle, description: pricingDescription },
 };
+
+const pricingSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pricingCanonical}#webpage`,
+      name: pricingTitle,
+      description: pricingDescription,
+      url: pricingCanonical,
+      isPartOf: { "@type": "WebSite", name: "Linkoteq", url: "https://www.linkoteq.com" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.linkoteq.com/" },
+        { "@type": "ListItem", position: 2, name: "Pricing", item: pricingCanonical },
+      ],
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 const plans = [
   { name: "Starter", price: "$0", cadence: "Free", featured: false },
@@ -33,7 +54,7 @@ const rows = [
 
 export default function PricingPage() {
   return (
-    <main><style>{`@media(max-width:760px){.pricing-grid{display:block!important;overflow-x:auto!important}.pricing-grid-inner{min-width:700px}.pricing-page{padding:28px 16px 60px!important}.pricing-page h1{font-size:36px!important}.pricing-page p{font-size:15px!important}}`}</style><div className="pricing-page" style={{padding:"64px 5vw 88px",background:"linear-gradient(180deg,#f8fbfd,#eef4f8)",minHeight:"100vh"}}>
+    <main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: pricingSchema }} /><style>{`@media(max-width:760px){.pricing-grid{display:block!important;overflow-x:auto!important}.pricing-grid-inner{min-width:700px}.pricing-page{padding:28px 16px 60px!important}.pricing-page h1{font-size:36px!important}.pricing-page p{font-size:15px!important}}`}</style><div className="pricing-page" style={{padding:"64px 5vw 88px",background:"linear-gradient(180deg,#f8fbfd,#eef4f8)",minHeight:"100vh"}}>
       <section style={{maxWidth:1180,margin:"0 auto"}}>
         <span className="eyebrow">Pricing</span>
         <h1 style={{fontSize:"clamp(42px,6vw,72px)",margin:"12px 0 14px",letterSpacing:"-.045em"}}>Plans for every engineering workflow.</h1>

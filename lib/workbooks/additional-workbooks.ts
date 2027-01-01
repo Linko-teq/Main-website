@@ -749,7 +749,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     keywords: ["BS 8110", "RCC11"],
     guides: ["reinforcement-detailing"],
     inputs: "Pick SLAB, RECT~BEAM, TEE~BEAM, SHEAR or COLUMN and follow the worksheet’s operating instructions for geometry, materials and actions.",
-    outputs: "Read the provided reinforcement or check results on the selected element tab.",
+    outputs: "Read the provided BS 8110 RCC11 reinforcement or check results on the selected element tab.",
   },
   {
     id: "concrete-bending-and-axial-force-bs-8110-rcc12-new-archive",
@@ -758,8 +758,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC12, NEW archive variant) workbook that checks a reinforced concrete section under bending and axial force.",
     keywords: ["BS 8110", "RCC12"],
     guides: ["reinforcement-detailing"],
-    inputs: "Open MAIN and review section dimensions, reinforcement layout, materials and applied bending and axial force in the blue input cells.",
-    outputs: "Read the results on MAIN and use Calcs to trace the section check.",
+    inputs: "In the BS 8110 RCC12 NEW archive variant, open MAIN and review section dimensions, reinforcement layout, materials and applied bending and axial force in the blue input cells.",
+    outputs: "Read the BS 8110 RCC12 NEW archive results on MAIN and use Calcs to trace the section check.",
   },
   {
     id: "concrete-bending-and-axial-force-bs-8110-rcc12",
@@ -768,8 +768,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC12) workbook that checks a reinforced concrete section under bending and axial force.",
     keywords: ["BS 8110", "RCC12"],
     guides: ["reinforcement-detailing"],
-    inputs: "Open MAIN and review section dimensions, reinforcement layout, materials and applied bending and axial force in the blue input cells.",
-    outputs: "Read the results on MAIN and use Calcs to trace the section check.",
+    inputs: "In BS 8110 RCC12, open MAIN and review section dimensions, reinforcement layout, materials and applied bending and axial force in the blue input cells.",
+    outputs: "Read the BS 8110 RCC12 results on MAIN and use Calcs to trace the section check.",
   },
   {
     id: "slab-punching-shear-bs-8110-rcc13",
@@ -778,7 +778,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC13) workbook that separates punching checks at internal, edge, corner and re-entrant supports.",
     keywords: ["BS 8110", "RCC13"],
     guides: ["floor-slabs"],
-    inputs: "Choose the tab for the support location and review slab and column geometry, effective depth and applied shear.",
+    inputs: "In BS 8110 RCC13, choose the tab for the support location and review slab and column geometry, effective depth and applied shear.",
     outputs: "Read the stress check at the column face and perimeter checks in the selected layout.",
   },
   {
@@ -788,8 +788,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC14) workbook that organizes a concrete crack-width calculation in a dedicated worksheet.",
     keywords: ["BS 8110", "RCC14"],
     guides: ["reinforcement-detailing"],
-    inputs: "Follow the operating instructions on CRACK_WIDTHS and review the service loading, reinforcement and section geometry fields.",
-    outputs: "Read the calculated crack width on the same tab and review version notes on Notes.",
+    inputs: "In BS 8110 RCC14, follow the operating instructions on CRACK_WIDTHS and review the service loading, reinforcement and section geometry fields.",
+    outputs: "Read the BS 8110 RCC14 calculated crack width on the same tab and review version notes on Notes.",
   },
   {
     id: "concrete-subframe-analysis-bs-8110-rcc21",
@@ -798,7 +798,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC21) workbook that models a concrete subframe with separate setup and action sheets.",
     keywords: ["BS 8110", "RCC21"],
     guides: [],
-    inputs: "Use MAIN for the frame geometry and ACTIONS for load assumptions. Follow the operating notes for editable inputs.",
+    inputs: "In BS 8110 RCC21, use MAIN for the frame geometry and ACTIONS for load assumptions. Follow the operating notes for editable inputs.",
     outputs: "See Analysis for calculated response and Graf for plots.",
   },
   {
@@ -808,7 +808,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC31) workbook that organizes spans and actions for a continuous one-way slab with a separate reinforcement view.",
     keywords: ["BS 8110", "RCC31"],
     guides: ["floor-slabs"],
-    inputs: "Set up the strip on MAIN and review ACTIONS, SPANS and Weight.",
+    inputs: "In BS 8110 RCC31, set up the strip on MAIN and review ACTIONS, SPANS and Weight.",
     outputs: "Read the calculated span results on Analysis and use Bar for the reinforcement layout.",
   },
   {
@@ -818,8 +818,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC31R) workbook that adds distinct service and ultimate checks, reinforcement and deflection for a one-way slab.",
     keywords: ["BS 8110", "RCC31R"],
     guides: ["floor-slabs"],
-    inputs: "Start with JOBDATA and review the span geometry, actions and self-weight in MAIN, ACTIONS and SPANS.",
-    outputs: "Use Uls and Sls for the two limit states, Bar for reinforcement and Def for deflection.",
+    inputs: "In BS 8110 RCC31R, start with JOBDATA and review the span geometry, actions and self-weight in MAIN, ACTIONS and SPANS.",
+    outputs: "For BS 8110 RCC31R, use Uls and Sls for the two limit states, Bar for reinforcement and Def for deflection.",
   },
   {
     id: "ribbed-slab-analysis-and-design-bs-8110-rcc32",
@@ -828,7 +828,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC32) workbook that works through span actions and reinforcement for a ribbed concrete slab.",
     keywords: ["BS 8110", "RCC32"],
     guides: ["floor-slabs"],
-    inputs: "Open MAIN and review rib geometry, span data and actions on the associated tabs.",
+    inputs: "In BS 8110 RCC32, open MAIN and review rib geometry, span data and actions on the associated tabs.",
     outputs: "Read Analysiss and Bar for the reinforcement layout. The main tab shows the shear check ratio.",
   },
   {
@@ -848,7 +848,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC33) workbook that organizes flat slab spans, actions and reinforcement in distinct worksheets.",
     keywords: ["BS 8110", "RCC33"],
     guides: ["floor-slabs"],
-    inputs: "Review MAIN, ACTIONS, SPANS and LEGEND to establish the flat slab geometry and loading.",
+    inputs: "In BS 8110 RCC33, review MAIN, ACTIONS, SPANS and LEGEND to establish the flat slab geometry and loading.",
     outputs: "Use Analysis to review the strip response and Bar for reinforcement.",
   },
   {
@@ -858,8 +858,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC41) workbook that works through span actions and reinforcement for a continuous beam.",
     keywords: ["BS 8110", "RCC41"],
     guides: ["reinforcement-detailing"],
-    inputs: "Use MAIN with ACTIONS, SPANS and Weight to check member geometry, loading and self-weight.",
-    outputs: "Read analysis results and then Bar and Graf for the reinforcement layout and diagrams.",
+    inputs: "In BS 8110 RCC41, use MAIN with ACTIONS, SPANS and Weight to check member geometry, loading and self-weight.",
+    outputs: "Read BS 8110 RCC41 analysis results and then Bar and Graf for the reinforcement layout and diagrams.",
   },
   {
     id: "rigorous-continuous-concrete-beam-analysis-bs-8110-rcc41r",
@@ -868,8 +868,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC41R) workbook that adds explicit serviceability and deflection outputs to a continuous beam calculation.",
     keywords: ["BS 8110", "RCC41R"],
     guides: ["reinforcement-detailing"],
-    inputs: "Start with JOBDATA, then review beam span data and loading on MAIN, SPANS and ACTIONS.",
-    outputs: "Use Uls and Sls for limit states, Bar for reinforcement and Def for deflections.",
+    inputs: "In BS 8110 RCC41R, start with JOBDATA, then review beam span data and loading on MAIN, SPANS and ACTIONS.",
+    outputs: "For BS 8110 RCC41R, use Uls and Sls for limit states, Bar for reinforcement and Def for deflections.",
   },
   {
     id: "post-tensioned-concrete-analysis-and-design-bs-8110-rcc42",
@@ -888,7 +888,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC43) workbook that provides span, loading and reinforcement layouts for wide concrete beams.",
     keywords: ["BS 8110", "RCC43"],
     guides: ["reinforcement-detailing"],
-    inputs: "Review MAIN, ACTIONS and SPANS and confirm the self-weight basis on Weight.",
+    inputs: "In BS 8110 RCC43, review MAIN, ACTIONS and SPANS and confirm the self-weight basis on Weight.",
     outputs: "Read Analysis, use Bar for the reinforcement layout and Graf for diagrams.",
   },
   {
@@ -908,8 +908,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC52) workbook that uses a section definition and load cases to generate column interaction information.",
     keywords: ["BS 8110", "RCC52"],
     guides: ["reinforcement-detailing"],
-    inputs: "Use MAIN for section geometry, materials and reinforcement. Check the cases listed in Cases.",
-    outputs: "Trace the section calculations on Calcs and read the chart output on the main worksheet.",
+    inputs: "In BS 8110 RCC52, use MAIN for section geometry, materials and reinforcement. Check the cases listed in Cases.",
+    outputs: "Trace the BS 8110 RCC52 section calculations on Calcs and read the chart output on the main worksheet.",
   },
   {
     id: "concrete-column-design-with-charts-bs-8110-rcc53",
@@ -918,7 +918,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC53) workbook that uses tabulated load cases and charts with separate checks in the two axes.",
     keywords: ["BS 8110", "RCC53"],
     guides: ["reinforcement-detailing"],
-    inputs: "Review section, cover, materials and bar layout on MAIN, then check applied actions in Cases.",
+    inputs: "In BS 8110 RCC53, review section, cover, materials and bar layout on MAIN, then check applied actions in Cases.",
     outputs: "Consult CHARTS and the Xcal and Ycal tabs for direction-specific checks.",
   },
   {
@@ -928,8 +928,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC54) workbook that organizes circular column properties and bending and axial load checks.",
     keywords: ["BS 8110", "RCC54"],
     guides: ["reinforcement-detailing"],
-    inputs: "Use MAIN to review circular geometry, cover, reinforcement and the intended load cases.",
-    outputs: "Review Calcs and the Circle output. Cases contains the case definitions.",
+    inputs: "In BS 8110 RCC54, use MAIN to review circular geometry, cover, reinforcement and the intended load cases.",
+    outputs: "Review BS 8110 RCC54 Calcs and the Circle output. Cases contains the case definitions.",
   },
   {
     id: "concrete-basement-wall-bs-8110-rcc61",
@@ -978,8 +978,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC81) workbook that provides separate calculations for single and double pad foundations.",
     keywords: ["BS 8110", "RCC81"],
     guides: [],
-    inputs: "Select SINGLE or DOUBLE and review the supported column actions, soil bearing and footing dimensions.",
-    outputs: "Read the result and reinforcement blocks on the chosen tab, then use the corresponding detail sheet.",
+    inputs: "In BS 8110 RCC81, select SINGLE or DOUBLE and review the supported column actions, soil bearing and footing dimensions.",
+    outputs: "Read the BS 8110 RCC81 result and reinforcement blocks on the chosen tab, then use the corresponding detail sheet.",
   },
   {
     id: "concrete-pile-cap-design-bs-8110-rcc82",
@@ -988,8 +988,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "BS 8110 (RCC82) workbook that provides dedicated layouts for pile caps with two through six piles.",
     keywords: ["BS 8110", "RCC82"],
     guides: [],
-    inputs: "Choose DOUBLE or the appropriate numbered CAP tab and review applied loads, cap geometry and pile spacing.",
-    outputs: "Read the reinforcement results on the selected tab and consult SCHEDULE and DRAWING for the recorded layout.",
+    inputs: "In BS 8110 RCC82, choose DOUBLE or the appropriate numbered CAP tab and review applied loads, cap geometry and pile spacing.",
+    outputs: "Read the BS 8110 RCC82 reinforcement results on the selected tab and consult SCHEDULE and DRAWING for the recorded layout.",
   },
   {
     id: "one-way-solid-slabs-by-design-tables-bs-8110-rcc91",
@@ -1049,7 +1049,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     keywords: ["Eurocode 2", "RCCen11"],
     guides: ["reinforcement-detailing"],
     inputs: "Pick SLAB, RECT~BEAM, TEE~BEAM, SHEAR or COLUMN and follow the worksheet’s operating instructions for geometry, materials and actions. INDIRECT covers indirect support.",
-    outputs: "Read the provided reinforcement or check results on the selected element tab.",
+    outputs: "Read the provided Eurocode 2 RCCen11 reinforcement or check results on the selected element tab.",
   },
   {
     id: "concrete-bending-and-axial-force-eurocode-2-rccen12",
@@ -1058,8 +1058,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen12) workbook that checks a reinforced concrete section under bending and axial force.",
     keywords: ["Eurocode 2", "RCCen12"],
     guides: ["reinforcement-detailing"],
-    inputs: "Open MAIN and review section dimensions, reinforcement layout, materials and applied bending and axial force in the blue input cells.",
-    outputs: "Read the results on MAIN and use Calcs to trace the section check.",
+    inputs: "In Eurocode 2 RCCen12, open MAIN and review section dimensions, reinforcement layout, materials and applied bending and axial force in the blue input cells.",
+    outputs: "Read the Eurocode 2 RCCen12 results on MAIN and use Calcs to trace the section check.",
   },
   {
     id: "slab-punching-shear-eurocode-2-rccen13",
@@ -1068,7 +1068,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen13) workbook that separates punching checks at internal, edge, corner and re-entrant supports, with a GEOMETRY perimeter layout.",
     keywords: ["Eurocode 2", "RCCen13"],
     guides: ["floor-slabs"],
-    inputs: "Choose the tab for the support location and review slab and column geometry, effective depth and applied shear.",
+    inputs: "In Eurocode 2 RCCen13, choose the tab for the support location and review slab and column geometry, effective depth and applied shear.",
     outputs: "Read the stress check at the column face and perimeter checks in the selected layout. GEOMETRY shows the critical perimeter layout.",
   },
   {
@@ -1078,8 +1078,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen14) workbook that organizes a concrete crack-width calculation in a dedicated worksheet.",
     keywords: ["Eurocode 2", "RCCen14"],
     guides: ["reinforcement-detailing"],
-    inputs: "Follow the operating instructions on CRACK_WIDTHS and review the service loading, reinforcement and section geometry fields.",
-    outputs: "Read the calculated crack width on the same tab and review version notes on Notes.",
+    inputs: "In Eurocode 2 RCCen14, follow the operating instructions on CRACK_WIDTHS and review the service loading, reinforcement and section geometry fields.",
+    outputs: "Read the Eurocode 2 RCCen14 calculated crack width on the same tab and review version notes on Notes.",
   },
   {
     id: "concrete-subframe-analysis-eurocode-2-rccen21",
@@ -1088,7 +1088,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen21) workbook that models a concrete subframe with separate setup, action, Uls and Sls sheets.",
     keywords: ["Eurocode 2", "RCCen21"],
     guides: [],
-    inputs: "Use MAIN for the frame geometry and ACTIONS for load assumptions. Follow the operating notes for editable inputs.",
+    inputs: "In Eurocode 2 RCCen21, use MAIN for the frame geometry and ACTIONS for load assumptions. Follow the operating notes for editable inputs.",
     outputs: "See Uls and Sls for the calculated responses and Graf for plots.",
   },
   {
@@ -1098,7 +1098,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen31) workbook that organizes spans and actions for a continuous one-way slab with Uls, Sls and reinforcement views.",
     keywords: ["Eurocode 2", "RCCen31"],
     guides: ["floor-slabs"],
-    inputs: "Set up the strip on MAIN and review ACTIONS, SPANS and Weight.",
+    inputs: "In Eurocode 2 RCCen31, set up the strip on MAIN and review ACTIONS, SPANS and Weight.",
     outputs: "Read the calculated span results on Uls and Sls and use Bar for the reinforcement layout.",
   },
   {
@@ -1108,8 +1108,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen31R) workbook that adds distinct service and ultimate checks, reinforcement and deflection for a one-way slab.",
     keywords: ["Eurocode 2", "RCCen31R"],
     guides: ["floor-slabs"],
-    inputs: "Start with JOBDATA and review the span geometry, actions and self-weight in MAIN, ACTIONS and SPANS.",
-    outputs: "Use Uls and Sls for the two limit states, Bar for reinforcement and Def for deflection.",
+    inputs: "In Eurocode 2 RCCen31R, start with JOBDATA and review the span geometry, actions and self-weight in MAIN, ACTIONS and SPANS.",
+    outputs: "For Eurocode 2 RCCen31R, use Uls and Sls for the two limit states, Bar for reinforcement and Def for deflection.",
   },
   {
     id: "ribbed-slab-analysis-and-design-eurocode-2-rccen32",
@@ -1118,7 +1118,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen32) workbook that works through span actions and reinforcement for a ribbed concrete slab.",
     keywords: ["Eurocode 2", "RCCen32"],
     guides: ["floor-slabs"],
-    inputs: "Open MAIN and review rib geometry, span data and actions on the associated tabs.",
+    inputs: "In Eurocode 2 RCCen32, open MAIN and review rib geometry, span data and actions on the associated tabs.",
     outputs: "Read Uls and Slss and Bar for the reinforcement layout. The main tab shows the shear check ratio.",
   },
   {
@@ -1128,7 +1128,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen33) workbook that organizes flat slab spans, actions and reinforcement across Uls, Sls and Bar worksheets.",
     keywords: ["Eurocode 2", "RCCen33"],
     guides: ["floor-slabs"],
-    inputs: "Review MAIN, ACTIONS, SPANS and LEGEND to establish the flat slab geometry and loading.",
+    inputs: "In Eurocode 2 RCCen33, review MAIN, ACTIONS, SPANS and LEGEND to establish the flat slab geometry and loading.",
     outputs: "Use Uls and Sls to review the strip response and Bar for reinforcement.",
   },
   {
@@ -1148,8 +1148,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen41) workbook that works through span actions and reinforcement for a continuous beam.",
     keywords: ["Eurocode 2", "RCCen41"],
     guides: ["reinforcement-detailing"],
-    inputs: "Use MAIN with ACTIONS, SPANS and Weight to check member geometry, loading and self-weight.",
-    outputs: "Read analysis results and then Bar and Graf for the reinforcement layout and diagrams.",
+    inputs: "In Eurocode 2 RCCen41, use MAIN with ACTIONS, SPANS and Weight to check member geometry, loading and self-weight.",
+    outputs: "Read Eurocode 2 RCCen41 analysis results and then Bar and Graf for the reinforcement layout and diagrams.",
   },
   {
     id: "rigorous-continuous-concrete-beam-analysis-eurocode-2-rccen41r",
@@ -1158,8 +1158,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen41R) workbook that adds explicit serviceability and deflection outputs to a continuous beam calculation.",
     keywords: ["Eurocode 2", "RCCen41R"],
     guides: ["reinforcement-detailing"],
-    inputs: "Start with JOBDATA, then review beam span data and loading on MAIN, SPANS and ACTIONS.",
-    outputs: "Use Uls and Sls for limit states, Bar for reinforcement and Def for deflections.",
+    inputs: "In Eurocode 2 RCCen41R, start with JOBDATA, then review beam span data and loading on MAIN, SPANS and ACTIONS.",
+    outputs: "For Eurocode 2 RCCen41R, use Uls and Sls for limit states, Bar for reinforcement and Def for deflections.",
   },
   {
     id: "wide-concrete-beam-analysis-and-design-eurocode-2-rccen43",
@@ -1168,7 +1168,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen43) workbook that provides span, loading and reinforcement layouts for wide concrete beams with Uls and Sls tabs.",
     keywords: ["Eurocode 2", "RCCen43"],
     guides: ["reinforcement-detailing"],
-    inputs: "Review MAIN, ACTIONS and SPANS and confirm the self-weight basis on Weight.",
+    inputs: "In Eurocode 2 RCCen43, review MAIN, ACTIONS and SPANS and confirm the self-weight basis on Weight.",
     outputs: "Read Uls and Sls, use Bar for the reinforcement layout and Graf for diagrams.",
   },
   {
@@ -1188,8 +1188,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen52) workbook that uses a section definition and load cases to generate column interaction information.",
     keywords: ["Eurocode 2", "RCCen52"],
     guides: ["reinforcement-detailing"],
-    inputs: "Use MAIN for section geometry, materials and reinforcement. Check the cases listed in Cases.",
-    outputs: "Trace the section calculations on Calcs and read the chart output on the main worksheet.",
+    inputs: "In Eurocode 2 RCCen52, use MAIN for section geometry, materials and reinforcement. Check the cases listed in Cases.",
+    outputs: "Trace the Eurocode 2 RCCen52 section calculations on Calcs and read the chart output on the main worksheet.",
   },
   {
     id: "concrete-column-design-with-charts-eurocode-2-rccen53",
@@ -1198,7 +1198,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen53) workbook that uses tabulated load cases, two-axis checks and a dedicated Slen slenderness tab.",
     keywords: ["Eurocode 2", "RCCen53"],
     guides: ["reinforcement-detailing"],
-    inputs: "Review section, cover, materials and bar layout on MAIN, then check applied actions in Cases.",
+    inputs: "In Eurocode 2 RCCen53, review section, cover, materials and bar layout on MAIN, then check applied actions in Cases.",
     outputs: "Consult CHARTS and the Xcal and Ycal tabs for direction-specific checks. Use Slen for the slenderness calculations.",
   },
   {
@@ -1208,8 +1208,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen54) workbook that organizes circular column properties and bending and axial load checks.",
     keywords: ["Eurocode 2", "RCCen54"],
     guides: ["reinforcement-detailing"],
-    inputs: "Use MAIN to review circular geometry, cover, reinforcement and the intended load cases.",
-    outputs: "Review Calcs and the Circle output. Cases contains the case definitions.",
+    inputs: "In Eurocode 2 RCCen54, use MAIN to review circular geometry, cover, reinforcement and the intended load cases.",
+    outputs: "Review Eurocode 2 RCCen54 Calcs and the Circle output. Cases contains the case definitions.",
   },
   {
     id: "concrete-column-axial-shortening-eurocode-2-rccen55",
@@ -1228,8 +1228,8 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen81) workbook that provides separate calculations for single and double pad foundations.",
     keywords: ["Eurocode 2", "RCCen81"],
     guides: [],
-    inputs: "Select SINGLE or DOUBLE and review the supported column actions, soil bearing and footing dimensions.",
-    outputs: "Read the result and reinforcement blocks on the chosen tab, then use the corresponding detail sheet.",
+    inputs: "In Eurocode 2 RCCen81, select SINGLE or DOUBLE and review the supported column actions, soil bearing and footing dimensions.",
+    outputs: "Read the Eurocode 2 RCCen81 result and reinforcement blocks on the chosen tab, then use the corresponding detail sheet.",
   },
   {
     id: "concrete-pile-cap-design-eurocode-2-rccen82",
@@ -1238,7 +1238,7 @@ export const additionalWorkbooks: readonly Workbook[] = [
     summary: "Eurocode 2 (RCCen82) workbook that provides dedicated layouts for pile caps with two through six piles.",
     keywords: ["Eurocode 2", "RCCen82"],
     guides: [],
-    inputs: "Choose DOUBLE or the appropriate numbered CAP tab and review applied loads, cap geometry and pile spacing.",
-    outputs: "Read the reinforcement results on the selected tab and consult SCHEDULE and DRAWING for the recorded layout.",
+    inputs: "In Eurocode 2 RCCen82, choose DOUBLE or the appropriate numbered CAP tab and review applied loads, cap geometry and pile spacing.",
+    outputs: "Read the Eurocode 2 RCCen82 reinforcement results on the selected tab and consult SCHEDULE and DRAWING for the recorded layout.",
   },
 ];
