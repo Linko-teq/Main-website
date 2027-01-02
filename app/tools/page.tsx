@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
+  openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
   twitter: { card: "summary_large_image", title, description, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
 };
 

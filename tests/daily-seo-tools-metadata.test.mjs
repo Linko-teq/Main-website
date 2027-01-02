@@ -205,3 +205,41 @@ test("all workbook inputs and outputs descriptions are unique across base and ad
   assert.equal(new Set(combinedOutputs).size, combinedOutputs.length, "Combined workbook catalog contains duplicate outputs descriptions");
 });
 
+test("legal pages escape < in JSON-LD and public hub/tool pages emit consistent Open Graph type and siteName", () => {
+  for (const legal of ["app/privacy-policy/page.tsx", "app/terms-of-service/page.tsx"]) {
+    assert.ok(read(legal).includes('.replace(/</g, "\\\\u003c")'), `${legal} must escape < in JSON-LD`);
+  }
+  const websitePages = [
+    "app/page.tsx",
+    "app/contact/page.tsx",
+    "app/news/page.tsx",
+    "app/learning/page.tsx",
+    "app/learning/workbooks/page.tsx",
+    "app/learning/tutorials/page.tsx",
+    "app/tools/page.tsx",
+    "app/tools/[slug]/page.tsx",
+    "app/tools/2d-analysis/page.tsx",
+    "app/tools/concrete-beam/page.tsx",
+    "app/tools/seismic/page.tsx",
+    "app/tools/wind-load/page.tsx",
+    "app/tools/wood-design/page.tsx",
+  ];
+  for (const p of websitePages) {
+    const src = read(p);
+    assert.match(src, /siteName:\s*['"]Linkoteq['"]/, `${p} missing openGraph.siteName`);
+    assert.match(src, /type:\s*['"]website['"]/, `${p} missing openGraph.type website`);
+  }
+  const cableTray = read("app/learning/cable-tray-support-design/page.tsx");
+  assert.match(cableTray, /siteName:\s*'Linkoteq'/, "cable-tray guide missing openGraph.siteName");
+  assert.match(cableTray, /type:\s*'article'/, "cable-tray guide must keep openGraph.type article");
+  assert.match(read("app/page.tsx"), /twitter:\s*\{[^}]*title:[^}]*description:/, "homepage missing twitter title/description");
+});
+
+test("all learning catalog resource titles and summaries are unique", async () => {
+  const { learningResources } = await import("../lib/learning/catalog.ts");
+  assert.ok(learningResources.length > 100, "learningResources catalog must be populated");
+  const titles = learningResources.map((r) => r.title.trim().toLowerCase());
+  const summaries = learningResources.map((r) => r.summary.trim().toLowerCase());
+  assert.equal(new Set(titles).size, titles.length, "learningResources contains duplicate titles");
+  assert.equal(new Set(summaries).size, summaries.length, "learningResources contains duplicate summaries");
+});

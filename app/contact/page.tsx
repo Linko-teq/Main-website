@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Contact & Request a Demo | Linkoteq",
   description,
   alternates: { canonical: url },
-  openGraph: { title: "Contact & Request a Demo | Linkoteq", description, url, type: "website" },
+  openGraph: { type: "website", siteName: "Linkoteq", title: "Contact & Request a Demo | Linkoteq", description, url },
   twitter: { card: "summary", title: "Contact & Request a Demo | Linkoteq", description },
 };
 

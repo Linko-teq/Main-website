@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: tool.description,
     alternates: { canonical },
     openGraph: {
+      type: "website",
+      siteName: "Linkoteq",
       title,
       description: tool.description,
       url: canonical,

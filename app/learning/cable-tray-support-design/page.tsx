@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   robots: learningRobots(),
-  openGraph: { type: 'article', title, description, url: canonical },
+  openGraph: { type: 'article', siteName: 'Linkoteq', title, description, url: canonical },
   twitter: { card: 'summary', title, description },
 };
 

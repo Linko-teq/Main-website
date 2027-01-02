@@ -6,7 +6,7 @@ const title = "Reinforced Concrete Beam Calculator — ACI and CSA Beta | Linkot
 const description = "Compare concrete beam component checks for USA ACI 318-19 and Canadian CSA A23.3 profiles. Account access required. Limited Beta, no complete member approval.";
 const canonical = "https://www.linkoteq.com/tools/concrete-beam";
 export const metadata: Metadata = { title, description, alternates: { canonical },
-  robots: { index: true, follow: true }, openGraph: { title, description, url: canonical }, twitter: { card: "summary", title, description } };
+  robots: { index: true, follow: true }, openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical }, twitter: { card: "summary", title, description } };
 export default function Preview() {
   return <main className={workspaceStyles.page}>
     <a className={styles.back} href="/tools">← Engineering tools</a>

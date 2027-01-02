@@ -117,7 +117,7 @@ export default function PrivacyPolicyPage() {
               name: "Linkoteq Technology Inc.",
               url: siteOrigin,
             },
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
     </main>

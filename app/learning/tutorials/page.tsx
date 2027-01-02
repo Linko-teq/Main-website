@@ -10,7 +10,7 @@ export const dynamic='force-dynamic';
 const tutorialsTitle='Linkoteq Tutorials | Structural Engineering Excel Videos';
 const tutorialsDescription='Explore published Linkoteq engineering workbook video tutorials and their corresponding calculation resources.';
 const tutorialsCanonical='https://www.linkoteq.com/learning/tutorials';
-export const metadata:Metadata={robots:learningRobots(),title:tutorialsTitle,description:tutorialsDescription,alternates:{canonical:tutorialsCanonical},openGraph:{title:tutorialsTitle,description:tutorialsDescription,url:tutorialsCanonical},twitter:{card:'summary',title:tutorialsTitle,description:tutorialsDescription}};
+export const metadata:Metadata={robots:learningRobots(),title:tutorialsTitle,description:tutorialsDescription,alternates:{canonical:tutorialsCanonical},openGraph:{type:'website',siteName:'Linkoteq',title:tutorialsTitle,description:tutorialsDescription,url:tutorialsCanonical},twitter:{card:'summary',title:tutorialsTitle,description:tutorialsDescription}};
 const tutorialsSchema=JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:tutorialsTitle,description:tutorialsDescription,url:tutorialsCanonical,isPartOf:{'@type':'WebSite',name:'Linkoteq',url:'https://www.linkoteq.com'}}).replace(/</g,'\\u003c');
 export default async function TutorialsPage(){
  const [tutorials,catalog]=await Promise.all([publishedTutorials(),unifiedCatalog()]);

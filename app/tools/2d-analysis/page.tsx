@@ -7,7 +7,7 @@ const description = "Preview Linkoteq 2D Analysis for plane beams, frames and tr
 const canonical = "https://www.linkoteq.com/tools/2d-analysis";
 export const metadata: Metadata = {
   title, description, alternates: { canonical },
-  openGraph: { title, description, url: canonical }, twitter: { card: "summary", title, description },
+  openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical }, twitter: { card: "summary", title, description },
   robots: { index: true, follow: true },
 };
 

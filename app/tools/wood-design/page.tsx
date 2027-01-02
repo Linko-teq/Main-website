@@ -7,7 +7,7 @@ const title = "Wood Beam Design Calculator — NDS and CSA O86 Beta | Linkoteq";
 const description = "Evaluate USA NDS 2024 or limited Canadian CSA O86:24 sawn-lumber beam component checks. Approved account access required. Incomplete Beta.";
 const canonical = "https://www.linkoteq.com/tools/wood-design";
 export const metadata: Metadata = { title, description, alternates: { canonical },
-  robots: { index: true, follow: true }, openGraph: { title, description, url: canonical }, twitter: { card: "summary", title, description } };
+  robots: { index: true, follow: true }, openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical }, twitter: { card: "summary", title, description } };
 export default function Preview() {
   return <main className={workspaceStyles.page}>
     <a className={styles.back} href="/tools">← Engineering tools</a>
