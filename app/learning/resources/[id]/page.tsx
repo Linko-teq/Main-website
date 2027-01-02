@@ -23,8 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: learningRobots(),
     alternates: { canonical },
     openGraph: {
-      type: 'article', title, description: article.summary, url: canonical,
+      type: 'article', title, description: article.summary, url: canonical, siteName: 'Linkoteq',
       publishedTime: article.published_at ?? undefined,
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description: article.summary,
     },
   };
 }
@@ -34,14 +39,26 @@ export default async function PublishedResourcePage({ params }: Props) {
   const article = await publishedLearningArticle(id);
   if (!article) notFound();
 
+  const canonical = `${SITE_ORIGIN}/learning/resources/${article.id}`;
   const articleMetadata = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.title,
-    description: article.summary,
-    datePublished: article.published_at,
-    mainEntityOfPage: `${SITE_ORIGIN}/learning/resources/${article.id}`,
-    publisher: { '@type': 'Organization', name: 'Linkoteq', url: SITE_ORIGIN },
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: article.title,
+        description: article.summary,
+        datePublished: article.published_at,
+        mainEntityOfPage: canonical,
+        publisher: { '@type': 'Organization', name: 'Linkoteq', url: SITE_ORIGIN },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Resources & Learning', item: `${SITE_ORIGIN}/learning` },
+          { '@type': 'ListItem', position: 2, name: article.title, item: canonical },
+        ],
+      },
+    ],
   };
 
   return <main className={styles.page}>

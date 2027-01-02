@@ -2,11 +2,38 @@ import { canonicalCover } from "@/lib/editorial-cover";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+const blogTitle = "Structural Engineering Articles & Digital Workflows | Linkoteq";
+const blogDescription = "Practical articles on structural engineering, BIM, IFC, model validation, and digital engineering workflows.";
+const blogCanonical = "https://www.linkoteq.com/blog";
+
 export const metadata: Metadata = {
-  title: "Structural Engineering Articles & Digital Workflows | Linkoteq",
-  description: "Practical articles on structural engineering, BIM, IFC, model validation, and digital engineering workflows.",
-  alternates: { canonical: "https://www.linkoteq.com/blog" },
+  title: blogTitle,
+  description: blogDescription,
+  alternates: { canonical: blogCanonical },
+  openGraph: { type: "website", siteName: "Linkoteq", title: blogTitle, description: blogDescription, url: blogCanonical },
+  twitter: { card: "summary", title: blogTitle, description: blogDescription },
 };
+
+const blogSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": `${blogCanonical}#blog`,
+      name: blogTitle,
+      description: blogDescription,
+      url: blogCanonical,
+      isPartOf: { "@type": "WebSite", name: "Linkoteq", url: "https://www.linkoteq.com" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.linkoteq.com/" },
+        { "@type": "ListItem", position: 2, name: "Blog", item: blogCanonical },
+      ],
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 type Post = { id:string; title:string; excerpt:string|null; body:string; author_name:string|null; published_at:string|null; created_at:string; slug:string|null; cover_image_url:string|null; tags:string[] };
 
@@ -25,6 +52,7 @@ async function publishedPosts(): Promise<Post[]> {
 export default async function BlogPage() {
   const posts = await publishedPosts();
   return <main className="blogPage">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: blogSchema }} />
     <section className="blogHero"><span className="eyebrow">Linkoteq Journal</span><h1>Engineering software, AI, and digital workflows.</h1><p>Technical articles, engineering workflows, calculator launches, practical examples, and product thinking for structural engineers.</p><p><a href="/knowledge/ai-structural-engineering">Explore AI structural engineering workflows →</a></p></section>
     <section className="blogGrid">{posts.map(post=><article className="blogCard richBlogCard" key={post.id}>{post.cover_image_url&&<img className="blogCardCover" src={post.cover_image_url} alt={post.title} />}<div className="meta">{post.author_name||"Linkoteq"} · {new Date(post.published_at||post.created_at).toLocaleDateString()}</div><h2>{post.title}</h2><p>{post.excerpt||post.body.replace(/<[^>]+>/g,"").slice(0,180)+(post.body.length>180?"…":"")}</p>{!!post.tags?.length&&<div className="blogCardTags">{post.tags.slice(0,3).map(t=><span key={t}>#{t}</span>)}</div>}<a className="readLink" href={post.slug?`/blog/${post.slug}`:"/blog"}>Read Article →</a></article>)}{!posts.length&&<article className="blogCard"><div className="meta">Linkoteq Journal</div><h2>Articles temporarily unavailable</h2><p>Please check back soon.</p></article>}</section>
   </main>;

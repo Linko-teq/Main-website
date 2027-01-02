@@ -6,8 +6,24 @@ const hero = media + "1796978221712-9pg1o2gudz.jpg";
 const description = "Explore AI structural engineering software: PDF drawing recognition, SAP2000, ETABS and STAAD model import, editable online 3D models, structural design and the BIM documentation roadmap.";
 export async function generateMetadata({params}: KnowledgePageProps): Promise<Metadata> {
  const {slug}=await params;
- if(slug!=="ai-structural-engineering") return {};
- return {title:"AI Structural Engineering Software & Automation | Linkoteq",description,alternates:{canonical},openGraph:{title:"AI Structural Engineering | Linkoteq",description,url:canonical,images:[hero]},twitter:{card:"summary_large_image",images:[hero]}};
+ if(slug==="ai-structural-engineering") {
+  const aiTitle = "AI Structural Engineering Software & Automation | Linkoteq";
+  const aiOgTitle = "AI Structural Engineering | Linkoteq";
+  return {title:aiTitle,description,alternates:{canonical},openGraph:{type:"website",siteName:"Linkoteq",title:aiOgTitle,description,url:canonical,images:[hero]},twitter:{card:"summary_large_image",title:aiOgTitle,description,images:[hero]}};
+ }
+ const label = labels[slug];
+ if(!label) return { robots: { index: false, follow: false } };
+ const pageTitle = `${label} | Linkoteq Knowledge Center`;
+ const pageDescription = `Linkoteq Knowledge Center section for ${label}. Explore published structural engineering tools, Excel workbooks, and technical articles.`;
+ const pageCanonical = `https://www.linkoteq.com/knowledge/${slug}`;
+ return {
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: pageCanonical },
+  robots: { index: false, follow: true },
+  openGraph: { title: pageTitle, description: pageDescription, url: pageCanonical },
+  twitter: { card: "summary", title: pageTitle, description: pageDescription },
+ };
 }
 const stages = [
  {title:"From architectural PDF to structural recognition",status:"In development",image:"1796978221712-9pg1o2gudz.jpg",body:"Identify candidate columns, beams, walls, grids and levels using drawing tiles, OCR, computer vision and geometry. Architectural plans require engineering interpretation; detected elements are not approved structural designs.",link:"/blog/why-ai-needs-a-closer-look-at-structural-drawings-from-pdf-tiles-to-reviewable-labels",cta:"Explore drawing recognition"},
@@ -19,7 +35,7 @@ const stages = [
 ];
 function EngineeringLanding(){
  return <main data-ai-engineering style={{background:"#f5f8fb",color:"#10243b",minHeight:"100vh",padding:"72px 5vw"}}>
- <AiEngineeringTracking/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":canonical+"#webpage",url:canonical,name:"AI Structural Engineering Software & Automation",description,publisher:{"@type":"Organization",name:"Linkoteq",url:"https://www.linkoteq.com/"}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://www.linkoteq.com/"},{"@type":"ListItem",position:2,name:"AI Structural Engineering",item:canonical}]}]})}}/><nav aria-label="Breadcrumb" style={{maxWidth:1240,margin:"0 auto 24px"}}><a href="/">Home</a> / AI Structural Engineering</nav>
+ <AiEngineeringTracking/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":canonical+"#webpage",url:canonical,name:"AI Structural Engineering Software & Automation",description,publisher:{"@type":"Organization",name:"Linkoteq",url:"https://www.linkoteq.com/"}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://www.linkoteq.com/"},{"@type":"ListItem",position:2,name:"AI Structural Engineering",item:canonical}]}]}).replace(/</g,"\\u003c")}}/><nav aria-label="Breadcrumb" style={{maxWidth:1240,margin:"0 auto 24px"}}><a href="/">Home</a> / AI Structural Engineering</nav>
  <section style={{maxWidth:1240,margin:"auto",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,360px),1fr))",gap:32,alignItems:"center"}}>
  <div><p style={{color:"#17658c",fontWeight:700,letterSpacing:2}}>LINKOTEQ • ENGINEERING INTELLIGENCE</p><h1 style={{fontSize:"clamp(2.2rem,5vw,4rem)",lineHeight:1.08}}>AI Structural Engineering: From Drawings to Intelligent 3D Models</h1><p style={{fontSize:20,lineHeight:1.6}}>Explore a connected structural engineering workflow — from architectural drawings and existing analysis files to editable models, member design and future BIM and CAD deliverables.</p><p><a style={{display:"inline-block",background:"#075985",color:"white",padding:"14px 20px",borderRadius:8}} href="/customer-login?tool=3d_model">Request Beta access</a> <a href="/tools">Explore tools →</a></p></div>
  <figure style={{margin:0}}><img src={hero} alt="Linkoteq editorial illustration of AI-assisted structural drawing review" width={1200} height={630} style={{width:"100%",height:"auto",borderRadius:16}}/><figcaption>Editorial illustration — drawing recognition workflow.</figcaption></figure></section>

@@ -7,7 +7,7 @@ const title = "Wood Beam Design Calculator — NDS and CSA O86 Beta | Linkoteq";
 const description = "Evaluate USA NDS 2024 or limited Canadian CSA O86:24 sawn-lumber beam component checks. Approved account access required. Incomplete Beta.";
 const canonical = "https://www.linkoteq.com/tools/wood-design";
 export const metadata: Metadata = { title, description, alternates: { canonical },
-  robots: { index: true, follow: true }, openGraph: { title, description, url: canonical }, twitter: { card: "summary", title, description } };
+  robots: { index: true, follow: true }, openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical }, twitter: { card: "summary", title, description } };
 export default function Preview() {
   return <main className={workspaceStyles.page}>
     <a className={styles.back} href="/tools">← Engineering tools</a>
@@ -16,5 +16,21 @@ export default function Preview() {
       <p>Limited component checks only. The Canadian profile requires continuous lateral restraint and listed standard depths. Connections, built-up members and engineered wood products are excluded. A passing component check is not whole-member approval.</p>
       <p>{BETA_WARNING}</p>
     <p>Explore our <a href="/knowledge/ai-structural-engineering">connected structural engineering workflow roadmap</a> and <a href="/learning/workbooks">related calculation workbooks</a>.</p>
-    </header><WoodCalculator /></main>;
+    </header><WoodCalculator />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Wood Beam Design Calculator",
+          url: canonical,
+          description,
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web browser",
+          provider: { "@type": "Organization", name: "Linkoteq", url: "https://www.linkoteq.com/" },
+        }).replace(/</g, "\\u003c"),
+      }}
+    />
+  </main>;
 }

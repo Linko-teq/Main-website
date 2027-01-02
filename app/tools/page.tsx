@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
+  openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
   twitter: { card: "summary_large_image", title, description, images: [`${SITE_ORIGIN}/tools/snow-load-preview.jpg`] },
 };
 
@@ -50,7 +50,8 @@ export default async function ToolsPage() {
         </article>
         <article className={styles.card}>
           <span className={styles.badge}>{status("concrete_beam")}</span>
-          <h2>Concrete Beam</h2><p>Design calculations are not available yet.</p>
+          <h2>Concrete Beam</h2>
+          <p>Limited ACI 318-19 and CSA A23.3 component checks for approved accounts. CSA 2024 flexure remains unavailable; not a complete member approval.</p>
           <a className={styles.back} href="/tools/concrete-beam">View development status</a>
         </article>
         <article className={styles.card}>
@@ -65,6 +66,34 @@ export default async function ToolsPage() {
           <a className={styles.back} href="/tools/2d-analysis">View 2D Analysis introduction</a>
         </article>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: title,
+            description,
+            url: canonical,
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: [
+                ...PUBLIC_TOOLS.map((tool, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: tool.name,
+                  url: `${SITE_ORIGIN}${toolPreviewPath(tool)}`,
+                })),
+                { "@type": "ListItem", position: PUBLIC_TOOLS.length + 1, name: "Wind Load Calculator", url: `${SITE_ORIGIN}/tools/wind-load` },
+                { "@type": "ListItem", position: PUBLIC_TOOLS.length + 2, name: "Seismic Load Calculator", url: `${SITE_ORIGIN}/tools/seismic` },
+                { "@type": "ListItem", position: PUBLIC_TOOLS.length + 3, name: "Concrete Beam", url: `${SITE_ORIGIN}/tools/concrete-beam` },
+                { "@type": "ListItem", position: PUBLIC_TOOLS.length + 4, name: "Wood Design", url: `${SITE_ORIGIN}/tools/wood-design` },
+                { "@type": "ListItem", position: PUBLIC_TOOLS.length + 5, name: "2D Structural Analysis", url: `${SITE_ORIGIN}/tools/2d-analysis` },
+              ],
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }

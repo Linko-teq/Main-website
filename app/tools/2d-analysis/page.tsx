@@ -7,7 +7,7 @@ const description = "Preview Linkoteq 2D Analysis for plane beams, frames and tr
 const canonical = "https://www.linkoteq.com/tools/2d-analysis";
 export const metadata: Metadata = {
   title, description, alternates: { canonical },
-  openGraph: { title, description, url: canonical }, twitter: { card: "summary", title, description },
+  openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical }, twitter: { card: "summary", title, description },
   robots: { index: true, follow: true },
 };
 
@@ -26,5 +26,20 @@ export default function Analysis2DPreview() {
       <Analysis2DLaunch />
       <p><a href="/knowledge/documentation">Engineering documentation</a></p>
     </header>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "2D Structural Analysis",
+          url: canonical,
+          description,
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web browser",
+          provider: { "@type": "Organization", name: "Linkoteq", url: "https://www.linkoteq.com/" },
+        }).replace(/</g, "\\u003c"),
+      }}
+    />
   </main>;
 }

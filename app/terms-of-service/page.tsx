@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical },
   robots: { index: true, follow: true },
   openGraph: { type: "website", title, description, url: canonical, siteName: "Linkoteq" },
+  twitter: { card: "summary", title, description },
 };
 
 export default function TermsOfServicePage() {
@@ -106,7 +107,7 @@ export default function TermsOfServicePage() {
               name: "Linkoteq Technology Inc.",
               url: siteOrigin,
             },
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
     </main>

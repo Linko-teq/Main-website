@@ -6,7 +6,7 @@ const title = "Reinforced Concrete Beam Calculator — ACI and CSA Beta | Linkot
 const description = "Compare concrete beam component checks for USA ACI 318-19 and Canadian CSA A23.3 profiles. Account access required. Limited Beta, no complete member approval.";
 const canonical = "https://www.linkoteq.com/tools/concrete-beam";
 export const metadata: Metadata = { title, description, alternates: { canonical },
-  robots: { index: true, follow: true }, openGraph: { title, description, url: canonical }, twitter: { card: "summary", title, description } };
+  robots: { index: true, follow: true }, openGraph: { type: "website", siteName: "Linkoteq", title, description, url: canonical }, twitter: { card: "summary", title, description } };
 export default function Preview() {
   return <main className={workspaceStyles.page}>
     <a className={styles.back} href="/tools">← Engineering tools</a>
@@ -15,5 +15,21 @@ export default function Preview() {
       <p>Approved users can rotate and zoom the reinforced section model and run component checks. CSA 2024 flexure remains unavailable pending source verification. These Beta results do not approve a complete member design.</p>
       <a className="primaryButton" href="/customer-login">Sign in to your workspace</a>
     <p>Explore our <a href="/knowledge/ai-structural-engineering">connected structural engineering workflow roadmap</a> and <a href="/learning/workbooks">related calculation workbooks</a>.</p>
-    </header><ConcreteCalculator /></main>;
+    </header><ConcreteCalculator />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Reinforced Concrete Beam Calculator",
+          url: canonical,
+          description,
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web browser",
+          provider: { "@type": "Organization", name: "Linkoteq", url: "https://www.linkoteq.com/" },
+        }).replace(/</g, "\\u003c"),
+      }}
+    />
+  </main>;
 }

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Contact & Request a Demo | Linkoteq",
   description,
   alternates: { canonical: url },
-  openGraph: { title: "Contact & Request a Demo | Linkoteq", description, url, type: "website" },
+  openGraph: { type: "website", siteName: "Linkoteq", title: "Contact & Request a Demo | Linkoteq", description, url },
   twitter: { card: "summary", title: "Contact & Request a Demo | Linkoteq", description },
 };
 
@@ -18,9 +18,29 @@ function requestLink(subject: string) {
   return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
+const contactSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact & Request a Demo | Linkoteq",
+  description,
+  url,
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Linkoteq",
+    url: "https://www.linkoteq.com",
+  },
+  mainEntity: {
+    "@type": "Organization",
+    name: "Linkoteq",
+    email,
+    url: "https://www.linkoteq.com",
+  },
+}).replace(/</g, "\\u003c");
+
 export default function ContactPage() {
   return (
     <main style={{ minHeight: "100vh", padding: "96px 6vw", background: "#f5f8fb", color: "#071525" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: contactSchema }} />
       <div style={{ maxWidth: 900, margin: "0 auto" }}>
         <h1>Contact Linkoteq</h1>
         <p>For company, product, and engineering software inquiries, contact our team.</p>

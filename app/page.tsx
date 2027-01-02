@@ -9,7 +9,7 @@ import ThreeDModelShowcase from "./components/three-d-model-showcase";
 import { PUBLIC_TOOLS, toolPreviewPath } from "@/lib/tool-discovery";
 import "./homepage.css";
 
-export const metadata: Metadata = { title: "Structural Engineering Software & Online Tools | Linkoteq", description: "Explore Linkoteq structural engineering software, online calculation tools, editable 3D modeling Beta and the AI drawing-to-model roadmap.", alternates: { canonical: "https://www.linkoteq.com/" }, openGraph: { title: "Structural Engineering Software & Online Tools | Linkoteq", description: "Explore online engineering tools, 3D modeling and the AI structural engineering roadmap.", url: "https://www.linkoteq.com/", images: ["https://www.linkoteq.com/tools/3d-model-preview.jpg"] }, twitter: { card: "summary_large_image", images: ["https://www.linkoteq.com/tools/3d-model-preview.jpg"] } };
+export const metadata: Metadata = { title: "Structural Engineering Software & Online Tools | Linkoteq", description: "Explore Linkoteq structural engineering software, online calculation tools, editable 3D modeling Beta and the AI drawing-to-model roadmap.", alternates: { canonical: "https://www.linkoteq.com/" }, openGraph: { type: "website", siteName: "Linkoteq", title: "Structural Engineering Software & Online Tools | Linkoteq", description: "Explore online engineering tools, 3D modeling and the AI structural engineering roadmap.", url: "https://www.linkoteq.com/", images: ["https://www.linkoteq.com/tools/3d-model-preview.jpg"] }, twitter: { card: "summary_large_image", title: "Structural Engineering Software & Online Tools | Linkoteq", description: "Explore online engineering tools, 3D modeling and the AI structural engineering roadmap.", images: ["https://www.linkoteq.com/tools/3d-model-preview.jpg"] } };
 
 const CUSTOMER_DISCOVERY_URL = "https://discovery.linkoteq.com/";
 
@@ -176,6 +176,9 @@ export default function Home() {
           <nav className="homeFooterLinks" aria-label="Footer">
             <a href="/contact">Contact</a>
             <a href="/tools">Tools</a>
+            <a href="/blog">Blog</a>
+            <a href="/news">News</a>
+            <a href="/pricing">Pricing</a>
             <a href="#roadmap">Roadmap</a>
             <a href="/privacy-policy">Privacy Policy</a>
             <a href="/terms-of-service">Terms of Service</a>
@@ -183,6 +186,32 @@ export default function Home() {
           <span>© 2026 Linkoteq. All rights reserved.</span>
         </div>
       </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                name: "Linkoteq",
+                legalName: "Linkoteq Technology Inc.",
+                url: "https://www.linkoteq.com/",
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  email: "admin@linkoteq.com",
+                  contactType: "customer support",
+                },
+              },
+              {
+                "@type": "WebSite",
+                name: "Linkoteq",
+                url: "https://www.linkoteq.com/",
+              },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }

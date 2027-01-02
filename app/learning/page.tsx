@@ -16,17 +16,31 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   robots: learningRobots(),
-  openGraph: { type: 'website', title, description, url: canonical },
+  openGraph: { type: 'website', siteName: 'Linkoteq', title, description, url: canonical },
   twitter: { card: 'summary', title, description },
 };
 
 export const dynamic = 'force-dynamic';
+
+const learningSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Linkoteq',
+    url: SITE_ORIGIN,
+  },
+}).replace(/</g, '\\u003c');
 
 export default async function LearningPage() {
   const published = await publishedLearningCards();
 
   return (
     <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: learningSchema }} />
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span aria-hidden="true">/</span>
@@ -40,6 +54,7 @@ export default async function LearningPage() {
           <a className="primaryButton" href="#learning-search">Search Resources</a>
           <a className="secondaryButton" href="#folders">Browse by Folder</a>
           <Link className="secondaryButton" href="/learning/workbooks">Calculation Workbooks</Link>
+          <Link className="secondaryButton" href="/learning/tutorials">Video Tutorials</Link>
           <a className="secondaryButton" href="#resources-workspace">Resources Workspace</a>
         </nav>
       </header>

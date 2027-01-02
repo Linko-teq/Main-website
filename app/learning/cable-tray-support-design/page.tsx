@@ -15,12 +15,28 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   robots: learningRobots(),
-  openGraph: { type: 'article', title, description, url: canonical },
+  openGraph: { type: 'article', siteName: 'Linkoteq', title, description, url: canonical },
+  twitter: { card: 'summary', title, description },
 };
+
+const cableTraySchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: title,
+  description,
+  url: canonical,
+  educationalLevel: 'Intermediate',
+  provider: {
+    '@type': 'Organization',
+    name: 'Linkoteq',
+    url: SITE_ORIGIN,
+  },
+}).replace(/</g, '\\u003c');
 
 export default function CableTraySupportGuide() {
   return (
     <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: cableTraySchema }} />
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span aria-hidden="true">/</span>
